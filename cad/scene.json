@@ -27,82 +27,82 @@
    ]
   },
   "lift": {
-   "mass_g": 2803.0,
+   "mass_g": 3200.6,
    "com": [
-    -2.0,
-    2.7,
-    358.4
+    1.7,
+    2.9,
+    385.4
    ]
   },
   "head_tilt": {
-   "mass_g": 392.3,
+   "mass_g": 427.3,
    "com": [
-    39.4,
-    0.1,
-    583.8
+    36.7,
+    1.7,
+    577.7
    ]
   },
   "head_pan": {
-   "mass_g": 94.1,
+   "mass_g": 362.0,
    "com": [
-    13.7,
-    -4.8,
-    500.3
+    5.2,
+    -3.7,
+    502.5
    ]
   },
   "l_link1": {
-   "mass_g": 285.1,
+   "mass_g": 901.9,
    "com": [
-    7.6,
-    169.2,
-    410.5
+    11.9,
+    157.6,
+    410.1
    ]
   },
   "l_link2": {
-   "mass_g": 177.7,
+   "mass_g": 603.4,
    "com": [
-    2.5,
-    157.0,
-    324.6
+    3.7,
+    163.9,
+    334.5
    ]
   },
   "l_link3": {
-   "mass_g": 323.6,
+   "mass_g": 636.3,
    "com": [
-    8.9,
-    154.4,
-    163.1
+    9.0,
+    164.3,
+    179.5
    ]
   },
   "l_link4": {
-   "mass_g": 211.3,
+   "mass_g": 457.3,
    "com": [
-    8.6,
-    159.8,
-    8.1
+    8.9,
+    169.1,
+    7.0
    ]
   },
   "l_link5": {
-   "mass_g": 109.2,
+   "mass_g": 372.8,
    "com": [
-    16.2,
-    157.5,
+    9.4,
+    166.2,
     -97.4
    ]
   },
   "l_link6": {
-   "mass_g": 145.0,
+   "mass_g": 471.7,
    "com": [
-    11.2,
-    157.0,
-    -164.0
+    7.8,
+    164.0,
+    -154.2
    ]
   },
   "l_link7": {
    "mass_g": 14.9,
    "com": [
     12.8,
-    156.3,
+    163.3,
     -204.6
    ]
   },
@@ -110,63 +110,63 @@
    "mass_g": 15.0,
    "com": [
     5.2,
-    157.7,
+    164.7,
     -204.7
    ]
   },
   "r_link1": {
-   "mass_g": 285.1,
+   "mass_g": 901.9,
    "com": [
-    7.6,
-    -169.2,
-    410.5
+    11.9,
+    -157.6,
+    410.1
    ]
   },
   "r_link2": {
-   "mass_g": 177.7,
+   "mass_g": 603.4,
    "com": [
-    2.5,
-    -157.0,
-    324.6
+    3.7,
+    -163.9,
+    334.5
    ]
   },
   "r_link3": {
-   "mass_g": 323.6,
+   "mass_g": 636.3,
    "com": [
-    8.9,
-    -154.4,
-    163.1
+    9.0,
+    -164.3,
+    179.5
    ]
   },
   "r_link4": {
-   "mass_g": 211.3,
+   "mass_g": 457.3,
    "com": [
-    8.6,
-    -159.8,
-    8.1
+    8.9,
+    -169.1,
+    7.0
    ]
   },
   "r_link5": {
-   "mass_g": 109.2,
+   "mass_g": 372.8,
    "com": [
-    16.2,
-    -157.5,
+    9.4,
+    -166.2,
     -97.4
    ]
   },
   "r_link6": {
-   "mass_g": 145.0,
+   "mass_g": 471.7,
    "com": [
-    11.2,
-    -157.0,
-    -164.0
+    7.8,
+    -164.0,
+    -154.2
    ]
   },
   "r_link7": {
    "mass_g": 14.9,
    "com": [
     12.8,
-    -156.3,
+    -163.3,
     -204.6
    ]
   },
@@ -174,7 +174,7 @@
    "mass_g": 15.0,
    "com": [
     5.2,
-    -157.7,
+    -164.7,
     -204.7
    ]
   },
@@ -195,7 +195,7 @@
    ]
   }
  },
- "total_mass_g": 12316.6,
+ "total_mass_g": 17400.1,
  "joints": [
   {
    "name": "lift",
@@ -213,7 +213,7 @@
     1
    ],
    "range": [
-    0.0,
+    0.012,
     0.462
    ],
    "actuator": "nema",
@@ -331,7 +331,7 @@
     -0.8,
     0.8
    ],
-   "actuator": "sts3215",
+   "actuator": "a1b_S",
    "mimic": "",
    "mimic_coef": 1.0
   },
@@ -354,7 +354,7 @@
     -0.45,
     0.55
    ],
-   "actuator": "sts3215",
+   "actuator": "a1b_S",
    "mimic": "",
    "mimic_coef": 1.0
   },
@@ -377,7 +377,7 @@
     -3.1,
     1.0
    ],
-   "actuator": "sts3095",
+   "actuator": "a1b_L",
    "mimic": "",
    "mimic_coef": 1.0
   },
@@ -388,7 +388,7 @@
    "child": "l_link2",
    "anchor": [
     9.0,
-    157.0,
+    164.0,
     410.0
    ],
    "axis": [
@@ -400,7 +400,7 @@
     -0.2,
     1.75
    ],
-   "actuator": "sts3095",
+   "actuator": "a1b_L",
    "mimic": "",
    "mimic_coef": 1.0
   },
@@ -411,7 +411,7 @@
    "child": "l_link3",
    "anchor": [
     9.0,
-    157.0,
+    164.0,
     297.0
    ],
    "axis": [
@@ -423,7 +423,7 @@
     -1.6,
     1.6
    ],
-   "actuator": "sts3250",
+   "actuator": "a1b_M",
    "mimic": "",
    "mimic_coef": 1.0
   },
@@ -434,7 +434,7 @@
    "child": "l_link4",
    "anchor": [
     9.0,
-    157.0,
+    164.0,
     158.0
    ],
    "axis": [
@@ -446,7 +446,7 @@
     -2.35,
     0.0
    ],
-   "actuator": "sts3095",
+   "actuator": "a1b_M",
    "mimic": "",
    "mimic_coef": 1.0
   },
@@ -457,7 +457,7 @@
    "child": "l_link5",
    "anchor": [
     9.0,
-    157.0,
+    164.0,
     -42.0
    ],
    "axis": [
@@ -469,7 +469,7 @@
     -2.3,
     2.3
    ],
-   "actuator": "sts3250",
+   "actuator": "a1b_S",
    "mimic": "",
    "mimic_coef": 1.0
   },
@@ -480,7 +480,7 @@
    "child": "l_link6",
    "anchor": [
     9.0,
-    157.0,
+    164.0,
     -127.0
    ],
    "axis": [
@@ -492,7 +492,7 @@
     -2.8,
     2.8
    ],
-   "actuator": "sts3215",
+   "actuator": "a1b_S",
    "mimic": "",
    "mimic_coef": 1.0
   },
@@ -503,7 +503,7 @@
    "child": "l_link7",
    "anchor": [
     9.0,
-    157.0,
+    164.0,
     -180.0
    ],
    "axis": [
@@ -515,7 +515,7 @@
     0.0,
     0.05
    ],
-   "actuator": "sts3215g",
+   "actuator": "a1b_S",
    "mimic": "",
    "mimic_coef": 1.0
   },
@@ -526,7 +526,7 @@
    "child": "l_link8",
    "anchor": [
     9.0,
-    157.0,
+    164.0,
     -180.0
    ],
    "axis": [
@@ -538,7 +538,7 @@
     0.0,
     0.05
    ],
-   "actuator": "sts3215g",
+   "actuator": "a1b_g",
    "mimic": "l_gripper",
    "mimic_coef": 1.0
   },
@@ -561,7 +561,7 @@
     -3.1,
     1.0
    ],
-   "actuator": "sts3095",
+   "actuator": "a1b_L",
    "mimic": "",
    "mimic_coef": 1.0
   },
@@ -572,7 +572,7 @@
    "child": "r_link2",
    "anchor": [
     9.0,
-    -157.0,
+    -164.0,
     410.0
    ],
    "axis": [
@@ -584,7 +584,7 @@
     -0.2,
     1.75
    ],
-   "actuator": "sts3095",
+   "actuator": "a1b_L",
    "mimic": "",
    "mimic_coef": 1.0
   },
@@ -595,7 +595,7 @@
    "child": "r_link3",
    "anchor": [
     9.0,
-    -157.0,
+    -164.0,
     297.0
    ],
    "axis": [
@@ -607,7 +607,7 @@
     -1.6,
     1.6
    ],
-   "actuator": "sts3250",
+   "actuator": "a1b_M",
    "mimic": "",
    "mimic_coef": 1.0
   },
@@ -618,7 +618,7 @@
    "child": "r_link4",
    "anchor": [
     9.0,
-    -157.0,
+    -164.0,
     158.0
    ],
    "axis": [
@@ -630,7 +630,7 @@
     -2.35,
     0.0
    ],
-   "actuator": "sts3095",
+   "actuator": "a1b_M",
    "mimic": "",
    "mimic_coef": 1.0
   },
@@ -641,7 +641,7 @@
    "child": "r_link5",
    "anchor": [
     9.0,
-    -157.0,
+    -164.0,
     -42.0
    ],
    "axis": [
@@ -653,7 +653,7 @@
     -2.3,
     2.3
    ],
-   "actuator": "sts3250",
+   "actuator": "a1b_S",
    "mimic": "",
    "mimic_coef": 1.0
   },
@@ -664,7 +664,7 @@
    "child": "r_link6",
    "anchor": [
     9.0,
-    -157.0,
+    -164.0,
     -127.0
    ],
    "axis": [
@@ -676,7 +676,7 @@
     -2.8,
     2.8
    ],
-   "actuator": "sts3215",
+   "actuator": "a1b_S",
    "mimic": "",
    "mimic_coef": 1.0
   },
@@ -687,7 +687,7 @@
    "child": "r_link7",
    "anchor": [
     9.0,
-    -157.0,
+    -164.0,
     -180.0
    ],
    "axis": [
@@ -699,7 +699,7 @@
     0.0,
     0.05
    ],
-   "actuator": "sts3215g",
+   "actuator": "a1b_S",
    "mimic": "",
    "mimic_coef": 1.0
   },
@@ -710,7 +710,7 @@
    "child": "r_link8",
    "anchor": [
     9.0,
-    -157.0,
+    -164.0,
     -180.0
    ],
    "axis": [
@@ -722,7 +722,7 @@
     0.0,
     0.05
    ],
-   "actuator": "sts3215g",
+   "actuator": "a1b_g",
    "mimic": "r_gripper",
    "mimic_coef": 1.0
   }
@@ -768,7 +768,7 @@
    "r_wrist_roll": 0.016
   },
   "floor": {
-   "lift": 0.0,
+   "lift": 0.012,
    "head_tilt": 0.55,
    "l_shoulder_pitch": -0.805,
    "l_shoulder_roll": 0.0,
@@ -1459,7 +1459,7 @@
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 27.5,
+   "mass_g": 27.4,
    "print": "col_cap",
    "note": "Sits on the inner tube. Umbilical exits the \u00d818 hole. The torso shelf bolts down, 4 \u00d7 M5."
   },
@@ -1483,7 +1483,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 337.0,
+   "mass_g": 198.3,
    "print": "yoke_l",
    "note": "Holds the left J1 STS3095. Prints on its centre face, cup up. 5 walls, 30% infill."
   },
@@ -1495,7 +1495,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 337.0,
+   "mass_g": 198.3,
    "print": "yoke_r",
    "note": "Mirror of yoke_l."
   },
@@ -1507,7 +1507,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 46.3,
+   "mass_g": 25.2,
    "print": "neck_mount",
    "note": "Pan servo cradle, bridges the yokes."
   },
@@ -1543,7 +1543,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 197.7,
+   "mass_g": 193.1,
    "print": "torso_upper_l",
    "note": "Lower tier prints floor-down; upper tier prints top-down."
   },
@@ -1555,7 +1555,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 142.7,
+   "mass_g": 142.4,
    "print": "torso_upper_r",
    "note": "Lower tier prints floor-down; upper tier prints top-down."
   },
@@ -1591,7 +1591,7 @@
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 39.1,
+   "mass_g": 30.0,
    "print": "neck_yoke",
    "note": "Pan horn below, tilt servo cradle above, and the neck collar printed on (hides the pan horn). Prints on the disc and collar rim; support under the cradle."
   },
@@ -1603,7 +1603,7 @@
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 90.4,
+   "mass_g": 86.2,
    "print": "head_frame",
    "note": "Tilt horn and idler, camera post, eye plate. Its plate is the head's floor, dark so the underside matches the visor, ears and neck. Prints standing on the plate's back edge; use a brim."
   },
@@ -1639,7 +1639,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 176.2,
+   "mass_g": 175.6,
    "print": "head_shell",
    "note": "One piece, top down, open at the bottom. Visor fits from inside. Drops over the frame; 4 M3x10 up through the frame plate into the side-wall inserts."
   },
@@ -1651,7 +1651,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 45.9,
+   "mass_g": 46.7,
    "print": "shoulder_l",
    "note": "J1 output to the J2 cup. Screw it to J1 before J2 goes in."
   },
@@ -1663,7 +1663,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 80.9,
+   "mass_g": 31.0,
    "print": "clevis_l",
    "note": "J2 output, holds J3."
   },
@@ -1675,7 +1675,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 43.5,
+   "mass_g": 35.8,
    "print": "upper_arm_a_l",
    "note": "Clamshell half. Prints on the split face."
   },
@@ -1687,7 +1687,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 43.5,
+   "mass_g": 35.8,
    "print": "upper_arm_b_l",
    "note": "Clamshell half with the nut traps."
   },
@@ -1699,7 +1699,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 38.3,
+   "mass_g": 37.6,
    "print": "elbow_l",
    "note": "J4 output to the forearm flange."
   },
@@ -1711,7 +1711,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 50.6,
+   "mass_g": 32.6,
    "print": "forearm_a_l",
    "note": ""
   },
@@ -1723,7 +1723,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 47.4,
+   "mass_g": 30.9,
    "print": "forearm_b_l",
    "note": ""
   },
@@ -1735,7 +1735,7 @@
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 54.2,
+   "mass_g": 40.8,
    "print": "wrist_l",
    "note": "J5 horn and idler, holds J6. Camera cable enters the skirt at the back."
   },
@@ -1747,7 +1747,7 @@
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 66.8,
+   "mass_g": 76.7,
    "print": "palm_l",
    "note": "J6 horn on top, J7 inside, rack channels, camera shroud (28 mm pitch) and lid inserts. Print with the horn disc down."
   },
@@ -1831,7 +1831,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 24.1,
+   "mass_g": 20.7,
    "print": "shoulder_cover_top_l",
    "note": "Shoulder cover half. Two M3x10 into inserts in the shoulder tab. Prints on the split face."
   },
@@ -1843,7 +1843,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 20.6,
+   "mass_g": 17.5,
    "print": "shoulder_cover_bot_l",
    "note": "Shoulder cover half. Two M3x10 into inserts in the shoulder tab. Prints on the split face."
   },
@@ -1855,7 +1855,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 10.9,
+   "mass_g": 3.6,
    "print": "clevis_cover_a_l",
    "note": "Clevis cover half. Two M3x10 into inserts in the clevis span. Prints on the split face."
   },
@@ -1867,7 +1867,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 10.9,
+   "mass_g": 0.8,
    "print": "clevis_cover_b_l",
    "note": "Clevis cover half. Two M3x10 into inserts in the clevis span. Prints on the split face."
   },
@@ -1879,7 +1879,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 21.5,
+   "mass_g": 15.5,
    "print": "elbow_cover_a_l",
    "note": "Elbow cover half. Clamped by the two upper-arm collar bolts (M3x50 + nut); snaps shut at the bottom. Prints on the split face."
   },
@@ -1891,7 +1891,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 20.6,
+   "mass_g": 15.2,
    "print": "elbow_cover_b_l",
    "note": "Elbow cover half. Clamped by the two upper-arm collar bolts (M3x50 + nut); snaps shut at the bottom. Prints on the split face."
   },
@@ -1903,7 +1903,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 45.9,
+   "mass_g": 46.7,
    "print": "shoulder_r",
    "note": "J1 output to the J2 cup. Screw it to J1 before J2 goes in."
   },
@@ -1915,7 +1915,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 80.9,
+   "mass_g": 31.0,
    "print": "clevis_r",
    "note": "J2 output, holds J3."
   },
@@ -1927,7 +1927,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 43.5,
+   "mass_g": 35.8,
    "print": "upper_arm_a_r",
    "note": "Clamshell half. Prints on the split face."
   },
@@ -1939,7 +1939,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 43.5,
+   "mass_g": 35.8,
    "print": "upper_arm_b_r",
    "note": "Clamshell half with the nut traps."
   },
@@ -1951,7 +1951,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 38.3,
+   "mass_g": 37.6,
    "print": "elbow_r",
    "note": "J4 output to the forearm flange."
   },
@@ -1963,7 +1963,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 50.6,
+   "mass_g": 32.6,
    "print": "forearm_a_r",
    "note": ""
   },
@@ -1975,7 +1975,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 47.4,
+   "mass_g": 30.9,
    "print": "forearm_b_r",
    "note": ""
   },
@@ -1987,7 +1987,7 @@
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 54.2,
+   "mass_g": 40.8,
    "print": "wrist_r",
    "note": "J5 horn and idler, holds J6. Camera cable enters the skirt at the back."
   },
@@ -1999,7 +1999,7 @@
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 66.8,
+   "mass_g": 76.7,
    "print": "palm_r",
    "note": "J6 horn on top, J7 inside, rack channels, camera shroud (28 mm pitch) and lid inserts. Print with the horn disc down."
   },
@@ -2083,7 +2083,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 24.1,
+   "mass_g": 20.7,
    "print": "shoulder_cover_top_r",
    "note": "Shoulder cover half. Two M3x10 into inserts in the shoulder tab. Prints on the split face."
   },
@@ -2095,7 +2095,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 20.6,
+   "mass_g": 17.5,
    "print": "shoulder_cover_bot_r",
    "note": "Shoulder cover half. Two M3x10 into inserts in the shoulder tab. Prints on the split face."
   },
@@ -2107,7 +2107,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 10.9,
+   "mass_g": 3.6,
    "print": "clevis_cover_a_r",
    "note": "Clevis cover half. Two M3x10 into inserts in the clevis span. Prints on the split face."
   },
@@ -2119,7 +2119,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 10.9,
+   "mass_g": 0.8,
    "print": "clevis_cover_b_r",
    "note": "Clevis cover half. Two M3x10 into inserts in the clevis span. Prints on the split face."
   },
@@ -2131,7 +2131,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 21.5,
+   "mass_g": 15.5,
    "print": "elbow_cover_a_r",
    "note": "Elbow cover half. Clamped by the two upper-arm collar bolts (M3x50 + nut); snaps shut at the bottom. Prints on the split face."
   },
@@ -2143,7 +2143,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 20.6,
+   "mass_g": 15.2,
    "print": "elbow_cover_b_r",
    "note": "Elbow cover half. Clamped by the two upper-arm collar bolts (M3x50 + nut); snaps shut at the bottom. Prints on the split face."
   },
@@ -3370,72 +3370,6 @@
    "bom": "kw12"
   },
   {
-   "name": "j1_l",
-   "file": "j1_l.stl",
-   "link": "lift",
-   "group": "torso",
-   "kind": "actuator",
-   "color": "alu",
-   "material": "bought",
-   "mass_g": 194.5,
-   "bom": "sts3095"
-  },
-  {
-   "name": "j1_l_horn",
-   "file": "j1_l_horn.stl",
-   "link": "lift",
-   "group": "torso",
-   "kind": "actuator",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3095"
-  },
-  {
-   "name": "j1_l_shaft",
-   "file": "j1_l_shaft.stl",
-   "link": "lift",
-   "group": "torso",
-   "kind": "actuator",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3095"
-  },
-  {
-   "name": "j1_r",
-   "file": "j1_r.stl",
-   "link": "lift",
-   "group": "torso",
-   "kind": "actuator",
-   "color": "alu",
-   "material": "bought",
-   "mass_g": 194.5,
-   "bom": "sts3095"
-  },
-  {
-   "name": "j1_r_horn",
-   "file": "j1_r_horn.stl",
-   "link": "lift",
-   "group": "torso",
-   "kind": "actuator",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3095"
-  },
-  {
-   "name": "j1_r_shaft",
-   "file": "j1_r_shaft.stl",
-   "link": "lift",
-   "group": "torso",
-   "kind": "actuator",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3095"
-  },
-  {
    "name": "pi5",
    "file": "pi5.stl",
    "link": "lift",
@@ -3513,48 +3447,26 @@
    "bom": "usbhub"
   },
   {
-   "name": "servo_bus",
-   "file": "servo_bus.stl",
+   "name": "can_bridge",
+   "file": "can_bridge.stl",
    "link": "lift",
    "group": "torso",
    "kind": "electronics",
    "color": "pcb",
    "material": "bought",
    "mass_g": 25,
-   "bom": "busadapter"
+   "bom": "canfd"
   },
   {
-   "name": "servo_bus_ports",
-   "file": "servo_bus_ports.stl",
+   "name": "can_bridge_ports",
+   "file": "can_bridge_ports.stl",
    "link": "lift",
    "group": "torso",
    "kind": "electronics",
    "color": "steel",
    "material": "bought",
    "mass_g": 0.0,
-   "bom": "busadapter"
-  },
-  {
-   "name": "servo_bus_r",
-   "file": "servo_bus_r.stl",
-   "link": "lift",
-   "group": "torso",
-   "kind": "electronics",
-   "color": "pcb",
-   "material": "bought",
-   "mass_g": 25,
-   "bom": "busadapter"
-  },
-  {
-   "name": "servo_bus_r_ports",
-   "file": "servo_bus_r_ports.stl",
-   "link": "lift",
-   "group": "torso",
-   "kind": "electronics",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "busadapter"
+   "bom": "canfd"
   },
   {
    "name": "reg_5v_torso",
@@ -3590,50 +3502,6 @@
    "bom": "pololu5"
   },
   {
-   "name": "buck_12v_arm_l",
-   "file": "buck_12v_arm_l.stl",
-   "link": "lift",
-   "group": "torso",
-   "kind": "electronics",
-   "color": "alu",
-   "material": "bought",
-   "mass_g": 280,
-   "bom": "buck12"
-  },
-  {
-   "name": "buck_12v_arm_l_terms",
-   "file": "buck_12v_arm_l_terms.stl",
-   "link": "lift",
-   "group": "torso",
-   "kind": "electronics",
-   "color": "black",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "buck12"
-  },
-  {
-   "name": "buck_12v_arm_r",
-   "file": "buck_12v_arm_r.stl",
-   "link": "lift",
-   "group": "torso",
-   "kind": "electronics",
-   "color": "alu",
-   "material": "bought",
-   "mass_g": 280,
-   "bom": "buck12"
-  },
-  {
-   "name": "buck_12v_arm_r_terms",
-   "file": "buck_12v_arm_r_terms.stl",
-   "link": "lift",
-   "group": "torso",
-   "kind": "electronics",
-   "color": "black",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "buck12"
-  },
-  {
    "name": "speaker",
    "file": "speaker.stl",
    "link": "lift",
@@ -3656,28 +3524,6 @@
    "bom": "speaker"
   },
   {
-   "name": "pan_servo",
-   "file": "pan_servo.stl",
-   "link": "lift",
-   "group": "torso",
-   "kind": "actuator",
-   "color": "black",
-   "material": "bought",
-   "mass_g": 55.0,
-   "bom": "sts3215"
-  },
-  {
-   "name": "pan_servo_horn",
-   "file": "pan_servo_horn.stl",
-   "link": "lift",
-   "group": "torso",
-   "kind": "actuator",
-   "color": "white",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3215"
-  },
-  {
    "name": "light_chest",
    "file": "light_chest.stl",
    "link": "lift",
@@ -3687,28 +3533,6 @@
    "material": "bought",
    "mass_g": 5,
    "bom": "ledstrip"
-  },
-  {
-   "name": "tilt_servo",
-   "file": "tilt_servo.stl",
-   "link": "head_pan",
-   "group": "head",
-   "kind": "actuator",
-   "color": "black",
-   "material": "bought",
-   "mass_g": 55.0,
-   "bom": "sts3215"
-  },
-  {
-   "name": "tilt_servo_horn",
-   "file": "tilt_servo_horn.stl",
-   "link": "head_pan",
-   "group": "head",
-   "kind": "actuator",
-   "color": "white",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3215"
   },
   {
    "name": "head_cam",
@@ -3876,160 +3700,6 @@
    "bom": "eye"
   },
   {
-   "name": "j2_l",
-   "file": "j2_l.stl",
-   "link": "l_link1",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "alu",
-   "material": "bought",
-   "mass_g": 194.5,
-   "bom": "sts3095"
-  },
-  {
-   "name": "j2_l_horn",
-   "file": "j2_l_horn.stl",
-   "link": "l_link1",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3095"
-  },
-  {
-   "name": "j2_l_shaft",
-   "file": "j2_l_shaft.stl",
-   "link": "l_link1",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3095"
-  },
-  {
-   "name": "j3_l",
-   "file": "j3_l.stl",
-   "link": "l_link2",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "alu",
-   "material": "bought",
-   "mass_g": 75.0,
-   "bom": "sts3250"
-  },
-  {
-   "name": "j3_l_horn",
-   "file": "j3_l_horn.stl",
-   "link": "l_link2",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "white",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3250"
-  },
-  {
-   "name": "j4_l",
-   "file": "j4_l.stl",
-   "link": "l_link3",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "alu",
-   "material": "bought",
-   "mass_g": 194.5,
-   "bom": "sts3095"
-  },
-  {
-   "name": "j4_l_horn",
-   "file": "j4_l_horn.stl",
-   "link": "l_link3",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3095"
-  },
-  {
-   "name": "j4_l_shaft",
-   "file": "j4_l_shaft.stl",
-   "link": "l_link3",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3095"
-  },
-  {
-   "name": "j5_l",
-   "file": "j5_l.stl",
-   "link": "l_link4",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "alu",
-   "material": "bought",
-   "mass_g": 75.0,
-   "bom": "sts3250"
-  },
-  {
-   "name": "j5_l_horn",
-   "file": "j5_l_horn.stl",
-   "link": "l_link4",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "white",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3250"
-  },
-  {
-   "name": "j6_l",
-   "file": "j6_l.stl",
-   "link": "l_link5",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "black",
-   "material": "bought",
-   "mass_g": 55.0,
-   "bom": "sts3215"
-  },
-  {
-   "name": "j6_l_horn",
-   "file": "j6_l_horn.stl",
-   "link": "l_link5",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "white",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3215"
-  },
-  {
-   "name": "j7_l",
-   "file": "j7_l.stl",
-   "link": "l_link6",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "black",
-   "material": "bought",
-   "mass_g": 55.0,
-   "bom": "sts3215"
-  },
-  {
-   "name": "j7_l_horn",
-   "file": "j7_l_horn.stl",
-   "link": "l_link6",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "white",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3215"
-  },
-  {
    "name": "wrist_cam_l",
    "file": "wrist_cam_l.stl",
    "link": "l_link6",
@@ -4063,160 +3733,6 @@
    "bom": "wristcam"
   },
   {
-   "name": "j2_r",
-   "file": "j2_r.stl",
-   "link": "r_link1",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "alu",
-   "material": "bought",
-   "mass_g": 194.5,
-   "bom": "sts3095"
-  },
-  {
-   "name": "j2_r_horn",
-   "file": "j2_r_horn.stl",
-   "link": "r_link1",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3095"
-  },
-  {
-   "name": "j2_r_shaft",
-   "file": "j2_r_shaft.stl",
-   "link": "r_link1",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3095"
-  },
-  {
-   "name": "j3_r",
-   "file": "j3_r.stl",
-   "link": "r_link2",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "alu",
-   "material": "bought",
-   "mass_g": 75.0,
-   "bom": "sts3250"
-  },
-  {
-   "name": "j3_r_horn",
-   "file": "j3_r_horn.stl",
-   "link": "r_link2",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "white",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3250"
-  },
-  {
-   "name": "j4_r",
-   "file": "j4_r.stl",
-   "link": "r_link3",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "alu",
-   "material": "bought",
-   "mass_g": 194.5,
-   "bom": "sts3095"
-  },
-  {
-   "name": "j4_r_horn",
-   "file": "j4_r_horn.stl",
-   "link": "r_link3",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3095"
-  },
-  {
-   "name": "j4_r_shaft",
-   "file": "j4_r_shaft.stl",
-   "link": "r_link3",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3095"
-  },
-  {
-   "name": "j5_r",
-   "file": "j5_r.stl",
-   "link": "r_link4",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "alu",
-   "material": "bought",
-   "mass_g": 75.0,
-   "bom": "sts3250"
-  },
-  {
-   "name": "j5_r_horn",
-   "file": "j5_r_horn.stl",
-   "link": "r_link4",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "white",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3250"
-  },
-  {
-   "name": "j6_r",
-   "file": "j6_r.stl",
-   "link": "r_link5",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "black",
-   "material": "bought",
-   "mass_g": 55.0,
-   "bom": "sts3215"
-  },
-  {
-   "name": "j6_r_horn",
-   "file": "j6_r_horn.stl",
-   "link": "r_link5",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "white",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3215"
-  },
-  {
-   "name": "j7_r",
-   "file": "j7_r.stl",
-   "link": "r_link6",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "black",
-   "material": "bought",
-   "mass_g": 55.0,
-   "bom": "sts3215"
-  },
-  {
-   "name": "j7_r_horn",
-   "file": "j7_r_horn.stl",
-   "link": "r_link6",
-   "group": "arm",
-   "kind": "actuator",
-   "color": "white",
-   "material": "bought",
-   "mass_g": 0.0,
-   "bom": "sts3215"
-  },
-  {
    "name": "wrist_cam_r",
    "file": "wrist_cam_r.stl",
    "link": "r_link6",
@@ -4248,6 +3764,534 @@
    "material": "bought",
    "mass_g": 0.0,
    "bom": "wristcam"
+  },
+  {
+   "name": "act_shoulder_pitch_l",
+   "file": "act_shoulder_pitch_l.stl",
+   "link": "lift",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "anodised",
+   "material": "bought",
+   "mass_g": 718.96,
+   "bom": "a1b_L"
+  },
+  {
+   "name": "act_shoulder_pitch_l_cap",
+   "file": "act_shoulder_pitch_l_cap.stl",
+   "link": "lift",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "black",
+   "material": "bought",
+   "mass_g": 0.0,
+   "bom": "a1b_L"
+  },
+  {
+   "name": "act_shoulder_pitch_l_boss",
+   "file": "act_shoulder_pitch_l_boss.stl",
+   "link": "l_link1",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 98.03999999999999,
+   "bom": ""
+  },
+  {
+   "name": "act_shoulder_roll_l",
+   "file": "act_shoulder_roll_l.stl",
+   "link": "l_link1",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "anodised",
+   "material": "bought",
+   "mass_g": 718.96,
+   "bom": "a1b_L"
+  },
+  {
+   "name": "act_shoulder_roll_l_cap",
+   "file": "act_shoulder_roll_l_cap.stl",
+   "link": "l_link1",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "black",
+   "material": "bought",
+   "mass_g": 0.0,
+   "bom": "a1b_L"
+  },
+  {
+   "name": "act_shoulder_roll_l_boss",
+   "file": "act_shoulder_roll_l_boss.stl",
+   "link": "l_link2",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 98.03999999999999,
+   "bom": ""
+  },
+  {
+   "name": "act_upper_arm_yaw_l",
+   "file": "act_upper_arm_yaw_l.stl",
+   "link": "l_link2",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "anodised",
+   "material": "bought",
+   "mass_g": 469.92,
+   "bom": "a1b_M"
+  },
+  {
+   "name": "act_upper_arm_yaw_l_cap",
+   "file": "act_upper_arm_yaw_l_cap.stl",
+   "link": "l_link2",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "black",
+   "material": "bought",
+   "mass_g": 0.0,
+   "bom": "a1b_M"
+  },
+  {
+   "name": "act_upper_arm_yaw_l_boss",
+   "file": "act_upper_arm_yaw_l_boss.stl",
+   "link": "l_link3",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 64.08,
+   "bom": ""
+  },
+  {
+   "name": "act_elbow_l",
+   "file": "act_elbow_l.stl",
+   "link": "l_link3",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "anodised",
+   "material": "bought",
+   "mass_g": 469.92,
+   "bom": "a1b_M"
+  },
+  {
+   "name": "act_elbow_l_cap",
+   "file": "act_elbow_l_cap.stl",
+   "link": "l_link3",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "black",
+   "material": "bought",
+   "mass_g": 0.0,
+   "bom": "a1b_M"
+  },
+  {
+   "name": "act_elbow_l_boss",
+   "file": "act_elbow_l_boss.stl",
+   "link": "l_link4",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 64.08,
+   "bom": ""
+  },
+  {
+   "name": "act_wrist_pitch_l",
+   "file": "act_wrist_pitch_l.stl",
+   "link": "l_link4",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "anodised",
+   "material": "bought",
+   "mass_g": 292.16,
+   "bom": "a1b_S"
+  },
+  {
+   "name": "act_wrist_pitch_l_cap",
+   "file": "act_wrist_pitch_l_cap.stl",
+   "link": "l_link4",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "black",
+   "material": "bought",
+   "mass_g": 0.0,
+   "bom": "a1b_S"
+  },
+  {
+   "name": "act_wrist_pitch_l_boss",
+   "file": "act_wrist_pitch_l_boss.stl",
+   "link": "l_link5",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 39.839999999999996,
+   "bom": ""
+  },
+  {
+   "name": "act_wrist_roll_l",
+   "file": "act_wrist_roll_l.stl",
+   "link": "l_link5",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "anodised",
+   "material": "bought",
+   "mass_g": 292.16,
+   "bom": "a1b_S"
+  },
+  {
+   "name": "act_wrist_roll_l_cap",
+   "file": "act_wrist_roll_l_cap.stl",
+   "link": "l_link5",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "black",
+   "material": "bought",
+   "mass_g": 0.0,
+   "bom": "a1b_S"
+  },
+  {
+   "name": "act_wrist_roll_l_boss",
+   "file": "act_wrist_roll_l_boss.stl",
+   "link": "l_link6",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 39.839999999999996,
+   "bom": ""
+  },
+  {
+   "name": "act_gripper_l",
+   "file": "act_gripper_l.stl",
+   "link": "l_link6",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "anodised",
+   "material": "bought",
+   "mass_g": 292.16,
+   "bom": "a1b_S"
+  },
+  {
+   "name": "act_gripper_l_cap",
+   "file": "act_gripper_l_cap.stl",
+   "link": "l_link6",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "black",
+   "material": "bought",
+   "mass_g": 0.0,
+   "bom": "a1b_S"
+  },
+  {
+   "name": "act_gripper_l_boss",
+   "file": "act_gripper_l_boss.stl",
+   "link": "l_link6",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 39.839999999999996,
+   "bom": ""
+  },
+  {
+   "name": "act_shoulder_pitch_r",
+   "file": "act_shoulder_pitch_r.stl",
+   "link": "lift",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "anodised",
+   "material": "bought",
+   "mass_g": 718.96,
+   "bom": "a1b_L"
+  },
+  {
+   "name": "act_shoulder_pitch_r_cap",
+   "file": "act_shoulder_pitch_r_cap.stl",
+   "link": "lift",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "black",
+   "material": "bought",
+   "mass_g": 0.0,
+   "bom": "a1b_L"
+  },
+  {
+   "name": "act_shoulder_pitch_r_boss",
+   "file": "act_shoulder_pitch_r_boss.stl",
+   "link": "r_link1",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 98.03999999999999,
+   "bom": ""
+  },
+  {
+   "name": "act_shoulder_roll_r",
+   "file": "act_shoulder_roll_r.stl",
+   "link": "r_link1",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "anodised",
+   "material": "bought",
+   "mass_g": 718.96,
+   "bom": "a1b_L"
+  },
+  {
+   "name": "act_shoulder_roll_r_cap",
+   "file": "act_shoulder_roll_r_cap.stl",
+   "link": "r_link1",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "black",
+   "material": "bought",
+   "mass_g": 0.0,
+   "bom": "a1b_L"
+  },
+  {
+   "name": "act_shoulder_roll_r_boss",
+   "file": "act_shoulder_roll_r_boss.stl",
+   "link": "r_link2",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 98.03999999999999,
+   "bom": ""
+  },
+  {
+   "name": "act_upper_arm_yaw_r",
+   "file": "act_upper_arm_yaw_r.stl",
+   "link": "r_link2",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "anodised",
+   "material": "bought",
+   "mass_g": 469.92,
+   "bom": "a1b_M"
+  },
+  {
+   "name": "act_upper_arm_yaw_r_cap",
+   "file": "act_upper_arm_yaw_r_cap.stl",
+   "link": "r_link2",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "black",
+   "material": "bought",
+   "mass_g": 0.0,
+   "bom": "a1b_M"
+  },
+  {
+   "name": "act_upper_arm_yaw_r_boss",
+   "file": "act_upper_arm_yaw_r_boss.stl",
+   "link": "r_link3",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 64.08,
+   "bom": ""
+  },
+  {
+   "name": "act_elbow_r",
+   "file": "act_elbow_r.stl",
+   "link": "r_link3",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "anodised",
+   "material": "bought",
+   "mass_g": 469.92,
+   "bom": "a1b_M"
+  },
+  {
+   "name": "act_elbow_r_cap",
+   "file": "act_elbow_r_cap.stl",
+   "link": "r_link3",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "black",
+   "material": "bought",
+   "mass_g": 0.0,
+   "bom": "a1b_M"
+  },
+  {
+   "name": "act_elbow_r_boss",
+   "file": "act_elbow_r_boss.stl",
+   "link": "r_link4",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 64.08,
+   "bom": ""
+  },
+  {
+   "name": "act_wrist_pitch_r",
+   "file": "act_wrist_pitch_r.stl",
+   "link": "r_link4",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "anodised",
+   "material": "bought",
+   "mass_g": 292.16,
+   "bom": "a1b_S"
+  },
+  {
+   "name": "act_wrist_pitch_r_cap",
+   "file": "act_wrist_pitch_r_cap.stl",
+   "link": "r_link4",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "black",
+   "material": "bought",
+   "mass_g": 0.0,
+   "bom": "a1b_S"
+  },
+  {
+   "name": "act_wrist_pitch_r_boss",
+   "file": "act_wrist_pitch_r_boss.stl",
+   "link": "r_link5",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 39.839999999999996,
+   "bom": ""
+  },
+  {
+   "name": "act_wrist_roll_r",
+   "file": "act_wrist_roll_r.stl",
+   "link": "r_link5",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "anodised",
+   "material": "bought",
+   "mass_g": 292.16,
+   "bom": "a1b_S"
+  },
+  {
+   "name": "act_wrist_roll_r_cap",
+   "file": "act_wrist_roll_r_cap.stl",
+   "link": "r_link5",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "black",
+   "material": "bought",
+   "mass_g": 0.0,
+   "bom": "a1b_S"
+  },
+  {
+   "name": "act_wrist_roll_r_boss",
+   "file": "act_wrist_roll_r_boss.stl",
+   "link": "r_link6",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 39.839999999999996,
+   "bom": ""
+  },
+  {
+   "name": "act_gripper_r",
+   "file": "act_gripper_r.stl",
+   "link": "r_link6",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "anodised",
+   "material": "bought",
+   "mass_g": 292.16,
+   "bom": "a1b_S"
+  },
+  {
+   "name": "act_gripper_r_cap",
+   "file": "act_gripper_r_cap.stl",
+   "link": "r_link6",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "black",
+   "material": "bought",
+   "mass_g": 0.0,
+   "bom": "a1b_S"
+  },
+  {
+   "name": "act_gripper_r_boss",
+   "file": "act_gripper_r_boss.stl",
+   "link": "r_link6",
+   "group": "arm",
+   "kind": "actuator",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 39.839999999999996,
+   "bom": ""
+  },
+  {
+   "name": "act_head_pan",
+   "file": "act_head_pan.stl",
+   "link": "lift",
+   "group": "head",
+   "kind": "actuator",
+   "color": "anodised",
+   "material": "bought",
+   "mass_g": 292.16,
+   "bom": "a1b_S"
+  },
+  {
+   "name": "act_head_pan_cap",
+   "file": "act_head_pan_cap.stl",
+   "link": "lift",
+   "group": "head",
+   "kind": "actuator",
+   "color": "black",
+   "material": "bought",
+   "mass_g": 0.0,
+   "bom": "a1b_S"
+  },
+  {
+   "name": "act_head_pan_boss",
+   "file": "act_head_pan_boss.stl",
+   "link": "head_pan",
+   "group": "head",
+   "kind": "actuator",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 39.839999999999996,
+   "bom": ""
+  },
+  {
+   "name": "act_head_tilt",
+   "file": "act_head_tilt.stl",
+   "link": "head_pan",
+   "group": "head",
+   "kind": "actuator",
+   "color": "anodised",
+   "material": "bought",
+   "mass_g": 292.16,
+   "bom": "a1b_S"
+  },
+  {
+   "name": "act_head_tilt_cap",
+   "file": "act_head_tilt_cap.stl",
+   "link": "head_pan",
+   "group": "head",
+   "kind": "actuator",
+   "color": "black",
+   "material": "bought",
+   "mass_g": 0.0,
+   "bom": "a1b_S"
+  },
+  {
+   "name": "act_head_tilt_boss",
+   "file": "act_head_tilt_boss.stl",
+   "link": "head_tilt",
+   "group": "head",
+   "kind": "actuator",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 39.839999999999996,
+   "bom": ""
   }
  ],
  "dims": {

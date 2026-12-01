@@ -13,38 +13,53 @@ import column
 import head
 import torso
 from lib import HARDWARE, Joint, Part
+import actuators
+import legs
+import os
+
+LEGGED = os.environ.get("BOB_VARIANT", "wheeled") == "legged"
 
 
 def joints() -> list[Joint]:
-    out = [
-        Joint("lift", "slide", "base", "lift", (P.COL_X, 0.0, 0.0), (0, 0, 1), P.LIMITS["lift"], "nema"),
-        Joint("lift_mid", "slide", "base", "lift_mid", (P.COL_X, 0.0, 0.0), (0, 0, 1),
-              (0.0, P.STAGE_TRAVEL / 1000.0), mimic="lift", mimic_coef=1.0 / 3.0),
-        Joint("lift_upper", "slide", "base", "lift_upper", (P.COL_X, 0.0, 0.0), (0, 0, 1),
-              (0.0, 2 * P.STAGE_TRAVEL / 1000.0), mimic="lift", mimic_coef=2.0 / 3.0),
-        Joint("wheel_l", "hinge", "base", "wheel_l", (0.0, P.WHEEL_Y, P.AXLE_Z), (0, 1, 0), (-1e9, 1e9), "hub"),
-        Joint("wheel_r", "hinge", "base", "wheel_r", (0.0, -P.WHEEL_Y, P.AXLE_Z), (0, 1, 0), (-1e9, 1e9), "hub"),
-    ]
+    if LEGGED:
+        out = legs.joints()
+    else:
+        out = [
+            Joint("lift", "slide", "base", "lift", (P.COL_X, 0.0, 0.0), (0, 0, 1), P.LIMITS["lift"], "nema"),
+            Joint("lift_mid", "slide", "base", "lift_mid", (P.COL_X, 0.0, 0.0), (0, 0, 1),
+                  (0.0, P.STAGE_TRAVEL / 1000.0), mimic="lift", mimic_coef=1.0 / 3.0),
+            Joint("lift_upper", "slide", "base", "lift_upper", (P.COL_X, 0.0, 0.0), (0, 0, 1),
+                  (0.0, 2 * P.STAGE_TRAVEL / 1000.0), mimic="lift", mimic_coef=2.0 / 3.0),
+            Joint("wheel_l", "hinge", "base", "wheel_l", (0.0, P.WHEEL_Y, P.AXLE_Z), (0, 1, 0), (-1e9, 1e9), "hub"),
+            Joint("wheel_r", "hinge", "base", "wheel_r", (0.0, -P.WHEEL_Y, P.AXLE_Z), (0, 1, 0), (-1e9, 1e9), "hub"),
+        ]
     out += head.joints()
     out += arm.joints("l")
     out += arm.joints("r")
-    return out
+    return actuators.apply_joints(out)
 
 
 def parts() -> list[Part]:
     HARDWARE.clear()
     out = []
-    out += base.parts()
-    out += column.parts()
+    if LEGGED:
+        out += legs.parts()
+    else:
+        out += base.parts()
+        out += column.parts()
     out += torso.torso_parts()
     out += head.parts()
     out += arm.parts("l")
     out += arm.parts("r")
-    return out
+    return actuators.apply_parts(out)
 
 
 def bought():
-    return base.bought() + column.bought() + torso.bought() + head.bought() + arm.bought("l") + arm.bought("r")
+    if LEGGED:
+        buys = legs.bought() + torso.bought() + head.bought() + arm.bought("l") + arm.bought("r")
+    else:
+        buys = base.bought() + column.bought() + torso.bought() + head.bought() + arm.bought("l") + arm.bought("r")
+    return actuators.apply_bought(buys)
 
 
 def joiners():
@@ -72,7 +87,7 @@ POSES = {
                 **{f"{s}_{k}": v for s in ("l", "r") for k, v in {
                     "shoulder_pitch": -1.492, "shoulder_roll": -0.008, "upper_arm_yaw": -0.015, "elbow": -1.403,
                     "wrist_pitch": 1.894, "wrist_roll": 0.016, "gripper": 0.03, "gripper_b": 0.03}.items()}},
-    "floor": {**HOME, "lift": 0.0, "head_tilt": 0.55,
+    "floor": {**HOME, "lift": P.LIMITS["lift"][0], "head_tilt": 0.55,
               **{f"{s}_{k}": v for s in ("l", "r") for k, v in {
                   "shoulder_pitch": -0.805, "shoulder_roll": 0.0, "upper_arm_yaw": 0.0, "elbow": 0.0,
                   "wrist_pitch": 0.0, "wrist_roll": 0.0, "gripper": 0.02, "gripper_b": 0.02}.items()}},
@@ -102,6 +117,9 @@ def link_transforms(pose: dict, js: list[Joint] | None = None) -> dict[str, np.n
     """4x4 world transforms (mm) of every link for a pose. Base stays at the origin."""
     js = js or joints()
     T = {"base": np.eye(4)}
+    if LEGGED:
+        T["lift"] = np.eye(4)
+        T["lift"][2, 3] = legs.STANDING_LIFT_MM
     pending = list(js)
     while pending:
         progress = False
@@ -123,3 +141,12 @@ def link_transforms(pose: dict, js: list[Joint] | None = None) -> dict[str, np.n
         if not progress:
             raise ValueError(f"joint tree is broken at {[j.name for j in pending]}")
     return T
+
+
+def legged_home():
+    """Standing pose: torso at the wheeled column's 470 mm height, knees slightly bent."""
+    h = {**HOME, "lift": legs.STANDING_LIFT_M}
+    for s in ("l", "r"):
+        for k, v in legs.HOME.items():
+            h[f"{s}_{k}"] = v
+    return h

@@ -1,0 +1,80 @@
+{
+  "stand": {
+    "ok": true,
+    "tilt_deg": 0.65,
+    "root_z_mm": 30.6,
+    "com_xy_mm": [
+      12.1,
+      0.5
+    ],
+    "com_offset_mm": 40.5
+  },
+  "torque": {
+    "ok": true,
+    "payload_kg": 1.0,
+    "rows": [
+      {
+        "joint": "hip_yaw",
+        "worst_Nm": 0.02,
+        "rated_Nm": 12.0,
+        "peak_Nm": 25.9,
+        "of_rated": 0.0,
+        "of_peak": 0.0
+      },
+      {
+        "joint": "hip_roll",
+        "worst_Nm": 1.89,
+        "rated_Nm": 24.4,
+        "peak_Nm": 51.8,
+        "of_rated": 0.08,
+        "of_peak": 0.04
+      },
+      {
+        "joint": "hip_pitch",
+        "worst_Nm": 0.25,
+        "rated_Nm": 24.4,
+        "peak_Nm": 51.8,
+        "of_rated": 0.01,
+        "of_peak": 0.0
+      },
+      {
+        "joint": "knee",
+        "worst_Nm": 3.64,
+        "rated_Nm": 24.4,
+        "peak_Nm": 51.8,
+        "of_rated": 0.15,
+        "of_peak": 0.07
+      },
+      {
+        "joint": "ankle_pitch",
+        "worst_Nm": 0.46,
+        "rated_Nm": 24.4,
+        "peak_Nm": 51.8,
+        "of_rated": 0.02,
+        "of_peak": 0.01
+      },
+      {
+        "joint": "ankle_roll",
+        "worst_Nm": 4.11,
+        "rated_Nm": 12.0,
+        "peak_Nm": 25.9,
+        "of_rated": 0.34,
+        "of_peak": 0.16
+      }
+    ],
+    "xl_needed": false
+  },
+  "balance": {
+    "ok": true,
+    "side": {
+      "tilt_deg": 0.66,
+      "root_z_mm": 30.6,
+      "held": true
+    },
+    "forward": {
+      "tilt_deg": 0.62,
+      "root_z_mm": 30.6,
+      "held": true
+    }
+  }
+}

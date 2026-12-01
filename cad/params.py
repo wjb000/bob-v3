@@ -245,7 +245,7 @@ TORSO_SPLIT = -80.0  # upper / lower tier
 TORSO_R = 32.0
 TORSO_WALL = 3.0
 SHOULDER_X = TORSO_X0 + 84.0
-SHOULDER_Y = 157.0  # J2/J3 axis line, each side
+SHOULDER_Y = 164.0  # J2/J3 axis line, each side
 CAP_BOLT = 22.0  # M5 square that holds the torso shelf down on the cap
 
 # ---------------------------------------------------------------- arm (left; right mirrors y)
@@ -270,7 +270,7 @@ NECK_X = SHOULDER_X - 4.0  # pan axis
 
 # ---------------------------------------------------------------- joints, rad (lift in m)
 LIMITS = {
-    "lift": (0.0, LIFT_TRAVEL / 1000.0),
+    "lift": (0.012, LIFT_TRAVEL / 1000.0),  # 12 mm bottom stop: the J1 A1-B L rear cap clears the outer column top
     "head_pan": (-0.8, 0.8),  # column is under the torso, so the head no longer hits a mast
     "head_tilt": (-0.45, 0.55),  # positive looks down; the chin meets the torso top past 0.55
     "shoulder_pitch": (-3.1, 1.0),  # negative swings the arm forward and up

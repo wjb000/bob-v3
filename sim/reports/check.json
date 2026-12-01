@@ -1,299 +1,299 @@
 {
- "stand": {
-  "ok": false,
-  "drift_mm": 0.01,
-  "tilt_deg": 0.2,
-  "max_track_err": 0.0308
- },
- "torque": {
-  "ok": true,
-  "payload_kg": 0.5,
-  "rows": [
-   {
-    "joint": "shoulder_pitch",
-    "worst_Nm": 6.38,
-    "rated_Nm": 2.21,
-    "peak_Nm": 9.32,
-    "of_rated": 2.89,
-    "of_peak": 0.69
-   },
-   {
-    "joint": "shoulder_roll",
-    "worst_Nm": 4.42,
-    "rated_Nm": 2.21,
-    "peak_Nm": 9.32,
-    "of_rated": 2.0,
-    "of_peak": 0.47
-   },
-   {
-    "joint": "upper_arm_yaw",
-    "worst_Nm": 2.96,
-    "rated_Nm": 1.57,
-    "peak_Nm": 4.9,
-    "of_rated": 1.88,
-    "of_peak": 0.6
-   },
-   {
-    "joint": "elbow",
-    "worst_Nm": 3.02,
-    "rated_Nm": 2.21,
-    "peak_Nm": 9.32,
-    "of_rated": 1.37,
-    "of_peak": 0.32
-   },
-   {
-    "joint": "wrist_pitch",
-    "worst_Nm": 1.17,
-    "rated_Nm": 1.57,
-    "peak_Nm": 4.9,
-    "of_rated": 0.75,
-    "of_peak": 0.24
-   },
-   {
-    "joint": "wrist_roll",
-    "worst_Nm": 0.0,
-    "rated_Nm": 0.98,
-    "peak_Nm": 2.94,
-    "of_rated": 0.0,
-    "of_peak": 0.0
-   }
-  ],
-  "poses": {
-   "arm forward": {
-    "shoulder_pitch": -6.38,
-    "shoulder_roll": -0.0,
-    "upper_arm_yaw": 0.0,
-    "elbow": -3.02,
-    "wrist_pitch": -1.17,
-    "wrist_roll": 0.0
-   },
-   "arm sideways": {
-    "shoulder_pitch": 0.28,
-    "shoulder_roll": 4.42,
-    "upper_arm_yaw": -0.27,
-    "elbow": -2.12,
-    "wrist_pitch": -0.79,
-    "wrist_roll": 0.0
-   },
-   "forearm out": {
-    "shoulder_pitch": -3.01,
-    "shoulder_roll": 0.34,
-    "upper_arm_yaw": 0.3,
-    "elbow": -3.01,
-    "wrist_pitch": -1.17,
-    "wrist_roll": 0.0
-   },
-   "wrist out": {
-    "shoulder_pitch": -3.01,
-    "shoulder_roll": 0.34,
-    "upper_arm_yaw": 0.3,
-    "elbow": -3.01,
-    "wrist_pitch": -1.17,
-    "wrist_roll": 0.0
-   },
-   "yaw loaded": {
-    "shoulder_pitch": -3.47,
-    "shoulder_roll": -0.0,
-    "upper_arm_yaw": -2.96,
-    "elbow": 0.0,
-    "wrist_pitch": 0.0,
-    "wrist_roll": -0.0
-   }
-  }
- },
- "hold": {
-  "ok": true,
-  "worst_err_deg": 0.01,
-  "tilt_deg": 0.27,
-  "saturated": {},
-  "errors": {
-   "r_shoulder_pitch": 0.0,
-   "l_shoulder_pitch": 0.0,
-   "r_shoulder_roll": 0.01,
-   "l_shoulder_roll": 0.01,
-   "r_upper_arm_yaw": 0.0,
-   "l_upper_arm_yaw": 0.0,
-   "r_elbow": 0.0,
-   "l_elbow": 0.0,
-   "r_wrist_pitch": 0.0,
-   "l_wrist_pitch": 0.0
-  }
- },
- "lift": {
-  "ok": true,
-  "travel_mm": 462,
-  "speed_mm_s": 25.0,
-  "time_s": 18.8,
-  "down_time_s": 18.5,
-  "worst_lag_mm": 5.6,
-  "hold_err_mm": 1.24,
-  "bottom_err_mm": 1.98,
-  "hold_force_N": 74.3,
-  "stage_err_mm": 0.04,
-  "base_tilt_deg": 0.267,
-  "contacts": [],
-  "penetration_mm": 0.0
- },
- "tip": {
-  "ok": true,
-  "poses": {
-   "lift up, worst pose the interlock allows": {
-    "com_mm": [
-     40.5,
-     16.5,
-     472.5
-    ],
-    "margin_mm": 40.3,
-    "tilt_deg": 0.2
-   },
-   "lift mid, worst pose the interlock allows": {
-    "com_mm": [
-     40.2,
-     16.5,
-     391.2
-    ],
-    "margin_mm": 40.0,
-    "tilt_deg": 0.2
-   },
-   "lift down, worst pose the interlock allows": {
-    "com_mm": [
-     80.4,
-     18.2,
-     244.0
-    ],
-    "margin_mm": 72.5,
-    "tilt_deg": 0.33
-   },
-   "lift down, floor pick": {
-    "com_mm": [
-     4.0,
-     8.3,
-     198.6
-    ],
-    "margin_mm": 101.2,
-    "tilt_deg": 0.5
-   }
+  "stand": {
+    "ok": true,
+    "drift_mm": 0.02,
+    "tilt_deg": 0.25,
+    "max_track_err": 0.0159
   },
-  "worst_margin_mm": 40.0
- },
- "brake": {
-  "ok": true,
-  "speed_mps": 0.6,
-  "max_tilt_deg": 0.47,
-  "tilt_by_decel": {
-   "1.0": 0.3,
-   "2.0": 0.38,
-   "4.0": 0.43,
-   "6.0": 0.47
-  }
- },
- "push": {
-  "ok": true,
-  "push_forward_N": 31.6,
-  "push_back_N": 26.4
- },
- "slope": {
-  "ok": true,
-  "com_m": [
-   0.04,
-   0.014,
-   0.477
-  ],
-  "down_deg": 16.1,
-  "up_deg": 19.3,
-  "side_deg": 15.9,
-  "side_left_deg": 13.3,
-  "side_right_deg": 16.4
- },
- "reach": {
-  "ok": true,
-  "samples": 6000,
-  "valid": 5269,
-  "z_max_m": 1.506,
-  "floor_reach_x_m": 0.451,
-  "lowest_in_front_m": 0.019,
-  "counter_reach_x_m": 0.577,
-  "side_reach_y_m": 0.791
- },
- "tasks": {
-  "ok": true,
-  "targets": {
-   "floor, in front of the nose": {
-    "lift_m": 0.05,
-    "hand_tilt_rad": 0.35
-   },
-   "kitchen counter 0.91 m": {
-    "lift_m": 0.3,
-    "hand_tilt_rad": 1.4
-   },
-   "top shelf 1.25 m": {
-    "lift_m": 0.45,
-    "hand_tilt_rad": 1.4
-   },
-   "own charge socket, base top": {
-    "lift_m": 0.15,
-    "hand_tilt_rad": 1.4
-   }
-  }
- },
- "pick": {
-  "ok": true,
-  "episodes": 40,
-  "success_rate": 1.0
- },
- "interlock": {
-  "ok": false,
-  "blocks_reach": {
-   "0.00": {
-    "blocked": true,
-    "hand_x_m": 0.53,
-    "unloaded_x_m": 0.641
-   },
-   "0.30": {
-    "blocked": true,
-    "hand_x_m": 0.153,
-    "unloaded_x_m": 0.641
-   },
-   "0.46": {
-    "blocked": true,
-    "hand_x_m": 0.153,
-    "unloaded_x_m": 0.641
-   }
+  "torque": {
+    "ok": true,
+    "payload_kg": 0.5,
+    "rows": [
+      {
+        "joint": "shoulder_pitch",
+        "worst_Nm": 11.4,
+        "rated_Nm": 24.4,
+        "peak_Nm": 51.8,
+        "of_rated": 0.47,
+        "of_peak": 0.22
+      },
+      {
+        "joint": "shoulder_roll",
+        "worst_Nm": 7.91,
+        "rated_Nm": 24.4,
+        "peak_Nm": 51.8,
+        "of_rated": 0.32,
+        "of_peak": 0.15
+      },
+      {
+        "joint": "upper_arm_yaw",
+        "worst_Nm": 4.94,
+        "rated_Nm": 12.0,
+        "peak_Nm": 25.9,
+        "of_rated": 0.41,
+        "of_peak": 0.19
+      },
+      {
+        "joint": "elbow",
+        "worst_Nm": 5.04,
+        "rated_Nm": 12.0,
+        "peak_Nm": 25.9,
+        "of_rated": 0.42,
+        "of_peak": 0.19
+      },
+      {
+        "joint": "wrist_pitch",
+        "worst_Nm": 1.67,
+        "rated_Nm": 6.0,
+        "peak_Nm": 13.1,
+        "of_rated": 0.28,
+        "of_peak": 0.13
+      },
+      {
+        "joint": "wrist_roll",
+        "worst_Nm": 0.01,
+        "rated_Nm": 6.0,
+        "peak_Nm": 13.1,
+        "of_rated": 0.0,
+        "of_peak": 0.0
+      }
+    ],
+    "poses": {
+      "arm forward": {
+        "shoulder_pitch": -11.4,
+        "shoulder_roll": -0.0,
+        "upper_arm_yaw": -0.03,
+        "elbow": -5.04,
+        "wrist_pitch": -1.67,
+        "wrist_roll": 0.0
+      },
+      "arm sideways": {
+        "shoulder_pitch": 0.43,
+        "shoulder_roll": 7.91,
+        "upper_arm_yaw": -0.42,
+        "elbow": -3.54,
+        "wrist_pitch": -1.12,
+        "wrist_roll": -0.0
+      },
+      "forearm out": {
+        "shoulder_pitch": -5.04,
+        "shoulder_roll": 0.67,
+        "upper_arm_yaw": 0.5,
+        "elbow": -5.02,
+        "wrist_pitch": -1.66,
+        "wrist_roll": -0.0
+      },
+      "wrist out": {
+        "shoulder_pitch": -5.04,
+        "shoulder_roll": 0.67,
+        "upper_arm_yaw": 0.5,
+        "elbow": -5.02,
+        "wrist_pitch": -1.66,
+        "wrist_roll": -0.0
+      },
+      "yaw loaded": {
+        "shoulder_pitch": -6.46,
+        "shoulder_roll": -0.0,
+        "upper_arm_yaw": -4.94,
+        "elbow": 0.0,
+        "wrist_pitch": 0.0,
+        "wrist_roll": 0.01
+      }
+    }
   },
-  "worst_poses_allowed": {
-   "low": true,
-   "mid": true,
-   "top": true
+  "hold": {
+    "ok": true,
+    "worst_err_deg": 0.0,
+    "tilt_deg": 0.31,
+    "saturated": {},
+    "errors": {
+      "r_shoulder_pitch": 0.0,
+      "l_shoulder_pitch": 0.0,
+      "r_shoulder_roll": 0.0,
+      "l_shoulder_roll": 0.0,
+      "r_upper_arm_yaw": 0.0,
+      "l_upper_arm_yaw": 0.0,
+      "r_elbow": 0.0,
+      "l_elbow": 0.0,
+      "r_wrist_pitch": 0.0,
+      "l_wrist_pitch": 0.0
+    }
   },
-  "stability_by_lift": {
-   "0.000": {
-    "push_forward_N": 31.6,
-    "push_back_N": 70.3,
-    "down_deg": 21.1,
-    "up_deg": 39.3,
-    "meets": true
-   },
-   "0.300": {
-    "push_forward_N": 32.2,
-    "push_back_N": 32.8,
-    "down_deg": 19.1,
-    "up_deg": 22.9,
-    "meets": false
-   },
-   "0.462": {
-    "push_forward_N": 31.6,
-    "push_back_N": 26.4,
-    "down_deg": 16.1,
-    "up_deg": 19.3,
-    "meets": false
-   }
+  "lift": {
+    "ok": true,
+    "travel_mm": 450,
+    "speed_mm_s": 25.0,
+    "time_s": 18.0,
+    "down_time_s": 18.0,
+    "worst_lag_mm": 3.84,
+    "hold_err_mm": 1.24,
+    "bottom_err_mm": 1.31,
+    "hold_force_N": 124.1,
+    "stage_err_mm": 0.04,
+    "base_tilt_deg": 0.251,
+    "contacts": [],
+    "penetration_mm": 0.0
   },
-  "limits": {
-   "lift_free_m": 0.01,
-   "x_cap_low_m": 0.53,
-   "x_cap_high_m": 0.16,
-   "x_rear_m": 0.04,
-   "z_below_shoulder_high_m": -0.0
+  "tip": {
+    "ok": false,
+    "poses": {
+      "lift up, worst pose the interlock allows": {
+        "com_mm": [
+          61.7,
+          16.7,
+          570.6
+        ],
+        "margin_mm": 61.5,
+        "tilt_deg": 0.24
+      },
+      "lift mid, worst pose the interlock allows": {
+        "com_mm": [
+          61.3,
+          16.5,
+          469.0
+        ],
+        "margin_mm": 61.1,
+        "tilt_deg": 0.23
+      },
+      "lift down, worst pose the interlock allows": {
+        "com_mm": [
+          109.9,
+          17.6,
+          302.8
+        ],
+        "margin_mm": 57.8,
+        "tilt_deg": 0.31
+      },
+      "lift down, floor pick": {
+        "com_mm": [
+          45.8,
+          6.4,
+          234.2
+        ],
+        "margin_mm": 93.5,
+        "tilt_deg": 2.09
+      }
+    },
+    "worst_margin_mm": 57.8
+  },
+  "brake": {
+    "ok": true,
+    "speed_mps": 0.58,
+    "max_tilt_deg": 0.5,
+    "tilt_by_decel": {
+      "1.0": 0.34,
+      "2.0": 0.43,
+      "4.0": 0.46,
+      "6.0": 0.5
+    }
+  },
+  "push": {
+    "ok": true,
+    "push_forward_N": 36.9,
+    "push_back_N": 31.1
+  },
+  "slope": {
+    "ok": true,
+    "com_m": [
+      0.06,
+      0.013,
+      0.575
+    ],
+    "down_deg": 11.5,
+    "up_deg": 18.1,
+    "side_deg": 13.4,
+    "side_left_deg": 10.0,
+    "side_right_deg": 12.4
+  },
+  "reach": {
+    "ok": true,
+    "samples": 6000,
+    "valid": 5314,
+    "z_max_m": 1.506,
+    "floor_reach_x_m": 0.451,
+    "lowest_in_front_m": 0.019,
+    "counter_reach_x_m": 0.577,
+    "side_reach_y_m": 0.798
+  },
+  "tasks": {
+    "ok": true,
+    "targets": {
+      "floor, in front of the nose": {
+        "lift_m": 0.05,
+        "hand_tilt_rad": 0.35
+      },
+      "kitchen counter 0.91 m": {
+        "lift_m": 0.3,
+        "hand_tilt_rad": 1.4
+      },
+      "top shelf 1.25 m": {
+        "lift_m": 0.45,
+        "hand_tilt_rad": 1.4
+      },
+      "own charge socket, base top": {
+        "lift_m": 0.15,
+        "hand_tilt_rad": 1.4
+      }
+    }
+  },
+  "pick": {
+    "ok": false,
+    "episodes": 40,
+    "success_rate": 0.075
+  },
+  "interlock": {
+    "ok": false,
+    "blocks_reach": {
+      "0.00": {
+        "blocked": true,
+        "hand_x_m": 0.53,
+        "unloaded_x_m": 0.641
+      },
+      "0.30": {
+        "blocked": true,
+        "hand_x_m": 0.153,
+        "unloaded_x_m": 0.641
+      },
+      "0.46": {
+        "blocked": true,
+        "hand_x_m": 0.153,
+        "unloaded_x_m": 0.641
+      }
+    },
+    "worst_poses_allowed": {
+      "low": true,
+      "mid": true,
+      "top": true
+    },
+    "stability_by_lift": {
+      "0.000": {
+        "push_forward_N": 36.3,
+        "push_back_N": 111.3,
+        "down_deg": 12.8,
+        "up_deg": 38.0,
+        "meets": false
+      },
+      "0.300": {
+        "push_forward_N": 41.6,
+        "push_back_N": 38.7,
+        "down_deg": 13.8,
+        "up_deg": 21.6,
+        "meets": false
+      },
+      "0.462": {
+        "push_forward_N": 36.9,
+        "push_back_N": 31.1,
+        "down_deg": 11.5,
+        "up_deg": 18.1,
+        "meets": false
+      }
+    },
+    "limits": {
+      "lift_free_m": 0.01,
+      "x_cap_low_m": 0.53,
+      "x_cap_high_m": 0.16,
+      "x_rear_m": 0.04,
+      "z_below_shoulder_high_m": -0.0
+    }
   }
- }
 }

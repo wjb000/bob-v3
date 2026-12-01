@@ -54,7 +54,7 @@ BUCK_HOLES = [(sx * 33.0, sy * 28.0) for sx in (-1, 1) for sy in (-1, 1)]  # fla
 def _side_board_origin(sz, side, boss=PI_BOSS):
     """Feet plane against bosses on the inner side wall. +z (parts) points inward."""
     y = side * (P.TORSO_HW - P.TORSO_WALL - boss)
-    return (0.0, y, sz - 60.0)
+    return (0.0, y, sz - (72.0 if side > 0 else 60.0))  # 12 mm lower than v3.0 so the Pi clears the J1 A1-B L housing
 
 
 def _side_board_frame(sz, side, boss=PI_BOSS):

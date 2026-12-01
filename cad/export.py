@@ -289,7 +289,7 @@ def main() -> int:
              "pan_right": {**robot.HOME, "head_pan": P.LIMITS["head_pan"][0]},
              "pan_down": {**robot.HOME, "head_pan": P.LIMITS["head_pan"][1], "head_tilt": P.LIMITS["head_tilt"][1]},
              # the lift runs its whole travel in the carry pose
-             "lift_bottom": {**robot.HOME, "lift": 0.0},
+             "lift_bottom": {**robot.HOME, "lift": P.LIMITS["lift"][0]},
              "lift_middle": {**robot.HOME, "lift": P.LIFT_TRAVEL / 2000.0},
              "lift_top": {**robot.HOME, "lift": P.LIFT_TRAVEL / 1000.0}}
     for pose_name in ("home", "zero", "floor", "shelf", "look_down", "look_up", "pan_left", "pan_right", "pan_down",

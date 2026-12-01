@@ -8,23 +8,27 @@ Fastener and insert counts come from the CAD build (cad/reports/manifest.json) p
 
 BOM = [
     # section, item, qty, each, link, note, have
-    ("Actuators", "Feetech STS3095-C002, 12 V, 95 kg·cm (30 x 65 x 48 mm, 15T dual shaft)", 6, 89.00,
-     "https://rcdrone.top/products/feetech-sts3095-servo-motor",
-     "J1 shoulder pitch, J2 shoulder roll, J4 elbow, both arms. Same grade Nori A3 uses on gravity joints. Some listings are $139.", False),
-    ("Actuators", "Feetech STS3250-C001, 12 V, 50 kg·cm (45.22 x 24.72 x 35 mm, 25T)", 4, 99.00,
-     "https://openelab.com/products/feetech-sts3250-c001-ttl-servo",
-     "J3 upper-arm yaw and wrist pitch (J5) on both arms. Same 45 x 25 x 35 case as the STS3215.", False),
-    ("Actuators", "Feetech STS3215-C018, 12 V, 30 kg·cm (45.2 x 24.7 x 35 mm, 25T)", 6, 27.99,
-     "https://openelab.com/products/feetech-sts3215-c018-servo-12v",
-     "Wrist roll, gripper, head pan and tilt.", False),
+    ("Actuators", "A1-B L actuator, our build: in-house BLDC (24-slot stator, 24 mm stack) + 50:1 two-disc cycloid, our driver PCB, Ø80 x 68.5 mm, 817 g", 4, 133.00,
+     "https://www.wyat.dev/bob-v3/#actuator",
+     "J1 shoulder pitch and J2 shoulder roll, both arms. 24.4 N·m continuous, 51.8 peak (design estimate, not built yet). "
+     "Price is our parts + labour per unit at a 10-robot run, from the actuator page's cost table.", False),
+    ("Actuators", "A1-B M actuator, our build: same parts, 12 mm stack, Ø80 x 50.5 mm, 534 g", 4, 102.00,
+     "https://www.wyat.dev/bob-v3/#actuator",
+     "J3 upper-arm yaw and J4 elbow, both arms. 12.0 N·m continuous, 25.9 peak (estimate). 10-robot unit cost.", False),
+    ("Actuators", "A1-B S actuator, our build: same PCB and encoder, 6 mm stack, Ø68 x 42.5 mm, 332 g", 8, 80.00,
+     "https://www.wyat.dev/bob-v3/#actuator",
+     "Wrist pitch, wrist roll and gripper on both arms, head pan and tilt. 6.0 N·m continuous, 13.1 peak (estimate). "
+     "The gripper is current-limited to 60 N per finger. 10-robot unit cost.", False),
     ("Actuators", "Waveshare DDSM115 direct-drive hub motor (tire 100.7 x 43 mm, from Waveshare's STEP)", 2, 64.99,
      "https://www.waveshare.com/ddsm115.htm", "Drive wheels. 12-24 V, RS485, 0.96 N·m rated. Bolts to the printed bracket with 3 x M2.5.", False),
     ("Actuators", "StepperOnline 17HS19-2004S1 NEMA 17, 42 x 42 x 48 mm, 5 mm shaft", 1, 14.00,
      "https://www.omc-stepperonline.com/nema-17-bipolar-59ncm-84oz-in-2a-42x48mm-4-wires-w-1m-cable-and-connector.html",
      "Lift. Price is an estimate: the store blocks automated checks.", False),
 
-    ("Motor drivers", "Waveshare Bus Servo Adapter (A), 42 x 33 mm", 2, 4.99,
-     "https://www.waveshare.com/bus-servo-adapter-a.htm", "One per arm; the head servos share the left bus. 12 V on the screw terminal; UART jumper, to a Pi GPIO UART.", False),
+    ("Motor drivers", "Openlight Labs CANable 2.0, USB to CAN FD", 1, 35.00,
+     "https://openlightlabs.com/products/canable-2-0",
+     "Pi to the A1-B CAN-FD chain (left arm + head, then right arm; 120 ohm at each end). Replaces both Feetech bus adapters. "
+     "CAN FD is beta (slcan) on this adapter; classic CAN at 1 Mbit/s works today.", False),
     ("Motor drivers", "Waveshare DDSM Driver HAT (A), 85 x 57 mm, ESP32 + RS485", 1, 21.99,
      "https://www.waveshare.com/ddsm-driver-hat-a.htm", "Base controller: both wheels, the lift driver, IMU, e-stop sense.", False),
     ("Motor drivers", "BIGTREETECH TMC2209 V1.3", 1, 7.89,
@@ -67,10 +71,6 @@ BOM = [
      "and the USB hub. 13.3-50 V input.", False),
     ("Power", "Pololu D42V55F18, 18 V 4 A, 25.4 x 25.4 mm", 1, 47.95, "https://www.pololu.com/product/5578",
      "Wheels and the lift stepper, after the contactor. The DDSM115 is rated 18 V; the TMC2209 takes 4.75-28 V. 18-60 V input.", False),
-    ("Power", "Daygreen B20-3648-12 step-down converter, 30-60 V to 12 V 20 A, 74 x 74 x 31 mm", 2, 16.00,
-     "https://daygreen.com/products/48v-to-12v-20a-240w-dc-dc-step-down-converter-voltage-regulator",
-     "One per arm, in the torso, fed 36 V up the column. 0.28 kg, IP68, over-current protection. "
-     "Input starts at 30 V, so the arms stop before the pack is flat.", False),
     ("Power", "TE Connectivity 2071584-1 relay, 50 A, 12 V coil", 1, 57.00,
      "https://www.te.com/en/product-2071584-1.html", "E-stop contactor, ECK50B series. Coil 12 V DC, 5.5 W, fed from the always-on 12 V through the e-stop. TE's page says not currently available; DigiKey lists it at about $57.", False),
     ("Power", "Fuji AR22Q2R-01R 22 mm e-stop, 1 NC, 35 mm mushroom", 1, 30.50,
@@ -90,7 +90,7 @@ BOM = [
      "Every fuse on the 36 V side: main, Pi, always-on 12 V, motor feed, arm converters, base converter. 1.08 x 1.17 x 0.46 in.", False),
     ("Power", "OptiFuse APR58-30A blade fuse, 58 V DC", 1, 1.90, "https://www.circuitspecialists.com/apr58-30a", "Main fuse.", False),
     ("Power", "OptiFuse APR58-25A blade fuse, 58 V DC", 1, 1.90, "https://www.circuitspecialists.com/apr58-25a", "Motor feed into the contactor.", False),
-    ("Power", "OptiFuse APR58-20A blade fuse, 58 V DC", 1, 1.90, "https://www.circuitspecialists.com/apr58-20a", "Arm converters.", False),
+    ("Power", "OptiFuse APR58-20A blade fuse, 58 V DC", 1, 1.90, "https://www.circuitspecialists.com/apr58-20a", "Actuator feed: the A1-B boards run straight off the 36 V pack (60 V FETs), so the two 12 V arm converters are gone.", False),
     ("Power", "OptiFuse APR58-5A blade fuse, 58 V DC", 1, 1.90, "https://www.circuitspecialists.com/apr58-5a", "Base converter.", False),
     ("Power", "OptiFuse APR58-3A blade fuse, 58 V DC", 2, 1.98, "https://www.circuitspecialists.com/apr58-3a", "Pi and the always-on 12 V.", False),
 
@@ -151,6 +151,4 @@ TBD = [
     ("Compute and sensors", "USB port for the Adafruit 3369 speaker", 1,
      "all 8 ports are used (Pi: hub, HAT, XIAO, mic; hub: 3 cameras, lidar). Use the ReSpeaker Lite's speaker output "
      "or a second hub; decide with Bob head"),
-    ("Motor drivers", "Bus Servo Adapter (A) UART logic level", 2,
-     "check it is 3.3 V before wiring it to the Pi's GPIO UART"),
 ]

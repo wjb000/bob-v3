@@ -259,12 +259,6 @@
     <mesh name="gt2_pulley_b_r" file="gt2_pulley_b_r.stl"/>
     <mesh name="gt2_belt_b_r" file="gt2_belt_b_r.stl"/>
     <mesh name="limit_top" file="limit_top.stl"/>
-    <mesh name="j1_l" file="j1_l.stl"/>
-    <mesh name="j1_l_horn" file="j1_l_horn.stl"/>
-    <mesh name="j1_l_shaft" file="j1_l_shaft.stl"/>
-    <mesh name="j1_r" file="j1_r.stl"/>
-    <mesh name="j1_r_horn" file="j1_r_horn.stl"/>
-    <mesh name="j1_r_shaft" file="j1_r_shaft.stl"/>
     <mesh name="pi5" file="pi5.stl"/>
     <mesh name="pi5_feet" file="pi5_feet.stl"/>
     <mesh name="pi5_cooler" file="pi5_cooler.stl"/>
@@ -272,24 +266,14 @@
     <mesh name="pi5_ports" file="pi5_ports.stl"/>
     <mesh name="usb_hub" file="usb_hub.stl"/>
     <mesh name="usb_hub_ports" file="usb_hub_ports.stl"/>
-    <mesh name="servo_bus" file="servo_bus.stl"/>
-    <mesh name="servo_bus_ports" file="servo_bus_ports.stl"/>
-    <mesh name="servo_bus_r" file="servo_bus_r.stl"/>
-    <mesh name="servo_bus_r_ports" file="servo_bus_r_ports.stl"/>
+    <mesh name="can_bridge" file="can_bridge.stl"/>
+    <mesh name="can_bridge_ports" file="can_bridge_ports.stl"/>
     <mesh name="reg_5v_torso" file="reg_5v_torso.stl"/>
     <mesh name="reg_5v_torso_chip" file="reg_5v_torso_chip.stl"/>
     <mesh name="reg_5v_torso_pins" file="reg_5v_torso_pins.stl"/>
-    <mesh name="buck_12v_arm_l" file="buck_12v_arm_l.stl"/>
-    <mesh name="buck_12v_arm_l_terms" file="buck_12v_arm_l_terms.stl"/>
-    <mesh name="buck_12v_arm_r" file="buck_12v_arm_r.stl"/>
-    <mesh name="buck_12v_arm_r_terms" file="buck_12v_arm_r_terms.stl"/>
     <mesh name="speaker" file="speaker.stl"/>
     <mesh name="speaker_cone" file="speaker_cone.stl"/>
-    <mesh name="pan_servo" file="pan_servo.stl"/>
-    <mesh name="pan_servo_horn" file="pan_servo_horn.stl"/>
     <mesh name="light_chest" file="light_chest.stl"/>
-    <mesh name="tilt_servo" file="tilt_servo.stl"/>
-    <mesh name="tilt_servo_horn" file="tilt_servo_horn.stl"/>
     <mesh name="head_cam" file="head_cam.stl"/>
     <mesh name="head_cam_holder" file="head_cam_holder.stl"/>
     <mesh name="head_cam_lens" file="head_cam_lens.stl"/>
@@ -305,40 +289,60 @@
     <mesh name="eye_r_glass" file="eye_r_glass.stl"/>
     <mesh name="eye_l" file="eye_l.stl"/>
     <mesh name="eye_l_glass" file="eye_l_glass.stl"/>
-    <mesh name="j2_l" file="j2_l.stl"/>
-    <mesh name="j2_l_horn" file="j2_l_horn.stl"/>
-    <mesh name="j2_l_shaft" file="j2_l_shaft.stl"/>
-    <mesh name="j3_l" file="j3_l.stl"/>
-    <mesh name="j3_l_horn" file="j3_l_horn.stl"/>
-    <mesh name="j4_l" file="j4_l.stl"/>
-    <mesh name="j4_l_horn" file="j4_l_horn.stl"/>
-    <mesh name="j4_l_shaft" file="j4_l_shaft.stl"/>
-    <mesh name="j5_l" file="j5_l.stl"/>
-    <mesh name="j5_l_horn" file="j5_l_horn.stl"/>
-    <mesh name="j6_l" file="j6_l.stl"/>
-    <mesh name="j6_l_horn" file="j6_l_horn.stl"/>
-    <mesh name="j7_l" file="j7_l.stl"/>
-    <mesh name="j7_l_horn" file="j7_l_horn.stl"/>
     <mesh name="wrist_cam_l" file="wrist_cam_l.stl"/>
     <mesh name="wrist_cam_l_holder" file="wrist_cam_l_holder.stl"/>
     <mesh name="wrist_cam_l_lens" file="wrist_cam_l_lens.stl"/>
-    <mesh name="j2_r" file="j2_r.stl"/>
-    <mesh name="j2_r_horn" file="j2_r_horn.stl"/>
-    <mesh name="j2_r_shaft" file="j2_r_shaft.stl"/>
-    <mesh name="j3_r" file="j3_r.stl"/>
-    <mesh name="j3_r_horn" file="j3_r_horn.stl"/>
-    <mesh name="j4_r" file="j4_r.stl"/>
-    <mesh name="j4_r_horn" file="j4_r_horn.stl"/>
-    <mesh name="j4_r_shaft" file="j4_r_shaft.stl"/>
-    <mesh name="j5_r" file="j5_r.stl"/>
-    <mesh name="j5_r_horn" file="j5_r_horn.stl"/>
-    <mesh name="j6_r" file="j6_r.stl"/>
-    <mesh name="j6_r_horn" file="j6_r_horn.stl"/>
-    <mesh name="j7_r" file="j7_r.stl"/>
-    <mesh name="j7_r_horn" file="j7_r_horn.stl"/>
     <mesh name="wrist_cam_r" file="wrist_cam_r.stl"/>
     <mesh name="wrist_cam_r_holder" file="wrist_cam_r_holder.stl"/>
     <mesh name="wrist_cam_r_lens" file="wrist_cam_r_lens.stl"/>
+    <mesh name="act_shoulder_pitch_l" file="act_shoulder_pitch_l.stl"/>
+    <mesh name="act_shoulder_pitch_l_cap" file="act_shoulder_pitch_l_cap.stl"/>
+    <mesh name="act_shoulder_pitch_l_boss" file="act_shoulder_pitch_l_boss.stl"/>
+    <mesh name="act_shoulder_roll_l" file="act_shoulder_roll_l.stl"/>
+    <mesh name="act_shoulder_roll_l_cap" file="act_shoulder_roll_l_cap.stl"/>
+    <mesh name="act_shoulder_roll_l_boss" file="act_shoulder_roll_l_boss.stl"/>
+    <mesh name="act_upper_arm_yaw_l" file="act_upper_arm_yaw_l.stl"/>
+    <mesh name="act_upper_arm_yaw_l_cap" file="act_upper_arm_yaw_l_cap.stl"/>
+    <mesh name="act_upper_arm_yaw_l_boss" file="act_upper_arm_yaw_l_boss.stl"/>
+    <mesh name="act_elbow_l" file="act_elbow_l.stl"/>
+    <mesh name="act_elbow_l_cap" file="act_elbow_l_cap.stl"/>
+    <mesh name="act_elbow_l_boss" file="act_elbow_l_boss.stl"/>
+    <mesh name="act_wrist_pitch_l" file="act_wrist_pitch_l.stl"/>
+    <mesh name="act_wrist_pitch_l_cap" file="act_wrist_pitch_l_cap.stl"/>
+    <mesh name="act_wrist_pitch_l_boss" file="act_wrist_pitch_l_boss.stl"/>
+    <mesh name="act_wrist_roll_l" file="act_wrist_roll_l.stl"/>
+    <mesh name="act_wrist_roll_l_cap" file="act_wrist_roll_l_cap.stl"/>
+    <mesh name="act_wrist_roll_l_boss" file="act_wrist_roll_l_boss.stl"/>
+    <mesh name="act_gripper_l" file="act_gripper_l.stl"/>
+    <mesh name="act_gripper_l_cap" file="act_gripper_l_cap.stl"/>
+    <mesh name="act_gripper_l_boss" file="act_gripper_l_boss.stl"/>
+    <mesh name="act_shoulder_pitch_r" file="act_shoulder_pitch_r.stl"/>
+    <mesh name="act_shoulder_pitch_r_cap" file="act_shoulder_pitch_r_cap.stl"/>
+    <mesh name="act_shoulder_pitch_r_boss" file="act_shoulder_pitch_r_boss.stl"/>
+    <mesh name="act_shoulder_roll_r" file="act_shoulder_roll_r.stl"/>
+    <mesh name="act_shoulder_roll_r_cap" file="act_shoulder_roll_r_cap.stl"/>
+    <mesh name="act_shoulder_roll_r_boss" file="act_shoulder_roll_r_boss.stl"/>
+    <mesh name="act_upper_arm_yaw_r" file="act_upper_arm_yaw_r.stl"/>
+    <mesh name="act_upper_arm_yaw_r_cap" file="act_upper_arm_yaw_r_cap.stl"/>
+    <mesh name="act_upper_arm_yaw_r_boss" file="act_upper_arm_yaw_r_boss.stl"/>
+    <mesh name="act_elbow_r" file="act_elbow_r.stl"/>
+    <mesh name="act_elbow_r_cap" file="act_elbow_r_cap.stl"/>
+    <mesh name="act_elbow_r_boss" file="act_elbow_r_boss.stl"/>
+    <mesh name="act_wrist_pitch_r" file="act_wrist_pitch_r.stl"/>
+    <mesh name="act_wrist_pitch_r_cap" file="act_wrist_pitch_r_cap.stl"/>
+    <mesh name="act_wrist_pitch_r_boss" file="act_wrist_pitch_r_boss.stl"/>
+    <mesh name="act_wrist_roll_r" file="act_wrist_roll_r.stl"/>
+    <mesh name="act_wrist_roll_r_cap" file="act_wrist_roll_r_cap.stl"/>
+    <mesh name="act_wrist_roll_r_boss" file="act_wrist_roll_r_boss.stl"/>
+    <mesh name="act_gripper_r" file="act_gripper_r.stl"/>
+    <mesh name="act_gripper_r_cap" file="act_gripper_r_cap.stl"/>
+    <mesh name="act_gripper_r_boss" file="act_gripper_r_boss.stl"/>
+    <mesh name="act_head_pan" file="act_head_pan.stl"/>
+    <mesh name="act_head_pan_cap" file="act_head_pan_cap.stl"/>
+    <mesh name="act_head_pan_boss" file="act_head_pan_boss.stl"/>
+    <mesh name="act_head_tilt" file="act_head_tilt.stl"/>
+    <mesh name="act_head_tilt_cap" file="act_head_tilt_cap.stl"/>
+    <mesh name="act_head_tilt_boss" file="act_head_tilt_boss.stl"/>
   </asset>
   <worldbody>
     <light name="sun" pos="1.5 -1.5 3" dir="-0.5 0.5 -1" directional="true" castshadow="true" diffuse="0.7 0.7 0.7"/>
@@ -487,8 +491,8 @@
       <geom name="caster_rear" class="col" type="sphere" size="0.0075" pos="-0.1270 0.0450 0.0085" contype="1" conaffinity="0" condim="1" priority="1" friction="0 0 0" mass="0"/>
       <geom name="caster_rear_r" class="col" type="sphere" size="0.0075" pos="-0.1270 -0.0450 0.0085" contype="1" conaffinity="0" condim="1" priority="1" friction="0 0 0" mass="0"/>
       <body name="lift" pos="0.00000 0.00000 0.00000">
-        <joint name="lift" type="slide" axis="0 0 1" range="0.0 0.462" damping="1000.0" armature="0.0" frictionloss="15.0"/>
-        <inertial pos="-0.00078 0.00241 0.33310" mass="3.2030" fullinertia="0.0387911 0.026204 0.0205171 2.11153e-05 0.000269097 -0.000796739"/>
+        <joint name="lift" type="slide" axis="0 0 1" range="0.012 0.462" damping="1000.0" armature="0.0" frictionloss="15.0"/>
+        <inertial pos="0.00135 0.00266 0.36425" mass="3.6006" fullinertia="0.0447025 0.030414 0.0227791 -8.2541e-05 -0.000725805 0.00125793"/>
         <geom name="col_inner_0" type="mesh" mesh="col_inner_0" material="m_shell" group="1" mass="0"/>
         <geom name="c_col_inner_0" class="col" type="mesh" mesh="col_inner_0" contype="2" conaffinity="13" friction="0.8 0.01 0.001" mass="0"/>
         <geom name="col_inner_1" type="mesh" mesh="col_inner_1" material="m_shell" group="1" mass="0"/>
@@ -520,12 +524,6 @@
         <geom name="joiner_42" type="mesh" mesh="joiner_42" material="m_frame" group="1" mass="0"/>
         <geom name="joiner_43" type="mesh" mesh="joiner_43" material="m_frame" group="1" mass="0"/>
         <geom name="joiner_44" type="mesh" mesh="joiner_44" material="m_frame" group="1" mass="0"/>
-        <geom name="j1_l" type="mesh" mesh="j1_l" material="m_alu" group="2" mass="0"/>
-        <geom name="j1_l_horn" type="mesh" mesh="j1_l_horn" material="m_steel" group="2" mass="0"/>
-        <geom name="j1_l_shaft" type="mesh" mesh="j1_l_shaft" material="m_steel" group="2" mass="0"/>
-        <geom name="j1_r" type="mesh" mesh="j1_r" material="m_alu" group="2" mass="0"/>
-        <geom name="j1_r_horn" type="mesh" mesh="j1_r_horn" material="m_steel" group="2" mass="0"/>
-        <geom name="j1_r_shaft" type="mesh" mesh="j1_r_shaft" material="m_steel" group="2" mass="0"/>
         <geom name="pi5" type="mesh" mesh="pi5" material="m_pcb" group="2" mass="0"/>
         <geom name="pi5_feet" type="mesh" mesh="pi5_feet" material="m_steel" group="2" mass="0"/>
         <geom name="pi5_cooler" type="mesh" mesh="pi5_cooler" material="m_alu" group="2" mass="0"/>
@@ -533,31 +531,30 @@
         <geom name="pi5_ports" type="mesh" mesh="pi5_ports" material="m_steel" group="2" mass="0"/>
         <geom name="usb_hub" type="mesh" mesh="usb_hub" material="m_pcb" group="2" mass="0"/>
         <geom name="usb_hub_ports" type="mesh" mesh="usb_hub_ports" material="m_steel" group="2" mass="0"/>
-        <geom name="servo_bus" type="mesh" mesh="servo_bus" material="m_pcb" group="2" mass="0"/>
-        <geom name="servo_bus_ports" type="mesh" mesh="servo_bus_ports" material="m_steel" group="2" mass="0"/>
-        <geom name="servo_bus_r" type="mesh" mesh="servo_bus_r" material="m_pcb" group="2" mass="0"/>
-        <geom name="servo_bus_r_ports" type="mesh" mesh="servo_bus_r_ports" material="m_steel" group="2" mass="0"/>
+        <geom name="can_bridge" type="mesh" mesh="can_bridge" material="m_pcb" group="2" mass="0"/>
+        <geom name="can_bridge_ports" type="mesh" mesh="can_bridge_ports" material="m_steel" group="2" mass="0"/>
         <geom name="reg_5v_torso" type="mesh" mesh="reg_5v_torso" material="m_pcb_blue" group="2" mass="0"/>
         <geom name="reg_5v_torso_chip" type="mesh" mesh="reg_5v_torso_chip" material="m_black" group="2" mass="0"/>
         <geom name="reg_5v_torso_pins" type="mesh" mesh="reg_5v_torso_pins" material="m_black" group="2" mass="0"/>
-        <geom name="buck_12v_arm_l" type="mesh" mesh="buck_12v_arm_l" material="m_alu" group="2" mass="0"/>
-        <geom name="buck_12v_arm_l_terms" type="mesh" mesh="buck_12v_arm_l_terms" material="m_black" group="2" mass="0"/>
-        <geom name="buck_12v_arm_r" type="mesh" mesh="buck_12v_arm_r" material="m_alu" group="2" mass="0"/>
-        <geom name="buck_12v_arm_r_terms" type="mesh" mesh="buck_12v_arm_r_terms" material="m_black" group="2" mass="0"/>
         <geom name="speaker" type="mesh" mesh="speaker" material="m_black" group="2" mass="0"/>
         <geom name="speaker_cone" type="mesh" mesh="speaker_cone" material="m_grey" group="2" mass="0"/>
-        <geom name="pan_servo" type="mesh" mesh="pan_servo" material="m_black" group="2" mass="0"/>
-        <geom name="pan_servo_horn" type="mesh" mesh="pan_servo_horn" material="m_white" group="2" mass="0"/>
         <geom name="light_chest" type="mesh" mesh="light_chest" material="m_glow" group="2" mass="0"/>
+        <geom name="act_shoulder_pitch_l" type="mesh" mesh="act_shoulder_pitch_l" material="m_anodised" group="2" mass="0"/>
+        <geom name="act_shoulder_pitch_l_cap" type="mesh" mesh="act_shoulder_pitch_l_cap" material="m_black" group="2" mass="0"/>
+        <geom name="act_shoulder_pitch_r" type="mesh" mesh="act_shoulder_pitch_r" material="m_anodised" group="2" mass="0"/>
+        <geom name="act_shoulder_pitch_r_cap" type="mesh" mesh="act_shoulder_pitch_r_cap" material="m_black" group="2" mass="0"/>
+        <geom name="act_head_pan" type="mesh" mesh="act_head_pan" material="m_anodised" group="2" mass="0"/>
+        <geom name="act_head_pan_cap" type="mesh" mesh="act_head_pan_cap" material="m_black" group="2" mass="0"/>
         <body name="head_pan" pos="0.00500 0.00000 0.46100">
-          <joint name="head_pan" type="hinge" axis="0 0 1" range="-0.8 0.8" damping="0.05" armature="0.004" frictionloss="0.03"/>
-          <inertial pos="0.00869 -0.00482 0.03929" mass="0.0941" fullinertia="4.34291e-05 5.405e-05 3.76348e-05 2.37658e-07 -5.54627e-06 1.40704e-06"/>
+          <joint name="head_pan" type="hinge" axis="0 0 1" range="-0.8 0.8" damping="0.3" armature="0.135" frictionloss="0.15"/>
+          <inertial pos="0.00020 -0.00374 0.04145" mass="0.3620" fullinertia="0.000240249 0.000297289 0.00013982 7.17173e-08 1.91731e-06 8.1248e-06"/>
           <geom name="neck_yoke" type="mesh" mesh="neck_yoke" material="m_dark" group="1" mass="0"/>
-          <geom name="tilt_servo" type="mesh" mesh="tilt_servo" material="m_black" group="2" mass="0"/>
-          <geom name="tilt_servo_horn" type="mesh" mesh="tilt_servo_horn" material="m_white" group="2" mass="0"/>
+          <geom name="act_head_pan_boss" type="mesh" mesh="act_head_pan_boss" material="m_steel" group="2" mass="0"/>
+          <geom name="act_head_tilt" type="mesh" mesh="act_head_tilt" material="m_anodised" group="2" mass="0"/>
+          <geom name="act_head_tilt_cap" type="mesh" mesh="act_head_tilt_cap" material="m_black" group="2" mass="0"/>
           <body name="head_tilt" pos="0.00000 0.00000 0.04900">
-            <joint name="head_tilt" type="hinge" axis="0 1 0" range="-0.45 0.55" damping="0.05" armature="0.004" frictionloss="0.03"/>
-            <inertial pos="0.03443 0.00005 0.07380" mass="0.3923" fullinertia="0.00183073 0.00137479 0.00167001 -4.88799e-08 2.90463e-06 1.41947e-06"/>
+            <joint name="head_tilt" type="hinge" axis="0 1 0" range="-0.45 0.55" damping="0.3" armature="0.135" frictionloss="0.15"/>
+            <inertial pos="0.03167 0.00170 0.06769" mass="0.4273" fullinertia="0.00201534 0.00159222 0.00171167 2.2404e-05 -7.81362e-05 4.85069e-05"/>
             <geom name="ear_l" type="mesh" mesh="ear_l" material="m_dark" group="1" mass="0"/>
             <geom name="ear_r" type="mesh" mesh="ear_r" material="m_dark" group="1" mass="0"/>
             <geom name="head_frame" type="mesh" mesh="head_frame" material="m_dark" group="1" mass="0"/>
@@ -581,35 +578,37 @@
             <geom name="eye_r_glass" type="mesh" mesh="eye_r_glass" material="m_eye" group="2" mass="0"/>
             <geom name="eye_l" type="mesh" mesh="eye_l" material="m_pcb_blue" group="2" mass="0"/>
             <geom name="eye_l_glass" type="mesh" mesh="eye_l_glass" material="m_eye" group="2" mass="0"/>
+            <geom name="act_head_tilt_boss" type="mesh" mesh="act_head_tilt_boss" material="m_steel" group="2" mass="0"/>
             <camera name="head_cam" pos="0.0807 0.0000 0.0960" xyaxes="0 -1 0 0 0 1" fovy="70"/>
           </body>
         </body>
         <body name="l_link1" pos="0.00900 0.11700 0.41000">
-          <joint name="l_shoulder_pitch" type="hinge" axis="0 1 0" range="-3.1 1.0" damping="0.08" armature="0.012" frictionloss="0.06"/>
-          <inertial pos="-0.00142 0.05227 0.00047" mass="0.2851" fullinertia="0.000240745 0.000163215 0.000230208 -3.31355e-07 5.57184e-07 -5.33322e-07"/>
+          <joint name="l_shoulder_pitch" type="hinge" axis="0 1 0" range="-3.1 1.0" damping="0.5" armature="0.31" frictionloss="0.4"/>
+          <inertial pos="0.00290 0.04063 0.00013" mass="0.9019" fullinertia="0.000974105 0.000641926 0.000871217 -1.17561e-05 1.49794e-06 -2.88717e-06"/>
           <geom name="shoulder_l" type="mesh" mesh="shoulder_l" material="m_shell" group="1" mass="0"/>
           <geom name="c_shoulder_l" class="col" type="mesh" mesh="shoulder_l" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
           <geom name="shoulder_cover_top_l" type="mesh" mesh="shoulder_cover_top_l" material="m_shell" group="1" mass="0"/>
           <geom name="c_shoulder_cover_top_l" class="col" type="mesh" mesh="shoulder_cover_top_l" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
           <geom name="shoulder_cover_bot_l" type="mesh" mesh="shoulder_cover_bot_l" material="m_shell" group="1" mass="0"/>
           <geom name="c_shoulder_cover_bot_l" class="col" type="mesh" mesh="shoulder_cover_bot_l" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
-          <geom name="j2_l" type="mesh" mesh="j2_l" material="m_alu" group="2" mass="0"/>
-          <geom name="j2_l_horn" type="mesh" mesh="j2_l_horn" material="m_steel" group="2" mass="0"/>
-          <geom name="j2_l_shaft" type="mesh" mesh="j2_l_shaft" material="m_steel" group="2" mass="0"/>
-          <body name="l_link2" pos="0.00000 0.04000 0.00000">
-            <joint name="l_shoulder_roll" type="hinge" axis="1 0 0" range="-0.2 1.75" damping="0.08" armature="0.012" frictionloss="0.06"/>
-            <inertial pos="-0.00654 -0.00000 -0.08542" mass="0.1777" fullinertia="0.000127221 0.000155309 9.81442e-05 -1.76415e-15 1.94338e-05 -2.92109e-11"/>
+          <geom name="act_shoulder_pitch_l_boss" type="mesh" mesh="act_shoulder_pitch_l_boss" material="m_steel" group="2" mass="0"/>
+          <geom name="act_shoulder_roll_l" type="mesh" mesh="act_shoulder_roll_l" material="m_anodised" group="2" mass="0"/>
+          <geom name="act_shoulder_roll_l_cap" type="mesh" mesh="act_shoulder_roll_l_cap" material="m_black" group="2" mass="0"/>
+          <body name="l_link2" pos="0.00000 0.04700 0.00000">
+            <joint name="l_shoulder_roll" type="hinge" axis="1 0 0" range="-0.2 1.75" damping="0.5" armature="0.31" frictionloss="0.4"/>
+            <inertial pos="-0.00533 -0.00014 -0.07550" mass="0.6034" fullinertia="0.00103145 0.00109466 0.000484901 1.46334e-06 0.000233411 -1.95101e-06"/>
             <geom name="clevis_l" type="mesh" mesh="clevis_l" material="m_frame" group="1" mass="0"/>
             <geom name="c_clevis_l" class="col" type="mesh" mesh="clevis_l" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
             <geom name="clevis_cover_a_l" type="mesh" mesh="clevis_cover_a_l" material="m_shell" group="1" mass="0"/>
             <geom name="c_clevis_cover_a_l" class="col" type="mesh" mesh="clevis_cover_a_l" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
             <geom name="clevis_cover_b_l" type="mesh" mesh="clevis_cover_b_l" material="m_shell" group="1" mass="0"/>
             <geom name="c_clevis_cover_b_l" class="col" type="mesh" mesh="clevis_cover_b_l" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
-            <geom name="j3_l" type="mesh" mesh="j3_l" material="m_alu" group="2" mass="0"/>
-            <geom name="j3_l_horn" type="mesh" mesh="j3_l_horn" material="m_white" group="2" mass="0"/>
+            <geom name="act_shoulder_roll_l_boss" type="mesh" mesh="act_shoulder_roll_l_boss" material="m_steel" group="2" mass="0"/>
+            <geom name="act_upper_arm_yaw_l" type="mesh" mesh="act_upper_arm_yaw_l" material="m_anodised" group="2" mass="0"/>
+            <geom name="act_upper_arm_yaw_l_cap" type="mesh" mesh="act_upper_arm_yaw_l_cap" material="m_black" group="2" mass="0"/>
             <body name="l_link3" pos="0.00000 0.00000 -0.11300">
-              <joint name="l_upper_arm_yaw" type="hinge" axis="0 0 1" range="-1.6 1.6" damping="0.05" armature="0.005" frictionloss="0.04"/>
-              <inertial pos="-0.00006 -0.00260 -0.13398" mass="0.3236" fullinertia="0.000793806 0.000773149 0.000162308 -1.75826e-08 -1.41577e-07 -4.01264e-06"/>
+              <joint name="l_upper_arm_yaw" type="hinge" axis="0 0 1" range="-1.6 1.6" damping="0.4" armature="0.19" frictionloss="0.25"/>
+              <inertial pos="-0.00000 0.00026 -0.11748" mass="0.6363" fullinertia="0.00179403 0.00189683 0.00037252 -4.39377e-08 7.37013e-08 4.83925e-06"/>
               <geom name="upper_arm_a_l" type="mesh" mesh="upper_arm_a_l" material="m_shell" group="1" mass="0"/>
               <geom name="c_upper_arm_a_l" class="col" type="mesh" mesh="upper_arm_a_l" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
               <geom name="upper_arm_b_l" type="mesh" mesh="upper_arm_b_l" material="m_shell" group="1" mass="0"/>
@@ -618,45 +617,49 @@
               <geom name="c_elbow_cover_a_l" class="col" type="mesh" mesh="elbow_cover_a_l" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
               <geom name="elbow_cover_b_l" type="mesh" mesh="elbow_cover_b_l" material="m_shell" group="1" mass="0"/>
               <geom name="c_elbow_cover_b_l" class="col" type="mesh" mesh="elbow_cover_b_l" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
-              <geom name="j4_l" type="mesh" mesh="j4_l" material="m_alu" group="2" mass="0"/>
-              <geom name="j4_l_horn" type="mesh" mesh="j4_l_horn" material="m_steel" group="2" mass="0"/>
-              <geom name="j4_l_shaft" type="mesh" mesh="j4_l_shaft" material="m_steel" group="2" mass="0"/>
+              <geom name="act_upper_arm_yaw_l_boss" type="mesh" mesh="act_upper_arm_yaw_l_boss" material="m_steel" group="2" mass="0"/>
+              <geom name="act_elbow_l" type="mesh" mesh="act_elbow_l" material="m_anodised" group="2" mass="0"/>
+              <geom name="act_elbow_l_cap" type="mesh" mesh="act_elbow_l_cap" material="m_black" group="2" mass="0"/>
               <body name="l_link4" pos="0.00000 0.00000 -0.13900">
-                <joint name="l_elbow" type="hinge" axis="0 1 0" range="-2.35 0.0" damping="0.08" armature="0.012" frictionloss="0.06"/>
-                <inertial pos="-0.00039 0.00283 -0.14987" mass="0.2113" fullinertia="0.000921783 0.000899582 9.45804e-05 -2.23892e-07 7.84797e-07 -9.29648e-05"/>
+                <joint name="l_elbow" type="hinge" axis="0 1 0" range="-2.35 0.0" damping="0.4" armature="0.19" frictionloss="0.25"/>
+                <inertial pos="-0.00011 0.00506 -0.15099" mass="0.4573" fullinertia="0.00299535 0.00300616 0.000218819 -2.52821e-07 1.99156e-06 -0.000328212"/>
                 <geom name="elbow_l" type="mesh" mesh="elbow_l" material="m_frame" group="1" mass="0"/>
                 <geom name="c_elbow_l" class="col" type="mesh" mesh="elbow_l" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
                 <geom name="forearm_a_l" type="mesh" mesh="forearm_a_l" material="m_shell" group="1" mass="0"/>
                 <geom name="c_forearm_a_l" class="col" type="mesh" mesh="forearm_a_l" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
                 <geom name="forearm_b_l" type="mesh" mesh="forearm_b_l" material="m_shell" group="1" mass="0"/>
                 <geom name="c_forearm_b_l" class="col" type="mesh" mesh="forearm_b_l" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
-                <geom name="j5_l" type="mesh" mesh="j5_l" material="m_alu" group="2" mass="0"/>
-                <geom name="j5_l_horn" type="mesh" mesh="j5_l_horn" material="m_white" group="2" mass="0"/>
+                <geom name="act_elbow_l_boss" type="mesh" mesh="act_elbow_l_boss" material="m_steel" group="2" mass="0"/>
+                <geom name="act_wrist_pitch_l" type="mesh" mesh="act_wrist_pitch_l" material="m_anodised" group="2" mass="0"/>
+                <geom name="act_wrist_pitch_l_cap" type="mesh" mesh="act_wrist_pitch_l_cap" material="m_black" group="2" mass="0"/>
                 <body name="l_link5" pos="0.00000 0.00000 -0.20000">
-                  <joint name="l_wrist_pitch" type="hinge" axis="0 1 0" range="-2.3 2.3" damping="0.05" armature="0.005" frictionloss="0.04"/>
-                  <inertial pos="0.00719 0.00050 -0.05543" mass="0.1092" fullinertia="9.41873e-05 9.27293e-05 6.50914e-05 2.99483e-07 4.7541e-06 -1.63328e-06"/>
+                  <joint name="l_wrist_pitch" type="hinge" axis="0 1 0" range="-2.3 2.3" damping="0.3" armature="0.135" frictionloss="0.15"/>
+                  <inertial pos="0.00043 0.00217 -0.05535" mass="0.3728" fullinertia="0.000341925 0.000325321 0.000226055 3.47654e-07 6.44809e-07 -4.4392e-05"/>
                   <geom name="wrist_l" type="mesh" mesh="wrist_l" material="m_dark" group="1" mass="0"/>
                   <geom name="c_wrist_l" class="col" type="mesh" mesh="wrist_l" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
-                  <geom name="j6_l" type="mesh" mesh="j6_l" material="m_black" group="2" mass="0"/>
-                  <geom name="j6_l_horn" type="mesh" mesh="j6_l_horn" material="m_white" group="2" mass="0"/>
+                  <geom name="act_wrist_pitch_l_boss" type="mesh" mesh="act_wrist_pitch_l_boss" material="m_steel" group="2" mass="0"/>
+                  <geom name="act_wrist_roll_l" type="mesh" mesh="act_wrist_roll_l" material="m_anodised" group="2" mass="0"/>
+                  <geom name="act_wrist_roll_l_cap" type="mesh" mesh="act_wrist_roll_l_cap" material="m_black" group="2" mass="0"/>
                   <body name="l_link6" pos="0.00000 0.00000 -0.08500">
-                    <joint name="l_wrist_roll" type="hinge" axis="0 0 1" range="-2.8 2.8" damping="0.05" armature="0.004" frictionloss="0.03"/>
-                    <inertial pos="0.00198 -0.00000 -0.03283" mass="0.1450" fullinertia="0.000176489 0.0001015 0.000185609 1.90034e-07 -1.22289e-05 -1.28835e-14"/>
+                    <joint name="l_wrist_roll" type="hinge" axis="0 0 1" range="-2.8 2.8" damping="0.3" armature="0.135" frictionloss="0.15"/>
+                    <inertial pos="-0.00116 -0.00000 -0.02718" mass="0.4717" fullinertia="0.000336744 0.000265704 0.000342337 1.90034e-07 -1.49026e-05 1.67113e-13"/>
                     <geom name="palm_l" type="mesh" mesh="palm_l" material="m_dark" group="1" mass="0"/>
                     <geom name="c_palm_l" class="col" type="mesh" mesh="palm_l" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
                     <geom name="pinion_l" type="mesh" mesh="pinion_l" material="m_frame" group="1" mass="0"/>
                     <geom name="c_pinion_l" class="col" type="mesh" mesh="pinion_l" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
                     <geom name="palm_lid_l" type="mesh" mesh="palm_lid_l" material="m_dark" group="1" mass="0"/>
                     <geom name="c_palm_lid_l" class="col" type="mesh" mesh="palm_lid_l" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
-                    <geom name="j7_l" type="mesh" mesh="j7_l" material="m_black" group="2" mass="0"/>
-                    <geom name="j7_l_horn" type="mesh" mesh="j7_l_horn" material="m_white" group="2" mass="0"/>
                     <geom name="wrist_cam_l" type="mesh" mesh="wrist_cam_l" material="m_pcb" group="2" mass="0"/>
                     <geom name="wrist_cam_l_holder" type="mesh" mesh="wrist_cam_l_holder" material="m_black" group="2" mass="0"/>
                     <geom name="wrist_cam_l_lens" type="mesh" mesh="wrist_cam_l_lens" material="m_lens" group="2" mass="0"/>
-                    <camera name="wrist_cam_l" pos="-0.0260 0.0000 -0.0497" xyaxes="0 -1 0 0.94 0 0.34" fovy="80"/>
-                    <site name="tcp_l" pos="0.0000 0.0000 -0.0985" size="0.006" rgba="1 0.3 0 1"/>
+                    <geom name="act_wrist_roll_l_boss" type="mesh" mesh="act_wrist_roll_l_boss" material="m_steel" group="2" mass="0"/>
+                    <geom name="act_gripper_l" type="mesh" mesh="act_gripper_l" material="m_anodised" group="2" mass="0"/>
+                    <geom name="act_gripper_l_cap" type="mesh" mesh="act_gripper_l_cap" material="m_black" group="2" mass="0"/>
+                    <geom name="act_gripper_l_boss" type="mesh" mesh="act_gripper_l_boss" material="m_steel" group="2" mass="0"/>
+                    <camera name="wrist_cam_l" pos="-0.0363 0.0000 -0.0497" xyaxes="0 -1 0 0.94 0 0.34" fovy="80"/>
+                    <site name="tcp_l" pos="0.0000 -0.0000 -0.0985" size="0.006" rgba="1 0.3 0 1"/>
                     <body name="l_link7" pos="0.00000 0.00000 -0.05300">
-                      <joint name="l_gripper" type="slide" axis="0 1.0 0" range="0.0 0.05" damping="5.0" armature="0.4" frictionloss="0.8"/>
+                      <joint name="l_gripper" type="slide" axis="0 1.0 0" range="0.0 0.05" damping="0.3" armature="0.135" frictionloss="0.15"/>
                       <inertial pos="0.00384 -0.00072 -0.02457" mass="0.0149" fullinertia="1.0007e-05 8.27166e-06 5.30642e-06 8.85195e-07 -1.57656e-06 2.16963e-06"/>
                       <geom name="rack_a_l" type="mesh" mesh="rack_a_l" material="m_dark" group="1" mass="0"/>
                       <geom name="c_rack_a_l" class="col" type="mesh" mesh="rack_a_l" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
@@ -665,7 +668,7 @@
                       <site name="touch_a_l" type="box" pos="0.0000 0.0045 -0.0391" size="0.0180 0.0075 0.0254" rgba="0 0 0 0"/>
                     </body>
                     <body name="l_link8" pos="0.00000 0.00000 -0.05300">
-                      <joint name="l_gripper_b" type="slide" axis="0 -1.0 0" range="0.0 0.05" damping="5.0" armature="0.4" frictionloss="0.8"/>
+                      <joint name="l_gripper_b" type="slide" axis="0 -1.0 0" range="0.0 0.05" damping="5.0" armature="2.0" frictionloss="0.8"/>
                       <inertial pos="-0.00382 0.00069 -0.02466" mass="0.0150" fullinertia="1.00449e-05 8.31564e-06 5.31914e-06 8.87095e-07 1.58171e-06 -2.17638e-06"/>
                       <geom name="rack_b_l" type="mesh" mesh="rack_b_l" material="m_dark" group="1" mass="0"/>
                       <geom name="c_rack_b_l" class="col" type="mesh" mesh="rack_b_l" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
@@ -680,31 +683,32 @@
           </body>
         </body>
         <body name="r_link1" pos="0.00900 -0.11700 0.41000">
-          <joint name="r_shoulder_pitch" type="hinge" axis="0 1 0" range="-3.1 1.0" damping="0.08" armature="0.012" frictionloss="0.06"/>
-          <inertial pos="-0.00142 -0.05227 0.00047" mass="0.2851" fullinertia="0.000240745 0.000163215 0.000230208 3.31355e-07 5.57184e-07 5.33322e-07"/>
+          <joint name="r_shoulder_pitch" type="hinge" axis="0 1 0" range="-3.1 1.0" damping="0.5" armature="0.31" frictionloss="0.4"/>
+          <inertial pos="0.00290 -0.04063 0.00013" mass="0.9019" fullinertia="0.000974105 0.000641926 0.000871217 1.17561e-05 1.49794e-06 2.8872e-06"/>
           <geom name="shoulder_r" type="mesh" mesh="shoulder_r" material="m_shell" group="1" mass="0"/>
           <geom name="c_shoulder_r" class="col" type="mesh" mesh="shoulder_r" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
           <geom name="shoulder_cover_top_r" type="mesh" mesh="shoulder_cover_top_r" material="m_shell" group="1" mass="0"/>
           <geom name="c_shoulder_cover_top_r" class="col" type="mesh" mesh="shoulder_cover_top_r" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
           <geom name="shoulder_cover_bot_r" type="mesh" mesh="shoulder_cover_bot_r" material="m_shell" group="1" mass="0"/>
           <geom name="c_shoulder_cover_bot_r" class="col" type="mesh" mesh="shoulder_cover_bot_r" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
-          <geom name="j2_r" type="mesh" mesh="j2_r" material="m_alu" group="2" mass="0"/>
-          <geom name="j2_r_horn" type="mesh" mesh="j2_r_horn" material="m_steel" group="2" mass="0"/>
-          <geom name="j2_r_shaft" type="mesh" mesh="j2_r_shaft" material="m_steel" group="2" mass="0"/>
-          <body name="r_link2" pos="0.00000 -0.04000 0.00000">
-            <joint name="r_shoulder_roll" type="hinge" axis="-1 0 0" range="-0.2 1.75" damping="0.08" armature="0.012" frictionloss="0.06"/>
-            <inertial pos="-0.00654 0.00000 -0.08542" mass="0.1777" fullinertia="0.000127221 0.000155309 9.81442e-05 1.76414e-15 1.94338e-05 2.92109e-11"/>
+          <geom name="act_shoulder_pitch_r_boss" type="mesh" mesh="act_shoulder_pitch_r_boss" material="m_steel" group="2" mass="0"/>
+          <geom name="act_shoulder_roll_r" type="mesh" mesh="act_shoulder_roll_r" material="m_anodised" group="2" mass="0"/>
+          <geom name="act_shoulder_roll_r_cap" type="mesh" mesh="act_shoulder_roll_r_cap" material="m_black" group="2" mass="0"/>
+          <body name="r_link2" pos="0.00000 -0.04700 0.00000">
+            <joint name="r_shoulder_roll" type="hinge" axis="-1 0 0" range="-0.2 1.75" damping="0.5" armature="0.31" frictionloss="0.4"/>
+            <inertial pos="-0.00533 0.00014 -0.07550" mass="0.6034" fullinertia="0.00103145 0.00109466 0.000484901 -1.46333e-06 0.000233411 1.95101e-06"/>
             <geom name="clevis_r" type="mesh" mesh="clevis_r" material="m_frame" group="1" mass="0"/>
             <geom name="c_clevis_r" class="col" type="mesh" mesh="clevis_r" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
             <geom name="clevis_cover_a_r" type="mesh" mesh="clevis_cover_a_r" material="m_shell" group="1" mass="0"/>
             <geom name="c_clevis_cover_a_r" class="col" type="mesh" mesh="clevis_cover_a_r" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
             <geom name="clevis_cover_b_r" type="mesh" mesh="clevis_cover_b_r" material="m_shell" group="1" mass="0"/>
             <geom name="c_clevis_cover_b_r" class="col" type="mesh" mesh="clevis_cover_b_r" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
-            <geom name="j3_r" type="mesh" mesh="j3_r" material="m_alu" group="2" mass="0"/>
-            <geom name="j3_r_horn" type="mesh" mesh="j3_r_horn" material="m_white" group="2" mass="0"/>
+            <geom name="act_shoulder_roll_r_boss" type="mesh" mesh="act_shoulder_roll_r_boss" material="m_steel" group="2" mass="0"/>
+            <geom name="act_upper_arm_yaw_r" type="mesh" mesh="act_upper_arm_yaw_r" material="m_anodised" group="2" mass="0"/>
+            <geom name="act_upper_arm_yaw_r_cap" type="mesh" mesh="act_upper_arm_yaw_r_cap" material="m_black" group="2" mass="0"/>
             <body name="r_link3" pos="0.00000 0.00000 -0.11300">
-              <joint name="r_upper_arm_yaw" type="hinge" axis="0 0 -1" range="-1.6 1.6" damping="0.05" armature="0.005" frictionloss="0.04"/>
-              <inertial pos="-0.00006 0.00260 -0.13398" mass="0.3236" fullinertia="0.000793806 0.000773149 0.000162308 1.75826e-08 -1.41577e-07 4.01264e-06"/>
+              <joint name="r_upper_arm_yaw" type="hinge" axis="0 0 -1" range="-1.6 1.6" damping="0.4" armature="0.19" frictionloss="0.25"/>
+              <inertial pos="-0.00000 -0.00026 -0.11748" mass="0.6363" fullinertia="0.00179398 0.00189679 0.000372522 4.65396e-08 8.42781e-08 -4.83681e-06"/>
               <geom name="upper_arm_a_r" type="mesh" mesh="upper_arm_a_r" material="m_shell" group="1" mass="0"/>
               <geom name="c_upper_arm_a_r" class="col" type="mesh" mesh="upper_arm_a_r" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
               <geom name="upper_arm_b_r" type="mesh" mesh="upper_arm_b_r" material="m_shell" group="1" mass="0"/>
@@ -713,45 +717,49 @@
               <geom name="c_elbow_cover_a_r" class="col" type="mesh" mesh="elbow_cover_a_r" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
               <geom name="elbow_cover_b_r" type="mesh" mesh="elbow_cover_b_r" material="m_shell" group="1" mass="0"/>
               <geom name="c_elbow_cover_b_r" class="col" type="mesh" mesh="elbow_cover_b_r" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
-              <geom name="j4_r" type="mesh" mesh="j4_r" material="m_alu" group="2" mass="0"/>
-              <geom name="j4_r_horn" type="mesh" mesh="j4_r_horn" material="m_steel" group="2" mass="0"/>
-              <geom name="j4_r_shaft" type="mesh" mesh="j4_r_shaft" material="m_steel" group="2" mass="0"/>
+              <geom name="act_upper_arm_yaw_r_boss" type="mesh" mesh="act_upper_arm_yaw_r_boss" material="m_steel" group="2" mass="0"/>
+              <geom name="act_elbow_r" type="mesh" mesh="act_elbow_r" material="m_anodised" group="2" mass="0"/>
+              <geom name="act_elbow_r_cap" type="mesh" mesh="act_elbow_r_cap" material="m_black" group="2" mass="0"/>
               <body name="r_link4" pos="0.00000 0.00000 -0.13900">
-                <joint name="r_elbow" type="hinge" axis="0 1 0" range="-2.35 0.0" damping="0.08" armature="0.012" frictionloss="0.06"/>
-                <inertial pos="-0.00039 -0.00283 -0.14987" mass="0.2113" fullinertia="0.000921783 0.000899582 9.45804e-05 2.23892e-07 7.84797e-07 9.29648e-05"/>
+                <joint name="r_elbow" type="hinge" axis="0 1 0" range="-2.35 0.0" damping="0.4" armature="0.19" frictionloss="0.25"/>
+                <inertial pos="-0.00011 -0.00506 -0.15099" mass="0.4573" fullinertia="0.00299534 0.00300616 0.000218818 2.52854e-07 1.99031e-06 0.000328212"/>
                 <geom name="elbow_r" type="mesh" mesh="elbow_r" material="m_frame" group="1" mass="0"/>
                 <geom name="c_elbow_r" class="col" type="mesh" mesh="elbow_r" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
                 <geom name="forearm_a_r" type="mesh" mesh="forearm_a_r" material="m_shell" group="1" mass="0"/>
                 <geom name="c_forearm_a_r" class="col" type="mesh" mesh="forearm_a_r" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
                 <geom name="forearm_b_r" type="mesh" mesh="forearm_b_r" material="m_shell" group="1" mass="0"/>
                 <geom name="c_forearm_b_r" class="col" type="mesh" mesh="forearm_b_r" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
-                <geom name="j5_r" type="mesh" mesh="j5_r" material="m_alu" group="2" mass="0"/>
-                <geom name="j5_r_horn" type="mesh" mesh="j5_r_horn" material="m_white" group="2" mass="0"/>
+                <geom name="act_elbow_r_boss" type="mesh" mesh="act_elbow_r_boss" material="m_steel" group="2" mass="0"/>
+                <geom name="act_wrist_pitch_r" type="mesh" mesh="act_wrist_pitch_r" material="m_anodised" group="2" mass="0"/>
+                <geom name="act_wrist_pitch_r_cap" type="mesh" mesh="act_wrist_pitch_r_cap" material="m_black" group="2" mass="0"/>
                 <body name="r_link5" pos="0.00000 0.00000 -0.20000">
-                  <joint name="r_wrist_pitch" type="hinge" axis="0 1 0" range="-2.3 2.3" damping="0.05" armature="0.005" frictionloss="0.04"/>
-                  <inertial pos="0.00719 -0.00050 -0.05543" mass="0.1092" fullinertia="9.41873e-05 9.27293e-05 6.50914e-05 -2.99483e-07 4.7541e-06 1.63328e-06"/>
+                  <joint name="r_wrist_pitch" type="hinge" axis="0 1 0" range="-2.3 2.3" damping="0.3" armature="0.135" frictionloss="0.15"/>
+                  <inertial pos="0.00043 -0.00217 -0.05535" mass="0.3728" fullinertia="0.000341925 0.000325321 0.000226055 -3.47654e-07 6.44809e-07 4.4392e-05"/>
                   <geom name="wrist_r" type="mesh" mesh="wrist_r" material="m_dark" group="1" mass="0"/>
                   <geom name="c_wrist_r" class="col" type="mesh" mesh="wrist_r" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
-                  <geom name="j6_r" type="mesh" mesh="j6_r" material="m_black" group="2" mass="0"/>
-                  <geom name="j6_r_horn" type="mesh" mesh="j6_r_horn" material="m_white" group="2" mass="0"/>
+                  <geom name="act_wrist_pitch_r_boss" type="mesh" mesh="act_wrist_pitch_r_boss" material="m_steel" group="2" mass="0"/>
+                  <geom name="act_wrist_roll_r" type="mesh" mesh="act_wrist_roll_r" material="m_anodised" group="2" mass="0"/>
+                  <geom name="act_wrist_roll_r_cap" type="mesh" mesh="act_wrist_roll_r_cap" material="m_black" group="2" mass="0"/>
                   <body name="r_link6" pos="0.00000 0.00000 -0.08500">
-                    <joint name="r_wrist_roll" type="hinge" axis="0 0 -1" range="-2.8 2.8" damping="0.05" armature="0.004" frictionloss="0.03"/>
-                    <inertial pos="0.00198 0.00000 -0.03283" mass="0.1450" fullinertia="0.000176489 0.0001015 0.000185609 -1.90034e-07 -1.22289e-05 1.28835e-14"/>
+                    <joint name="r_wrist_roll" type="hinge" axis="0 0 -1" range="-2.8 2.8" damping="0.3" armature="0.135" frictionloss="0.15"/>
+                    <inertial pos="-0.00116 0.00000 -0.02718" mass="0.4717" fullinertia="0.000336744 0.000265704 0.000342337 -1.90034e-07 -1.49026e-05 -1.67113e-13"/>
                     <geom name="palm_r" type="mesh" mesh="palm_r" material="m_dark" group="1" mass="0"/>
                     <geom name="c_palm_r" class="col" type="mesh" mesh="palm_r" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
                     <geom name="pinion_r" type="mesh" mesh="pinion_r" material="m_frame" group="1" mass="0"/>
                     <geom name="c_pinion_r" class="col" type="mesh" mesh="pinion_r" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
                     <geom name="palm_lid_r" type="mesh" mesh="palm_lid_r" material="m_dark" group="1" mass="0"/>
                     <geom name="c_palm_lid_r" class="col" type="mesh" mesh="palm_lid_r" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
-                    <geom name="j7_r" type="mesh" mesh="j7_r" material="m_black" group="2" mass="0"/>
-                    <geom name="j7_r_horn" type="mesh" mesh="j7_r_horn" material="m_white" group="2" mass="0"/>
                     <geom name="wrist_cam_r" type="mesh" mesh="wrist_cam_r" material="m_pcb" group="2" mass="0"/>
                     <geom name="wrist_cam_r_holder" type="mesh" mesh="wrist_cam_r_holder" material="m_black" group="2" mass="0"/>
                     <geom name="wrist_cam_r_lens" type="mesh" mesh="wrist_cam_r_lens" material="m_lens" group="2" mass="0"/>
-                    <camera name="wrist_cam_r" pos="-0.0260 0.0000 -0.0497" xyaxes="0 -1 0 0.94 0 0.34" fovy="80"/>
+                    <geom name="act_wrist_roll_r_boss" type="mesh" mesh="act_wrist_roll_r_boss" material="m_steel" group="2" mass="0"/>
+                    <geom name="act_gripper_r" type="mesh" mesh="act_gripper_r" material="m_anodised" group="2" mass="0"/>
+                    <geom name="act_gripper_r_cap" type="mesh" mesh="act_gripper_r_cap" material="m_black" group="2" mass="0"/>
+                    <geom name="act_gripper_r_boss" type="mesh" mesh="act_gripper_r_boss" material="m_steel" group="2" mass="0"/>
+                    <camera name="wrist_cam_r" pos="-0.0363 0.0000 -0.0497" xyaxes="0 -1 0 0.94 0 0.34" fovy="80"/>
                     <site name="tcp_r" pos="0.0000 0.0000 -0.0985" size="0.006" rgba="1 0.3 0 1"/>
                     <body name="r_link7" pos="0.00000 0.00000 -0.05300">
-                      <joint name="r_gripper" type="slide" axis="0 -1.0 0" range="0.0 0.05" damping="5.0" armature="0.4" frictionloss="0.8"/>
+                      <joint name="r_gripper" type="slide" axis="0 -1.0 0" range="0.0 0.05" damping="0.3" armature="0.135" frictionloss="0.15"/>
                       <inertial pos="0.00384 0.00072 -0.02457" mass="0.0149" fullinertia="1.0007e-05 8.27166e-06 5.30642e-06 -8.85195e-07 -1.57656e-06 -2.16963e-06"/>
                       <geom name="rack_a_r" type="mesh" mesh="rack_a_r" material="m_dark" group="1" mass="0"/>
                       <geom name="c_rack_a_r" class="col" type="mesh" mesh="rack_a_r" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
@@ -760,7 +768,7 @@
                       <site name="touch_a_r" type="box" pos="0.0000 -0.0045 -0.0391" size="0.0180 0.0075 0.0254" rgba="0 0 0 0"/>
                     </body>
                     <body name="r_link8" pos="0.00000 0.00000 -0.05300">
-                      <joint name="r_gripper_b" type="slide" axis="0 1.0 0" range="0.0 0.05" damping="5.0" armature="0.4" frictionloss="0.8"/>
+                      <joint name="r_gripper_b" type="slide" axis="0 1.0 0" range="0.0 0.05" damping="5.0" armature="2.0" frictionloss="0.8"/>
                       <inertial pos="-0.00382 -0.00069 -0.02466" mass="0.0150" fullinertia="1.00449e-05 8.31564e-06 5.31914e-06 -8.87095e-07 1.58171e-06 2.17638e-06"/>
                       <geom name="rack_b_r" type="mesh" mesh="rack_b_r" material="m_dark" group="1" mass="0"/>
                       <geom name="c_rack_b_r" class="col" type="mesh" mesh="rack_b_r" contype="4" conaffinity="15" friction="0.8 0.01 0.001" mass="0"/>
@@ -842,23 +850,23 @@
     <joint joint1="lift_upper" joint2="lift" polycoef="0 0.6666666666666666 0 0 0" solref="0.005 1"/>
   </equality>
   <actuator>
-    <position name="lift" joint="lift" kp="60000.0" kv="9000.0" ctrlrange="0.0 0.462" forcerange="-380.0 380.0"/>
-    <position name="head_pan" joint="head_pan" kp="40.0" kv="0.6" ctrlrange="-0.8 0.8" forcerange="-2.94 2.94"/>
-    <position name="head_tilt" joint="head_tilt" kp="40.0" kv="0.6" ctrlrange="-0.45 0.55" forcerange="-2.94 2.94"/>
-    <position name="l_shoulder_pitch" joint="l_shoulder_pitch" kp="80.0" kv="1.2" ctrlrange="-3.1 1.0" forcerange="-9.32 9.32"/>
-    <position name="l_shoulder_roll" joint="l_shoulder_roll" kp="80.0" kv="1.2" ctrlrange="-0.2 1.75" forcerange="-9.32 9.32"/>
-    <position name="l_upper_arm_yaw" joint="l_upper_arm_yaw" kp="60.0" kv="0.8" ctrlrange="-1.6 1.6" forcerange="-4.9 4.9"/>
-    <position name="l_elbow" joint="l_elbow" kp="80.0" kv="1.2" ctrlrange="-2.35 0.0" forcerange="-9.32 9.32"/>
-    <position name="l_wrist_pitch" joint="l_wrist_pitch" kp="60.0" kv="0.8" ctrlrange="-2.3 2.3" forcerange="-4.9 4.9"/>
-    <position name="l_wrist_roll" joint="l_wrist_roll" kp="40.0" kv="0.6" ctrlrange="-2.8 2.8" forcerange="-2.94 2.94"/>
-    <position name="l_gripper" joint="l_gripper" kp="2500.0" kv="60.0" ctrlrange="0.0 0.05" forcerange="-40.8 40.8"/>
-    <position name="r_shoulder_pitch" joint="r_shoulder_pitch" kp="80.0" kv="1.2" ctrlrange="-3.1 1.0" forcerange="-9.32 9.32"/>
-    <position name="r_shoulder_roll" joint="r_shoulder_roll" kp="80.0" kv="1.2" ctrlrange="-0.2 1.75" forcerange="-9.32 9.32"/>
-    <position name="r_upper_arm_yaw" joint="r_upper_arm_yaw" kp="60.0" kv="0.8" ctrlrange="-1.6 1.6" forcerange="-4.9 4.9"/>
-    <position name="r_elbow" joint="r_elbow" kp="80.0" kv="1.2" ctrlrange="-2.35 0.0" forcerange="-9.32 9.32"/>
-    <position name="r_wrist_pitch" joint="r_wrist_pitch" kp="60.0" kv="0.8" ctrlrange="-2.3 2.3" forcerange="-4.9 4.9"/>
-    <position name="r_wrist_roll" joint="r_wrist_roll" kp="40.0" kv="0.6" ctrlrange="-2.8 2.8" forcerange="-2.94 2.94"/>
-    <position name="r_gripper" joint="r_gripper" kp="2500.0" kv="60.0" ctrlrange="0.0 0.05" forcerange="-40.8 40.8"/>
+    <position name="lift" joint="lift" kp="100000.0" kv="9000.0" ctrlrange="0.012 0.462" forcerange="-550.0 550.0"/>
+    <position name="head_pan" joint="head_pan" kp="120.0" kv="8.0" ctrlrange="-0.8 0.8" forcerange="-13.1 13.1"/>
+    <position name="head_tilt" joint="head_tilt" kp="120.0" kv="8.0" ctrlrange="-0.45 0.55" forcerange="-13.1 13.1"/>
+    <position name="l_shoulder_pitch" joint="l_shoulder_pitch" kp="400.0" kv="22.0" ctrlrange="-3.1 1.0" forcerange="-51.8 51.8"/>
+    <position name="l_shoulder_roll" joint="l_shoulder_roll" kp="400.0" kv="22.0" ctrlrange="-0.2 1.75" forcerange="-51.8 51.8"/>
+    <position name="l_upper_arm_yaw" joint="l_upper_arm_yaw" kp="250.0" kv="14.0" ctrlrange="-1.6 1.6" forcerange="-25.9 25.9"/>
+    <position name="l_elbow" joint="l_elbow" kp="250.0" kv="14.0" ctrlrange="-2.35 0.0" forcerange="-25.9 25.9"/>
+    <position name="l_wrist_pitch" joint="l_wrist_pitch" kp="120.0" kv="8.0" ctrlrange="-2.3 2.3" forcerange="-13.1 13.1"/>
+    <position name="l_wrist_roll" joint="l_wrist_roll" kp="120.0" kv="8.0" ctrlrange="-2.8 2.8" forcerange="-13.1 13.1"/>
+    <position name="l_gripper" joint="l_gripper" kp="120.0" kv="8.0" ctrlrange="0.0 0.05" forcerange="-13.1 13.1"/>
+    <position name="r_shoulder_pitch" joint="r_shoulder_pitch" kp="400.0" kv="22.0" ctrlrange="-3.1 1.0" forcerange="-51.8 51.8"/>
+    <position name="r_shoulder_roll" joint="r_shoulder_roll" kp="400.0" kv="22.0" ctrlrange="-0.2 1.75" forcerange="-51.8 51.8"/>
+    <position name="r_upper_arm_yaw" joint="r_upper_arm_yaw" kp="250.0" kv="14.0" ctrlrange="-1.6 1.6" forcerange="-25.9 25.9"/>
+    <position name="r_elbow" joint="r_elbow" kp="250.0" kv="14.0" ctrlrange="-2.35 0.0" forcerange="-25.9 25.9"/>
+    <position name="r_wrist_pitch" joint="r_wrist_pitch" kp="120.0" kv="8.0" ctrlrange="-2.3 2.3" forcerange="-13.1 13.1"/>
+    <position name="r_wrist_roll" joint="r_wrist_roll" kp="120.0" kv="8.0" ctrlrange="-2.8 2.8" forcerange="-13.1 13.1"/>
+    <position name="r_gripper" joint="r_gripper" kp="120.0" kv="8.0" ctrlrange="0.0 0.05" forcerange="-13.1 13.1"/>
     <velocity name="wheel_l" joint="wheel_l" kv="1.5" ctrlrange="-13.9 13.9" forcerange="-2.0 2.0"/>
     <velocity name="wheel_r" joint="wheel_r" kv="1.5" ctrlrange="-13.9 13.9" forcerange="-2.0 2.0"/>
   </actuator>
@@ -899,7 +907,7 @@
     <key name="zero" qpos="0 0 0.002 1 0 0 0 0.455 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.151667 0.303333 0 0" ctrl="0.455 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/>
     <key name="home" qpos="0 0 0.002 1 0 0 0 0.1 0 0.25 -0.8 0.1 0 -1.4 0.35 0 0.012 0.012 -0.8 0.1 0 -1.4 0.35 0 0.012 0.012 0.0333333 0.0666667 0 0" ctrl="0.1 0 0.25 -0.8 0.1 0 -1.4 0.35 0 0.012 -0.8 0.1 0 -1.4 0.35 0 0.012 0 0"/>
     <key name="counter" qpos="0 0 0.002 1 0 0 0 0.35 0 0.55 -1.492 -0.008 -0.015 -1.403 1.894 0.016 0.03 0.03 -1.492 -0.008 -0.015 -1.403 1.894 0.016 0.03 0.03 0.116667 0.233333 0 0" ctrl="0.35 0 0.55 -1.492 -0.008 -0.015 -1.403 1.894 0.016 0.03 -1.492 -0.008 -0.015 -1.403 1.894 0.016 0.03 0 0"/>
-    <key name="floor" qpos="0 0 0.002 1 0 0 0 0 0 0.55 -0.805 0 0 0 0 0 0.02 0.02 -0.805 0 0 0 0 0 0.02 0.02 0 0 0 0" ctrl="0 0 0.55 -0.805 0 0 0 0 0 0.02 -0.805 0 0 0 0 0 0.02 0 0"/>
+    <key name="floor" qpos="0 0 0.002 1 0 0 0 0.012 0 0.55 -0.805 0 0 0 0 0 0.02 0.02 -0.805 0 0 0 0 0 0.02 0.02 0.004 0.008 0 0" ctrl="0.012 0 0.55 -0.805 0 0 0 0 0 0.02 -0.805 0 0 0 0 0 0.02 0 0"/>
     <key name="shelf" qpos="0 0 0.002 1 0 0 0 0.462 0 -0.35 -2.9 0 0 -0.45 0.7 0 0.02 0.02 -2.9 0 0 -0.45 0.7 0 0.02 0.02 0.154 0.308 0 0" ctrl="0.462 0 -0.35 -2.9 0 0 -0.45 0.7 0 0.02 -2.9 0 0 -0.45 0.7 0 0.02 0 0"/>
     <key name="wave" qpos="0 0 0.002 1 0 0 0 0.3 0.35 0.25 -0.25 1.45 0 -1.4 0 0 0.012 0.012 -0.8 0.1 0 -1.4 0.35 0 0.012 0.012 0.1 0.2 0 0" ctrl="0.3 0.35 0.25 -0.25 1.45 0 -1.4 0 0 0.012 -0.8 0.1 0 -1.4 0.35 0 0.012 0 0"/>
   </keyframe>

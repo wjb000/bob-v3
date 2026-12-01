@@ -41,7 +41,17 @@ ACT = {
     # gripper: STS3215, 12 mm pitch radius. Rated 0.98 N·m -> 40.8 N per finger (two racks share the pinion).
     # Metal 16T module-1.5 pinion is the wear part; a printed pinion should be limited to 0.5 N·m (~20.8 N/finger).
     "sts3215g": dict(force=40.8, rated=40.8, kp=2500.0, kv=60.0, armature=0.4, damping=5.0, frictionloss=0.8, vel=0.06),
-    "nema": dict(force=380.0, rated=250.0, kp=60000.0, kv=9000.0, armature=0.0, damping=1000.0, frictionloss=15.0, vel=0.03),
+    # A1-B family (in-house BLDC + 50:1 cycloid, wyat.dev/bob-v3/#actuator). force = peak, rated = continuous,
+    # vel = 288 deg/s output. Armature = rotor + magnets as a thin ring at r 29 mm, times 50^2 (S 0.135, M 0.19,
+    # L 0.31 kg m^2). kv is about critical for that inertia. Damping and friction are cycloid estimates (~2-3 % of rated).
+    "a1b_S": dict(force=13.1, rated=6.0, kp=120.0, kv=8.0, armature=0.135, damping=0.3, frictionloss=0.15, vel=5.03),
+    "a1b_M": dict(force=25.9, rated=12.0, kp=250.0, kv=14.0, armature=0.19, damping=0.4, frictionloss=0.25, vel=5.03),
+    "a1b_L": dict(force=51.8, rated=24.4, kp=400.0, kv=22.0, armature=0.31, damping=0.5, frictionloss=0.4, vel=5.03),
+    # gripper: A1-B S on the 12 mm pinion, current-limited in firmware to 60 N per finger (the bare actuator could
+    # push ~500 N continuous). The true reflected mass at the rack is far higher than this lumped 2 kg; the
+    # driver's 40 mm/s speed limit dominates the finger motion.
+    "a1b_g": dict(force=60.0, rated=60.0, kp=2500.0, kv=60.0, armature=2.0, damping=5.0, frictionloss=0.8, vel=0.04),
+    "nema": dict(force=550.0, rated=350.0, kp=100000.0, kv=9000.0, armature=0.0, damping=1000.0, frictionloss=15.0, vel=0.03),
     # DDSM115: 2.0 N·m locked, 0.96 rated, 200 rpm no-load, direct drive
     "hub": dict(force=2.0, rated=0.96, kv=1.5, armature=0.004, damping=0.01, frictionloss=0.02, vel=13.9),  # 133 rpm at 12 V
 }

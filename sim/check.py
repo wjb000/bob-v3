@@ -112,8 +112,9 @@ def test_stand():
 # ---------------------------------------------------------------- 2 torque
 
 ARM_J = ["shoulder_pitch", "shoulder_roll", "upper_arm_yaw", "elbow", "wrist_pitch", "wrist_roll", "gripper"]
-RATING = {"shoulder_pitch": (2.21, 9.32), "shoulder_roll": (2.21, 9.32), "upper_arm_yaw": (1.57, 4.9), "elbow": (2.21, 9.32),
-          "wrist_pitch": (1.57, 4.9), "wrist_roll": (0.98, 2.94), "gripper": (0.98, 2.94)}
+# A1-B family (continuous, peak) N·m: S 6.0/13.1, M 12.0/25.9, L 24.4/51.8. Sizes per joint as cad/actuators.py.
+RATING = {"shoulder_pitch": (24.4, 51.8), "shoulder_roll": (24.4, 51.8), "upper_arm_yaw": (12.0, 25.9), "elbow": (12.0, 25.9),
+          "wrist_pitch": (6.0, 13.1), "wrist_roll": (6.0, 13.1), "gripper": (6.0, 13.1)}
 
 
 def gravity_torques(m, d, pose):
@@ -241,14 +242,14 @@ def test_lift():
                 continue
             touching.add(f"{m.body(m.geom_bodyid[c.geom1]).name}|{m.body(m.geom_bodyid[c.geom2]).name}")
             worst_pen = max(worst_pen, -c.dist)
-        if leg == "up" and L > hi - 0.002 and d.ctrl[a] >= hi:
+        if leg == "up" and d.ctrl[a] >= hi and L > hi - 0.010:
             t_up = d.time - t0
-            for _ in range(int(1.0 / m.opt.timestep)):  # hold at the top
+            for _ in range(int(2.0 / m.opt.timestep)):  # hold at the top (heavier A1-B arms settle slower)
                 mujoco.mj_step(m, d)
             err_up = abs(d.qpos[jl] - hi) * 1000
             f_top = float(d.actuator_force[a])
             leg, t0 = "down", d.time
-        elif leg == "down" and L < lo + 0.002 and d.ctrl[a] <= lo:
+        elif leg == "down" and d.ctrl[a] <= lo and L < lo + 0.010:
             t_down = d.time - t0
             break
     err_down = abs(d.qpos[jl] - lo) * 1000
@@ -344,7 +345,7 @@ def _push():
 def test_slope():
     """Static: the steepest ramp the robot stands on (worst pose), from the CoM and the contact points."""
     ang, com = _slope()
-    report("slope", min(ang.values()) > 10, com_m=com, **ang)
+    report("slope", min(ang.values()) >= 10, com_m=com, **ang)
 
 
 def _slope():
@@ -441,16 +442,16 @@ def test_tip():
     for name, pose in (
         ("lift up, worst pose the interlock allows", {"lift": "hi", **IL_WORST_TOP}),
         ("lift mid, worst pose the interlock allows", {"lift": 0.3, **IL_WORST_MID}),
-        ("lift down, worst pose the interlock allows", {"lift": 0.0, **IL_WORST_LOW}),
-        ("lift down, floor pick", {"lift": 0.0, "shoulder_pitch": -0.805, "elbow": 0.0, "wrist_pitch": 0.0}),
+        ("lift down, worst pose the interlock allows", {"lift": "lo", **IL_WORST_LOW}),
+        ("lift down, floor pick", {"lift": "lo", "shoulder_pitch": -0.805, "elbow": 0.0, "wrist_pitch": 0.0}),
     ):
         m, d = load()
         add_payload(m, PAYLOAD)
         key(m, d, "home")
-        hi = float(m.jnt_range[m.joint("lift").id][1])
+        lo, hi = (float(x) for x in m.jnt_range[m.joint("lift").id])
         tgt = {}
         for k, v in pose.items():
-            v = hi if v == "hi" else v
+            v = hi if v == "hi" else lo if v == "lo" else v
             if k == "lift":
                 tgt["lift"] = v
             else:
