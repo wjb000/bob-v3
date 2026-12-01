@@ -1,13 +1,13 @@
 {
   "stand": {
     "ok": true,
-    "tilt_deg": 0.65,
-    "root_z_mm": 30.6,
+    "tilt_deg": 0.73,
+    "root_z_mm": -5.3,
     "com_xy_mm": [
-      12.1,
+      11.6,
       0.5
     ],
-    "com_offset_mm": 40.5
+    "com_offset_mm": 49.8
   },
   "torque": {
     "ok": true,
@@ -15,7 +15,7 @@
     "rows": [
       {
         "joint": "hip_yaw",
-        "worst_Nm": 0.02,
+        "worst_Nm": 0.06,
         "rated_Nm": 12.0,
         "peak_Nm": 25.9,
         "of_rated": 0.0,
@@ -23,15 +23,15 @@
       },
       {
         "joint": "hip_roll",
-        "worst_Nm": 1.89,
+        "worst_Nm": 4.31,
         "rated_Nm": 24.4,
         "peak_Nm": 51.8,
-        "of_rated": 0.08,
-        "of_peak": 0.04
+        "of_rated": 0.18,
+        "of_peak": 0.08
       },
       {
         "joint": "hip_pitch",
-        "worst_Nm": 0.25,
+        "worst_Nm": 0.19,
         "rated_Nm": 24.4,
         "peak_Nm": 51.8,
         "of_rated": 0.01,
@@ -39,15 +39,15 @@
       },
       {
         "joint": "knee",
-        "worst_Nm": 3.64,
+        "worst_Nm": 3.9,
         "rated_Nm": 24.4,
         "peak_Nm": 51.8,
-        "of_rated": 0.15,
-        "of_peak": 0.07
+        "of_rated": 0.16,
+        "of_peak": 0.08
       },
       {
         "joint": "ankle_pitch",
-        "worst_Nm": 0.46,
+        "worst_Nm": 0.42,
         "rated_Nm": 24.4,
         "peak_Nm": 51.8,
         "of_rated": 0.02,
@@ -55,11 +55,11 @@
       },
       {
         "joint": "ankle_roll",
-        "worst_Nm": 4.11,
+        "worst_Nm": 6.53,
         "rated_Nm": 12.0,
         "peak_Nm": 25.9,
-        "of_rated": 0.34,
-        "of_peak": 0.16
+        "of_rated": 0.54,
+        "of_peak": 0.25
       }
     ],
     "xl_needed": false
@@ -67,14 +67,24 @@
   "balance": {
     "ok": true,
     "side": {
-      "tilt_deg": 0.66,
-      "root_z_mm": 30.6,
+      "tilt_deg": 0.74,
+      "root_z_mm": -5.3,
       "held": true
     },
     "forward": {
-      "tilt_deg": 0.62,
-      "root_z_mm": 30.6,
+      "tilt_deg": 0.74,
+      "root_z_mm": -5.3,
       "held": true
     }
+  },
+  "com_support": {
+    "ok": true,
+    "com_xy_mm": [
+      11.6,
+      0.5
+    ],
+    "margin_mm": 15,
+    "inside": true,
+    "nearest_edge_mm": 94.0
   }
 }

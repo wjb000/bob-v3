@@ -127,9 +127,59 @@ def test_balance():
     report("balance", ok, **results)
 
 
+
+def _inside_poly(p, poly, margin=0.0):
+    """2-D point in convex polygon, shrink by margin."""
+    c = np.mean(poly, axis=0)
+    poly = c + (poly - c) * (1 if margin == 0 else max(0.1, 1 - margin / (np.linalg.norm(poly[0] - c) + 1e-9)))
+    # shrink vertices toward centre by `margin` metres
+    if margin:
+        poly = np.array([c + (v - c) * max(0.0, 1 - margin / (np.linalg.norm(v - c) + 1e-9)) for v in poly])
+    signs = []
+    for i in range(len(poly)):
+        a, b = poly[i], poly[(i + 1) % len(poly)]
+        signs.append((b[0]-a[0])*(p[1]-a[1]) - (b[1]-a[1])*(p[0]-a[0]))
+    return all(s >= -1e-9 for s in signs) or all(s <= 1e-9 for s in signs)
+
+
+def test_com_support():
+    m, d = load()
+    set_stand(m, d)
+    for _ in range(int(2.0 / m.opt.timestep)):
+        mujoco.mj_step(m, d)
+    com = d.subtree_com[m.body("base").id][:2].copy()
+    pts = []
+    for n in ("l_foot", "r_foot"):
+        gid = m.geom(n).id
+        c = d.geom_xpos[gid][:2]
+        # box half-sizes in geom frame; feet are axis-aligned at stand
+        sx, sy = m.geom_size[gid][0], m.geom_size[gid][1]
+        for dx, dy in ((-sx, -sy), (sx, -sy), (sx, sy), (-sx, sy)):
+            pts.append(c + np.array([dx, dy]))
+    pts = np.array(pts)
+    # convex hull (monotone chain)
+    pts_sorted = pts[np.lexsort((pts[:, 1], pts[:, 0]))]
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lower, upper = [], []
+    for x in pts_sorted:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], x) <= 0:
+            lower.pop()
+        lower.append(x)
+    for x in pts_sorted[::-1]:
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], x) <= 0:
+            upper.pop()
+        upper.append(x)
+    hull = np.array(lower[:-1] + upper[:-1])
+    inside = _inside_poly(com, hull, margin=0.015)
+    off = float(min(np.linalg.norm(com - v) for v in hull))
+    report("com_support", inside, com_xy_mm=[round(float(v) * 1000, 1) for v in com],
+           margin_mm=15, inside=bool(inside), nearest_edge_mm=round(off * 1000, 1))
+
+
 def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    test_stand(); test_torque(); test_balance()
+    test_stand(); test_torque(); test_balance(); test_com_support()
     OUT.write_text(json.dumps(RESULTS, indent=2))
     print(f"wrote {OUT}")
     return 0 if all(v.get("ok") for v in RESULTS.values()) else 1

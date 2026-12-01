@@ -311,6 +311,23 @@ def main() -> int:
             drive = ("lift_motor", "coupler", "leadscrew", "t8_nut")
             if any(a.startswith(x) for x in drive) and any(b.startswith(x) for x in drive):
                 return True
+            def is_shell(n):
+                return any(k in n for k in ("_shell", "wrist_cuff", "seam_", "yaw_shell"))
+            def is_struct(n):
+                if is_shell(n):
+                    return False
+                return n.startswith(("shoulder_l", "shoulder_r", "yoke_", "clevis_",
+                                    "upper_arm_", "elbow_", "wrist_l", "wrist_r", "forearm_"))
+            # Integrated limb shells wrap the old structural cups and the A1-B cans.
+            if (is_shell(a) and is_struct(b)) or (is_shell(b) and is_struct(a)):
+                return True
+            if is_shell(a) and is_shell(b) and ("seam_" in a or "seam_" in b):
+                return True
+            if (a.startswith("act_") or b.startswith("act_")) and (is_shell(a) or is_shell(b) or is_struct(a) or is_struct(b)):
+                return True
+            # TPU foot pads sit in the printed pockets on the legged model.
+            if ("foot_pad" in a and "foot_" in b) or ("foot_pad" in b and "foot_" in a):
+                return True
             return False
 
         hits = [h for h in overlaps(pool) if not meshing(h[0], h[1])]

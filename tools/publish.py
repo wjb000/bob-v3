@@ -259,7 +259,7 @@ def wiring_table() -> str:
 
 COLORS = {"shell": [22, 23, 26], "dark": [13, 13, 14], "frame": [41, 43, 48], "accent": [0, 127, 255],
           "actuator": [52, 52, 58], "electronics": [40, 110, 70], "battery": [90, 140, 50], "metal": [190, 192, 198],
-          "wheel": [24, 24, 24]}
+          "wheel": [24, 24, 24], "green": [132, 204, 22], "lime": [132, 204, 22]}
 
 
 def bom_rows():

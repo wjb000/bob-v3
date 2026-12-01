@@ -34,9 +34,11 @@ def main():
         m_u += m
         com_u += m * c
     com_u /= m_u
-    m_pelvis, m_thigh, m_shank, m_foot = 0.45, 0.28, 0.22, 0.18
+    # Real-ish masses: pelvis shells + two packs + switch/lidar/contactor (~4.3 kg),
+    # thigh/shin/foot printed shells at ~0.45 density PETG, plus pads.
+    m_pelvis, m_thigh, m_shank, m_foot = 4.30, 0.55, 0.42, 0.40
     m_base = m_pelvis + m_u
-    com_b = (m_pelvis * np.array([legs.HIP_X / 1000, 0, legs.HIP_Z / 1000]) + m_u * com_u) / m_base
+    com_b = (m_pelvis * np.array([legs.HIP_X / 1000, 0, (legs.PELVIS_BOT + 0.07) / 1000 if False else (legs.PELVIS_BOT + 70) / 1000]) + m_u * com_u) / m_base
 
     def I_box(m, sx, sy, sz):
         return (m / 12) * np.array([sy * sy + sz * sz, sx * sx + sz * sz, sx * sx + sy * sy])
@@ -62,7 +64,7 @@ def main():
     w('      <freejoint name="root"/>')
     w(f'      <inertial pos="{com_b[0]:.4f} {com_b[1]:.4f} {com_b[2]:.4f}" mass="{m_base:.3f}" '
       f'diaginertia="{I[0]:.5f} {I[1]:.5f} {I[2]:.5f}"/>')
-    w(f'      <geom name="pelvis" type="box" pos="{hx:.4f} 0 {hz:.4f}" size="0.045 {hy+0.03:.4f} 0.035" rgba="0.16 0.17 0.19 1"/>')
+    w(f'      <geom name="pelvis" type="box" pos="{hx:.4f} 0 {(legs.PELVIS_TOP+legs.PELVIS_BOT)/2000:.4f}" size="0.10 {hy+0.04:.4f} 0.085" rgba="0.16 0.17 0.19 1"/>')
     w(f'      <geom name="torso_lump" type="box" pos="{com_u[0]:.4f} 0 {com_u[2]:.4f}" size="0.08 0.12 0.12" rgba="0.09 0.09 0.10 1"/>')
     sh_z = P.SHOULDER_Z0 / 1000 + dz
     sh_y, sh_x = P.SHOULDER_Y / 1000, P.SHOULDER_X / 1000
@@ -84,7 +86,7 @@ def main():
         w(f'          <joint name="{sname}_hip_roll" type="hinge" axis="{ax}" range="{legs.LIMITS["hip_roll"][0]} {legs.LIMITS["hip_roll"][1]}" armature="0.31" damping="0.5" frictionloss="0.4"/>')
         w(f'          <inertial pos="0 0 0" mass="{SIZES["L"]:.3f}" diaginertia="0.0014 0.0014 0.0008"/>')
         w(f'          <geom type="cylinder" size="{od("L"):.3f} {ln("L"):.3f}" euler="0 1.5708 0" rgba="0.2 0.2 0.22 1"/>')
-        w(f'          <body name="{sname}_thigh" pos="0 0 {(legs.PITCH_Z-legs.ROLL_Z)/1000:.5f}">')
+        w(f'          <body name="{sname}_thigh" pos="0 0 {(legs.HIP_PITCH_Z-legs.ROLL_Z)/1000:.5f}">')
         w(f'            <joint name="{sname}_hip_pitch" type="hinge" axis="0 1 0" range="{legs.LIMITS["hip_pitch"][0]} {legs.LIMITS["hip_pitch"][1]}" armature="0.31" damping="0.5" frictionloss="0.4"/>')
         Lth = legs.THIGH / 1000
         w(f'            <inertial pos="0 0 {-Lth/2:.4f}" mass="{SIZES["L"]+m_thigh:.3f}" diaginertia="0.004 0.004 0.0006"/>')
@@ -103,10 +105,12 @@ def main():
         w(f'                <body name="{sname}_foot" pos="0 0 0">')
         axr = "1 0 0" if sy > 0 else "-1 0 0"
         w(f'                  <joint name="{sname}_ankle_roll" type="hinge" axis="{axr}" range="{legs.LIMITS["ankle_roll"][0]} {legs.LIMITS["ankle_roll"][1]}" armature="0.19" damping="0.4" frictionloss="0.25"/>')
-        fl, fb, fw, fh = legs.FOOT_L/1000, legs.FOOT_BACK/1000, legs.FOOT_W/1000, legs.FOOT_H/1000
+        fl, fb, fw, fh = legs.FOOT_L/1000, legs.FOOT_BACK/1000, legs.FOOT_W/1000, (legs.FOOT_H+legs.PAD_H)/1000
         cx = fl/2 - fb
-        w(f'                  <inertial pos="{cx:.4f} 0 {-fh/2:.4f}" mass="{SIZES["M"]+m_foot:.3f}" diaginertia="0.0008 0.0015 0.0016"/>')
-        w(f'                  <geom name="{sname}_foot" type="box" pos="{cx:.4f} 0 {-fh/2:.4f}" size="{fl/2:.4f} {fw/2:.4f} {fh/2:.4f}" rgba="0.05 0.05 0.055 1" contype="1" conaffinity="1" friction="1.2 0.02 0.002"/>')
+        # Sole on the floor: ankle is at ANKLE_Z, the box bottom must sit at z = 0.
+        fz = -legs.ANKLE_Z / 1000 + fh / 2
+        w(f'                  <inertial pos="{cx:.4f} 0 {fz:.4f}" mass="{SIZES["M"]+m_foot:.3f}" diaginertia="0.0008 0.0015 0.0016"/>')
+        w(f'                  <geom name="{sname}_foot" type="box" pos="{cx:.4f} 0 {fz:.4f}" size="{fl/2:.4f} {fw/2:.4f} {fh/2:.4f}" rgba="0.05 0.05 0.055 1" contype="1" conaffinity="1" friction="1.2 0.02 0.002"/>')
         w("                </body>")
         w("              </body>")
         w("            </body>")

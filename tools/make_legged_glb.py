@@ -37,7 +37,7 @@ COLORS = {
     "shell": [22, 23, 26], "dark": [13, 13, 14], "frame": [41, 43, 48], "accent": [0, 127, 255],
     "actuator": [52, 52, 58], "electronics": [40, 110, 70], "battery": [90, 140, 50], "metal": [190, 192, 198],
     "wheel": [24, 24, 24], "anodised": [115, 120, 128], "alu": [166, 171, 178], "steel": [191, 194, 199],
-    "black": [20, 20, 23], "rubber": [30, 30, 30],
+    "black": [20, 20, 23], "rubber": [30, 30, 30], "green": [132, 204, 22], "lime": [132, 204, 22],
 }
 
 SKIP_LINKS = {"base", "lift_mid", "lift_upper", "wheel_l", "wheel_r"}
@@ -162,6 +162,30 @@ def main():
         joints=js, poses=poses, links=links, items=items,
         dims=WHEELED_SCENE.get("dims") or data.get("scene", {}).get("dims") or {"units": "mm"},
     )
+    sys.path.insert(0, str(ROOT / "docs"))
+    from bom_legged import rows as bom_rows
+    brow, total, have = bom_rows()
+    data["bom"] = dict(rows=brow, total=total, have=have, energy_wh=316,
+                       runtime="About 55–75 minutes of walking at a rough 250–300 W, or around two hours of mixed duty, from two 158 Wh packs in the pelvis.")
+    # Parts list follows the variant: drop wheeled-base prints, add the new lower-body shells.
+    drop = {"base", "mast"}  # group names on the wheeled prints
+    name_drop = ("base_", "col_", "wheel_", "caster", "hub_", "battery_cradle", "joiner_")
+    old_parts = [p for p in (data.get("parts") or []) if p.get("group") not in drop
+                 and not str(p.get("name","")).startswith(name_drop)]
+    new_parts = []
+    for it in items:
+        if it.get("kind") not in ("print", "") and it.get("print") == "":
+            # printed limb shells have kind print or default
+            pass
+        if it["link"] in {x["link"] for x in old_parts if x.get("link")} and it["name"] in {x["name"] for x in old_parts}:
+            continue
+        if any(it["name"].startswith(p) for p in ("act_", "battery", "lidar", "imu", "estop", "main_switch", "charge", "contactor", "fuses", "buck_", "foot_pad")):
+            continue
+        if it["link"] in ("base", "l_thigh", "r_thigh", "l_shank", "r_shank", "l_foot", "r_foot", "l_hip_yaw", "r_hip_yaw", "l_hip_roll", "r_hip_roll", "l_ankle", "r_ankle") or "shell" in it["name"] or it["name"].startswith(("pelvis", "thigh", "shank", "foot_", "seam_")):
+            new_parts.append(dict(name=it["name"], qty=1, group="base" if it["link"]=="base" else "leg",
+                                  link=it["link"], material="PETG", color=it.get("color") or "shell",
+                                  note=it.get("note") or "", walls=5, infill=30))
+    data["parts"] = old_parts + new_parts
     text = json.dumps(data, separators=(",", ":"))
     (dst / "data_legged.json").write_text(text)
     md5 = hashlib.md5(text.encode()).hexdigest()[:10]

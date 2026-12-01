@@ -1,28 +1,41 @@
 # Bob v3 Legged
 
-Same upper body as the wheeled Bob (torso, A1-B arms and head). A printed pelvis and two 6-DOF legs replace the wheeled base and the telescoping column.
+Same upper body as the wheeled Bob, on a finished lower body: a pelvis that
+bolts to the torso on the column-cap M5 pattern, two 6-DOF legs, and a complete
+power system. The A1-B actuators (the ones we build) sit inside smooth capsule
+limb shells on both the arms and the legs, so each limb is a complete unit, not
+a can on a stick.
 
-The torso sits on the pelvis at 470 mm of wheeled-column lift, so the shoulder is at 880 mm — counters and shelves stay in reach without a lift.
+## Size
 
-## Joints and A1-B sizes (each leg)
+- Shoulder at 880 mm (the wheeled column at 470 mm of lift).
+- Head top about 1.12 m.
+- Hip pitch at 570 mm (about 51% of height), knee at 322 mm, ankle at 92 mm.
+- Feet 220 x 100 mm, TPU toe and heel pads.
 
-| Joint | Size | Continuous / peak |
+## Power
+
+Two 36 V 10S2P hoverboard packs in the pelvis, in parallel: **316 Wh**, 8.8 Ah,
+2.4 kg, low and centred. A rough 250–300 W walking draw is **about 55–75
+minutes of walking**, or around two hours of mixed stand / walk / chore duty.
+The pelvis also holds the e-stop, Blue Sea 6006 main switch, contactor, fuse
+block, always-on 12 V converter, charge port, RPLIDAR C1 and BNO085. A CAN-FD
+daisy-chain runs down each leg inside the shell wall.
+
+The 18 V wheel/lift supply, the hub motors and the lift stepper are not used.
+
+## Joints (each leg)
+
+| Joint | Size | Axis |
 |---|---|---|
-| Hip yaw | M | 12 / 26 N·m |
-| Hip roll | L | 24 / 52 N·m |
-| Hip pitch | L | 24 / 52 N·m |
-| Knee | L | 24 / 52 N·m |
-| Ankle pitch | L | 24 / 52 N·m |
-| Ankle roll | M | 12 / 26 N·m |
+| Hip yaw | M | Z |
+| Hip roll | L | X |
+| Hip pitch | L | Y |
+| Knee | L | Y |
+| Ankle pitch | L | Y |
+| Ankle roll | M | X |
 
-No XL size. `sim/check_legged.py` stand, gravity-torque (1 kg in each hand) and a 10 N / 15 N shove all pass; the worst leg joint is ankle roll at 34 % of continuous. Single-leg stance is tighter (L continuous is about 1.0× at a 12 cm CoM offset) and is not yet a walking controller.
+## What is not done
 
-## How to build and check
-
-```
-BOB_VARIANT=legged  python3 cad/export.py --fast   # optional full CAD; do not overwrite the wheeled scene
-python3 sim/build_legged.py
-python3 sim/check_legged.py
-```
-
-The default (`BOB_VARIANT` unset) is still the wheeled robot. `cad/actuators.py` uses the same housing bolt circle, output boss and CAN-FD daisy-chain on the leg units.
+There is no walking controller yet. The simulator checks a stand, a 1 kg hold
+and shoves, and that the centre of mass stays in the support of the feet.

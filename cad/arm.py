@@ -591,7 +591,7 @@ def parts(side: str) -> list[Part]:
     import arm_covers
 
     for name, solid, link, note in arm_covers.parts_left():
-        add(name, solid, link, color="shell", note=note)
+        add(name, solid, link, color="green" if name.startswith("seam_") else "shell", note=note)
     return out
 
 

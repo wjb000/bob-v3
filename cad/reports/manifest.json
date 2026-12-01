@@ -7,10 +7,10 @@
  ],
  "density_g_cm3": 1.27,
  "fill": 0.55,
- "unique_prints": 106,
- "total_prints": 155,
- "print_mass_g": 4911.0,
- "robot_mass_g": 17400.0,
+ "unique_prints": 120,
+ "total_prints": 169,
+ "print_mass_g": 5649.0,
+ "robot_mass_g": 18138.0,
  "parts": [
   {
    "name": "base_shell_rear_r",
@@ -1267,7 +1267,7 @@
    "link": "lift",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 49.9,
+   "support_cm2": 49.1,
    "walls": 3,
    "infill": 15,
    "note": "Lower tier prints floor-down; upper tier prints top-down.",
@@ -1885,148 +1885,316 @@
    "grams": 5.9
   },
   {
-   "name": "shoulder_cover_top_l",
+   "name": "shoulder_shell_a_l",
    "qty": 1,
    "group": "arm",
    "link": "l_link1",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 20.7,
+   "support_cm2": 44.9,
    "walls": 4,
    "infill": 20,
-   "note": "Shoulder cover half. Two M3x10 into inserts in the shoulder tab. Prints on the split face.",
-   "rot_deg": [
-    0,
-    -90,
-    0
-   ],
-   "bed_mm": [
-    57.0,
-    96.0,
-    63.0
-   ],
-   "volume_cm3": 29.6,
-   "grams": 20.7
-  },
-  {
-   "name": "shoulder_cover_bot_l",
-   "qty": 1,
-   "group": "arm",
-   "link": "l_link1",
-   "material": "PETG",
-   "color": "shell",
-   "support_cm2": 20.4,
-   "walls": 4,
-   "infill": 20,
-   "note": "Shoulder cover half. Two M3x10 into inserts in the shoulder tab. Prints on the split face.",
-   "rot_deg": [
-    0,
-    -90,
-    0
-   ],
-   "bed_mm": [
-    57.0,
-    96.0,
-    63.0
-   ],
-   "volume_cm3": 25.1,
-   "grams": 17.5
-  },
-  {
-   "name": "clevis_cover_a_l",
-   "qty": 1,
-   "group": "arm",
-   "link": "l_link2",
-   "material": "PETG",
-   "color": "shell",
-   "support_cm2": 2.5,
-   "walls": 4,
-   "infill": 20,
-   "note": "Clevis cover half. Two M3x10 into inserts in the clevis span. Prints on the split face.",
-   "rot_deg": [
-    0,
-    0,
-    0
-   ],
-   "bed_mm": [
-    62.1,
-    36.0,
-    55.6
-   ],
-   "volume_cm3": 5.2,
-   "grams": 3.6
-  },
-  {
-   "name": "clevis_cover_b_l",
-   "qty": 1,
-   "group": "arm",
-   "link": "l_link2",
-   "material": "PETG",
-   "color": "shell",
-   "support_cm2": 1.6,
-   "walls": 4,
-   "infill": 20,
-   "note": "Clevis cover half. Two M3x10 into inserts in the clevis span. Prints on the split face.",
-   "rot_deg": [
-    0,
-    0,
-    0
-   ],
-   "bed_mm": [
-    61.2,
-    21.1,
-    2.9
-   ],
-   "volume_cm3": 1.1,
-   "grams": 0.8
-  },
-  {
-   "name": "elbow_cover_a_l",
-   "qty": 1,
-   "group": "arm",
-   "link": "l_link3",
-   "material": "PETG",
-   "color": "shell",
-   "support_cm2": 12.5,
-   "walls": 4,
-   "infill": 20,
-   "note": "Elbow cover half. Clamped by the two upper-arm collar bolts (M3x50 + nut); snaps shut at the bottom. Prints on the split face.",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
    "rot_deg": [
     90,
     0,
     0
    ],
    "bed_mm": [
-    43.0,
-    112.5,
-    61.3
+    66.0,
+    94.0,
+    89.4
    ],
-   "volume_cm3": 22.2,
-   "grams": 15.5
+   "volume_cm3": 128.4,
+   "grams": 89.7
   },
   {
-   "name": "elbow_cover_b_l",
+   "name": "shoulder_shell_b_l",
    "qty": 1,
    "group": "arm",
-   "link": "l_link3",
+   "link": "l_link1",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 11.3,
+   "support_cm2": 15.6,
    "walls": 4,
    "infill": 20,
-   "note": "Elbow cover half. Clamped by the two upper-arm collar bolts (M3x50 + nut); snaps shut at the bottom. Prints on the split face.",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
+   "rot_deg": [
+    0,
+    -90,
+    0
+   ],
+   "bed_mm": [
+    91.4,
+    88.1,
+    52.0
+   ],
+   "volume_cm3": 10.5,
+   "grams": 7.4
+  },
+  {
+   "name": "yaw_shell_a_l",
+   "qty": 1,
+   "group": "arm",
+   "link": "l_link2",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 26.5,
+   "walls": 4,
+   "infill": 20,
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
    "rot_deg": [
     90,
     0,
     0
    ],
    "bed_mm": [
-    36.0,
-    112.5,
-    61.3
+    45.0,
+    50.1,
+    87.4
    ],
-   "volume_cm3": 21.7,
-   "grams": 15.2
+   "volume_cm3": 19.1,
+   "grams": 13.4
+  },
+  {
+   "name": "yaw_shell_b_l",
+   "qty": 1,
+   "group": "arm",
+   "link": "l_link2",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 26.1,
+   "walls": 4,
+   "infill": 20,
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
+   "rot_deg": [
+    90,
+    0,
+    0
+   ],
+   "bed_mm": [
+    45.0,
+    50.1,
+    87.4
+   ],
+   "volume_cm3": 19.6,
+   "grams": 13.7
+  },
+  {
+   "name": "upper_arm_shell_a_l",
+   "qty": 1,
+   "group": "arm",
+   "link": "l_link3",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 124.3,
+   "walls": 4,
+   "infill": 20,
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
+   "rot_deg": [
+    0,
+    90,
+    0
+   ],
+   "bed_mm": [
+    183.7,
+    100.0,
+    45.0
+   ],
+   "volume_cm3": 111.3,
+   "grams": 77.7
+  },
+  {
+   "name": "upper_arm_shell_b_l",
+   "qty": 1,
+   "group": "arm",
+   "link": "l_link3",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 124.5,
+   "walls": 4,
+   "infill": 20,
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
+   "rot_deg": [
+    0,
+    -90,
+    0
+   ],
+   "bed_mm": [
+    183.7,
+    100.0,
+    45.0
+   ],
+   "volume_cm3": 111.3,
+   "grams": 77.7
+  },
+  {
+   "name": "forearm_shell_a_l",
+   "qty": 1,
+   "group": "arm",
+   "link": "l_link4",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 102.7,
+   "walls": 4,
+   "infill": 20,
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
+   "rot_deg": [
+    0,
+    90,
+    0
+   ],
+   "bed_mm": [
+    180.8,
+    88.0,
+    40.0
+   ],
+   "volume_cm3": 97.9,
+   "grams": 68.4
+  },
+  {
+   "name": "forearm_shell_b_l",
+   "qty": 1,
+   "group": "arm",
+   "link": "l_link4",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 102.7,
+   "walls": 4,
+   "infill": 20,
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
+   "rot_deg": [
+    0,
+    -90,
+    0
+   ],
+   "bed_mm": [
+    180.8,
+    88.0,
+    40.0
+   ],
+   "volume_cm3": 97.9,
+   "grams": 68.4
+  },
+  {
+   "name": "wrist_cuff_a_l",
+   "qty": 1,
+   "group": "arm",
+   "link": "l_link5",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 13.9,
+   "walls": 4,
+   "infill": 20,
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
+   "rot_deg": [
+    0,
+    90,
+    0
+   ],
+   "bed_mm": [
+    50.1,
+    74.0,
+    37.0
+   ],
+   "volume_cm3": 16.5,
+   "grams": 11.5
+  },
+  {
+   "name": "wrist_cuff_b_l",
+   "qty": 1,
+   "group": "arm",
+   "link": "l_link5",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 14.0,
+   "walls": 4,
+   "infill": 20,
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
+   "rot_deg": [
+    0,
+    -90,
+    0
+   ],
+   "bed_mm": [
+    50.1,
+    74.0,
+    37.0
+   ],
+   "volume_cm3": 16.5,
+   "grams": 11.5
+  },
+  {
+   "name": "seam_elbow_l",
+   "qty": 1,
+   "group": "arm",
+   "link": "l_link3",
+   "material": "PETG",
+   "color": "green",
+   "support_cm2": 0.0,
+   "walls": 4,
+   "infill": 20,
+   "note": "Lime joint ring at the elbow. PETG, 100% infill, snaps over the circular seam.",
+   "rot_deg": [
+    90,
+    0,
+    0
+   ],
+   "bed_mm": [
+    90.0,
+    90.0,
+    3.0
+   ],
+   "volume_cm3": 1.5,
+   "grams": 1.0
+  },
+  {
+   "name": "seam_wrist_l",
+   "qty": 1,
+   "group": "arm",
+   "link": "l_link4",
+   "material": "PETG",
+   "color": "green",
+   "support_cm2": 0.0,
+   "walls": 4,
+   "infill": 20,
+   "note": "Lime joint ring at the wrist pitch.",
+   "rot_deg": [
+    90,
+    0,
+    0
+   ],
+   "bed_mm": [
+    80.0,
+    80.0,
+    3.0
+   ],
+   "volume_cm3": 1.3,
+   "grams": 0.9
+  },
+  {
+   "name": "seam_yaw_l",
+   "qty": 1,
+   "group": "arm",
+   "link": "l_link2",
+   "material": "PETG",
+   "color": "green",
+   "support_cm2": 0.0,
+   "walls": 4,
+   "infill": 20,
+   "note": "Lime joint ring at the upper-arm yaw.",
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "bed_mm": [
+    90.0,
+    90.0,
+    3.0
+   ],
+   "volume_cm3": 1.5,
+   "grams": 1.0
   },
   {
    "name": "shoulder_r",
@@ -2389,148 +2557,316 @@
    "grams": 5.9
   },
   {
-   "name": "shoulder_cover_top_r",
+   "name": "shoulder_shell_a_r",
    "qty": 1,
    "group": "arm",
    "link": "r_link1",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 20.7,
+   "support_cm2": 44.9,
    "walls": 4,
    "infill": 20,
-   "note": "Shoulder cover half. Two M3x10 into inserts in the shoulder tab. Prints on the split face.",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
    "rot_deg": [
-    0,
     -90,
+    0,
     0
    ],
    "bed_mm": [
-    57.0,
-    96.0,
-    63.0
+    66.0,
+    94.0,
+    89.4
    ],
-   "volume_cm3": 29.6,
-   "grams": 20.7
+   "volume_cm3": 128.4,
+   "grams": 89.7
   },
   {
-   "name": "shoulder_cover_bot_r",
+   "name": "shoulder_shell_b_r",
    "qty": 1,
    "group": "arm",
    "link": "r_link1",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 20.4,
+   "support_cm2": 15.6,
    "walls": 4,
    "infill": 20,
-   "note": "Shoulder cover half. Two M3x10 into inserts in the shoulder tab. Prints on the split face.",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
    "rot_deg": [
     0,
     -90,
     0
    ],
    "bed_mm": [
-    57.0,
-    96.0,
-    63.0
+    91.4,
+    88.1,
+    52.0
    ],
-   "volume_cm3": 25.1,
-   "grams": 17.5
+   "volume_cm3": 10.5,
+   "grams": 7.4
   },
   {
-   "name": "clevis_cover_a_r",
+   "name": "yaw_shell_a_r",
    "qty": 1,
    "group": "arm",
    "link": "r_link2",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 2.5,
+   "support_cm2": 26.5,
    "walls": 4,
    "infill": 20,
-   "note": "Clevis cover half. Two M3x10 into inserts in the clevis span. Prints on the split face.",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
    "rot_deg": [
-    0,
+    -90,
     0,
     0
    ],
    "bed_mm": [
-    62.1,
-    36.0,
-    55.6
+    45.0,
+    50.1,
+    87.4
    ],
-   "volume_cm3": 5.2,
-   "grams": 3.6
+   "volume_cm3": 19.1,
+   "grams": 13.4
   },
   {
-   "name": "clevis_cover_b_r",
+   "name": "yaw_shell_b_r",
    "qty": 1,
    "group": "arm",
    "link": "r_link2",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 1.6,
+   "support_cm2": 26.1,
    "walls": 4,
    "infill": 20,
-   "note": "Clevis cover half. Two M3x10 into inserts in the clevis span. Prints on the split face.",
-   "rot_deg": [
-    0,
-    0,
-    0
-   ],
-   "bed_mm": [
-    61.2,
-    21.1,
-    2.9
-   ],
-   "volume_cm3": 1.1,
-   "grams": 0.8
-  },
-  {
-   "name": "elbow_cover_a_r",
-   "qty": 1,
-   "group": "arm",
-   "link": "r_link3",
-   "material": "PETG",
-   "color": "shell",
-   "support_cm2": 12.5,
-   "walls": 4,
-   "infill": 20,
-   "note": "Elbow cover half. Clamped by the two upper-arm collar bolts (M3x50 + nut); snaps shut at the bottom. Prints on the split face.",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
    "rot_deg": [
     -90,
     0,
     0
    ],
    "bed_mm": [
-    43.0,
-    112.5,
-    61.3
+    45.0,
+    50.1,
+    87.4
    ],
-   "volume_cm3": 22.2,
-   "grams": 15.5
+   "volume_cm3": 19.6,
+   "grams": 13.7
   },
   {
-   "name": "elbow_cover_b_r",
+   "name": "upper_arm_shell_a_r",
    "qty": 1,
    "group": "arm",
    "link": "r_link3",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 11.3,
+   "support_cm2": 124.3,
    "walls": 4,
    "infill": 20,
-   "note": "Elbow cover half. Clamped by the two upper-arm collar bolts (M3x50 + nut); snaps shut at the bottom. Prints on the split face.",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
+   "rot_deg": [
+    0,
+    90,
+    0
+   ],
+   "bed_mm": [
+    183.7,
+    100.0,
+    45.0
+   ],
+   "volume_cm3": 111.3,
+   "grams": 77.7
+  },
+  {
+   "name": "upper_arm_shell_b_r",
+   "qty": 1,
+   "group": "arm",
+   "link": "r_link3",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 124.5,
+   "walls": 4,
+   "infill": 20,
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
+   "rot_deg": [
+    0,
+    -90,
+    0
+   ],
+   "bed_mm": [
+    183.7,
+    100.0,
+    45.0
+   ],
+   "volume_cm3": 111.3,
+   "grams": 77.7
+  },
+  {
+   "name": "forearm_shell_a_r",
+   "qty": 1,
+   "group": "arm",
+   "link": "r_link4",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 102.7,
+   "walls": 4,
+   "infill": 20,
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
+   "rot_deg": [
+    0,
+    90,
+    0
+   ],
+   "bed_mm": [
+    180.8,
+    88.0,
+    40.0
+   ],
+   "volume_cm3": 97.9,
+   "grams": 68.4
+  },
+  {
+   "name": "forearm_shell_b_r",
+   "qty": 1,
+   "group": "arm",
+   "link": "r_link4",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 102.7,
+   "walls": 4,
+   "infill": 20,
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
+   "rot_deg": [
+    0,
+    -90,
+    0
+   ],
+   "bed_mm": [
+    180.8,
+    88.0,
+    40.0
+   ],
+   "volume_cm3": 97.9,
+   "grams": 68.4
+  },
+  {
+   "name": "wrist_cuff_a_r",
+   "qty": 1,
+   "group": "arm",
+   "link": "r_link5",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 13.9,
+   "walls": 4,
+   "infill": 20,
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
+   "rot_deg": [
+    0,
+    90,
+    0
+   ],
+   "bed_mm": [
+    50.1,
+    74.0,
+    37.0
+   ],
+   "volume_cm3": 16.5,
+   "grams": 11.5
+  },
+  {
+   "name": "wrist_cuff_b_r",
+   "qty": 1,
+   "group": "arm",
+   "link": "r_link5",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 14.0,
+   "walls": 4,
+   "infill": 20,
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel.",
+   "rot_deg": [
+    0,
+    -90,
+    0
+   ],
+   "bed_mm": [
+    50.1,
+    74.0,
+    37.0
+   ],
+   "volume_cm3": 16.5,
+   "grams": 11.5
+  },
+  {
+   "name": "seam_elbow_r",
+   "qty": 1,
+   "group": "arm",
+   "link": "r_link3",
+   "material": "PETG",
+   "color": "green",
+   "support_cm2": 0.0,
+   "walls": 4,
+   "infill": 20,
+   "note": "Lime joint ring at the elbow. PETG, 100% infill, snaps over the circular seam.",
+   "rot_deg": [
+    90,
+    0,
+    0
+   ],
+   "bed_mm": [
+    90.0,
+    90.0,
+    3.0
+   ],
+   "volume_cm3": 1.5,
+   "grams": 1.0
+  },
+  {
+   "name": "seam_wrist_r",
+   "qty": 1,
+   "group": "arm",
+   "link": "r_link4",
+   "material": "PETG",
+   "color": "green",
+   "support_cm2": 0.0,
+   "walls": 4,
+   "infill": 20,
+   "note": "Lime joint ring at the wrist pitch.",
    "rot_deg": [
     -90,
     0,
     0
    ],
    "bed_mm": [
-    36.0,
-    112.5,
-    61.3
+    80.0,
+    80.0,
+    3.0
    ],
-   "volume_cm3": 21.7,
-   "grams": 15.2
+   "volume_cm3": 1.3,
+   "grams": 0.9
+  },
+  {
+   "name": "seam_yaw_r",
+   "qty": 1,
+   "group": "arm",
+   "link": "r_link2",
+   "material": "PETG",
+   "color": "green",
+   "support_cm2": 0.0,
+   "walls": 4,
+   "infill": 20,
+   "note": "Lime joint ring at the upper-arm yaw.",
+   "rot_deg": [
+    0,
+    0,
+    0
+   ],
+   "bed_mm": [
+    90.0,
+    90.0,
+    3.0
+   ],
+   "volume_cm3": 1.5,
+   "grams": 1.0
   },
   {
    "name": "joiner_tab",
@@ -2569,21 +2905,24 @@
   "M2x6 thread-forming (wrist camera)": 8,
   "M2x8 screw (horn)": 40,
   "M2x8 thread-forming (head camera)": 4,
-  "M3 heat-set insert": 275,
+  "M3 heat-set insert": 323,
   "M3x10 socket head": 139,
-  "M3x10 socket head (arm cover)": 16,
   "M3x10 socket head (belt anchor)": 4,
   "M3x10 socket head (belt clamp)": 4,
   "M3x10 socket head (electronics)": 20,
   "M3x10 socket head (servo tabs)": 36,
+  "M3x10 socket head (wrist cuff)": 8,
   "M3x10 thread-forming (T8 nut)": 4,
   "M3x12 shoulder screw (idler)": 2,
   "M3x12 socket head": 30,
+  "M3x12 socket head (shoulder shell)": 8,
+  "M3x12 socket head (yaw shell)": 8,
   "M3x12 thread-forming (eye plate)": 2,
   "M3x14 socket head": 16,
+  "M3x16 socket head (forearm shell)": 12,
+  "M3x16 socket head (upper-arm shell)": 12,
   "M3x16 socket head + nut (clamshell)": 14,
   "M3x16 socket head + nut (elbow flange)": 8,
-  "M3x50 socket head + nut (upper arm + elbow cover)": 4,
   "M3x8 socket head": 7,
   "M3x8 socket head (3095 horn)": 24,
   "M3x8 socket head (NEMA)": 4,
@@ -2598,74 +2937,74 @@
  "stability": {
   "zero": {
    "com_mm": [
-    4.7,
-    7.5,
-    496.0
+    4.5,
+    7.2,
+    500.7
    ],
-   "margin_front_mm": 172.3,
-   "margin_rear_mm": 131.7,
-   "margin_side_mm": 142.5,
-   "tip_deg_front": 19.2,
-   "tip_deg_rear": 14.9
+   "margin_front_mm": 172.5,
+   "margin_rear_mm": 131.5,
+   "margin_side_mm": 142.8,
+   "tip_deg_front": 19.0,
+   "tip_deg_rear": 14.7
   },
   "home": {
    "com_mm": [
-    79.7,
-    7.5,
-    342.4
+    84.2,
+    7.2,
+    345.7
    ],
-   "margin_front_mm": 97.3,
-   "margin_rear_mm": 206.7,
-   "margin_side_mm": 142.5,
-   "tip_deg_front": 15.9,
-   "tip_deg_rear": 31.1
+   "margin_front_mm": 92.8,
+   "margin_rear_mm": 211.2,
+   "margin_side_mm": 142.8,
+   "tip_deg_front": 15.0,
+   "tip_deg_rear": 31.4
   },
   "counter": {
    "com_mm": [
-    80.4,
-    7.5,
-    543.1
+    85.5,
+    7.2,
+    553.6
    ],
-   "margin_front_mm": 96.6,
-   "margin_rear_mm": 207.4,
-   "margin_side_mm": 142.5,
-   "tip_deg_front": 10.1,
-   "tip_deg_rear": 20.9
+   "margin_front_mm": 91.5,
+   "margin_rear_mm": 212.5,
+   "margin_side_mm": 142.8,
+   "tip_deg_front": 9.4,
+   "tip_deg_rear": 21.0
   },
   "floor": {
    "com_mm": [
-    75.9,
-    7.5,
+    80.3,
+    7.2,
     240.8
    ],
-   "margin_front_mm": 101.1,
-   "margin_rear_mm": 202.9,
-   "margin_side_mm": 142.5,
-   "tip_deg_front": 22.8,
-   "tip_deg_rear": 40.1
+   "margin_front_mm": 96.7,
+   "margin_rear_mm": 207.3,
+   "margin_side_mm": 142.8,
+   "tip_deg_front": 21.9,
+   "tip_deg_rear": 40.7
   },
   "shelf": {
    "com_mm": [
-    17.2,
-    7.5,
-    692.6
+    18.5,
+    7.2,
+    709.8
    ],
-   "margin_front_mm": 159.8,
-   "margin_rear_mm": 144.2,
-   "margin_side_mm": 142.5,
-   "tip_deg_front": 13.0,
-   "tip_deg_rear": 11.8
+   "margin_front_mm": 158.5,
+   "margin_rear_mm": 145.5,
+   "margin_side_mm": 142.8,
+   "tip_deg_front": 12.6,
+   "tip_deg_rear": 11.6
   },
   "wave": {
    "com_mm": [
-    61.0,
-    37.6,
-    483.1
+    64.0,
+    39.4,
+    490.5
    ],
-   "margin_front_mm": 116.0,
-   "margin_rear_mm": 188.0,
-   "margin_side_mm": 112.4,
-   "tip_deg_front": 13.5,
+   "margin_front_mm": 113.0,
+   "margin_rear_mm": 191.0,
+   "margin_side_mm": 110.6,
+   "tip_deg_front": 13.0,
    "tip_deg_rear": 21.3
   }
  },
@@ -2870,6 +3209,26 @@
     "torso_upper_r",
     "usb_hub_ports",
     40.6
+   ],
+   [
+    "palm_l",
+    "wrist_cuff_a_l",
+    4901.7
+   ],
+   [
+    "palm_l",
+    "wrist_cuff_b_l",
+    5028.6
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_a_r",
+    4901.7
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_b_r",
+    5028.6
    ],
    [
     "joiner_38",
@@ -3099,6 +3458,26 @@
     40.6
    ],
    [
+    "palm_l",
+    "wrist_cuff_a_l",
+    4901.7
+   ],
+   [
+    "palm_l",
+    "wrist_cuff_b_l",
+    5028.6
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_a_r",
+    4901.7
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_b_r",
+    5028.6
+   ],
+   [
     "joiner_38",
     "pi5",
     620.6
@@ -3324,6 +3703,26 @@
     "torso_upper_r",
     "usb_hub_ports",
     40.6
+   ],
+   [
+    "palm_l",
+    "wrist_cuff_a_l",
+    4901.7
+   ],
+   [
+    "palm_l",
+    "wrist_cuff_b_l",
+    5028.6
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_a_r",
+    4901.7
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_b_r",
+    5028.6
    ],
    [
     "joiner_38",
@@ -3553,6 +3952,26 @@
     40.6
    ],
    [
+    "palm_l",
+    "wrist_cuff_a_l",
+    4901.7
+   ],
+   [
+    "palm_l",
+    "wrist_cuff_b_l",
+    5028.6
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_a_r",
+    4901.7
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_b_r",
+    5028.6
+   ],
+   [
     "joiner_38",
     "pi5",
     620.6
@@ -3778,6 +4197,26 @@
     "torso_upper_r",
     "usb_hub_ports",
     40.6
+   ],
+   [
+    "palm_l",
+    "wrist_cuff_a_l",
+    4901.7
+   ],
+   [
+    "palm_l",
+    "wrist_cuff_b_l",
+    5028.6
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_a_r",
+    4901.7
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_b_r",
+    5028.6
    ],
    [
     "joiner_38",
@@ -4007,6 +4446,26 @@
     40.6
    ],
    [
+    "palm_l",
+    "wrist_cuff_a_l",
+    4901.7
+   ],
+   [
+    "palm_l",
+    "wrist_cuff_b_l",
+    5028.6
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_a_r",
+    4901.7
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_b_r",
+    5028.6
+   ],
+   [
     "joiner_38",
     "pi5",
     620.6
@@ -4232,6 +4691,26 @@
     "torso_upper_r",
     "usb_hub_ports",
     40.6
+   ],
+   [
+    "palm_l",
+    "wrist_cuff_a_l",
+    4901.7
+   ],
+   [
+    "palm_l",
+    "wrist_cuff_b_l",
+    5028.6
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_a_r",
+    4901.7
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_b_r",
+    5028.6
    ],
    [
     "joiner_38",
@@ -4461,6 +4940,26 @@
     40.6
    ],
    [
+    "palm_l",
+    "wrist_cuff_a_l",
+    4901.7
+   ],
+   [
+    "palm_l",
+    "wrist_cuff_b_l",
+    5028.6
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_a_r",
+    4901.7
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_b_r",
+    5028.6
+   ],
+   [
     "joiner_38",
     "pi5",
     620.6
@@ -4686,6 +5185,26 @@
     "torso_upper_r",
     "usb_hub_ports",
     40.6
+   ],
+   [
+    "palm_l",
+    "wrist_cuff_a_l",
+    4901.7
+   ],
+   [
+    "palm_l",
+    "wrist_cuff_b_l",
+    5028.6
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_a_r",
+    4901.7
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_b_r",
+    5028.6
    ],
    [
     "joiner_38",
@@ -4915,6 +5434,26 @@
     40.6
    ],
    [
+    "palm_l",
+    "wrist_cuff_a_l",
+    4901.7
+   ],
+   [
+    "palm_l",
+    "wrist_cuff_b_l",
+    5028.6
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_a_r",
+    4901.7
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_b_r",
+    5028.6
+   ],
+   [
     "joiner_38",
     "pi5",
     620.6
@@ -5140,6 +5679,26 @@
     "torso_upper_r",
     "usb_hub_ports",
     40.6
+   ],
+   [
+    "palm_l",
+    "wrist_cuff_a_l",
+    4901.7
+   ],
+   [
+    "palm_l",
+    "wrist_cuff_b_l",
+    5028.6
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_a_r",
+    4901.7
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_b_r",
+    5028.6
    ],
    [
     "joiner_38",
@@ -5369,6 +5928,26 @@
     40.6
    ],
    [
+    "palm_l",
+    "wrist_cuff_a_l",
+    4901.7
+   ],
+   [
+    "palm_l",
+    "wrist_cuff_b_l",
+    5028.6
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_a_r",
+    4901.7
+   ],
+   [
+    "palm_r",
+    "wrist_cuff_b_r",
+    5028.6
+   ],
+   [
     "joiner_38",
     "pi5",
     620.6
@@ -5396,6 +5975,16 @@
   ]
  },
  "errors": [
+  "shoulder_shell_b_l is 2 solids",
+  "upper_arm_shell_a_l is 2 solids",
+  "upper_arm_shell_b_l is 2 solids",
+  "wrist_cuff_a_l is 2 solids",
+  "wrist_cuff_b_l is 2 solids",
+  "shoulder_shell_b_r is 2 solids",
+  "upper_arm_shell_a_r is 2 solids",
+  "upper_arm_shell_b_r is 2 solids",
+  "wrist_cuff_a_r is 2 solids",
+  "wrist_cuff_b_r is 2 solids",
   "home: base_shell_rear_c intersects base_hatch_r by 502.3 mm3",
   "home: base_shell_rear_c intersects main_switch by 4161.0 mm3",
   "home: base_shell_rear_l intersects base_hatch_r by 511.9 mm3",
@@ -5436,6 +6025,10 @@
   "home: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "home: torso_upper_r intersects usb_hub by 174.1 mm3",
   "home: torso_upper_r intersects usb_hub_ports by 40.6 mm3",
+  "home: palm_l intersects wrist_cuff_a_l by 4901.7 mm3",
+  "home: palm_l intersects wrist_cuff_b_l by 5028.6 mm3",
+  "home: palm_r intersects wrist_cuff_a_r by 4901.7 mm3",
+  "home: palm_r intersects wrist_cuff_b_r by 5028.6 mm3",
   "home: joiner_38 intersects pi5 by 620.6 mm3",
   "home: joiner_38 intersects pi5_cooler by 806.7 mm3",
   "home: joiner_39 intersects pi5 by 620.4 mm3",
@@ -5481,6 +6074,10 @@
   "zero: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "zero: torso_upper_r intersects usb_hub by 174.1 mm3",
   "zero: torso_upper_r intersects usb_hub_ports by 40.6 mm3",
+  "zero: palm_l intersects wrist_cuff_a_l by 4901.7 mm3",
+  "zero: palm_l intersects wrist_cuff_b_l by 5028.6 mm3",
+  "zero: palm_r intersects wrist_cuff_a_r by 4901.7 mm3",
+  "zero: palm_r intersects wrist_cuff_b_r by 5028.6 mm3",
   "zero: joiner_38 intersects pi5 by 620.6 mm3",
   "zero: joiner_38 intersects pi5_cooler by 806.7 mm3",
   "zero: joiner_39 intersects pi5 by 620.4 mm3",
@@ -5526,6 +6123,10 @@
   "floor: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "floor: torso_upper_r intersects usb_hub by 174.1 mm3",
   "floor: torso_upper_r intersects usb_hub_ports by 40.6 mm3",
+  "floor: palm_l intersects wrist_cuff_a_l by 4901.7 mm3",
+  "floor: palm_l intersects wrist_cuff_b_l by 5028.6 mm3",
+  "floor: palm_r intersects wrist_cuff_a_r by 4901.7 mm3",
+  "floor: palm_r intersects wrist_cuff_b_r by 5028.6 mm3",
   "floor: joiner_38 intersects pi5 by 620.6 mm3",
   "floor: joiner_38 intersects pi5_cooler by 806.7 mm3",
   "floor: joiner_39 intersects pi5 by 620.4 mm3",
@@ -5571,6 +6172,10 @@
   "shelf: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "shelf: torso_upper_r intersects usb_hub by 174.1 mm3",
   "shelf: torso_upper_r intersects usb_hub_ports by 40.6 mm3",
+  "shelf: palm_l intersects wrist_cuff_a_l by 4901.7 mm3",
+  "shelf: palm_l intersects wrist_cuff_b_l by 5028.6 mm3",
+  "shelf: palm_r intersects wrist_cuff_a_r by 4901.7 mm3",
+  "shelf: palm_r intersects wrist_cuff_b_r by 5028.6 mm3",
   "shelf: joiner_38 intersects pi5 by 620.6 mm3",
   "shelf: joiner_38 intersects pi5_cooler by 806.7 mm3",
   "shelf: joiner_39 intersects pi5 by 620.4 mm3",
@@ -5616,6 +6221,10 @@
   "look_down: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "look_down: torso_upper_r intersects usb_hub by 174.1 mm3",
   "look_down: torso_upper_r intersects usb_hub_ports by 40.6 mm3",
+  "look_down: palm_l intersects wrist_cuff_a_l by 4901.7 mm3",
+  "look_down: palm_l intersects wrist_cuff_b_l by 5028.6 mm3",
+  "look_down: palm_r intersects wrist_cuff_a_r by 4901.7 mm3",
+  "look_down: palm_r intersects wrist_cuff_b_r by 5028.6 mm3",
   "look_down: joiner_38 intersects pi5 by 620.6 mm3",
   "look_down: joiner_38 intersects pi5_cooler by 806.7 mm3",
   "look_down: joiner_39 intersects pi5 by 620.4 mm3",
@@ -5661,6 +6270,10 @@
   "look_up: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "look_up: torso_upper_r intersects usb_hub by 174.1 mm3",
   "look_up: torso_upper_r intersects usb_hub_ports by 40.6 mm3",
+  "look_up: palm_l intersects wrist_cuff_a_l by 4901.7 mm3",
+  "look_up: palm_l intersects wrist_cuff_b_l by 5028.6 mm3",
+  "look_up: palm_r intersects wrist_cuff_a_r by 4901.7 mm3",
+  "look_up: palm_r intersects wrist_cuff_b_r by 5028.6 mm3",
   "look_up: joiner_38 intersects pi5 by 620.6 mm3",
   "look_up: joiner_38 intersects pi5_cooler by 806.7 mm3",
   "look_up: joiner_39 intersects pi5 by 620.4 mm3",
@@ -5706,6 +6319,10 @@
   "pan_left: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "pan_left: torso_upper_r intersects usb_hub by 174.1 mm3",
   "pan_left: torso_upper_r intersects usb_hub_ports by 40.6 mm3",
+  "pan_left: palm_l intersects wrist_cuff_a_l by 4901.7 mm3",
+  "pan_left: palm_l intersects wrist_cuff_b_l by 5028.6 mm3",
+  "pan_left: palm_r intersects wrist_cuff_a_r by 4901.7 mm3",
+  "pan_left: palm_r intersects wrist_cuff_b_r by 5028.6 mm3",
   "pan_left: joiner_38 intersects pi5 by 620.6 mm3",
   "pan_left: joiner_38 intersects pi5_cooler by 806.7 mm3",
   "pan_left: joiner_39 intersects pi5 by 620.4 mm3",
@@ -5751,6 +6368,10 @@
   "pan_right: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "pan_right: torso_upper_r intersects usb_hub by 174.1 mm3",
   "pan_right: torso_upper_r intersects usb_hub_ports by 40.6 mm3",
+  "pan_right: palm_l intersects wrist_cuff_a_l by 4901.7 mm3",
+  "pan_right: palm_l intersects wrist_cuff_b_l by 5028.6 mm3",
+  "pan_right: palm_r intersects wrist_cuff_a_r by 4901.7 mm3",
+  "pan_right: palm_r intersects wrist_cuff_b_r by 5028.6 mm3",
   "pan_right: joiner_38 intersects pi5 by 620.6 mm3",
   "pan_right: joiner_38 intersects pi5_cooler by 806.7 mm3",
   "pan_right: joiner_39 intersects pi5 by 620.4 mm3",
@@ -5796,6 +6417,10 @@
   "pan_down: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "pan_down: torso_upper_r intersects usb_hub by 174.1 mm3",
   "pan_down: torso_upper_r intersects usb_hub_ports by 40.6 mm3",
+  "pan_down: palm_l intersects wrist_cuff_a_l by 4901.7 mm3",
+  "pan_down: palm_l intersects wrist_cuff_b_l by 5028.6 mm3",
+  "pan_down: palm_r intersects wrist_cuff_a_r by 4901.7 mm3",
+  "pan_down: palm_r intersects wrist_cuff_b_r by 5028.6 mm3",
   "pan_down: joiner_38 intersects pi5 by 620.6 mm3",
   "pan_down: joiner_38 intersects pi5_cooler by 806.7 mm3",
   "pan_down: joiner_39 intersects pi5 by 620.4 mm3",
@@ -5841,6 +6466,10 @@
   "lift_bottom: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "lift_bottom: torso_upper_r intersects usb_hub by 174.1 mm3",
   "lift_bottom: torso_upper_r intersects usb_hub_ports by 40.6 mm3",
+  "lift_bottom: palm_l intersects wrist_cuff_a_l by 4901.7 mm3",
+  "lift_bottom: palm_l intersects wrist_cuff_b_l by 5028.6 mm3",
+  "lift_bottom: palm_r intersects wrist_cuff_a_r by 4901.7 mm3",
+  "lift_bottom: palm_r intersects wrist_cuff_b_r by 5028.6 mm3",
   "lift_bottom: joiner_38 intersects pi5 by 620.6 mm3",
   "lift_bottom: joiner_38 intersects pi5_cooler by 806.7 mm3",
   "lift_bottom: joiner_39 intersects pi5 by 620.4 mm3",
@@ -5886,6 +6515,10 @@
   "lift_middle: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "lift_middle: torso_upper_r intersects usb_hub by 174.1 mm3",
   "lift_middle: torso_upper_r intersects usb_hub_ports by 40.6 mm3",
+  "lift_middle: palm_l intersects wrist_cuff_a_l by 4901.7 mm3",
+  "lift_middle: palm_l intersects wrist_cuff_b_l by 5028.6 mm3",
+  "lift_middle: palm_r intersects wrist_cuff_a_r by 4901.7 mm3",
+  "lift_middle: palm_r intersects wrist_cuff_b_r by 5028.6 mm3",
   "lift_middle: joiner_38 intersects pi5 by 620.6 mm3",
   "lift_middle: joiner_38 intersects pi5_cooler by 806.7 mm3",
   "lift_middle: joiner_39 intersects pi5 by 620.4 mm3",
@@ -5931,6 +6564,10 @@
   "lift_top: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "lift_top: torso_upper_r intersects usb_hub by 174.1 mm3",
   "lift_top: torso_upper_r intersects usb_hub_ports by 40.6 mm3",
+  "lift_top: palm_l intersects wrist_cuff_a_l by 4901.7 mm3",
+  "lift_top: palm_l intersects wrist_cuff_b_l by 5028.6 mm3",
+  "lift_top: palm_r intersects wrist_cuff_a_r by 4901.7 mm3",
+  "lift_top: palm_r intersects wrist_cuff_b_r by 5028.6 mm3",
   "lift_top: joiner_38 intersects pi5 by 620.6 mm3",
   "lift_top: joiner_38 intersects pi5_cooler by 806.7 mm3",
   "lift_top: joiner_39 intersects pi5 by 620.4 mm3",
@@ -5938,5 +6575,5 @@
   "lift_top: joiner_41 intersects usb_hub_ports by 302.6 mm3"
  ],
  "warnings": [],
- "seconds": 481.6
+ "seconds": 499.6
 }

@@ -51,43 +51,43 @@
    ]
   },
   "l_link1": {
-   "mass_g": 901.9,
+   "mass_g": 960.8,
    "com": [
-    11.9,
+    8.5,
     157.6,
-    410.1
+    410.0
    ]
   },
   "l_link2": {
-   "mass_g": 603.4,
+   "mass_g": 627.1,
    "com": [
-    3.7,
-    163.9,
-    334.5
+    3.8,
+    164.1,
+    334.9
    ]
   },
   "l_link3": {
-   "mass_g": 636.3,
+   "mass_g": 762.0,
    "com": [
     9.0,
-    164.3,
-    179.5
+    165.1,
+    186.8
    ]
   },
   "l_link4": {
-   "mass_g": 457.3,
+   "mass_g": 595.0,
    "com": [
     8.9,
-    169.1,
-    7.0
+    167.9,
+    6.4
    ]
   },
   "l_link5": {
-   "mass_g": 372.8,
+   "mass_g": 395.8,
    "com": [
     9.4,
-    166.2,
-    -97.4
+    166.0,
+    -98.8
    ]
   },
   "l_link6": {
@@ -115,43 +115,43 @@
    ]
   },
   "r_link1": {
-   "mass_g": 901.9,
+   "mass_g": 960.8,
    "com": [
-    11.9,
+    8.5,
     -157.6,
-    410.1
+    410.0
    ]
   },
   "r_link2": {
-   "mass_g": 603.4,
+   "mass_g": 627.1,
    "com": [
-    3.7,
-    -163.9,
-    334.5
+    3.8,
+    -164.1,
+    334.9
    ]
   },
   "r_link3": {
-   "mass_g": 636.3,
+   "mass_g": 762.0,
    "com": [
     9.0,
-    -164.3,
-    179.5
+    -165.1,
+    186.8
    ]
   },
   "r_link4": {
-   "mass_g": 457.3,
+   "mass_g": 595.0,
    "com": [
     8.9,
-    -169.1,
-    7.0
+    -167.9,
+    6.4
    ]
   },
   "r_link5": {
-   "mass_g": 372.8,
+   "mass_g": 395.8,
    "com": [
     9.4,
-    -166.2,
-    -97.4
+    -166.0,
+    -98.8
    ]
   },
   "r_link6": {
@@ -195,7 +195,7 @@
    ]
   }
  },
- "total_mass_g": 17400.1,
+ "total_mass_g": 18138.1,
  "joints": [
   {
    "name": "lift",
@@ -1824,76 +1824,160 @@
    "note": "Covers the pinion. Print skin-down. Four M3x8 into the palm. No glue."
   },
   {
-   "name": "shoulder_cover_top_l",
-   "file": "shoulder_cover_top_l.stl",
+   "name": "shoulder_shell_a_l",
+   "file": "shoulder_shell_a_l.stl",
    "link": "l_link1",
    "group": "arm",
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 20.7,
-   "print": "shoulder_cover_top_l",
-   "note": "Shoulder cover half. Two M3x10 into inserts in the shoulder tab. Prints on the split face."
+   "mass_g": 89.7,
+   "print": "shoulder_shell_a_l",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
   },
   {
-   "name": "shoulder_cover_bot_l",
-   "file": "shoulder_cover_bot_l.stl",
+   "name": "shoulder_shell_b_l",
+   "file": "shoulder_shell_b_l.stl",
    "link": "l_link1",
    "group": "arm",
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 17.5,
-   "print": "shoulder_cover_bot_l",
-   "note": "Shoulder cover half. Two M3x10 into inserts in the shoulder tab. Prints on the split face."
+   "mass_g": 7.4,
+   "print": "shoulder_shell_b_l",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
   },
   {
-   "name": "clevis_cover_a_l",
-   "file": "clevis_cover_a_l.stl",
+   "name": "yaw_shell_a_l",
+   "file": "yaw_shell_a_l.stl",
    "link": "l_link2",
    "group": "arm",
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 3.6,
-   "print": "clevis_cover_a_l",
-   "note": "Clevis cover half. Two M3x10 into inserts in the clevis span. Prints on the split face."
+   "mass_g": 13.4,
+   "print": "yaw_shell_a_l",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
   },
   {
-   "name": "clevis_cover_b_l",
-   "file": "clevis_cover_b_l.stl",
+   "name": "yaw_shell_b_l",
+   "file": "yaw_shell_b_l.stl",
    "link": "l_link2",
    "group": "arm",
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 0.8,
-   "print": "clevis_cover_b_l",
-   "note": "Clevis cover half. Two M3x10 into inserts in the clevis span. Prints on the split face."
+   "mass_g": 13.7,
+   "print": "yaw_shell_b_l",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
   },
   {
-   "name": "elbow_cover_a_l",
-   "file": "elbow_cover_a_l.stl",
+   "name": "upper_arm_shell_a_l",
+   "file": "upper_arm_shell_a_l.stl",
    "link": "l_link3",
    "group": "arm",
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 15.5,
-   "print": "elbow_cover_a_l",
-   "note": "Elbow cover half. Clamped by the two upper-arm collar bolts (M3x50 + nut); snaps shut at the bottom. Prints on the split face."
+   "mass_g": 77.7,
+   "print": "upper_arm_shell_a_l",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
   },
   {
-   "name": "elbow_cover_b_l",
-   "file": "elbow_cover_b_l.stl",
+   "name": "upper_arm_shell_b_l",
+   "file": "upper_arm_shell_b_l.stl",
    "link": "l_link3",
    "group": "arm",
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 15.2,
-   "print": "elbow_cover_b_l",
-   "note": "Elbow cover half. Clamped by the two upper-arm collar bolts (M3x50 + nut); snaps shut at the bottom. Prints on the split face."
+   "mass_g": 77.7,
+   "print": "upper_arm_shell_b_l",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+  },
+  {
+   "name": "forearm_shell_a_l",
+   "file": "forearm_shell_a_l.stl",
+   "link": "l_link4",
+   "group": "arm",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 68.4,
+   "print": "forearm_shell_a_l",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+  },
+  {
+   "name": "forearm_shell_b_l",
+   "file": "forearm_shell_b_l.stl",
+   "link": "l_link4",
+   "group": "arm",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 68.4,
+   "print": "forearm_shell_b_l",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+  },
+  {
+   "name": "wrist_cuff_a_l",
+   "file": "wrist_cuff_a_l.stl",
+   "link": "l_link5",
+   "group": "arm",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 11.5,
+   "print": "wrist_cuff_a_l",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+  },
+  {
+   "name": "wrist_cuff_b_l",
+   "file": "wrist_cuff_b_l.stl",
+   "link": "l_link5",
+   "group": "arm",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 11.5,
+   "print": "wrist_cuff_b_l",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+  },
+  {
+   "name": "seam_elbow_l",
+   "file": "seam_elbow_l.stl",
+   "link": "l_link3",
+   "group": "arm",
+   "kind": "print",
+   "color": "green",
+   "material": "PETG",
+   "mass_g": 1.0,
+   "print": "seam_elbow_l",
+   "note": "Lime joint ring at the elbow. PETG, 100% infill, snaps over the circular seam."
+  },
+  {
+   "name": "seam_wrist_l",
+   "file": "seam_wrist_l.stl",
+   "link": "l_link4",
+   "group": "arm",
+   "kind": "print",
+   "color": "green",
+   "material": "PETG",
+   "mass_g": 0.9,
+   "print": "seam_wrist_l",
+   "note": "Lime joint ring at the wrist pitch."
+  },
+  {
+   "name": "seam_yaw_l",
+   "file": "seam_yaw_l.stl",
+   "link": "l_link2",
+   "group": "arm",
+   "kind": "print",
+   "color": "green",
+   "material": "PETG",
+   "mass_g": 1.0,
+   "print": "seam_yaw_l",
+   "note": "Lime joint ring at the upper-arm yaw."
   },
   {
    "name": "shoulder_r",
@@ -2076,76 +2160,160 @@
    "note": "Covers the pinion. Print skin-down. Four M3x8 into the palm. No glue."
   },
   {
-   "name": "shoulder_cover_top_r",
-   "file": "shoulder_cover_top_r.stl",
+   "name": "shoulder_shell_a_r",
+   "file": "shoulder_shell_a_r.stl",
    "link": "r_link1",
    "group": "arm",
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 20.7,
-   "print": "shoulder_cover_top_r",
-   "note": "Shoulder cover half. Two M3x10 into inserts in the shoulder tab. Prints on the split face."
+   "mass_g": 89.7,
+   "print": "shoulder_shell_a_r",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
   },
   {
-   "name": "shoulder_cover_bot_r",
-   "file": "shoulder_cover_bot_r.stl",
+   "name": "shoulder_shell_b_r",
+   "file": "shoulder_shell_b_r.stl",
    "link": "r_link1",
    "group": "arm",
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 17.5,
-   "print": "shoulder_cover_bot_r",
-   "note": "Shoulder cover half. Two M3x10 into inserts in the shoulder tab. Prints on the split face."
+   "mass_g": 7.4,
+   "print": "shoulder_shell_b_r",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
   },
   {
-   "name": "clevis_cover_a_r",
-   "file": "clevis_cover_a_r.stl",
+   "name": "yaw_shell_a_r",
+   "file": "yaw_shell_a_r.stl",
    "link": "r_link2",
    "group": "arm",
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 3.6,
-   "print": "clevis_cover_a_r",
-   "note": "Clevis cover half. Two M3x10 into inserts in the clevis span. Prints on the split face."
+   "mass_g": 13.4,
+   "print": "yaw_shell_a_r",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
   },
   {
-   "name": "clevis_cover_b_r",
-   "file": "clevis_cover_b_r.stl",
+   "name": "yaw_shell_b_r",
+   "file": "yaw_shell_b_r.stl",
    "link": "r_link2",
    "group": "arm",
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 0.8,
-   "print": "clevis_cover_b_r",
-   "note": "Clevis cover half. Two M3x10 into inserts in the clevis span. Prints on the split face."
+   "mass_g": 13.7,
+   "print": "yaw_shell_b_r",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
   },
   {
-   "name": "elbow_cover_a_r",
-   "file": "elbow_cover_a_r.stl",
+   "name": "upper_arm_shell_a_r",
+   "file": "upper_arm_shell_a_r.stl",
    "link": "r_link3",
    "group": "arm",
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 15.5,
-   "print": "elbow_cover_a_r",
-   "note": "Elbow cover half. Clamped by the two upper-arm collar bolts (M3x50 + nut); snaps shut at the bottom. Prints on the split face."
+   "mass_g": 77.7,
+   "print": "upper_arm_shell_a_r",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
   },
   {
-   "name": "elbow_cover_b_r",
-   "file": "elbow_cover_b_r.stl",
+   "name": "upper_arm_shell_b_r",
+   "file": "upper_arm_shell_b_r.stl",
    "link": "r_link3",
    "group": "arm",
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 15.2,
-   "print": "elbow_cover_b_r",
-   "note": "Elbow cover half. Clamped by the two upper-arm collar bolts (M3x50 + nut); snaps shut at the bottom. Prints on the split face."
+   "mass_g": 77.7,
+   "print": "upper_arm_shell_b_r",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+  },
+  {
+   "name": "forearm_shell_a_r",
+   "file": "forearm_shell_a_r.stl",
+   "link": "r_link4",
+   "group": "arm",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 68.4,
+   "print": "forearm_shell_a_r",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+  },
+  {
+   "name": "forearm_shell_b_r",
+   "file": "forearm_shell_b_r.stl",
+   "link": "r_link4",
+   "group": "arm",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 68.4,
+   "print": "forearm_shell_b_r",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+  },
+  {
+   "name": "wrist_cuff_a_r",
+   "file": "wrist_cuff_a_r.stl",
+   "link": "r_link5",
+   "group": "arm",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 11.5,
+   "print": "wrist_cuff_a_r",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+  },
+  {
+   "name": "wrist_cuff_b_r",
+   "file": "wrist_cuff_b_r.stl",
+   "link": "r_link5",
+   "group": "arm",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 11.5,
+   "print": "wrist_cuff_b_r",
+   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+  },
+  {
+   "name": "seam_elbow_r",
+   "file": "seam_elbow_r.stl",
+   "link": "r_link3",
+   "group": "arm",
+   "kind": "print",
+   "color": "green",
+   "material": "PETG",
+   "mass_g": 1.0,
+   "print": "seam_elbow_r",
+   "note": "Lime joint ring at the elbow. PETG, 100% infill, snaps over the circular seam."
+  },
+  {
+   "name": "seam_wrist_r",
+   "file": "seam_wrist_r.stl",
+   "link": "r_link4",
+   "group": "arm",
+   "kind": "print",
+   "color": "green",
+   "material": "PETG",
+   "mass_g": 0.9,
+   "print": "seam_wrist_r",
+   "note": "Lime joint ring at the wrist pitch."
+  },
+  {
+   "name": "seam_yaw_r",
+   "file": "seam_yaw_r.stl",
+   "link": "r_link2",
+   "group": "arm",
+   "kind": "print",
+   "color": "green",
+   "material": "PETG",
+   "mass_g": 1.0,
+   "print": "seam_yaw_r",
+   "note": "Lime joint ring at the upper-arm yaw."
   },
   {
    "name": "joiner_00",
