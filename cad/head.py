@@ -1,5 +1,7 @@
-"""Head: pan/tilt neck on two STS3215, white shell, dark visor with two round
-GC9A01 'eyes' and a RealSense D435i behind a window.
+"""Head: pan/tilt neck on two STS3215, a white lofted helmet and a dark wrap-around visor.
+
+The two round GC9A01 displays show through narrow slits in the visor, so the face reads as a dark glass
+band with two light strips, the Figure / Optimus look, and the head camera looks through a round window.
 """
 
 from __future__ import annotations
@@ -71,6 +73,9 @@ def head_frame() -> cq.Shape:
     for y in (-22.5, 22.5):  # D435 rear M3 pair, VERIFY spacing
         tools.append(cyl_between("x", (y, CAM_Z), POST_X[0] - 1, POST_X[1] + 1, P.M3))
         tools.append(cyl_between("x", (y, CAM_Z), POST_X[0] - 1, POST_X[0] + 3, P.M3_HEAD))
+    for y, z in VISOR_TABS:  # visor screws, heads on the back of the post
+        tools.append(cyl_between("x", (y, z), POST_X[0] - 1, POST_X[1] + 1, P.M3))
+        tools.append(cyl_between("x", (y, z), POST_X[0] - 1, POST_X[0] + 3, P.M3_HEAD))
     for y in (-EYE_ARM_Y, EYE_ARM_Y):  # eye plate screws
         tools.append(cyl_between("x", (y, EYE_Z), POST_X[0] - 1, POST_X[1] + 1, P.M3))
         tools.append(cyl_between("x", (y, EYE_Z), POST_X[0] - 1, POST_X[0] + 3, P.M3_HEAD))
@@ -84,81 +89,89 @@ def head_frame() -> cq.Shape:
 
 
 def _floor_pts():
-    return [(HCX - 50, -60.0), (HCX - 50, 60.0), (HCX + 40, -60.0), (HCX + 40, 60.0)]
+    return [(HCX - 40, -50.0), (HCX - 40, 50.0), (HCX + 34, -50.0), (HCX + 34, 50.0)]
 
 
-def _yz(x0, x1, w, h, zc, r) -> cq.Shape:
-    r = min(max(r, 0.2), w / 2 - 0.05, h / 2 - 0.05)
-    return (
-        cq.Workplane("YZ").workplane(offset=min(x0, x1)).center(0, zc)
-        .sketch().rect(w, h).vertices().fillet(r).finalize()
-        .extrude(abs(x1 - x0)).val()
-    )
+# ---------------------------------------------------------------- helmet and visor
+#
+# The helmet is a loft through rounded sections: a flat floor over the neck, full width at the eyes,
+# a domed crown. Everything in front of VISOR_X between the floor and the brow is the visor: one dark,
+# wrap-around face piece. The visor screws to the camera post, so the frame and the visor go in together
+# through the front opening, and the four floor screws hold the lot.
+
+HELMET_CX = HCX + 2.0
+HELMET = [  # (z above the shoulder axis, half depth x, half width y, corner radius)
+    (100.0, 60.0, 82.0, 34.0),
+    (118.0, 64.0, 88.0, 40.0),
+    (180.0, 66.0, 90.0, 44.0),
+    (222.0, 60.0, 84.0, 42.0),
+    (246.0, 44.0, 62.0, 34.0),
+    (256.0, 22.0, 30.0, 18.0),
+]
+HELMET_WALL = 2.6
+VISOR_X = HCX + 26.0  # the visor is everything in front of this plane ...
+VISOR_Z = (S + 106.0, S + 224.0)  # ... between these heights
+VISOR_TABS = [(sy * 30.0, S + z) for sy in (1, -1) for z in (128.0, 200.0)]  # screws through the camera post
+EYE_SLIT = (34.0, 9.0)  # width, height of each eye window: the round displays read as a light band
 
 
-def _snap_sites():
-    """Top and both sides. The bottom edge is the cheek track, so it has no clip."""
-    v = VISOR
-    zc, w, h = v["zc"], v["w"], v["h"]
-    return ((0.0, zc + h / 2, 0.0, 1.0), (w / 2, zc, 1.0, 0.0), (-w / 2, zc, -1.0, 0.0))
+def _helmet_secs(inset=0.0):
+    return [(S + z, HELMET_CX, 0.0, hx - inset, hy - inset, max(r - inset, 2.0)) for z, hx, hy, r in HELMET]
 
 
-def _edge_box(ey, ez, ny, nz, t0, t1, half_u, x0, x1) -> cq.Shape:
-    """Box at an opening edge. t=0 is the edge, t>0 runs out into the bezel."""
-    tc = (t0 + t1) / 2.0
-    ht = abs(t1 - t0) / 2.0
-    cy, cz = ey + ny * tc, ez + nz * tc
-    y0 = cy - (abs(ny) * ht + abs(nz) * half_u)
-    y1 = cy + (abs(ny) * ht + abs(nz) * half_u)
-    z0 = cz - (abs(nz) * ht + abs(ny) * half_u)
-    z1 = cz + (abs(nz) * ht + abs(ny) * half_u)
-    return box(min(x0, x1), max(x0, x1), y0, y1, z0, z1)
+def _helmet_full():
+    from lib import loft, loft_shell
+
+    shell = loft_shell(_helmet_secs(), HELMET_WALL, open_top=False, open_bot=False)
+    return shell, loft(_helmet_secs())
+
+
+def _visor_region():
+    return box(VISOR_X, VISOR_X + 300, -300, 300, *VISOR_Z)
 
 
 def head_shell() -> cq.Shape:
-    s = rrect_shell(HCX, 0, HZ0, HZ1, HX1 - HX0, P.HEAD_W, HR, HWALL, chamfer_top=20, chamfer_bot=8)
+    shell, outer = _helmet_full()
     adds, tools = [], []
+    z_floor = S + HELMET[0][0] + HELMET_WALL
     for x, y in _floor_pts():
-        adds.append(cyl((x, y, HZ0 + 1), "z", 10, FRAME_Z[0] - HZ0 - 1))
-        tools.append(cyl((x, y, HZ0 - 1), "z", P.M3, 30))
-        tools.append(cyl((x, y, HZ0 - 1), "z", P.M3_HEAD, 3.5))
-    s = fuse(s, *adds)
-    s = s.intersect(rrect(HCX, 0, HZ0, HZ1, HX1 - HX0, P.HEAD_W, HR, chamfer_top=20, chamfer_bot=8))
-    # neck slot in the floor
-    tools.append(rrect(NX + 12, -3, HZ0 - 5, HZ0 + 10, 76, 66, 14))
-    v = VISOR
-    x_in = HX1 - HWALL
-    # Carry the door back past the bottom chamfer so the frame plate does not catch a lip.
-    tools.append(_yz(HX1 - 12.0, HX1 + 4, v["w"], v["h"], v["zc"], v["r"]))
-    tr = CHEEK_TRACK
-    tools.append(box(tr["x0"], HX1 + 4, tr["y0"], tr["y1"], tr["z0"], tr["z1"]))
-    for ey, ez, ny, nz in _snap_sites():
-        tools.append(_edge_box(ey, ez, ny, nz, -0.3, 1.35, 3.0, x_in - 0.15, x_in + 2.05))
-    # ear pods: a press-fit spigot through each side wall
-    for sy in (1, -1):
-        tools.append(cyl_between("y", (EAR_X, EAR_Z), sy * (P.HEAD_W / 2 - 6), sy * (P.HEAD_W / 2 + 2), EAR_SPIGOT + 0.4))
+        adds.append(cyl((x, y, z_floor - 0.5), "z", 10, FRAME_Z[0] - z_floor + 0.5))
+        tools.append(cyl((x, y, S + 90), "z", P.M3, 40))
+        tools.append(cyl((x, y, S + 90), "z", P.M3_HEAD, S + HELMET[0][0] + 1.6 - (S + 90)))
+    s = fuse(shell, *adds)
+    s = cut(s, _visor_region())
+    tools.append(rrect(NX + 12, -3, S + 95, S + 110, 76, 66, 14))  # neck slot in the floor
+    tr = CHEEK_TRACK  # floor groove: the tilt cheeks slide in from the face at their installed height
+    tools.append(box(tr["x0"], HX1 + 40, tr["y0"], tr["y1"], S + 95, tr["z1"]))
+    for sy in (1, -1):  # ear pods press through the side walls
+        tools.append(cyl_between("y", (EAR_X, EAR_Z), sy * (P.HEAD_W / 2 - 8), sy * (P.HEAD_W / 2 + 4), EAR_SPIGOT + 0.4))
     hw("M3x10 socket head", len(_floor_pts()))
-    return cut(s, *tools)
+    return largest_solid(cut(s, *tools))
+
+
+def largest_solid(shape):
+    sol = sorted(shape.Solids(), key=lambda x: -x.Volume())
+    return sol[0]
 
 
 def visor() -> cq.Shape:
-    """Front plug. An outer lip stops it falling in; three clips hold it. The frame goes in first."""
-    v = VISOR
-    x_in, x_out = HX1 - HWALL, HX1
-    plug = _yz(x_in - 1.0, x_out + 0.5, v["w"] - 0.8, v["h"] - 0.8, v["zc"], v["r"] - 0.4)
-    lip = _yz(x_out + 0.35, x_out + 2.1, v["w"] + 4.0, v["h"] + 4.0, v["zc"], v["r"] + 2.0)
-    snaps = []
-    for ey, ez, ny, nz in _snap_sites():
-        snaps.append(_edge_box(ey, ez, ny, nz, -2.5, -1.2, 3.2, x_in - 9.0, x_in - 0.4))
-        snaps.append(_edge_box(ey, ez, ny, nz, -2.5, -1.2, 3.2, x_in - 1.05, x_in - 0.15))
-        snaps.append(_edge_box(ey, ez, ny, nz, -1.2, 0.85, 2.2, x_in + 0.25, x_in + 1.45))
-    s = fuse(plug, lip, *snaps)
-    tools = []
+    """The dark face: the helmet's front, two eye slits, a camera window, four tabs back to the camera post."""
+    shell, outer = _helmet_full()
+    v = shell.intersect(_visor_region())
+    tabs, tools = [], []
+    for y, z in VISOR_TABS:
+        tab = box(POST_X[1] + 0.3, VISOR_X + 40, y - 6, y + 6, z - 6, z + 6).intersect(outer)
+        tabs.append(tab)
+        tools.append(cyl_between("x", (y, z), POST_X[1], POST_X[1] + 8.5, P.M3_INSERT))
+    v = fuse(v, *tabs)
+    w, h = EYE_SLIT
     for y in (-EYE_Y, EYE_Y):
-        tools.append(cyl_between("x", (y, EYE_Z), x_in - 3, x_out + 4, P.EYE_GLASS + 0.6))
-    tools.append(cq.Workplane("YZ").workplane(offset=x_in - 3).center(0, CAM_Z).sketch().rect(P.D435[0] - 4, P.D435[2] - 6)
-                 .vertices().fillet(8).finalize().extrude(x_out + 6 - (x_in - 3)).val())
-    return cut(s, *tools)
+        tools.append(cq.Workplane("YZ").workplane(offset=VISOR_X).center(y, EYE_Z).sketch().rect(w, h).vertices().fillet(h / 2 - 0.1)
+                     .finalize().extrude(200).val())
+    tools.append(cyl_between("x", (0, CAM_Z), VISOR_X, VISOR_X + 200, 15.0))
+    hw("M3 heat-set insert", len(VISOR_TABS))
+    hw("M3x10 socket head (visor to camera post)", len(VISOR_TABS))
+    return largest_solid(cut(v, *tools))
 
 
 EYE_PLATE_X = (HX1 - HWALL - 2 - 4, HX1 - HWALL - 2)
@@ -208,10 +221,10 @@ def parts() -> list[Part]:
         Part("neck_yoke", neck_yoke(), "head_pan", "head", color="dark", note="Pan horn below, tilt servo cradle above."),
         Part("head_frame", head_frame(), "head_tilt", "head", color="frame", note="Tilt horn and idler, camera post, eye plate."),
         Part("eye_plate", eye_plate(), "head_tilt", "head", color="frame", note="Two GC9A01 round TFTs."),
-        Part("visor", visor(), "head_tilt", "head", color="dark", rot=(0, -90, 0),
-             note="Snaps in from the front after the frame. Outer lip, three clips."),
-        Part("head_shell", head_shell(), "head_tilt", "head", color="shell", rot=(0, -90, 0), walls=3, infill=15,
-             note="One piece, face opening up. Frame slides in through the visor; four screws up through the floor."),
+        Part("visor", visor(), "head_tilt", "head", color="dark",
+             note="Wrap-around face. Screws to the camera post first; frame and visor slide into the helmet together."),
+        Part("head_shell", head_shell(), "head_tilt", "head", color="shell", walls=3, infill=15,
+             note="Lofted helmet, open at the face. Four screws up through the floor into the frame."),
     ]
     return out
 

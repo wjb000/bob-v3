@@ -84,10 +84,17 @@ Every size goes together the same way. The layout follows the Berkeley Humanoid 
 6. `palm` onto the J6 horn, with J7 inside it. The hand is turned 90° about the forearm, so the jaws open front to back. Centre J7 at mid-travel, press the `pinion` onto the horn, slide `finger_a` and `finger_b` in, and screw on the TPU `pad`s.
 7. CAN and XT30 run down the hollow upper arm to J4; the Feetech bus runs down the forearm.
 
+## 6b. Caps and abdomen
+
+1. `shoulder_cap` onto each shoulder bracket's front plate (2 thread-forming screws), over the shoulder-roll drive.
+2. `hip_cap` onto each hip-roll link's top plate (2 screws), round the hip-yaw drive.
+3. `knee_cap` onto each shank's knee output disc (2 screws, from the inboard side).
+4. `abdomen` up into the torso base plate (3 screws) last, after every screw in the base plate is in.
+
 ## 7. Head
 
 1. `neck_yoke` onto the pan horn. Put the tilt STS3215 in its cradle.
-2. On the bench, slide `head_frame` into `head_shell` through the face until the tilt cheeks hang out of the neck slot. Screw the floor up into the frame (4 × M3×10). Bolt the camera to the post. Fit the `eye_plate` with both GC9A01 and the ESP32-S3. Press the ears in from the sides. Snap the `visor` in from the front.
+2. On the bench, fit the `eye_plate` with both GC9A01 and the ESP32-S3, bolt the camera to the post, and screw the `visor` to the front of the camera post (4 × M3×10 from the back of the post into the visor's inserts). Slide frame and visor together into the `head_shell` through the face, tilt cheeks down through the floor groove, and screw the floor up into the frame (4 × M3×10). Press the ears in from the sides.
 3. Lower the head onto the tilt horn and the idler.
 
 ## 8. Bring-up

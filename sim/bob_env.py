@@ -73,20 +73,28 @@ CROUCH_HOME = (-0.25, 0.5)  # hip pitch, knee at crouch 0 (cad/robot.py STAND)
 CROUCH_LOW = (-1.25, 2.0)  # at crouch 1 (cad/robot.py "floor")
 
 
+CROUCH_MIN = -CROUCH_HOME[1] / (CROUCH_LOW[1] - CROUCH_HOME[1])  # -0.33: legs straight, standing tall
+
+
 def crouch_pose(c: float) -> dict:
-    c = float(np.clip(c, 0.0, 1.0))
+    c = float(np.clip(c, CROUCH_MIN, 1.0))
     hip = CROUCH_HOME[0] + c * (CROUCH_LOW[0] - CROUCH_HOME[0])
     knee = CROUCH_HOME[1] + c * (CROUCH_LOW[1] - CROUCH_HOME[1])
     return {f"{s}_{k}": v for s in ("l", "r") for k, v in dict(hip_pitch=hip, knee=knee, ankle_pitch=-(hip + knee),
                                                                 hip_roll=0.0, ankle_roll=0.0).items()}
 
 
-def crouch_qpos(m: mujoco.MjModel, qpos: np.ndarray, c: float) -> np.ndarray:
-    """qpos with the legs at crouch c and the pelvis dropped (or raised) so the soles sit on z = 0, level."""
+def crouch_qpos(m: mujoco.MjModel, qpos: np.ndarray, c: float, lean: float = 0.0) -> np.ndarray:
+    """qpos with the legs at crouch c and the pelvis dropped (or raised) so the soles sit on z = 0, level.
+
+    lean pitches the pelvis forward (rad) and folds the hips by the same amount, so the thighs and feet keep
+    their angle: the hip hinge a person makes to reach the floor. Check the result with balanced()."""
     q = qpos.copy()
     for k, v in crouch_pose(c).items():
         q[m.jnt_qposadr[m.joint(k).id]] = v
-    q[3:7] = (1, 0, 0, 0)
+    for sd in ("l", "r"):
+        q[m.jnt_qposadr[m.joint(f"{sd}_hip_pitch").id]] -= lean
+    q[3:7] = (np.cos(lean / 2), 0.0, np.sin(lean / 2), 0.0)
     d = mujoco.MjData(m)
     d.qpos[:] = q
     mujoco.mj_kinematics(m, d)
@@ -94,6 +102,20 @@ def crouch_qpos(m: mujoco.MjModel, qpos: np.ndarray, c: float) -> np.ndarray:
     low = min(d.geom_xpos[g][2] - np.abs(d.geom_xmat[g].reshape(3, 3)) @ m.geom_size[g] @ np.array([0, 0, 1]) for g in soles)
     q[2] -= low - 0.0005
     return q
+
+
+def balanced(m: mujoco.MjModel, d: mujoco.MjData, margin: float = 0.015) -> bool:
+    """Static balance: the CoM over the box spanned by both soles, at least margin metres inside its edges."""
+    pts = []
+    for g in (m.geom(f"foot_{p}_{s}").id for p in ("heel", "toe") for s in ("l", "r")):
+        R = d.geom_xmat[g].reshape(3, 3)
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                pts.append(d.geom_xpos[g] + R @ (m.geom_size[g] * np.array([sx, sy, 0])))
+    pts = np.array(pts)
+    c = d.subtree_com[m.body("pelvis").id]
+    lo, hi = pts[:, :2].min(0), pts[:, :2].max(0)
+    return bool(np.all(c[:2] > lo + margin) and np.all(c[:2] < hi - margin))
 
 
 class Ik:

@@ -274,3 +274,28 @@ def clam_bolt(axis: str, p, half: float, boss: float = 10.0):
     tools.append(h.translate(V(*q)))
     hw("M3x16 socket head + nut (shell seam)", 1)
     return b, tools
+
+
+def arc_shell(axis: str, center, r_in: float, r_out: float, a0: float, a1: float, lo: float, hi: float,
+              ref: tuple = (0, 0, 1), side: tuple = (0, 1, 0)) -> cq.Shape:
+    """A curved cover: the part of a tube (axis 'x' or 'y' through center) between angles a0..a1 (degrees,
+    measured from the ref direction toward the side direction) and from lo to hi along the axis."""
+    n = 48
+    pts = []
+    for i in range(n + 1):
+        a = math.radians(a0 + (a1 - a0) * i / n)
+        pts.append((math.cos(a), math.sin(a)))
+    i = "xyz".index(axis)
+    nrm = [1.0 if k == i else 0.0 for k in range(3)]
+    yd = [nrm[1] * ref[2] - nrm[2] * ref[1], nrm[2] * ref[0] - nrm[0] * ref[2], nrm[0] * ref[1] - nrm[1] * ref[0]]
+    flip = -1.0 if sum(yd[k] * side[k] for k in range(3)) < 0 else 1.0  # the plane's y is normal x ref
+    ring = [(r_out * c, flip * r_out * s) for c, s in pts] + [(r_in * c, flip * r_in * s) for c, s in reversed(pts)]
+    # 2D (u along ref, v along side) -> 3D
+    def p3(u, v, w):
+        q = [0.0, 0.0, 0.0]
+        for k in range(3):
+            q[k] = center[k] + u * ref[k] + v * side[k]
+        q[i] = w
+        return q
+    wp = cq.Workplane(cq.Plane(origin=tuple(p3(0, 0, lo)), xDir=tuple(ref), normal=tuple(1.0 if k == i else 0.0 for k in range(3))))
+    return wp.polyline(ring).close().extrude(hi - lo).val()

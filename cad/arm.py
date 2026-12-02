@@ -21,7 +21,7 @@ import cadquery as cq
 
 import cycloid as C
 import params as P
-from lib import Bought, Joint, Part, box, cut, cyl, cyl_between, fuse, hexagon, hw, rrect, split_one, tube_between
+from lib import Bought, Joint, Part, arc_shell, box, cut, cyl, cyl_between, fuse, hexagon, hw, rrect, split_one, tube_between
 
 X0 = P.SHOULDER_X
 Y0 = P.SHOULDER_Y
@@ -109,7 +109,25 @@ def shoulder() -> cq.Shape:
     arm = box(18.0, x1, y0, Y0 - P.RH("shoulder_roll") + 8, S - 26, S + 26)
     cheek = box(-20.0, 24.0, y0, y0 + P.PLATE, S - 26, S + 26)
     s = fuse(disc, plate, arm, cheek)
-    return cut(s, holes, plate_holes, keep, _rear("j1")[2])
+    pilots = [cyl_between("x", (y, z), x1 - P.PLATE - 1, x1 + 1, 2.6) for y, z in CAP_SCREWS]
+    return cut(s, holes, plate_holes, keep, _rear("j1")[2], *pilots)
+
+
+# Shoulder cap: a white shell over the roll drum, the Optimus / Figure shoulder. It rides on link 1. The arc
+# stops 40 degrees past the top on the outboard side, so the clevis clears it at full shoulder roll.
+CAP = dict(r_in=P.RH("shoulder_roll") + 4.0, r_out=P.RH("shoulder_roll") + 7.5, a0=-45.0, a1=40.0,
+           x0=P.J2_FACE_X - 2.0, wall=(P.J2_REAR_X + P.PLATE + 0.5, P.J2_REAR_X + P.PLATE + 3.5))
+CAP_SCREWS = [(Y0 + 26 * math.sin(math.radians(a)), S + 26 * math.cos(math.radians(a))) for a in (-20.0, 25.0)]
+
+
+def shoulder_cap() -> cq.Shape:
+    c = CAP
+    shell = arc_shell("x", (0, Y0, S), c["r_in"], c["r_out"], c["a0"], c["a1"], c["x0"], c["wall"][1])
+    end = arc_shell("x", (0, Y0, S), 20.0, c["r_out"], c["a0"], c["a1"], *c["wall"])
+    s = fuse(shell, end)
+    tools = [cyl_between("x", (y, z), c["wall"][0] - 1, c["wall"][1] + 1, P.M3) for y, z in CAP_SCREWS]
+    hw("M3x10 thread-forming (shoulder cap)", len(CAP_SCREWS))
+    return cut(s, *tools)
 
 
 # ---------------------------------------------------------------- link 2: clevis (J2 out, J3 rear)
@@ -417,6 +435,8 @@ def parts(side: str) -> list[Part]:
 
     add("shoulder", shoulder(), "link1", color="frame", note="J1 output to the J2 cap. Screw it to J1 before J2 goes on.")
     add("clevis", clevis(), "link2", color="frame", note="J2 output, holds the J3 cap.")
+    add("shoulder_cap", shoulder_cap(), "link1", color="shell", walls=3, infill=15,
+        note="White cover over the roll drum. Two screws into the shoulder bracket's front plate.")
     add("upper_arm", upper_arm(), "link3", color="shell", note="J3 output, tube, J4 cap on the inboard cheek.")
     add("elbow", elbow(), "link4", color="frame", note="J4 output to the forearm flange.")
     fa = forearm()

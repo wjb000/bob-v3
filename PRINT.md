@@ -1,6 +1,6 @@
 # Print list
 
-101 unique files, 248 prints, about 8.8 kg of filament at the settings below.
+108 unique files, 255 prints, about 9.0 kg of filament at the settings below.
 Every part fits a 200 x 200 x 200 mm volume (Prusa MK4, Ender-3, Bambu A1/P1/X1, Core One).
 The STLs in `cad/stl/` are already oriented: flat face down, no rotating. Grams are at 4 walls and 20% gyroid.
 
@@ -32,7 +32,7 @@ The STLs in `cad/stl/` are already oriented: flat face down, no rotating. Grams 
 | `c65_ecc_hub.stl` | 9 | TPU 95A | 28 x 28 x 26 | 6 | none | Eccentric input. Screws to the rotor bell. 100% infill. |
 | `c65_rear_cap.stl` | 9 | grey PETG | 90 x 90 x 17 | 36 | none | Stator screws, magnet window, AS5600 and ESC bay. The parent link bolts through it. |
 
-## Legs (4.36 kg)
+## Legs (4.55 kg)
 
 | File | Qty | Colour | Bed mm | g each | Support | Note |
 | --- | ---: | --- | --- | ---: | --- | --- |
@@ -44,10 +44,12 @@ The STLs in `cad/stl/` are already oriented: flat face down, no rotating. Grams 
 | `shank_lower_l.stl` | 1 | grey PETG | 90 x 149 x 35 | 38 | 8 cm² | Ankle pitch rear cap and the bottom tube clamp. |
 | `ankle_link_l.stl` | 1 | grey PETG | 179 x 90 x 79 | 50 | none | Ankle pitch output forward to the roll drum on the instep. |
 | `foot_frame_l.stl` | 1 | black PETG | 66 x 80 x 82 | 35 | none | Roll output plate; the flange bolts the two sole pieces together. |
-| `sole_heel_l.stl` | 1 | black PETG | 158 x 100 x 14 | 53 | none | 5 walls, 30%. |
+| `sole_heel_l.stl` | 1 | black PETG | 173 x 100 x 14 | 58 | none | 5 walls, 30%. |
 | `sole_toe_l.stl` | 1 | black PETG | 82 x 100 x 14 | 27 | none | 5 walls, 30%. |
-| `tread_heel_l.stl` | 1 | rubber | 156 x 98 x 6 | 58 | none | TPU 95A, glued under the sole. |
+| `tread_heel_l.stl` | 1 | rubber | 172 x 98 x 6 | 64 | none | TPU 95A, glued under the sole. |
 | `tread_toe_l.stl` | 1 | rubber | 80 x 98 x 6 | 28 | none | TPU 95A. |
+| `knee_cap_l.stl` | 1 | white PETG | 42 x 97 x 96 | 32 | none | White cover in front of the knee drum. Two screws into the shank's output disc. |
+| `hip_cap_l.stl` | 1 | white PETG | 86 x 105 x 82 | 51 | none | White cover round the hip yaw drum. Two screws into the roll link's top plate. |
 | `thigh_cover_f_l.stl` | 1 | white PETG | 178 x 92 x 48 | 46 | 132 cm² | Cover. Two screws into the tube clamps. |
 | `thigh_cover_b_l.stl` | 1 | white PETG | 178 x 92 x 49 | 46 | 131 cm² | Cover. Two screws into the tube clamps. |
 | `shank_cover_f_l.stl` | 1 | white PETG | 160 x 88 x 37 | 35 | 118 cm² | Cover. Two screws into the tube clamps. |
@@ -74,19 +76,22 @@ The STLs in `cad/stl/` are already oriented: flat face down, no rotating. Grams 
 | `shank_lower_r.stl` | 1 | grey PETG | 90 x 149 x 35 | 38 | 8 cm² | Ankle pitch rear cap and the bottom tube clamp. |
 | `ankle_link_r.stl` | 1 | grey PETG | 179 x 90 x 79 | 50 | none | Ankle pitch output forward to the roll drum on the instep. |
 | `foot_frame_r.stl` | 1 | black PETG | 66 x 80 x 82 | 35 | none | Roll output plate; the flange bolts the two sole pieces together. |
-| `sole_heel_r.stl` | 1 | black PETG | 158 x 100 x 14 | 53 | none | 5 walls, 30%. |
+| `sole_heel_r.stl` | 1 | black PETG | 173 x 100 x 14 | 58 | none | 5 walls, 30%. |
 | `sole_toe_r.stl` | 1 | black PETG | 82 x 100 x 14 | 27 | none | 5 walls, 30%. |
-| `tread_heel_r.stl` | 1 | rubber | 156 x 98 x 6 | 58 | none | TPU 95A, glued under the sole. |
+| `tread_heel_r.stl` | 1 | rubber | 172 x 98 x 6 | 64 | none | TPU 95A, glued under the sole. |
 | `tread_toe_r.stl` | 1 | rubber | 80 x 98 x 6 | 28 | none | TPU 95A. |
+| `knee_cap_r.stl` | 1 | white PETG | 42 x 97 x 96 | 32 | none | White cover in front of the knee drum. Two screws into the shank's output disc. |
+| `hip_cap_r.stl` | 1 | white PETG | 86 x 105 x 82 | 51 | none | White cover round the hip yaw drum. Two screws into the roll link's top plate. |
 | `thigh_cover_f_r.stl` | 1 | white PETG | 178 x 92 x 48 | 46 | 132 cm² | Cover. Two screws into the tube clamps. |
 | `thigh_cover_b_r.stl` | 1 | white PETG | 178 x 92 x 49 | 46 | 132 cm² | Cover. Two screws into the tube clamps. |
 | `shank_cover_f_r.stl` | 1 | white PETG | 160 x 88 x 37 | 35 | 118 cm² | Cover. Two screws into the tube clamps. |
 | `shank_cover_b_r.stl` | 1 | white PETG | 160 x 88 x 53 | 42 | 118 cm² | Cover. Two screws into the tube clamps. |
 
-## Torso (0.65 kg)
+## Torso (0.71 kg)
 
 | File | Qty | Colour | Bed mm | g each | Support | Note |
 | --- | ---: | --- | --- | ---: | --- | --- |
+| `abdomen.stl` | 1 | black PETG | 136 x 168 x 68 | 65 | none | Dark shell over the waist drum. Three screws up into the torso base plate. |
 | `torso_base.stl` | 1 | grey PETG | 136 x 174 x 5 | 93 | none | Waist output plate and the chest floor. |
 | `side_frame_l.stl` | 1 | grey PETG | 96 x 174 x 19 | 62 | 60 cm² | Left shoulder pitch drum's cap. |
 | `side_frame_r.stl` | 1 | grey PETG | 96 x 174 x 19 | 62 | 60 cm² |  |
@@ -98,7 +103,7 @@ The STLs in `cad/stl/` are already oriented: flat face down, no rotating. Grams 
 | `chest_back_l.stl` | 1 | white PETG | 38 x 138 x 184 | 53 | 8 cm² | Chest shell. Seam bolts inside; lugs screw up from under the base plate. |
 | `chest_back_r.stl` | 1 | white PETG | 38 x 138 x 184 | 52 | 9 cm² | Chest shell. Seam bolts inside; lugs screw up from under the base plate. |
 
-## Head (0.37 kg)
+## Head (0.31 kg)
 
 | File | Qty | Colour | Bed mm | g each | Support | Note |
 | --- | ---: | --- | --- | ---: | --- | --- |
@@ -106,17 +111,18 @@ The STLs in `cad/stl/` are already oriented: flat face down, no rotating. Grams 
 | `ear_r.stl` | 1 | black PETG | 50 x 50 x 12 | 6 | 17 cm² | Mic grille. |
 | `neck_collar.stl` | 1 | black PETG | 70 x 58 x 21 | 7 | none | Clips around the neck yoke and hides the pan servo. |
 | `neck_yoke.stl` | 1 | black PETG | 54 x 42 x 64 | 28 | 20 cm² | Pan horn below, tilt servo cradle above. |
-| `head_frame.stl` | 1 | grey PETG | 92 x 128 x 124 | 70 | 82 cm² | Tilt horn and idler, camera post, eye plate. |
+| `head_frame.stl` | 1 | grey PETG | 92 x 128 x 124 | 69 | 83 cm² | Tilt horn and idler, camera post, eye plate. |
 | `eye_plate.stl` | 1 | grey PETG | 46 x 110 x 25 | 15 | 17 cm² | Two GC9A01 round TFTs. |
-| `visor.stl` | 1 | black PETG | 114 x 140 x 14 | 50 | 125 cm² | Snaps in from the front after the frame. Outer lip, three clips. |
-| `head_shell.stl` | 1 | white PETG | 144 x 176 x 120 | 183 | 70 cm² | One piece, face opening up. Frame slides in through the visor; four screws up through the floor. |
+| `visor.stl` | 1 | black PETG | 42 x 180 x 118 | 58 | 19 cm² | Wrap-around face. Screws to the camera post first; frame and visor slide into the helmet together. |
+| `head_shell.stl` | 1 | white PETG | 128 x 180 x 156 | 120 | 141 cm² | Lofted helmet, open at the face. Four screws up through the floor into the frame. |
 
-## Arms (0.80 kg)
+## Arms (0.83 kg)
 
 | File | Qty | Colour | Bed mm | g each | Support | Note |
 | --- | ---: | --- | --- | ---: | --- | --- |
 | `shoulder_l.stl` | 1 | grey PETG | 90 x 99 x 78 | 37 | none | J1 output to the J2 cap. Screw it to J1 before J2 goes on. |
 | `clevis_l.stl` | 1 | grey PETG | 87 x 74 x 82 | 29 | none | J2 output, holds the J3 cap. |
+| `shoulder_cap_l.stl` | 1 | white PETG | 38 x 71 x 86 | 19 | none | White cover over the roll drum. Two screws into the shoulder bracket's front plate. |
 | `upper_arm_l.stl` | 1 | white PETG | 74 x 156 x 78 | 66 | 91 cm² | J3 output, tube, J4 cap on the inboard cheek. |
 | `elbow_l.stl` | 1 | grey PETG | 54 x 88 x 72 | 32 | none | J4 output to the forearm flange. |
 | `forearm_a_l.stl` | 1 | white PETG | 162 x 54 x 27 | 51 | 54 cm² |  |
@@ -130,6 +136,7 @@ The STLs in `cad/stl/` are already oriented: flat face down, no rotating. Grams 
 | `pad_b_l.stl` | 1 | rubber | 44 x 24 x 3 | 2 | none | TPU 95A. |
 | `shoulder_r.stl` | 1 | grey PETG | 90 x 99 x 78 | 37 | none | J1 output to the J2 cap. Screw it to J1 before J2 goes on. |
 | `clevis_r.stl` | 1 | grey PETG | 87 x 74 x 82 | 29 | none | J2 output, holds the J3 cap. |
+| `shoulder_cap_r.stl` | 1 | white PETG | 38 x 71 x 86 | 19 | none | White cover over the roll drum. Two screws into the shoulder bracket's front plate. |
 | `upper_arm_r.stl` | 1 | white PETG | 74 x 156 x 78 | 66 | 91 cm² | J3 output, tube, J4 cap on the inboard cheek. |
 | `elbow_r.stl` | 1 | grey PETG | 54 x 88 x 72 | 32 | none | J4 output to the forearm flange. |
 | `forearm_a_r.stl` | 1 | white PETG | 162 x 54 x 27 | 51 | 54 cm² |  |

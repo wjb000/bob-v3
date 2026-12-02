@@ -11,35 +11,35 @@
    ]
   },
   "torso": {
-   "mass_g": 2894.5,
+   "mass_g": 2959.2,
    "com": [
-    -11.2,
-    -1.2,
-    1025.9
+    -11.1,
+    -1.1,
+    1023.2
    ]
   },
   "l_link1": {
-   "mass_g": 634.4,
+   "mass_g": 653.3,
    "com": [
-    -0.8,
-    187.0,
-    1060.1
+    -0.5,
+    187.2,
+    1061.4
    ]
   },
   "r_link1": {
-   "mass_g": 634.4,
+   "mass_g": 653.3,
    "com": [
-    -0.8,
-    -187.0,
-    1060.1
+    -0.5,
+    -187.2,
+    1061.4
    ]
   },
   "l_hip_roll": {
-   "mass_g": 667.4,
+   "mass_g": 718.4,
    "com": [
-    -10.8,
-    85.0,
-    771.0
+    -8.7,
+    85.1,
+    771.9
    ]
   },
   "l_hip_yaw": {
@@ -59,11 +59,11 @@
    ]
   },
   "l_shank": {
-   "mass_g": 839.7,
+   "mass_g": 871.8,
    "com": [
-    -0.6,
-    74.9,
-    147.8
+    1.1,
+    74.8,
+    156.2
    ]
   },
   "l_ankle": {
@@ -75,19 +75,19 @@
    ]
   },
   "l_foot": {
-   "mass_g": 236.8,
+   "mass_g": 247.9,
    "com": [
-    48.2,
+    42.5,
     85.0,
-    21.0
+    20.3
    ]
   },
   "r_hip_roll": {
-   "mass_g": 667.4,
+   "mass_g": 718.4,
    "com": [
-    -10.8,
-    -85.0,
-    771.0
+    -8.7,
+    -85.1,
+    771.9
    ]
   },
   "r_hip_yaw": {
@@ -107,11 +107,11 @@
    ]
   },
   "r_shank": {
-   "mass_g": 839.7,
+   "mass_g": 871.8,
    "com": [
-    -0.6,
-    -74.9,
-    147.8
+    1.1,
+    -74.8,
+    156.2
    ]
   },
   "r_ankle": {
@@ -123,19 +123,19 @@
    ]
   },
   "r_foot": {
-   "mass_g": 236.8,
+   "mass_g": 247.9,
    "com": [
-    48.2,
+    42.5,
     -85.0,
-    21.0
+    20.3
    ]
   },
   "head_tilt": {
-   "mass_g": 401.2,
+   "mass_g": 345.8,
    "com": [
-    32.3,
+    33.1,
     0.2,
-    1231.7
+    1227.2
    ]
   },
   "head_pan": {
@@ -259,7 +259,7 @@
    ]
   }
  },
- "total_mass_g": 18708.3,
+ "total_mass_g": 18943.8,
  "joints": [
   {
    "name": "l_hip_roll",
@@ -1149,6 +1149,18 @@
    "note": ""
   },
   {
+   "name": "abdomen",
+   "file": "abdomen.stl",
+   "link": "torso",
+   "group": "torso",
+   "kind": "print",
+   "color": "dark",
+   "material": "PETG",
+   "mass_g": 64.8,
+   "print": "abdomen",
+   "note": "Dark shell over the waist drum. Three screws up into the torso base plate."
+  },
+  {
    "name": "torso_base",
    "file": "torso_base.stl",
    "link": "torso",
@@ -1156,7 +1168,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 92.7,
+   "mass_g": 92.6,
    "print": "torso_base",
    "note": "Waist output plate and the chest floor."
   },
@@ -1564,7 +1576,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 37.6,
+   "mass_g": 37.5,
    "print": "hip_roll_link_l",
    "note": "Roll output to the top of the yaw drum. 5 walls, 40%."
   },
@@ -1660,7 +1672,7 @@
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 52.8,
+   "mass_g": 57.8,
    "print": "sole_heel_l",
    "note": "5 walls, 30%."
   },
@@ -1684,7 +1696,7 @@
    "kind": "print",
    "color": "rubber",
    "material": "TPU",
-   "mass_g": 57.8,
+   "mass_g": 63.9,
    "print": "tread_heel_l",
    "note": "TPU 95A, glued under the sole."
   },
@@ -1699,6 +1711,30 @@
    "mass_g": 27.6,
    "print": "tread_toe_l",
    "note": "TPU 95A."
+  },
+  {
+   "name": "knee_cap_l",
+   "file": "knee_cap_l.stl",
+   "link": "l_shank",
+   "group": "leg",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 32.1,
+   "print": "knee_cap_l",
+   "note": "White cover in front of the knee drum. Two screws into the shank's output disc."
+  },
+  {
+   "name": "hip_cap_l",
+   "file": "hip_cap_l.stl",
+   "link": "l_hip_roll",
+   "group": "leg",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 51.1,
+   "print": "hip_cap_l",
+   "note": "White cover round the hip yaw drum. Two screws into the roll link's top plate."
   },
   {
    "name": "thigh_cover_f_l",
@@ -2332,7 +2368,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 37.6,
+   "mass_g": 37.5,
    "print": "hip_roll_link_r",
    "note": "Roll output to the top of the yaw drum. 5 walls, 40%."
   },
@@ -2428,7 +2464,7 @@
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 52.8,
+   "mass_g": 57.8,
    "print": "sole_heel_r",
    "note": "5 walls, 30%."
   },
@@ -2452,7 +2488,7 @@
    "kind": "print",
    "color": "rubber",
    "material": "TPU",
-   "mass_g": 57.8,
+   "mass_g": 63.9,
    "print": "tread_heel_r",
    "note": "TPU 95A, glued under the sole."
   },
@@ -2467,6 +2503,30 @@
    "mass_g": 27.6,
    "print": "tread_toe_r",
    "note": "TPU 95A."
+  },
+  {
+   "name": "knee_cap_r",
+   "file": "knee_cap_r.stl",
+   "link": "r_shank",
+   "group": "leg",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 32.1,
+   "print": "knee_cap_r",
+   "note": "White cover in front of the knee drum. Two screws into the shank's output disc."
+  },
+  {
+   "name": "hip_cap_r",
+   "file": "hip_cap_r.stl",
+   "link": "r_hip_roll",
+   "group": "leg",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 51.1,
+   "print": "hip_cap_r",
+   "note": "White cover round the hip yaw drum. Two screws into the roll link's top plate."
   },
   {
    "name": "thigh_cover_f_r",
@@ -3148,7 +3208,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 69.7,
+   "mass_g": 69.3,
    "print": "head_frame",
    "note": "Tilt horn and idler, camera post, eye plate."
   },
@@ -3172,9 +3232,9 @@
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 49.9,
+   "mass_g": 57.9,
    "print": "visor",
-   "note": "Snaps in from the front after the frame. Outer lip, three clips."
+   "note": "Wrap-around face. Screws to the camera post first; frame and visor slide into the helmet together."
   },
   {
    "name": "head_shell",
@@ -3184,9 +3244,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 182.9,
+   "mass_g": 119.9,
    "print": "head_shell",
-   "note": "One piece, face opening up. Frame slides in through the visor; four screws up through the floor."
+   "note": "Lofted helmet, open at the face. Four screws up through the floor into the frame."
   },
   {
    "name": "shoulder_l",
@@ -3196,7 +3256,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 37.4,
+   "mass_g": 37.3,
    "print": "shoulder_l",
    "note": "J1 output to the J2 cap. Screw it to J1 before J2 goes on."
   },
@@ -3211,6 +3271,18 @@
    "mass_g": 29.3,
    "print": "clevis_l",
    "note": "J2 output, holds the J3 cap."
+  },
+  {
+   "name": "shoulder_cap_l",
+   "file": "shoulder_cap_l.stl",
+   "link": "l_link1",
+   "group": "arm",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 19.0,
+   "print": "shoulder_cap_l",
+   "note": "White cover over the roll drum. Two screws into the shoulder bracket's front plate."
   },
   {
    "name": "upper_arm_l",
@@ -3640,7 +3712,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 37.4,
+   "mass_g": 37.3,
    "print": "shoulder_r",
    "note": "J1 output to the J2 cap. Screw it to J1 before J2 goes on."
   },
@@ -3655,6 +3727,18 @@
    "mass_g": 29.3,
    "print": "clevis_r",
    "note": "J2 output, holds the J3 cap."
+  },
+  {
+   "name": "shoulder_cap_r",
+   "file": "shoulder_cap_r.stl",
+   "link": "r_link1",
+   "group": "arm",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 19.0,
+   "print": "shoulder_cap_r",
+   "note": "White cover over the roll drum. Two screws into the shoulder bracket's front plate."
   },
   {
    "name": "upper_arm_r",
@@ -7285,11 +7369,11 @@
   "ankle_z": 72.0,
   "hip_y": 85.0,
   "foot": {
-   "x0": -80.0,
+   "x0": -95.0,
    "x1": 160.0,
    "hw": 50.0
   },
-  "height": 1308.7,
+  "height": 1319.4,
   "actuators": {
    "hip_roll": {
     "size": "c80",

@@ -22,7 +22,7 @@ import cadquery as cq
 
 import cycloid as C
 import params as P
-from lib import Bought, Joint, Part, box, cut, cyl, cyl_between, fuse, hw, loft, loft_shell, mirror_y, rrect, split_one
+from lib import Bought, Joint, Part, arc_shell, box, cut, cyl, cyl_between, fuse, hw, loft, loft_shell, mirror_y, rrect, split_one
 
 Y = P.HIP_Y
 T = P.TUBE
@@ -102,7 +102,8 @@ def hip_roll_link() -> cq.Shape:
     bridge = box(x0, 0.0, Y - 30, Y + 30, P.HY_REAR_Z, z_top)
     gusset = box(x0, -P.RH("hip_yaw") - P.GAP, Y - 6, Y + 6, P.HR_Z + 20, z_top)
     s = fuse(plate, top, web, bridge, gusset)
-    return cut(s, holes, top_holes, _keep("hip_yaw"))
+    pilots = [cyl((x, y, P.HY_REAR_Z - 1), "z", 2.6, P.PLATE + 2) for x, y in HIP_SCREWS]
+    return cut(s, holes, top_holes, _keep("hip_yaw"), *pilots)
 
 
 def hip_yaw_link() -> cq.Shape:
@@ -153,6 +154,7 @@ def shank_upper() -> cq.Shape:
     tie = box(-T + 2, T - 2, y0, P.SHANK_PLATE_Y[1], SHANK_UP[0], P.KNEE_Z - 20)
     s = fuse(disc, clamp, tie)
     tools += [holes, _cover_inserts(tx, ty, SHANK_UP[0] + 6, 1), _cover_inserts(tx, ty, SHANK_UP[0] + 6, -1)]
+    tools += [cyl_between("y", (x, z), P.SHANK_PLATE_Y[0] - 1, P.SHANK_PLATE_Y[1] + 1, 2.6) for x, z in KNEE_SCREWS]
     return cut(s, *tools)
 
 
@@ -292,6 +294,43 @@ def covers():
     }
 
 
+# ---------------------------------------------------------------- caps (white, the Optimus / R1 joint covers)
+
+# Knee cap: rides on the shank, in front of the knee drum. As the knee folds it swings down and away from the thigh.
+KNEE_CAP = dict(r_in=P.RH("knee") + 3.0, r_out=P.RH("knee") + 6.5, a0=-50.0, a1=60.0,
+                y0=P.SHANK_PLATE_Y[0] - 5.0, y1=P.KN_REAR_Y - 2.0)
+KNEE_SCREWS = [(45 * math.cos(math.radians(a)), P.KNEE_Z + 45 * math.sin(math.radians(a))) for a in (-20.0, 35.0)]
+
+
+def knee_cap() -> cq.Shape:
+    c = KNEE_CAP
+    ax = dict(ref=(1, 0, 0), side=(0, 0, 1))
+    shell = arc_shell("y", (0, 0, P.KNEE_Z), c["r_in"], c["r_out"], c["a0"], c["a1"], c["y0"], c["y1"], **ax)
+    flange = arc_shell("y", (0, 0, P.KNEE_Z), 36.0, c["r_out"], c["a0"], c["a1"], c["y0"], P.SHANK_PLATE_Y[0], **ax)
+    s = fuse(shell, flange)
+    tools = [cyl_between("y", (x, z), c["y0"] - 1, P.SHANK_PLATE_Y[0] + 1, P.M3) for x, z in KNEE_SCREWS]
+    hw("M3x10 thread-forming (knee cap)", len(KNEE_SCREWS))
+    return cut(s, *tools)
+
+
+# Hip cap: rides on the roll link, round the yaw drum's front and outboard side, below the roll link's top plate.
+HIP_CAP = dict(r_in=P.RH("hip_yaw") + 4.0, r_out=P.RH("hip_yaw") + 7.5, a0=-120.0, a1=130.0,
+               z0=P.HY_FACE_Z + 2.0, z1=P.HY_REAR_Z + P.PLATE + 3.0)
+HIP_SCREWS = [(36 * math.cos(math.radians(b)), Y + 36 * math.sin(math.radians(b))) for b in (30.0, 90.0)]  # between the cap screws
+
+
+def hip_cap() -> cq.Shape:
+    c = HIP_CAP
+    ax = dict(ref=(1, 0, 0), side=(0, 1, 0))
+    shell = arc_shell("z", (0, Y, 0), c["r_in"], c["r_out"], c["a0"], c["a1"], c["z0"], P.HY_REAR_Z, **ax)
+    ring = arc_shell("z", (0, Y, 0), 30.0, c["r_out"], c["a0"], c["a1"], P.HY_REAR_Z + P.PLATE + 0.01, c["z1"], **ax)
+    skirt = arc_shell("z", (0, Y, 0), c["r_in"], c["r_out"], c["a0"], c["a1"], P.HY_REAR_Z - 0.01, c["z1"], **ax)
+    s = fuse(shell, ring, skirt)
+    tools = [cyl((x, y, P.HY_REAR_Z), "z", P.M3, 20) for x, y in HIP_SCREWS]
+    hw("M3x10 thread-forming (hip cap)", len(HIP_SCREWS))
+    return cut(s, *tools)
+
+
 # ---------------------------------------------------------------- assembly
 
 def _m(side):
@@ -317,6 +356,8 @@ def parts(side: str) -> list[Part]:
     add("sole_toe", sole("toe"), "foot", color="dark", note="5 walls, 30%.")
     add("tread_heel", pad("heel"), "foot", color="rubber", material="TPU", note="TPU 95A, glued under the sole.")
     add("tread_toe", pad("toe"), "foot", color="rubber", material="TPU", note="TPU 95A.")
+    add("knee_cap", knee_cap(), "shank", color="shell", walls=3, infill=15, note="White cover in front of the knee drum. Two screws into the shank's output disc.")
+    add("hip_cap", hip_cap(), "hip_roll", color="shell", walls=3, infill=15, note="White cover round the hip yaw drum. Two screws into the roll link's top plate.")
     for name, (solid, link) in covers().items():
         add(name, solid, link, color="shell", walls=3, infill=15, note="Cover. Two screws into the tube clamps.")
     out += actuators(side)[0]

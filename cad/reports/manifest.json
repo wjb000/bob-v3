@@ -7,10 +7,10 @@
  ],
  "density_g_cm3": 1.27,
  "fill": 0.55,
- "unique_prints": 101,
- "total_prints": 248,
- "print_mass_g": 8769.0,
- "robot_mass_g": 18708.0,
+ "unique_prints": 108,
+ "total_prints": 255,
+ "print_mass_g": 9005.0,
+ "robot_mass_g": 18944.0,
  "parts": [
   {
    "name": "pelvis_l",
@@ -109,6 +109,30 @@
    "grams": 73.1
   },
   {
+   "name": "abdomen",
+   "qty": 1,
+   "group": "torso",
+   "link": "torso",
+   "material": "PETG",
+   "color": "dark",
+   "support_cm2": 0.4,
+   "walls": 3,
+   "infill": 15,
+   "note": "Dark shell over the waist drum. Three screws up into the torso base plate.",
+   "rot_deg": [
+    180,
+    0,
+    0
+   ],
+   "bed_mm": [
+    136.0,
+    168.0,
+    68.0
+   ],
+   "volume_cm3": 92.8,
+   "grams": 64.8
+  },
+  {
    "name": "torso_base",
    "qty": 1,
    "group": "torso",
@@ -129,8 +153,8 @@
     174.0,
     5.0
    ],
-   "volume_cm3": 110.2,
-   "grams": 92.7
+   "volume_cm3": 110.1,
+   "grams": 92.6
   },
   {
    "name": "side_frame_l",
@@ -523,7 +547,7 @@
    "link": "l_hip_roll",
    "material": "PETG",
    "color": "frame",
-   "support_cm2": 1.4,
+   "support_cm2": 1.5,
    "walls": 4,
    "infill": 20,
    "note": "Roll output to the top of the yaw drum. 5 walls, 40%.",
@@ -537,8 +561,8 @@
     90.0,
     97.0
    ],
-   "volume_cm3": 53.8,
-   "grams": 37.6
+   "volume_cm3": 53.7,
+   "grams": 37.5
   },
   {
    "name": "hip_yaw_link_l",
@@ -633,7 +657,7 @@
     134.0,
     35.0
    ],
-   "volume_cm3": 64.9,
+   "volume_cm3": 64.8,
    "grams": 45.3
   },
   {
@@ -725,12 +749,12 @@
     0
    ],
    "bed_mm": [
-    158.0,
+    173.0,
     100.0,
     14.0
    ],
-   "volume_cm3": 75.5,
-   "grams": 52.8
+   "volume_cm3": 82.7,
+   "grams": 57.8
   },
   {
    "name": "sole_toe_l",
@@ -773,12 +797,12 @@
     0
    ],
    "bed_mm": [
-    156.5,
+    171.5,
     98.0,
     6.0
    ],
-   "volume_cm3": 82.8,
-   "grams": 57.8
+   "volume_cm3": 91.5,
+   "grams": 63.9
   },
   {
    "name": "tread_toe_l",
@@ -803,6 +827,54 @@
    ],
    "volume_cm3": 39.6,
    "grams": 27.6
+  },
+  {
+   "name": "knee_cap_l",
+   "qty": 1,
+   "group": "leg",
+   "link": "l_shank",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 0.0,
+   "walls": 3,
+   "infill": 15,
+   "note": "White cover in front of the knee drum. Two screws into the shank's output disc.",
+   "rot_deg": [
+    90,
+    0,
+    0
+   ],
+   "bed_mm": [
+    41.5,
+    97.1,
+    96.0
+   ],
+   "volume_cm3": 46.0,
+   "grams": 32.1
+  },
+  {
+   "name": "hip_cap_l",
+   "qty": 1,
+   "group": "leg",
+   "link": "l_hip_roll",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 0.0,
+   "walls": 3,
+   "infill": 15,
+   "note": "White cover round the hip yaw drum. Two screws into the roll link's top plate.",
+   "rot_deg": [
+    180,
+    0,
+    0
+   ],
+   "bed_mm": [
+    86.2,
+    105.0,
+    82.0
+   ],
+   "volume_cm3": 73.2,
+   "grams": 51.1
   },
   {
    "name": "thigh_cover_f_l",
@@ -1243,7 +1315,7 @@
    "link": "r_hip_roll",
    "material": "PETG",
    "color": "frame",
-   "support_cm2": 1.4,
+   "support_cm2": 1.5,
    "walls": 4,
    "infill": 20,
    "note": "Roll output to the top of the yaw drum. 5 walls, 40%.",
@@ -1257,8 +1329,8 @@
     90.0,
     97.0
    ],
-   "volume_cm3": 53.8,
-   "grams": 37.6
+   "volume_cm3": 53.7,
+   "grams": 37.5
   },
   {
    "name": "hip_yaw_link_r",
@@ -1353,7 +1425,7 @@
     134.0,
     35.0
    ],
-   "volume_cm3": 64.9,
+   "volume_cm3": 64.8,
    "grams": 45.3
   },
   {
@@ -1445,12 +1517,12 @@
     0
    ],
    "bed_mm": [
-    158.0,
+    173.0,
     100.0,
     14.0
    ],
-   "volume_cm3": 75.5,
-   "grams": 52.8
+   "volume_cm3": 82.7,
+   "grams": 57.8
   },
   {
    "name": "sole_toe_r",
@@ -1493,12 +1565,12 @@
     0
    ],
    "bed_mm": [
-    156.5,
+    171.5,
     98.0,
     6.0
    ],
-   "volume_cm3": 82.8,
-   "grams": 57.8
+   "volume_cm3": 91.5,
+   "grams": 63.9
   },
   {
    "name": "tread_toe_r",
@@ -1523,6 +1595,54 @@
    ],
    "volume_cm3": 39.6,
    "grams": 27.6
+  },
+  {
+   "name": "knee_cap_r",
+   "qty": 1,
+   "group": "leg",
+   "link": "r_shank",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 0.0,
+   "walls": 3,
+   "infill": 15,
+   "note": "White cover in front of the knee drum. Two screws into the shank's output disc.",
+   "rot_deg": [
+    -90,
+    0,
+    0
+   ],
+   "bed_mm": [
+    41.5,
+    97.1,
+    96.0
+   ],
+   "volume_cm3": 46.0,
+   "grams": 32.1
+  },
+  {
+   "name": "hip_cap_r",
+   "qty": 1,
+   "group": "leg",
+   "link": "r_hip_roll",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 0.0,
+   "walls": 3,
+   "infill": 15,
+   "note": "White cover round the hip yaw drum. Two screws into the roll link's top plate.",
+   "rot_deg": [
+    180,
+    0,
+    0
+   ],
+   "bed_mm": [
+    86.2,
+    105.0,
+    82.0
+   ],
+   "volume_cm3": 73.2,
+   "grams": 51.1
   },
   {
    "name": "thigh_cover_f_r",
@@ -1723,7 +1843,7 @@
    "link": "head_tilt",
    "material": "PETG",
    "color": "frame",
-   "support_cm2": 82.2,
+   "support_cm2": 83.3,
    "walls": 4,
    "infill": 20,
    "note": "Tilt horn and idler, camera post, eye plate.",
@@ -1737,8 +1857,8 @@
     128.0,
     124.0
    ],
-   "volume_cm3": 99.8,
-   "grams": 69.7
+   "volume_cm3": 99.3,
+   "grams": 69.3
   },
   {
    "name": "eye_plate",
@@ -1771,22 +1891,22 @@
    "link": "head_tilt",
    "material": "PETG",
    "color": "dark",
-   "support_cm2": 125.0,
+   "support_cm2": 19.2,
    "walls": 4,
    "infill": 20,
-   "note": "Snaps in from the front after the frame. Outer lip, three clips.",
+   "note": "Wrap-around face. Screws to the camera post first; frame and visor slide into the helmet together.",
    "rot_deg": [
     0,
-    -90,
+    0,
     0
    ],
    "bed_mm": [
-    114.0,
-    140.0,
-    14.1
+    42.0,
+    180.1,
+    118.0
    ],
-   "volume_cm3": 71.5,
-   "grams": 49.9
+   "volume_cm3": 82.9,
+   "grams": 57.9
   },
   {
    "name": "head_shell",
@@ -1795,22 +1915,22 @@
    "link": "head_tilt",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 69.6,
+   "support_cm2": 140.6,
    "walls": 3,
    "infill": 15,
-   "note": "One piece, face opening up. Frame slides in through the visor; four screws up through the floor.",
+   "note": "Lofted helmet, open at the face. Four screws up through the floor into the frame.",
    "rot_deg": [
     0,
-    -90,
+    0,
     0
    ],
    "bed_mm": [
-    144.0,
-    176.0,
-    120.0
+    127.9,
+    180.2,
+    156.0
    ],
-   "volume_cm3": 261.9,
-   "grams": 182.9
+   "volume_cm3": 171.7,
+   "grams": 119.9
   },
   {
    "name": "shoulder_l",
@@ -1833,8 +1953,8 @@
     99.0,
     78.0
    ],
-   "volume_cm3": 53.5,
-   "grams": 37.4
+   "volume_cm3": 53.4,
+   "grams": 37.3
   },
   {
    "name": "clevis_l",
@@ -1859,6 +1979,30 @@
    ],
    "volume_cm3": 41.9,
    "grams": 29.3
+  },
+  {
+   "name": "shoulder_cap_l",
+   "qty": 1,
+   "group": "arm",
+   "link": "l_link1",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 0.0,
+   "walls": 3,
+   "infill": 15,
+   "note": "White cover over the roll drum. Two screws into the shoulder bracket's front plate.",
+   "rot_deg": [
+    0,
+    90,
+    0
+   ],
+   "bed_mm": [
+    38.4,
+    70.9,
+    86.5
+   ],
+   "volume_cm3": 27.2,
+   "grams": 19.0
   },
   {
    "name": "upper_arm_l",
@@ -2145,8 +2289,8 @@
     99.0,
     78.0
    ],
-   "volume_cm3": 53.5,
-   "grams": 37.4
+   "volume_cm3": 53.4,
+   "grams": 37.3
   },
   {
    "name": "clevis_r",
@@ -2171,6 +2315,30 @@
    ],
    "volume_cm3": 41.9,
    "grams": 29.3
+  },
+  {
+   "name": "shoulder_cap_r",
+   "qty": 1,
+   "group": "arm",
+   "link": "r_link1",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 0.0,
+   "walls": 3,
+   "infill": 15,
+   "note": "White cover over the roll drum. Two screws into the shoulder bracket's front plate.",
+   "rot_deg": [
+    0,
+    90,
+    0
+   ],
+   "bed_mm": [
+    38.4,
+    70.9,
+    86.5
+   ],
+   "volume_cm3": 27.2,
+   "grams": 19.0
   },
   {
    "name": "upper_arm_r",
@@ -2442,12 +2610,16 @@
   "M2.5x8 screw (finger pad)": 8,
   "M2x6 thread-forming (wrist camera)": 4,
   "M2x8 screw (horn)": 32,
-  "M3 heat-set insert": 664,
+  "M3 heat-set insert": 668,
   "M3 socket head + nut (output pin, c50)": 72,
   "M3x10 socket head": 4,
   "M3x10 socket head (battery cage)": 2,
   "M3x10 socket head (battery cage, electronics plate)": 4,
   "M3x10 socket head (chest lugs)": 7,
+  "M3x10 socket head (visor to camera post)": 4,
+  "M3x10 thread-forming (hip cap)": 4,
+  "M3x10 thread-forming (knee cap)": 4,
+  "M3x10 thread-forming (shoulder cap)": 4,
   "M3x12 button head (limb cover)": 16,
   "M3x12 button head (pelvis cover)": 2,
   "M3x12 shoulder screw (idler)": 2,
@@ -2464,6 +2636,7 @@
   "M3x30 socket head + nut (tube cross pin)": 8,
   "M3x6 screw (D435 rear)": 2,
   "M3x8 button head (stator, rotor)": 336,
+  "M3x8 thread-forming (abdomen)": 3,
   "M3x9 socket head (output flange, c50)": 36,
   "M3x9 socket head (output flange, c65)": 72,
   "M3x9 socket head (output flange, c80)": 60,
@@ -2476,128 +2649,128 @@
  "stability": {
   "zero": {
    "com_mm": [
-    -9.1,
+    -8.9,
     -0.2,
-    689.8
+    688.4
    ],
    "feet": [
     "l",
     "r"
    ],
-   "com_height_mm": 689.8,
-   "margin_mm": 62.9,
-   "margin_front_mm": 161.1,
-   "margin_rear_mm": 62.9,
+   "com_height_mm": 688.4,
+   "margin_mm": 78.1,
+   "margin_front_mm": 160.9,
+   "margin_rear_mm": 78.1,
    "margin_side_mm": 126.8,
-   "tip_deg_front": 13.1,
-   "tip_deg_rear": 5.2
+   "tip_deg_front": 13.2,
+   "tip_deg_rear": 6.5
   },
   "home": {
    "com_mm": [
-    11.4,
+    11.5,
     -0.2,
-    696.2
+    694.7
    ],
    "feet": [
     "l",
     "r"
    ],
-   "com_height_mm": 677.5,
-   "margin_mm": 83.4,
-   "margin_front_mm": 140.6,
-   "margin_rear_mm": 83.4,
+   "com_height_mm": 676.0,
+   "margin_mm": 98.5,
+   "margin_front_mm": 140.5,
+   "margin_rear_mm": 98.5,
    "margin_side_mm": 126.8,
    "tip_deg_front": 11.7,
-   "tip_deg_rear": 7.0
+   "tip_deg_rear": 8.3
   },
   "counter": {
    "com_mm": [
-    35.2,
+    34.9,
     -0.2,
-    721.4
+    719.6
    ],
    "feet": [
     "l",
     "r"
    ],
-   "com_height_mm": 702.8,
-   "margin_mm": 107.2,
-   "margin_front_mm": 116.8,
-   "margin_rear_mm": 107.2,
+   "com_height_mm": 701.0,
+   "margin_mm": 117.1,
+   "margin_front_mm": 117.1,
+   "margin_rear_mm": 121.9,
    "margin_side_mm": 126.8,
-   "tip_deg_front": 9.4,
-   "tip_deg_rear": 8.7
+   "tip_deg_front": 9.5,
+   "tip_deg_rear": 9.9
   },
   "floor": {
    "com_mm": [
     69.3,
     -0.2,
-    770.6
+    769.1
    ],
    "feet": [
     "l",
     "r"
    ],
-   "com_height_mm": 484.7,
-   "margin_mm": 61.0,
-   "margin_front_mm": 163.0,
-   "margin_rear_mm": 61.0,
+   "com_height_mm": 483.2,
+   "margin_mm": 76.1,
+   "margin_front_mm": 162.9,
+   "margin_rear_mm": 76.1,
    "margin_side_mm": 126.8,
    "tip_deg_front": 18.6,
-   "tip_deg_rear": 7.2
+   "tip_deg_rear": 8.9
   },
   "shelf": {
    "com_mm": [
     9.3,
     -0.2,
-    760.5
+    758.0
    ],
    "feet": [
     "l",
     "r"
    ],
-   "com_height_mm": 759.8,
-   "margin_mm": 81.3,
+   "com_height_mm": 757.3,
+   "margin_mm": 96.3,
    "margin_front_mm": 142.7,
-   "margin_rear_mm": 81.3,
+   "margin_rear_mm": 96.3,
    "margin_side_mm": 126.8,
-   "tip_deg_front": 10.6,
-   "tip_deg_rear": 6.1
+   "tip_deg_front": 10.7,
+   "tip_deg_rear": 7.2
   },
   "wave": {
    "com_mm": [
-    11.6,
-    12.7,
-    713.8
+    11.8,
+    12.5,
+    712.1
    ],
    "feet": [
     "l",
     "r"
    ],
-   "com_height_mm": 695.2,
-   "margin_mm": 83.6,
-   "margin_front_mm": 140.4,
-   "margin_rear_mm": 83.6,
-   "margin_side_mm": 114.3,
+   "com_height_mm": 693.4,
+   "margin_mm": 98.8,
+   "margin_front_mm": 140.2,
+   "margin_rear_mm": 98.8,
+   "margin_side_mm": 114.5,
    "tip_deg_front": 11.4,
-   "tip_deg_rear": 6.9
+   "tip_deg_rear": 8.1
   },
   "step": {
    "com_mm": [
-    19.0,
+    19.2,
     17.5,
-    709.8
+    708.3
    ],
    "feet": [
     "r"
    ],
-   "com_height_mm": 686.2,
+   "com_height_mm": 684.7,
    "margin_mm": 22.3,
-   "margin_front_mm": 133.0,
-   "margin_rear_mm": 91.0,
+   "margin_front_mm": 132.8,
+   "margin_rear_mm": 106.2,
    "margin_side_mm": 22.3,
    "tip_deg_front": 11.0,
-   "tip_deg_rear": 7.6
+   "tip_deg_rear": 8.8
   }
  },
  "overlaps": {
@@ -2629,5 +2802,5 @@
  },
  "errors": [],
  "warnings": [],
- "seconds": 695.5
+ "seconds": 1048.0
 }

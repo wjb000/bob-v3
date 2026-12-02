@@ -151,6 +151,7 @@ def torso_base() -> cq.Shape:
     plate = rrect((b["hx0"] + b["hx1"]) / 2, 0, z0, z0 + P.PLATE, b["hx1"] - b["hx0"], 2 * b["hy"], b["r"])
     s = fuse(disc, plate)
     tools = [holes, cyl((0, 0, z0 - 1), "z", 16, 10)]  # cable pass to the pelvis
+    tools += [cyl((x, y, z0 - 1), "z", 2.6, P.PLATE + 2) for x, y in ABDOMEN_SCREWS]
     for x, y in _base_lugs():
         tools.append(cyl((x, y, z0 - 1), "z", P.M3, P.PLATE + 2))
         tools.append(cyl((x, y, z0 - 1), "z", P.M3_HEAD, 3.0))
@@ -356,6 +357,30 @@ def chest_parts():
     return out
 
 
+# ---------------------------------------------------------------- abdomen
+
+# A dark shell from the chest hem down over the waist drum, the Optimus abdomen. It turns with the torso,
+# so it is near-round where it passes over the pelvis. A ring at the top screws up into the base plate,
+# outside the screw heads already there (electronics plate r 45, waist flange r 30).
+ABDOMEN = dict(z0=P.WAIST_REAR_Z + 12.0, z1=P.TORSO_Z0, ring=(P.RH("waist_yaw") + 4.5, P.RH("waist_yaw") + 11.0), wall=2.4)
+ABDOMEN_SCREWS = [(52.0 * math.cos(math.radians(a)), 52.0 * math.sin(math.radians(a))) for a in (60, 180, 300)]
+
+
+def abdomen() -> cq.Shape:
+    a = ABDOMEN
+    secs = [(a["z0"], -2.0, 0.0, 54.0, 56.0, 50.0),
+            (a["z0"] + 0.55 * (a["z1"] - a["z0"]), -3.0, 0.0, 60.0, 68.0, 44.0),
+            (a["z1"], -4.0, 0.0, 68.0, 84.0, 36.0)]
+    shell = loft_shell(secs, a["wall"], open_top=True, open_bot=True)
+    r0, r1 = a["ring"]
+    ring = cyl((0, 0, a["z1"] - 3.0), "z", 2 * 70, 3.0).cut(cyl((0, 0, a["z1"] - 4.0), "z", 2 * r0, 5.0)).intersect(loft(secs))
+    s = fuse(shell, ring)
+    tools = [cyl((x, y, a["z1"] - 5), "z", P.M3, 10) for x, y in ABDOMEN_SCREWS]
+    tools += [cyl((x, y, a["z1"] - 5), "z", P.M3_HEAD, 2.5) for x, y in ABDOMEN_SCREWS]
+    hw("M3x8 thread-forming (abdomen)", len(ABDOMEN_SCREWS))
+    return cut(s, *tools)
+
+
 # ---------------------------------------------------------------- assembly
 
 def parts() -> list[Part]:
@@ -369,6 +394,8 @@ def parts() -> list[Part]:
                     color="dark", walls=3, infill=15, note="Wraps the hip roll drums. One screw into the roll cap's pad."))
     out.append(Part("pelvis_cover_r", split_one(cov, box(-500, 500, -500, 0, 0, 2000), "pelvis_cover_r"), "pelvis", "pelvis",
                     color="dark", walls=3, infill=15))
+    out.append(Part("abdomen", abdomen(), "torso", "torso", color="dark", walls=3, infill=15,
+                    note="Dark shell over the waist drum. Three screws up into the torso base plate."))
     out.append(Part("torso_base", torso_base(), "torso", "torso", color="frame", walls=5, infill=40,
                     note="Waist output plate and the chest floor."))
     out.append(Part("side_frame_l", side_frame("l"), "torso", "torso", color="frame", walls=5, infill=40,

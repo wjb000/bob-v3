@@ -28,10 +28,10 @@ Earlier versions of Bob v3 were a wheeled base with a 650 mm lift. That design i
 | **Size** | 1.31 m tall, 0.46 m across the shoulders. Hips 170 mm apart, thigh and shank 300 mm each. Feet 240 × 100 mm. |
 | **Joints** | 29 driven: 12 in the legs, waist yaw, 7 per arm (six joints plus the gripper), head pan and tilt. |
 | **Actuators** | 21 printed 15:1 cycloidal drives (legs, waist, arm J1–J4) and 8 Feetech bus servos (wrists, grippers, neck). |
-| **Reach** | Hand to 1.66 m up and 0.83 m to the side; a 0.91 m counter standing. |
+| **Reach** | Hand to 1.66 m up and 0.83 m to the side; a 0.91 m counter and a 1.45 m shelf standing. Not the floor: the lowest balanced hand position is 0.13 m, so a floor pick needs kneeling. |
 | **Payload** | 0.5 kg per hand held with both arms straight out (sim). |
-| **Mass** | 18.7 kg in the CAD. The sim adds 1.8 kg for wiring and screws. |
-| **Prints** | 248 prints from 101 files, about 8.8 kg of filament, all inside 200 × 200 × 200 mm. |
+| **Mass** | 18.9 kg in the CAD. The sim adds 1.8 kg for wiring and screws. |
+| **Prints** | 255 prints from 108 files, about 9.0 kg of filament, all inside 200 × 200 × 200 mm. |
 | **Cost** | About $4,750 for every part. The cycloid-drive lines are estimates from BHL's published per-actuator costs. See [BOM.md](BOM.md). |
 | **Compute** | Raspberry Pi 5, four USB-CAN buses (BHL's layout), a wide RGB camera in the head and a USB camera on each wrist, BNO085 IMU in the pelvis. |
 | **Power** | 6S 22.2 V 5000 mAh LiPo in the chest (BHL runs a 6S 4000 for about 30 minutes), e-stop on the back. |
@@ -40,7 +40,7 @@ Earlier versions of Bob v3 were a wheeled base with a 650 mm lift. That design i
 
 **Berkeley Humanoid Lite** (Chi, Liao, Long, Huang, Shao, Nikolic, Li, Sreenath, RSS 2025, [arXiv 2504.17249](https://arxiv.org/abs/2504.17249); code MIT, hardware CC BY-SA 4.0). From BHL Bob takes the leg layout and joint order (hip roll, hip yaw, hip pitch, knee, ankle pitch, ankle roll, every joint driven directly), the actuator architecture (drone outrunner, 3D-printed cycloid at 15:1, AS5600 magnetic encoder, ST B-G431B-ESC1 with the Recoil firmware on CAN at 1 Mbps), the four CAN buses, the 6S pack, and the 200 mm print cube. The CAD here is a new parametric model at that layout, not BHL's Onshape files: BHL does not publish pin counts, eccentricity or torque ratings, so those are Bob's numbers.
 
-**Optimus, Figure, Unitree R1** for the look: smooth white lofted covers over the thighs, calves, chest and upper arms, dark exposed joint drums, a chest that flares from a narrow waist to the shoulders with the shoulder drums showing through round openings, an exposed waist drum, and a head with a dark visor. Bob reproduces none of those robots' parts or proportions.
+**Optimus, Figure, Unitree R1** for the look: a rounded white helmet with a dark wrap-around visor (the round eye screens show through two narrow slits, so the face reads as dark glass with two light strips), white caps over the shoulder, hip and knee drives, smooth lofted covers over the thighs, calves, chest and upper arms, a chest that flares from a dark tapered abdomen to the shoulders, and dark exposed joint drums. Bob reproduces none of those robots' parts or proportions.
 
 ## Cycloidal drives
 
@@ -117,7 +117,7 @@ python3.12 -m venv .venv
 
 ## Simulation
 
-`sim/bob_v3.xml` is generated from the CAD: the meshes, masses, joint axes and limits are the ones you print. The pelvis floats; the feet are box contacts under each tread. The legs run joint position targets with a slow integral term, and the one-leg test adds a CoM stabilizer (leg lean from the CoM offset and its rate), the simplest balance controller a real robot runs.
+`sim/bob_v3.xml` is generated from the CAD: the meshes, masses, joint axes and limits are the ones you print. The pelvis floats; the feet are box contacts under each tread. The legs run joint position targets with a slow integral term. Two CoM stabilizers sit on top, the simplest balance controller a real robot runs: fore-aft CoM drift moves both ankle pitches (push test), and on one leg the leg lean follows the sideways CoM offset.
 
 | Check | Result |
 | --- | --- |
@@ -126,10 +126,10 @@ python3.12 -m venv .venv
 | Stands on one leg, other foot lifted | foot 69 mm up, all weight on the stance foot, 4.1° worst tilt |
 | Holds both arms straight out with 0.5 kg each | 0.05° worst sag, no actuator saturated |
 | Holding torque, all poses | worst 58% of peak (knee, deep squat) |
-| Steady shove at the chest | **fails**: tips at 11.7 N backward (bar 15 N); 19.9 N forward, 19.3 N sideways |
+| Steady shove at the chest, CoM stabilizer on | 19.3 N backward, 28.1 N forward, 19.3 N sideways (bar 15 N) |
 | Steepest ramp, home pose | 8.1° nose down, 6.9° sideways |
-| Workspace and IK tasks | **fails**: counter reached; a 1.55 m shelf and a floor object are not. The floor needs a forward lean the sim's balance doesn't do yet |
-| Scripted pick off a 0.75 m table | 37/40 random placements |
+| Workspace and IK tasks, balanced | 0.91 m counter and 1.45 m shelf reached (legs straight). Reported, not reached: the wheeled robot's 1.55 m shelf (4 cm short) and a floor object (hand bottoms out at 0.13 m even with a hip hinge) |
+| Scripted pick off a 0.75 m table | 38/40 random placements |
 
 To train your own policy, see [sim/README.md](sim/README.md).
 

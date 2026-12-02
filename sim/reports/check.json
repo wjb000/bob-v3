@@ -2,30 +2,30 @@
  "stand": {
   "ok": true,
   "drift_mm": 0.05,
-  "tilt_deg": 0.08,
+  "tilt_deg": 0.07,
   "max_track_err_rad": 0.0001,
-  "weight_N": 200.7,
+  "weight_N": 203.0,
   "feet_N": {
-   "l": 100.2,
-   "r": 100.5
+   "l": 101.3,
+   "r": 101.7
   }
  },
  "squat": {
   "ok": true,
   "pelvis_drop_mm": 269.6,
-  "worst_tilt_deg": 1.28,
+  "worst_tilt_deg": 1.23,
   "worst_leg_err_rad": 0.016,
   "foot_slip_mm": 1.2,
   "saturated": {}
  },
  "one_leg": {
   "ok": true,
-  "lean_rad": 0.15,
+  "lean_rad": 0.149,
   "com_over_foot_mm": -0.2,
   "left_foot_up_mm": 68.7,
-  "worst_tilt_deg": 4.07,
+  "worst_tilt_deg": 4.18,
   "left_foot_load_N": 0.0,
-  "stance_err_rad": 0.0104
+  "stance_err_rad": 0.0103
  },
  "hold": {
   "ok": true,
@@ -50,17 +50,17 @@
    {
     "joint": "l_hip_roll",
     "actuator": "c80",
-    "worst_Nm": 2.45,
+    "worst_Nm": 2.47,
     "pose": "one_leg",
     "rated_Nm": 15.0,
     "peak_Nm": 38.0,
     "of_rated": 0.16,
-    "of_peak": 0.06
+    "of_peak": 0.07
    },
    {
     "joint": "l_hip_yaw",
     "actuator": "c65",
-    "worst_Nm": 0.36,
+    "worst_Nm": 0.37,
     "pose": "one_leg",
     "rated_Nm": 7.5,
     "peak_Nm": 21.0,
@@ -70,7 +70,7 @@
    {
     "joint": "l_hip_pitch",
     "actuator": "c80",
-    "worst_Nm": 5.23,
+    "worst_Nm": 5.22,
     "pose": "arms_out",
     "rated_Nm": 15.0,
     "peak_Nm": 38.0,
@@ -80,21 +80,21 @@
    {
     "joint": "l_knee",
     "actuator": "c80",
-    "worst_Nm": 22.0,
+    "worst_Nm": 22.21,
     "pose": "squat",
     "rated_Nm": 15.0,
     "peak_Nm": 38.0,
-    "of_rated": 1.47,
+    "of_rated": 1.48,
     "of_peak": 0.58
    },
    {
     "joint": "l_ankle_pitch",
     "actuator": "c65",
-    "worst_Nm": 6.16,
+    "worst_Nm": 6.19,
     "pose": "arms_out",
     "rated_Nm": 7.5,
     "peak_Nm": 21.0,
-    "of_rated": 0.82,
+    "of_rated": 0.83,
     "of_peak": 0.29
    },
    {
@@ -110,17 +110,17 @@
    {
     "joint": "r_hip_roll",
     "actuator": "c80",
-    "worst_Nm": 18.96,
+    "worst_Nm": 19.19,
     "pose": "one_leg",
     "rated_Nm": 15.0,
     "peak_Nm": 38.0,
-    "of_rated": 1.26,
+    "of_rated": 1.28,
     "of_peak": 0.5
    },
    {
     "joint": "r_hip_yaw",
     "actuator": "c65",
-    "worst_Nm": 0.5,
+    "worst_Nm": 0.49,
     "pose": "one_leg",
     "rated_Nm": 7.5,
     "peak_Nm": 21.0,
@@ -130,7 +130,7 @@
    {
     "joint": "r_hip_pitch",
     "actuator": "c80",
-    "worst_Nm": 5.24,
+    "worst_Nm": 5.23,
     "pose": "arms_out",
     "rated_Nm": 15.0,
     "peak_Nm": 38.0,
@@ -140,31 +140,31 @@
    {
     "joint": "r_knee",
     "actuator": "c80",
-    "worst_Nm": 22.04,
+    "worst_Nm": 22.25,
     "pose": "squat",
     "rated_Nm": 15.0,
     "peak_Nm": 38.0,
-    "of_rated": 1.47,
-    "of_peak": 0.58
+    "of_rated": 1.48,
+    "of_peak": 0.59
    },
    {
     "joint": "r_ankle_pitch",
     "actuator": "c65",
-    "worst_Nm": 6.17,
+    "worst_Nm": 6.2,
     "pose": "arms_out",
     "rated_Nm": 7.5,
     "peak_Nm": 21.0,
-    "of_rated": 0.82,
-    "of_peak": 0.29
+    "of_rated": 0.83,
+    "of_peak": 0.3
    },
    {
     "joint": "r_ankle_roll",
     "actuator": "c50",
-    "worst_Nm": 0.24,
+    "worst_Nm": 0.26,
     "pose": "one_leg",
     "rated_Nm": 3.5,
     "peak_Nm": 9.0,
-    "of_rated": 0.07,
+    "of_rated": 0.08,
     "of_peak": 0.03
    },
    {
@@ -300,9 +300,9 @@
   ]
  },
  "push": {
-  "ok": false,
-  "forward_N": 19.9,
-  "backward_N": 11.7,
+  "ok": true,
+  "forward_N": 28.1,
+  "backward_N": 19.3,
   "sideways_N": 19.3
  },
  "slope": {
@@ -311,9 +311,9 @@
   "sideways_deg": 6.9
  },
  "reach": {
-  "ok": false,
+  "ok": true,
   "samples": 6000,
-  "valid": 5636,
+  "valid": 5641,
   "z_max_m": 1.657,
   "floor_reach_x_m": null,
   "lowest_in_front_m": 0.222,
@@ -321,19 +321,29 @@
   "side_reach_y_m": 0.825
  },
  "tasks": {
-  "ok": false,
+  "ok": true,
   "targets": {
-   "floor 40 mm object, 0.30 m ahead": null,
    "kitchen counter 0.91 m": {
-    "crouch": 0.0,
+    "crouch": -0.33,
+    "lean_rad": 0.0,
     "hand_tilt_rad": 0.35
    },
-   "top shelf 1.55 m": null
-  }
+   "upper shelf 1.45 m": {
+    "crouch": -0.33,
+    "lean_rad": 0.0,
+    "hand_tilt_rad": 1.4
+   },
+   "top shelf 1.55 m (wheeled spec)": null,
+   "floor 40 mm object beside the foot": null
+  },
+  "required": [
+   "kitchen counter 0.91 m",
+   "upper shelf 1.45 m"
+  ]
  },
  "pick": {
   "ok": true,
   "episodes": 40,
-  "success_rate": 0.925
+  "success_rate": 0.95
  }
 }

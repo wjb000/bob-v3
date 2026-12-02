@@ -119,7 +119,7 @@ WAIST_REAR_Z = HR_Z + 65.0  # above every reach of the roll links (export.py che
 WAIST_FACE_Z = WAIST_REAR_Z + L("waist_yaw")
 TORSO_Z0 = WAIST_FACE_Z + FL("waist_yaw")  # bottom of the torso frame
 
-FOOT = dict(x0=-80.0, x1=160.0, hw=50.0, sole=(6.0, 20.0), pad=(0.0, 6.0), split_x=78.0)
+FOOT = dict(x0=-95.0, x1=160.0, hw=50.0, sole=(6.0, 20.0), pad=(0.0, 6.0), split_x=78.0)
 THIGH_TUBE = dict(x=0.0, y=HIP_Y + 27.0)  # square tube centre
 SHANK_TUBE = dict(x=0.0, y=HIP_Y - 27.0)
 
@@ -149,7 +149,7 @@ CHEST = dict(
 
 # ---------------------------------------------------------------- head (relative to the shoulder axis in z)
 TILT_Z = 100.0
-HEAD_W = 176.0
+HEAD_W = 180.0  # helmet width at the ears (head.HELMET)
 HEAD_D = 120.0
 HEAD_H = 144.0
 HEAD_CX = SHOULDER_X + 18.0

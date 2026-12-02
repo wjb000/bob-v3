@@ -46,6 +46,7 @@
     <mesh name="pelvis_r" file="pelvis_r.stl"/>
     <mesh name="pelvis_cover_l" file="pelvis_cover_l.stl"/>
     <mesh name="pelvis_cover_r" file="pelvis_cover_r.stl"/>
+    <mesh name="abdomen" file="abdomen.stl"/>
     <mesh name="torso_base" file="torso_base.stl"/>
     <mesh name="side_frame_l" file="side_frame_l.stl"/>
     <mesh name="side_frame_r" file="side_frame_r.stl"/>
@@ -92,6 +93,8 @@
     <mesh name="sole_toe_l" file="sole_toe_l.stl"/>
     <mesh name="tread_heel_l" file="tread_heel_l.stl"/>
     <mesh name="tread_toe_l" file="tread_toe_l.stl"/>
+    <mesh name="knee_cap_l" file="knee_cap_l.stl"/>
+    <mesh name="hip_cap_l" file="hip_cap_l.stl"/>
     <mesh name="thigh_cover_f_l" file="thigh_cover_f_l.stl"/>
     <mesh name="thigh_cover_b_l" file="thigh_cover_b_l.stl"/>
     <mesh name="shank_cover_f_l" file="shank_cover_f_l.stl"/>
@@ -156,6 +159,8 @@
     <mesh name="sole_toe_r" file="sole_toe_r.stl"/>
     <mesh name="tread_heel_r" file="tread_heel_r.stl"/>
     <mesh name="tread_toe_r" file="tread_toe_r.stl"/>
+    <mesh name="knee_cap_r" file="knee_cap_r.stl"/>
+    <mesh name="hip_cap_r" file="hip_cap_r.stl"/>
     <mesh name="thigh_cover_f_r" file="thigh_cover_f_r.stl"/>
     <mesh name="thigh_cover_b_r" file="thigh_cover_b_r.stl"/>
     <mesh name="shank_cover_f_r" file="shank_cover_f_r.stl"/>
@@ -218,6 +223,7 @@
     <mesh name="head_shell" file="head_shell.stl"/>
     <mesh name="shoulder_l" file="shoulder_l.stl"/>
     <mesh name="clevis_l" file="clevis_l.stl"/>
+    <mesh name="shoulder_cap_l" file="shoulder_cap_l.stl"/>
     <mesh name="upper_arm_l" file="upper_arm_l.stl"/>
     <mesh name="elbow_l" file="elbow_l.stl"/>
     <mesh name="forearm_a_l" file="forearm_a_l.stl"/>
@@ -255,6 +261,7 @@
     <mesh name="act_l_elbow_rear_cap" file="act_l_elbow_rear_cap.stl"/>
     <mesh name="shoulder_r" file="shoulder_r.stl"/>
     <mesh name="clevis_r" file="clevis_r.stl"/>
+    <mesh name="shoulder_cap_r" file="shoulder_cap_r.stl"/>
     <mesh name="upper_arm_r" file="upper_arm_r.stl"/>
     <mesh name="elbow_r" file="elbow_r.stl"/>
     <mesh name="forearm_a_r" file="forearm_a_r.stl"/>
@@ -642,8 +649,9 @@
       <geom name="act_r_hip_roll_esc" type="mesh" mesh="act_r_hip_roll_esc" material="m_pcb_black" group="2" mass="0"/>
       <body name="l_hip_roll" pos="-0.05700 0.08500 0.78050">
         <joint name="l_hip_roll" type="hinge" axis="1 0 0" range="-0.3 0.55" damping="0.3" armature="0.06" frictionloss="0.25"/>
-        <inertial pos="0.04624 -0.00000 -0.00946" mass="0.6674" fullinertia="0.000615693 0.000971819 0.000989239 7.14523e-09 6.76257e-05 1.10695e-07"/>
+        <inertial pos="0.04831 0.00011 -0.00863" mass="0.7184" fullinertia="0.000731962 0.0010846 0.0011375 1.66617e-06 5.23331e-05 -6.28424e-07"/>
         <geom name="hip_roll_link_l" type="mesh" mesh="hip_roll_link_l" material="m_frame" group="1" mass="0"/>
+        <geom name="hip_cap_l" type="mesh" mesh="hip_cap_l" material="m_shell" group="1" mass="0"/>
         <geom name="act_l_hip_roll_carrier" type="mesh" mesh="act_l_hip_roll_carrier" material="m_dark" group="1" mass="0"/>
         <geom name="act_l_hip_roll_spacer" type="mesh" mesh="act_l_hip_roll_spacer" material="m_dark" group="1" mass="0"/>
         <geom name="act_l_hip_roll_carrier_back" type="mesh" mesh="act_l_hip_roll_carrier_back" material="m_dark" group="1" mass="0"/>
@@ -714,9 +722,10 @@
             <geom name="thigh_tube_l" type="mesh" mesh="thigh_tube_l" material="m_alu" group="2" mass="0"/>
             <body name="l_shank" pos="0.00000 0.00000 -0.30000">
               <joint name="l_knee" type="hinge" axis="0 1 0" range="0.0 2.1" damping="0.3" armature="0.06" frictionloss="0.25"/>
-              <inertial pos="-0.00058 -0.01019 -0.21743" mass="0.9197" fullinertia="0.0127581 0.012691 0.000945747 -1.03148e-06 3.86863e-05 0.00115771"/>
+              <inertial pos="0.00131 -0.00987 -0.20996" mass="0.9518" fullinertia="0.014342 0.0143159 0.0010591 1.49243e-06 -0.000304795 0.00115437"/>
               <geom name="shank_upper_l" type="mesh" mesh="shank_upper_l" material="m_frame" group="1" mass="0"/>
               <geom name="shank_lower_l" type="mesh" mesh="shank_lower_l" material="m_frame" group="1" mass="0"/>
+              <geom name="knee_cap_l" type="mesh" mesh="knee_cap_l" material="m_shell" group="1" mass="0"/>
               <geom name="shank_cover_f_l" type="mesh" mesh="shank_cover_f_l" material="m_shell" group="1" mass="0"/>
               <geom name="c_shank_cover_f_l" class="col" type="mesh" mesh="shank_cover_f_l" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
               <geom name="shank_cover_b_l" type="mesh" mesh="shank_cover_b_l" material="m_shell" group="1" mass="0"/>
@@ -765,7 +774,7 @@
                 <geom name="act_l_ankle_roll_esc" type="mesh" mesh="act_l_ankle_roll_esc" material="m_pcb_black" group="2" mass="0"/>
                 <body name="l_foot" pos="0.05650 0.00000 0.00000">
                   <joint name="l_ankle_roll" type="hinge" axis="1 0 0" range="-0.3 0.3" damping="0.3" armature="0.012" frictionloss="0.15"/>
-                  <inertial pos="-0.00831 -0.00000 -0.05101" mass="0.2368" fullinertia="0.000322706 0.000916958 0.000909028 -1.43563e-12 -5.16014e-05 -8.69479e-13"/>
+                  <inertial pos="-0.01402 -0.00000 -0.05169" mass="0.2479" fullinertia="0.000335548 0.0010933 0.00109297 -2.05764e-12 -7.18677e-05 -8.62564e-13"/>
                   <geom name="foot_frame_l" type="mesh" mesh="foot_frame_l" material="m_dark" group="1" mass="0"/>
                   <geom name="c_foot_frame_l" class="col" type="mesh" mesh="foot_frame_l" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
                   <geom name="sole_heel_l" type="mesh" mesh="sole_heel_l" material="m_dark" group="1" mass="0"/>
@@ -776,8 +785,8 @@
                   <geom name="act_l_ankle_roll_spacer" type="mesh" mesh="act_l_ankle_roll_spacer" material="m_dark" group="1" mass="0"/>
                   <geom name="act_l_ankle_roll_carrier_back" type="mesh" mesh="act_l_ankle_roll_carrier_back" material="m_dark" group="1" mass="0"/>
                   <geom name="act_l_ankle_roll_screws" type="mesh" mesh="act_l_ankle_roll_screws" material="m_steel" group="2" mass="0"/>
-                  <geom name="foot_heel_l" class="col" type="box" pos="-0.0573 -0.0000 -0.0690" size="0.0783 0.0490 0.0030" contype="32" conaffinity="9" friction="1.0 0.01 0.001" condim="3" mass="0"/>
-                  <site name="sole_heel_l" type="box" pos="-0.0573 -0.0000 -0.0700" size="0.0783 0.0490 0.004" rgba="0 0 0 0"/>
+                  <geom name="foot_heel_l" class="col" type="box" pos="-0.0648 -0.0000 -0.0690" size="0.0857 0.0490 0.0030" contype="32" conaffinity="9" friction="1.0 0.01 0.001" condim="3" mass="0"/>
+                  <site name="sole_heel_l" type="box" pos="-0.0648 -0.0000 -0.0700" size="0.0857 0.0490 0.004" rgba="0 0 0 0"/>
                   <geom name="foot_toe_l" class="col" type="box" pos="0.0622 -0.0000 -0.0690" size="0.0403 0.0490 0.0030" contype="32" conaffinity="9" friction="1.0 0.01 0.001" condim="3" mass="0"/>
                   <site name="sole_toe_l" type="box" pos="0.0622 -0.0000 -0.0700" size="0.0403 0.0490 0.004" rgba="0 0 0 0"/>
                 </body>
@@ -788,8 +797,9 @@
       </body>
       <body name="r_hip_roll" pos="-0.05700 -0.08500 0.78050">
         <joint name="r_hip_roll" type="hinge" axis="-1 0 0" range="-0.3 0.55" damping="0.3" armature="0.06" frictionloss="0.25"/>
-        <inertial pos="0.04624 -0.00000 -0.00946" mass="0.6674" fullinertia="0.000615693 0.000971819 0.000989239 7.06475e-09 6.76256e-05 1.10988e-07"/>
+        <inertial pos="0.04831 -0.00012 -0.00863" mass="0.7184" fullinertia="0.000731962 0.0010846 0.0011375 -1.66021e-06 5.2333e-05 8.46815e-07"/>
         <geom name="hip_roll_link_r" type="mesh" mesh="hip_roll_link_r" material="m_frame" group="1" mass="0"/>
+        <geom name="hip_cap_r" type="mesh" mesh="hip_cap_r" material="m_shell" group="1" mass="0"/>
         <geom name="act_r_hip_roll_carrier" type="mesh" mesh="act_r_hip_roll_carrier" material="m_dark" group="1" mass="0"/>
         <geom name="act_r_hip_roll_spacer" type="mesh" mesh="act_r_hip_roll_spacer" material="m_dark" group="1" mass="0"/>
         <geom name="act_r_hip_roll_carrier_back" type="mesh" mesh="act_r_hip_roll_carrier_back" material="m_dark" group="1" mass="0"/>
@@ -860,9 +870,10 @@
             <geom name="thigh_tube_r" type="mesh" mesh="thigh_tube_r" material="m_alu" group="2" mass="0"/>
             <body name="r_shank" pos="0.00000 0.00000 -0.30000">
               <joint name="r_knee" type="hinge" axis="0 1 0" range="0.0 2.1" damping="0.3" armature="0.06" frictionloss="0.25"/>
-              <inertial pos="-0.00059 0.01019 -0.21743" mass="0.9197" fullinertia="0.0127581 0.012691 0.000945743 1.22595e-06 3.83328e-05 -0.00115771"/>
+              <inertial pos="0.00130 0.00987 -0.20996" mass="0.9518" fullinertia="0.014342 0.0143159 0.00105911 -1.29665e-06 -0.000305178 -0.00115437"/>
               <geom name="shank_upper_r" type="mesh" mesh="shank_upper_r" material="m_frame" group="1" mass="0"/>
               <geom name="shank_lower_r" type="mesh" mesh="shank_lower_r" material="m_frame" group="1" mass="0"/>
+              <geom name="knee_cap_r" type="mesh" mesh="knee_cap_r" material="m_shell" group="1" mass="0"/>
               <geom name="shank_cover_f_r" type="mesh" mesh="shank_cover_f_r" material="m_shell" group="1" mass="0"/>
               <geom name="c_shank_cover_f_r" class="col" type="mesh" mesh="shank_cover_f_r" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
               <geom name="shank_cover_b_r" type="mesh" mesh="shank_cover_b_r" material="m_shell" group="1" mass="0"/>
@@ -911,7 +922,7 @@
                 <geom name="act_r_ankle_roll_esc" type="mesh" mesh="act_r_ankle_roll_esc" material="m_pcb_black" group="2" mass="0"/>
                 <body name="r_foot" pos="0.05650 0.00000 0.00000">
                   <joint name="r_ankle_roll" type="hinge" axis="-1 0 0" range="-0.3 0.3" damping="0.3" armature="0.012" frictionloss="0.15"/>
-                  <inertial pos="-0.00831 0.00000 -0.05101" mass="0.2368" fullinertia="0.000322706 0.000916958 0.000909028 1.45195e-12 -5.16014e-05 7.98855e-13"/>
+                  <inertial pos="-0.01402 0.00000 -0.05169" mass="0.2479" fullinertia="0.000335548 0.0010933 0.00109297 2.06141e-12 -7.18677e-05 7.90444e-13"/>
                   <geom name="foot_frame_r" type="mesh" mesh="foot_frame_r" material="m_dark" group="1" mass="0"/>
                   <geom name="c_foot_frame_r" class="col" type="mesh" mesh="foot_frame_r" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
                   <geom name="sole_heel_r" type="mesh" mesh="sole_heel_r" material="m_dark" group="1" mass="0"/>
@@ -922,8 +933,8 @@
                   <geom name="act_r_ankle_roll_spacer" type="mesh" mesh="act_r_ankle_roll_spacer" material="m_dark" group="1" mass="0"/>
                   <geom name="act_r_ankle_roll_carrier_back" type="mesh" mesh="act_r_ankle_roll_carrier_back" material="m_dark" group="1" mass="0"/>
                   <geom name="act_r_ankle_roll_screws" type="mesh" mesh="act_r_ankle_roll_screws" material="m_steel" group="2" mass="0"/>
-                  <geom name="foot_heel_r" class="col" type="box" pos="-0.0573 0.0000 -0.0690" size="0.0783 0.0490 0.0030" contype="32" conaffinity="9" friction="1.0 0.01 0.001" condim="3" mass="0"/>
-                  <site name="sole_heel_r" type="box" pos="-0.0573 0.0000 -0.0700" size="0.0783 0.0490 0.004" rgba="0 0 0 0"/>
+                  <geom name="foot_heel_r" class="col" type="box" pos="-0.0648 0.0000 -0.0690" size="0.0857 0.0490 0.0030" contype="32" conaffinity="9" friction="1.0 0.01 0.001" condim="3" mass="0"/>
+                  <site name="sole_heel_r" type="box" pos="-0.0648 0.0000 -0.0700" size="0.0857 0.0490 0.004" rgba="0 0 0 0"/>
                   <geom name="foot_toe_r" class="col" type="box" pos="0.0622 0.0000 -0.0690" size="0.0403 0.0490 0.0030" contype="32" conaffinity="9" friction="1.0 0.01 0.001" condim="3" mass="0"/>
                   <site name="sole_toe_r" type="box" pos="0.0622 0.0000 -0.0700" size="0.0403 0.0490 0.004" rgba="0 0 0 0"/>
                 </body>
@@ -934,7 +945,8 @@
       </body>
       <body name="torso" pos="0.00000 0.00000 0.92150">
         <joint name="waist_yaw" type="hinge" axis="0 0 1" range="-1.2 1.2" damping="0.3" armature="0.03" frictionloss="0.25"/>
-        <inertial pos="-0.01063 -0.00088 0.09876" mass="3.7945" fullinertia="0.0275196 0.0159699 0.0230803 -0.000185631 -0.000232448 0.000137037"/>
+        <inertial pos="-0.01051 -0.00086 0.09258" mass="3.8592" fullinertia="0.029796 0.0182194 0.0233771 -0.000185783 -0.000144973 0.000155959"/>
+        <geom name="abdomen" type="mesh" mesh="abdomen" material="m_dark" group="1" mass="0"/>
         <geom name="torso_base" type="mesh" mesh="torso_base" material="m_frame" group="1" mass="0"/>
         <geom name="side_frame_l" type="mesh" mesh="side_frame_l" material="m_frame" group="1" mass="0"/>
         <geom name="side_frame_r" type="mesh" mesh="side_frame_r" material="m_frame" group="1" mass="0"/>
@@ -1029,7 +1041,7 @@
           <geom name="tilt_servo_horn" type="mesh" mesh="tilt_servo_horn" material="m_white" group="2" mass="0"/>
           <body name="head_tilt" pos="0.00000 0.00000 0.04900">
             <joint name="head_tilt" type="hinge" axis="0 1 0" range="-0.35 0.55" damping="0.05" armature="0.004" frictionloss="0.03"/>
-            <inertial pos="0.03628 0.00015 0.07167" mass="0.4012" fullinertia="0.00186427 0.00144251 0.00167966 -1.13511e-07 3.49572e-05 4.03995e-06"/>
+            <inertial pos="0.03710 0.00014 0.06708" mass="0.3458" fullinertia="0.00149085 0.00119799 0.00134019 -8.78674e-07 -4.9583e-06 3.70745e-06"/>
             <geom name="ear_l" type="mesh" mesh="ear_l" material="m_dark" group="1" mass="0"/>
             <geom name="ear_r" type="mesh" mesh="ear_r" material="m_dark" group="1" mass="0"/>
             <geom name="head_frame" type="mesh" mesh="head_frame" material="m_frame" group="1" mass="0"/>
@@ -1058,7 +1070,7 @@
         </body>
         <body name="l_link1" pos="0.00000 0.13700 0.13850">
           <joint name="l_shoulder_pitch" type="hinge" axis="0 1 0" range="-3.1 1.0" damping="0.3" armature="0.03" frictionloss="0.25"/>
-          <inertial pos="-0.00084 0.04998 0.00014" mass="0.6344" fullinertia="0.000851046 0.000561315 0.000830632 1.81229e-05 -3.07397e-06 -7.05384e-07"/>
+          <inertial pos="-0.00047 0.05016 0.00142" mass="0.6533" fullinertia="0.000895624 0.000615166 0.000855994 1.66246e-05 -1.20809e-05 -5.92678e-06"/>
           <geom name="act_l_shoulder_pitch_carrier" type="mesh" mesh="act_l_shoulder_pitch_carrier" material="m_dark" group="1" mass="0"/>
           <geom name="c_act_l_shoulder_pitch_carrier" class="col" type="mesh" mesh="act_l_shoulder_pitch_carrier" contype="4" conaffinity="31" friction="0.8 0.01 0.001" mass="0"/>
           <geom name="act_l_shoulder_pitch_spacer" type="mesh" mesh="act_l_shoulder_pitch_spacer" material="m_dark" group="1" mass="0"/>
@@ -1067,6 +1079,8 @@
           <geom name="c_act_l_shoulder_pitch_carrier_back" class="col" type="mesh" mesh="act_l_shoulder_pitch_carrier_back" contype="4" conaffinity="31" friction="0.8 0.01 0.001" mass="0"/>
           <geom name="shoulder_l" type="mesh" mesh="shoulder_l" material="m_frame" group="1" mass="0"/>
           <geom name="c_shoulder_l" class="col" type="mesh" mesh="shoulder_l" contype="4" conaffinity="31" friction="0.8 0.01 0.001" mass="0"/>
+          <geom name="shoulder_cap_l" type="mesh" mesh="shoulder_cap_l" material="m_shell" group="1" mass="0"/>
+          <geom name="c_shoulder_cap_l" class="col" type="mesh" mesh="shoulder_cap_l" contype="4" conaffinity="31" friction="0.8 0.01 0.001" mass="0"/>
           <geom name="act_l_shoulder_roll_housing" type="mesh" mesh="act_l_shoulder_roll_housing" material="m_frame" group="1" mass="0"/>
           <geom name="c_act_l_shoulder_roll_housing" class="col" type="mesh" mesh="act_l_shoulder_roll_housing" contype="4" conaffinity="31" friction="0.8 0.01 0.001" mass="0"/>
           <geom name="act_l_shoulder_roll_disc1" type="mesh" mesh="act_l_shoulder_roll_disc1" material="m_accent" group="1" mass="0"/>
@@ -1214,7 +1228,7 @@
         </body>
         <body name="r_link1" pos="0.00000 -0.13700 0.13850">
           <joint name="r_shoulder_pitch" type="hinge" axis="0 1 0" range="-3.1 1.0" damping="0.3" armature="0.03" frictionloss="0.25"/>
-          <inertial pos="-0.00084 -0.04997 0.00014" mass="0.6344" fullinertia="0.00085098 0.000561315 0.000830566 -1.8348e-05 -3.07397e-06 7.23432e-07"/>
+          <inertial pos="-0.00047 -0.05015 0.00142" mass="0.6533" fullinertia="0.000895559 0.000615166 0.000855929 -1.68481e-05 -1.20809e-05 5.95011e-06"/>
           <geom name="act_r_shoulder_pitch_carrier" type="mesh" mesh="act_r_shoulder_pitch_carrier" material="m_dark" group="1" mass="0"/>
           <geom name="c_act_r_shoulder_pitch_carrier" class="col" type="mesh" mesh="act_r_shoulder_pitch_carrier" contype="4" conaffinity="31" friction="0.8 0.01 0.001" mass="0"/>
           <geom name="act_r_shoulder_pitch_spacer" type="mesh" mesh="act_r_shoulder_pitch_spacer" material="m_dark" group="1" mass="0"/>
@@ -1223,6 +1237,8 @@
           <geom name="c_act_r_shoulder_pitch_carrier_back" class="col" type="mesh" mesh="act_r_shoulder_pitch_carrier_back" contype="4" conaffinity="31" friction="0.8 0.01 0.001" mass="0"/>
           <geom name="shoulder_r" type="mesh" mesh="shoulder_r" material="m_frame" group="1" mass="0"/>
           <geom name="c_shoulder_r" class="col" type="mesh" mesh="shoulder_r" contype="4" conaffinity="31" friction="0.8 0.01 0.001" mass="0"/>
+          <geom name="shoulder_cap_r" type="mesh" mesh="shoulder_cap_r" material="m_shell" group="1" mass="0"/>
+          <geom name="c_shoulder_cap_r" class="col" type="mesh" mesh="shoulder_cap_r" contype="4" conaffinity="31" friction="0.8 0.01 0.001" mass="0"/>
           <geom name="act_r_shoulder_roll_housing" type="mesh" mesh="act_r_shoulder_roll_housing" material="m_frame" group="1" mass="0"/>
           <geom name="c_act_r_shoulder_roll_housing" class="col" type="mesh" mesh="act_r_shoulder_roll_housing" contype="4" conaffinity="31" friction="0.8 0.01 0.001" mass="0"/>
           <geom name="act_r_shoulder_roll_disc1" type="mesh" mesh="act_r_shoulder_roll_disc1" material="m_accent" group="1" mass="0"/>
