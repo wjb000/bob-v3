@@ -51,43 +51,43 @@
    ]
   },
   "l_link1": {
-   "mass_g": 960.8,
+   "mass_g": 899.2,
    "com": [
-    8.5,
-    157.6,
+    11.1,
+    157.1,
     410.0
    ]
   },
   "l_link2": {
-   "mass_g": 627.1,
+   "mass_g": 621.4,
    "com": [
     3.8,
-    164.1,
-    334.9
+    164.0,
+    335.1
    ]
   },
   "l_link3": {
-   "mass_g": 762.0,
+   "mass_g": 661.2,
    "com": [
     9.0,
-    165.1,
-    186.8
+    165.3,
+    183.8
    ]
   },
   "l_link4": {
-   "mass_g": 595.0,
+   "mass_g": 505.1,
    "com": [
     8.9,
-    167.9,
-    6.4
+    168.6,
+    8.7
    ]
   },
   "l_link5": {
-   "mass_g": 395.8,
+   "mass_g": 383.2,
    "com": [
     9.4,
-    166.0,
-    -98.8
+    166.1,
+    -97.3
    ]
   },
   "l_link6": {
@@ -115,43 +115,43 @@
    ]
   },
   "r_link1": {
-   "mass_g": 960.8,
+   "mass_g": 899.2,
    "com": [
-    8.5,
-    -157.6,
+    11.1,
+    -157.1,
     410.0
    ]
   },
   "r_link2": {
-   "mass_g": 627.1,
+   "mass_g": 621.4,
    "com": [
     3.8,
-    -164.1,
-    334.9
+    -164.0,
+    335.1
    ]
   },
   "r_link3": {
-   "mass_g": 762.0,
+   "mass_g": 661.2,
    "com": [
     9.0,
-    -165.1,
-    186.8
+    -165.3,
+    183.8
    ]
   },
   "r_link4": {
-   "mass_g": 595.0,
+   "mass_g": 505.1,
    "com": [
     8.9,
-    -167.9,
-    6.4
+    -168.6,
+    8.7
    ]
   },
   "r_link5": {
-   "mass_g": 395.8,
+   "mass_g": 383.2,
    "com": [
     9.4,
-    -166.0,
-    -98.8
+    -166.1,
+    -97.3
    ]
   },
   "r_link6": {
@@ -195,7 +195,7 @@
    ]
   }
  },
- "total_mass_g": 18138.1,
+ "total_mass_g": 17596.9,
  "joints": [
   {
    "name": "lift",
@@ -1831,9 +1831,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 89.7,
+   "mass_g": 27.9,
    "print": "shoulder_shell_a_l",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "shoulder_shell_b_l",
@@ -1843,9 +1843,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 7.4,
+   "mass_g": 7.6,
    "print": "shoulder_shell_b_l",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "yaw_shell_a_l",
@@ -1855,9 +1855,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 13.4,
+   "mass_g": 11.0,
    "print": "yaw_shell_a_l",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "yaw_shell_b_l",
@@ -1867,9 +1867,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 13.7,
+   "mass_g": 11.2,
    "print": "yaw_shell_b_l",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "upper_arm_shell_a_l",
@@ -1879,9 +1879,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 77.7,
+   "mass_g": 27.7,
    "print": "upper_arm_shell_a_l",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "upper_arm_shell_b_l",
@@ -1891,9 +1891,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 77.7,
+   "mass_g": 27.7,
    "print": "upper_arm_shell_b_l",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "forearm_shell_a_l",
@@ -1903,9 +1903,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 68.4,
+   "mass_g": 23.8,
    "print": "forearm_shell_a_l",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "forearm_shell_b_l",
@@ -1915,9 +1915,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 68.4,
+   "mass_g": 23.8,
    "print": "forearm_shell_b_l",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "wrist_cuff_a_l",
@@ -1927,9 +1927,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 11.5,
+   "mass_g": 5.2,
    "print": "wrist_cuff_a_l",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "wrist_cuff_b_l",
@@ -1939,9 +1939,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 11.5,
+   "mass_g": 5.2,
    "print": "wrist_cuff_b_l",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "seam_elbow_l",
@@ -1951,9 +1951,9 @@
    "kind": "print",
    "color": "green",
    "material": "PETG",
-   "mass_g": 1.0,
+   "mass_g": 0.2,
    "print": "seam_elbow_l",
-   "note": "Lime joint ring at the elbow. PETG, 100% infill, snaps over the circular seam."
+   "note": "Thin lime joint ring at the elbow."
   },
   {
    "name": "seam_wrist_l",
@@ -1963,9 +1963,9 @@
    "kind": "print",
    "color": "green",
    "material": "PETG",
-   "mass_g": 0.9,
+   "mass_g": 0.2,
    "print": "seam_wrist_l",
-   "note": "Lime joint ring at the wrist pitch."
+   "note": "Thin lime joint ring at the wrist pitch."
   },
   {
    "name": "seam_yaw_l",
@@ -1975,9 +1975,9 @@
    "kind": "print",
    "color": "green",
    "material": "PETG",
-   "mass_g": 1.0,
+   "mass_g": 0.2,
    "print": "seam_yaw_l",
-   "note": "Lime joint ring at the upper-arm yaw."
+   "note": "Thin lime joint ring at the upper-arm yaw."
   },
   {
    "name": "shoulder_r",
@@ -2167,9 +2167,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 89.7,
+   "mass_g": 27.9,
    "print": "shoulder_shell_a_r",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "shoulder_shell_b_r",
@@ -2179,9 +2179,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 7.4,
+   "mass_g": 7.6,
    "print": "shoulder_shell_b_r",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "yaw_shell_a_r",
@@ -2191,9 +2191,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 13.4,
+   "mass_g": 11.0,
    "print": "yaw_shell_a_r",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "yaw_shell_b_r",
@@ -2203,9 +2203,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 13.7,
+   "mass_g": 11.2,
    "print": "yaw_shell_b_r",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "upper_arm_shell_a_r",
@@ -2215,9 +2215,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 77.7,
+   "mass_g": 27.7,
    "print": "upper_arm_shell_a_r",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "upper_arm_shell_b_r",
@@ -2227,9 +2227,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 77.7,
+   "mass_g": 27.7,
    "print": "upper_arm_shell_b_r",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "forearm_shell_a_r",
@@ -2239,9 +2239,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 68.4,
+   "mass_g": 23.8,
    "print": "forearm_shell_a_r",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "forearm_shell_b_r",
@@ -2251,9 +2251,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 68.4,
+   "mass_g": 23.8,
    "print": "forearm_shell_b_r",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "wrist_cuff_a_r",
@@ -2263,9 +2263,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 11.5,
+   "mass_g": 5.2,
    "print": "wrist_cuff_a_r",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "wrist_cuff_b_r",
@@ -2275,9 +2275,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 11.5,
+   "mass_g": 5.2,
    "print": "wrist_cuff_b_r",
-   "note": "Clamshell half of the integrated limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall channel."
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
   {
    "name": "seam_elbow_r",
@@ -2287,9 +2287,9 @@
    "kind": "print",
    "color": "green",
    "material": "PETG",
-   "mass_g": 1.0,
+   "mass_g": 0.2,
    "print": "seam_elbow_r",
-   "note": "Lime joint ring at the elbow. PETG, 100% infill, snaps over the circular seam."
+   "note": "Thin lime joint ring at the elbow."
   },
   {
    "name": "seam_wrist_r",
@@ -2299,9 +2299,9 @@
    "kind": "print",
    "color": "green",
    "material": "PETG",
-   "mass_g": 0.9,
+   "mass_g": 0.2,
    "print": "seam_wrist_r",
-   "note": "Lime joint ring at the wrist pitch."
+   "note": "Thin lime joint ring at the wrist pitch."
   },
   {
    "name": "seam_yaw_r",
@@ -2311,9 +2311,9 @@
    "kind": "print",
    "color": "green",
    "material": "PETG",
-   "mass_g": 1.0,
+   "mass_g": 0.2,
    "print": "seam_yaw_r",
-   "note": "Lime joint ring at the upper-arm yaw."
+   "note": "Thin lime joint ring at the upper-arm yaw."
   },
   {
    "name": "joiner_00",

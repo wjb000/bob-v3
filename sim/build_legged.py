@@ -36,7 +36,7 @@ def main():
     com_u /= m_u
     # Real-ish masses: pelvis shells + two packs + switch/lidar/contactor (~4.3 kg),
     # thigh/shin/foot printed shells at ~0.45 density PETG, plus pads.
-    m_pelvis, m_thigh, m_shank, m_foot = 4.30, 0.55, 0.42, 0.40
+    m_pelvis, m_thigh, m_shank, m_foot = 4.10, 0.40, 0.32, 0.32
     m_base = m_pelvis + m_u
     com_b = (m_pelvis * np.array([legs.HIP_X / 1000, 0, (legs.PELVIS_BOT + 0.07) / 1000 if False else (legs.PELVIS_BOT + 70) / 1000]) + m_u * com_u) / m_base
 

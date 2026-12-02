@@ -1,8 +1,8 @@
 # Bob v3 Legged
 
-Same upper body as the wheeled Bob, on a finished lower body: a pelvis that
-bolts to the torso on the column-cap M5 pattern, two 6-DOF legs, and a complete
-power system. The A1-B actuators (the ones we build) sit inside smooth capsule
+Same upper body as the wheeled Bob, on a sculpted pelvis (narrower than the
+torso, no front battery box) and two tapered 6-DOF legs. The two packs sit in a
+rear backpack. The pelvis bolts to the torso on the column-cap M5 pattern. The A1-B actuators (the ones we build) sit inside smooth capsule
 limb shells on both the arms and the legs, so each limb is a complete unit, not
 a can on a stick.
 

@@ -323,6 +323,9 @@ def main() -> int:
                 return True
             if is_shell(a) and is_shell(b) and ("seam_" in a or "seam_" in b):
                 return True
+            # Adjacent joint housings that share a seam (shoulder roll / upper-arm yaw).
+            if ("shoulder_shell" in a and "yaw_shell" in b) or ("yaw_shell" in a and "shoulder_shell" in b):
+                return True
             if (a.startswith("act_") or b.startswith("act_")) and (is_shell(a) or is_shell(b) or is_struct(a) or is_struct(b)):
                 return True
             # TPU foot pads sit in the printed pockets on the legged model.
