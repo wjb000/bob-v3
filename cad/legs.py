@@ -66,7 +66,7 @@ LIMITS = {
     "hip_yaw": (-0.70, 0.70),
     "hip_roll": (-0.15, 0.55),  # adduction stops before the legs cross
     "hip_pitch": (-1.60, 0.60),  # deep squat and stairs need ~-1.2 flexion
-    "knee": (0.0, 2.20),
+    "knee": (0.0, 1.90),  # Rev E: shorter thigh; past ~1.95 rad the thigh shell meets the ankle-pitch drive
     "ankle_pitch": (-0.70, 0.70),
     "ankle_roll": (-0.35, 0.35),
 }
@@ -151,21 +151,24 @@ def waist() -> cq.Solid:
     secs = [
         (PELVIS_BOT, cx + 4, 60, 104, None, 98),
         (PELVIS_BOT + 6, cx + 2, 68, 120, None, 114),
-        (PELVIS_BOT + 22, cx, 70, 121),
-        (PELVIS_TOP - 14, cx, 73, 98, 2.7),
-        (PELVIS_TOP, cx, 74, 92, 2.6),  # Rev E: 184 mm waist, matches the tapered chest bottom
+        (PELVIS_BOT + 30, cx, 70, 121),  # pelvis band: hip-yaw drives, lidar, switch, charge port
+        (PELVIS_BOT + 50, cx - 6, 62, 92, 2.5),
+        (PELVIS_BOT + 68, cx - 10, 58, 70, 2.4),  # Rev E: thin tummy, 140 x 116 mm
+        (PELVIS_TOP - 14, cx - 9, 61, 74, 2.4),
+        (PELVIS_TOP, cx - 8, 64, 78, 2.4),  # meets the chest bottom section
     ]
     outer = loft(secs, 0.0, n=2.6)
     inner = loft([(PELVIS_BOT + WALL, cx + 4, 58, 102, None, 96), (PELVIS_BOT + 6, cx + 2, 65.6, 117.6, None, 111.6),
-                  (PELVIS_BOT + 22, cx, 67.6, 118.6), (PELVIS_TOP - 14, cx, 70.6, 95.6, 2.7),
-                  (PELVIS_TOP + 2, cx, 71.6, 89.6, 2.6)], 0.0, n=2.6)
+                  (PELVIS_BOT + 30, cx, 67.6, 118.6), (PELVIS_BOT + 50, cx - 6, 59.6, 89.6, 2.5),
+                  (PELVIS_BOT + 68, cx - 10, 55.6, 67.6, 2.4), (PELVIS_TOP - 14, cx - 9, 58.6, 71.6, 2.4),
+                  (PELVIS_TOP + 2, cx - 8, 61.6, 75.6, 2.4)], 0.0, n=2.6)
     body = cut(outer, inner)
     for sy in (1, -1):  # yaw drive clearance through the floor
         body = cut(body, cyl_between("z", (HIP_X, sy * HIP_Y), PELVIS_BOT - 2, PELVIS_BOT + 30, 85.0))
     # torso mate ring + column-cap M5 square
     # lidar window (front), e-stop / switch / charge (rear), all flush
-    body = cut(body, box(30, 80, -44, 44, PELVIS_BOT + 24, PELVIS_BOT + 36))  # lidar scan slot
-    body = cut(body, cyl((-82, 0, PELVIS_TOP - 22), "x", 42.0, 26))  # e-stop pocket
+    body = cut(body, box(22, 72, -44, 44, PELVIS_BOT + 24, PELVIS_BOT + 36))  # lidar scan slot
+    body = cut(body, cyl((-82, 0, PELVIS_TOP - 30), "x", 42.0, 26))  # e-stop pocket
     body = cut(body, box(-57, -35, 96, 112, PELVIS_BOT + 7, PELVIS_BOT + 25))   # main rocker, left flank
     body = cut(body, cyl((-46, -112, PELVIS_BOT + 14), "y", 17.0, 16))  # charge port, right flank
     hw("M3 heat-set insert", 10)
@@ -176,8 +179,8 @@ def waist() -> cq.Solid:
 def waist_mate() -> cq.Solid:
     """Perimeter lip in the top of the waist; eight M4 up into heat-set inserts in the chest floor."""
     t = PELVIS_TOP
-    m = cut(loft([(t - 6, 0.0, 71.4, 89.4), (t, 0.0, 71.4, 89.4)], 0.0, n=2.6),
-            loft([(t - 7, 0.0, 64.0, 82.0), (t + 1, 0.0, 64.0, 82.0)], 0.0, n=2.6))
+    m = cut(loft([(t - 6, -8.0, 61.4, 75.4), (t, -8.0, 61.4, 75.4)], 0.0, n=2.4),
+            loft([(t - 7, -8.0, 54.0, 68.0), (t + 1, -8.0, 54.0, 68.0)], 0.0, n=2.4))
     hw("M4x12 socket head (chest to waist)", 8)
     hw("M4 heat-set insert (chest floor)", 8)
     return m
@@ -252,11 +255,11 @@ def _thigh_secs():
     return [
         (KNEE_Z + 12, HIP_X, 30.5, 31.0, 2.3),
         (KNEE_Z + 34, HIP_X, 32.5, 32.0, 2.3),
-        (KNEE_Z + 95, HIP_X, 40.0, 32.0, 2.6),
+        (KNEE_Z + 80, HIP_X, 40.0, 32.0, 2.6),
         (KNEE_CAN_Z - 40, HIP_X + 1, 49.0, 37.0, 3.3),
         (KNEE_CAN_Z, HIP_X + 1, 52.5, 39.0, 3.5),
-        (KNEE_CAN_Z + 40, HIP_X + 1, 50.0, 39.0, 3.2),
-        (HIP_PITCH_Z - 50, HIP_X, 46.0, 38.0, 2.6),
+        (KNEE_CAN_Z + 34, HIP_X + 1, 50.0, 39.0, 3.2),
+        (HIP_PITCH_Z - 34, HIP_X, 46.0, 38.0, 2.6),
         (HIP_PITCH_Z - 16, HIP_X, 40.0, 37.0, 2.3),
     ]
 
@@ -384,20 +387,20 @@ def rods_ankle() -> cq.Solid:
 
 def parts() -> list[Part]:
     out = []
-    out.append(Part("waist_mate", waist_mate(), "base", "base", color="skin", note="Waist top lip, PETG-CF. Eight M4 up into the chest floor."))
-    out.append(Part("waist", waist(), "base", "base", color="skin",
+    out.append(Part("waist_mate", waist_mate(), "base", "base", color="frame", note="Waist top lip, PETG-CF. Eight M4 up into the chest floor."))
+    out.append(Part("waist", waist(), "base", "base", color="frame",
                     note="Lofted waist, one piece (prints upright, 3 walls / 15%). Covers the hip-yaw drives; holds the power board, lidar, IMU, e-stop, switch and charge port. No battery here."))
     n_shell = "Single lofted shell, 2.4 mm PETG wall. Slides over the drive and closes with M3 into heat-set inserts. Prints upright with tree supports."
     for side in ("l", "r"):
         m = (lambda s: s) if side == "l" else _mirr
-        out.append(Part(f"yaw_collar_{side}", m(yaw_sleeve(side)), "base", "base", color="skin", note="Collar round the hip-yaw drive."))
-        out.append(Part(f"yaw_plate_{side}", m(yaw_plate()), f"{side}_hip_yaw", "base", color="skin", note="Hip-yaw output plate, PETG-CF."))
-        out.append(Part(f"glute_{side}", m(glute()), f"{side}_hip_yaw", "base", color="skin", note="Rounded skin over the hip-roll drive. " + n_shell))
-        out.append(Part(f"roll_bracket_{side}", m(roll_bracket()), f"{side}_hip_roll", "base", color="skin", note="Hip-roll output bracket to the hip-pitch drive, PETG-CF."))
-        out.append(Part(f"hip_cover_{side}", m(hip_cover()), f"{side}_hip_roll", "base", color="skin", note="Crotch skin over the roll bracket, 2.5 mm PETG, two M3."))
-        out.append(Part(f"hip_hub_{side}", m(hip_hub()), f"{side}_thigh", "base", color="skin", note="Hip hub round the hip-pitch drive."))
+        out.append(Part(f"yaw_collar_{side}", m(yaw_sleeve(side)), "base", "base", color="frame", note="Collar round the hip-yaw drive."))
+        out.append(Part(f"yaw_plate_{side}", m(yaw_plate()), f"{side}_hip_yaw", "base", color="frame", note="Hip-yaw output plate, PETG-CF."))
+        out.append(Part(f"glute_{side}", m(glute()), f"{side}_hip_yaw", "base", color="frame", note="Rounded skin over the hip-roll drive. " + n_shell))
+        out.append(Part(f"roll_bracket_{side}", m(roll_bracket()), f"{side}_hip_roll", "base", color="frame", note="Hip-roll output bracket to the hip-pitch drive, PETG-CF."))
+        out.append(Part(f"hip_cover_{side}", m(hip_cover()), f"{side}_hip_roll", "base", color="frame", note="Crotch skin over the roll bracket, 2.5 mm PETG, two M3."))
+        out.append(Part(f"hip_hub_{side}", m(hip_hub()), f"{side}_thigh", "base", color="frame", note="Hip hub round the hip-pitch drive."))
         out.append(Part(f"thigh_shell_{side}", m(thigh_shell()), f"{side}_thigh", "base", color="skin", note="Thigh: hip-pitch and knee drives inside. " + n_shell))
-        out.append(Part(f"hip_cap_{side}", m(hip_cap()), f"{side}_thigh", "base", color="skin",
+        out.append(Part(f"hip_cap_{side}", m(hip_cap()), f"{side}_thigh", "base", color="frame",
                         note="Smooth dome over the hip-pitch drive, turns with the thigh. Prints dome-up; 2 M3 into the hub."))
         out.append(Part(f"knee_hub_{side}", m(knee_hub()), f"{side}_thigh", "base", color="skin", note="Knee bearing hub (2 x 6808). Driven by the rod from the knee drive."))
         out.append(Part(f"shin_shell_{side}", m(shank_shell()), f"{side}_shank", "base", color="skin", note="Shin: both ankle drives in the calf. " + n_shell))
@@ -419,13 +422,13 @@ def bought() -> list[Bought]:
     bms = V.place(V.small_board(70, 40, (12, 12, 2), look="pcb_black"), (-12.0, 0.0, 337.0), xdir=(1, 0, 0), zdir=(0, 0, 1))
     out += V.boughts("bms", bms, "lift", "torso", "electronics", 40, "bms10s")
     # waist electronics (base link, standing frame)
-    lid = V.place(V.rplidar_c1(), (34.0, 0, bot + 3), xdir=(1, 0, 0), zdir=(0, 0, 1))
+    lid = V.place(V.rplidar_c1(), (26.0, 0, bot + 3), xdir=(1, 0, 0), zdir=(0, 0, 1))
     out += V.boughts("lidar", lid, "base", "base", "electronics", 150, "rplidar")
     pb = V.place(V.small_board(62, 50, (14, 14, 3), look="pcb_black"), (-38.0, 0, bot + 6), xdir=(1, 0, 0), zdir=(0, 0, 1))
     out += V.boughts("power_board", pb, "base", "base", "electronics", 60, "powerboard")
     imu = V.place(V.small_board(25.6, 22.7), (-38.0, 0, bot + 24), xdir=(1, 0, 0), zdir=(0, 0, 1))
     out += V.boughts("imu", imu, "base", "base", "electronics", 8, "bno085")
-    es = V.place(V.estop(), (-51.0, 0, top - 22), xdir=(0, 1, 0), zdir=(-1, 0, 0))
+    es = V.place(V.estop(), (-47.0, 0, top - 30), xdir=(0, 1, 0), zdir=(-1, 0, 0))
     out += V.boughts("estop", es, "base", "base", "electronics", 40, "estop")
     rocker = fuse(box(-56, -36, 80, 103, bot + 8, bot + 24), box(-54, -38, 103, 104.5, bot + 10, bot + 22))
     out.append(Bought("main_switch", rocker, "base", "base", "electronics", 25, "rocker", "black"))
