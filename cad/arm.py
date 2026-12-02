@@ -548,9 +548,9 @@ def hand_cover() -> cq.Shape:
     z0, z1 = pb.zmin - 1.0, J6_HORN_Z - 12.0
     w = 2.4
     outer = cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0)) \
-        .edges("|Z").fillet(20.0).faces(">Z").edges().fillet(11.0).val()
+        .edges("|Z").fillet(16.0).faces(">Z").edges().fillet(8.0).val()
     inner = cq.Workplane("XY").box(x1 - x0 - 2 * w, y1 - y0 - 2 * w, z1 - z0 - w + 5, centered=False) \
-        .translate((x0 + w, y0 + w, z0 - 5)).edges("|Z").fillet(20.0 - w).val()
+        .translate((x0 + w, y0 + w, z0 - 5)).edges("|Z").fillet(16.0 - w).val()
     s = cut(outer, inner)
     sx0, sx1 = X0 - P.STS_SHAFT_FROM_END, X0 - P.STS_SHAFT_FROM_END + P.STS_L
     tools = [box(sx0 - 4.5, sx1 + 4.5, Y0 - P.STS_W / 2 - 4.5, Y0 + P.STS_W / 2 + 4.5, z1 - w - 1, z1 + 1),
