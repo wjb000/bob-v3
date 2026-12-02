@@ -34,7 +34,7 @@ FLOOR = dict(lx=P.HEAD_D - 2 * HWALL - 1.0, ly=P.HEAD_W - 2 * HWALL - 1.0, r=HR 
 FLOOR_BOSS_H = 12.0  # shell corbel height above the frame plate
 VISOR = dict(w=128.0, h=80.0, zc=SH + 176.0, r=24.0)
 EYE_Z = SH + 146.0
-EYE_Y = 23.0
+EYE_Y = 21.0
 EYE_ARM_Y = 13.0  # eye plate arms, inboard of the eye pin holes
 CAM_Z = SH + 184.0
 # tilt servo: shaft along +Y at (NX, TILT_Z), body forward of the shaft
@@ -123,14 +123,17 @@ def head_frame() -> cq.Shape:
 
 def _floor_pts():
     """Screw points: up through the frame plate into an insert in a corbel on each side wall."""
-    yi = P.HEAD_W / 2 - HWALL - 7.0
-    return [(HCX - 35, -yi), (HCX - 35, yi), (HCX + 25, -yi), (HCX + 25, yi)]
+    pts = []
+    for x in (HCX - 54, HCX - 31):
+        yi = _wall_y(x, FRAME_Z[1] + 6) - HWALL - 7.0
+        pts += [(x, -yi), (x, yi)]
+    return pts
 
 
 def _corbel(x, sy) -> cq.Shape:
     """Boss on the inside of a side wall, standing on the frame plate. 45 degree top so the
     shell prints top-down without support under it."""
-    yw = sy * (P.HEAD_W / 2 - HWALL + 1.0)  # 1 mm into the wall
+    yw = sy * (_wall_y(x, FRAME_Z[1] + 6) - HWALL + 1.0)  # 1 mm into the wall
     u = 13.0  # reach in from the wall
     z0, z1 = FRAME_Z[1], FRAME_Z[1] + FLOOR_BOSS_H
     pts = [(0.0, z0), (u, z0), (u, z1), (0.0, z1 + u)]
@@ -141,12 +144,14 @@ def _corbel(x, sy) -> cq.Shape:
 # Faceless rounded head: superellipse sections (z, a = half depth, b = half width, n), round crown.
 # The crown roll-off stays at or under 45 degrees so the shell prints crown-down with no support.
 # Rev E: smaller helmet, 140 wide x 114 deep x 121 tall (was 176 x 120 x 141), rounder sections.
-HEAD_SECS = [(SHELL_Z0, 55.0, 52.0, 2.2), (SH + 112.0, 62.0, 67.0, 2.4), (SH + 150.0, 64.0, 70.0, 2.4),
-             (SH + 188.0, 62.0, 67.0, 2.3), (SH + 205.0, 55.0, 60.0, 2.2), (SH + 217.0, 45.0, 49.0, 2.1),
-             (SH + 226.0, 32.0, 35.0, 2.0)]  # egg: narrow chin, full at the eyes, round crown
+HEAD_SECS = [(SHELL_Z0, 55.0, 50.0, 2.2), (SH + 112.0, 62.0, 64.0, 2.4), (SH + 150.0, 64.0, 66.0, 2.4),
+             (SH + 190.0, 62.0, 64.0, 2.3), (SH + 213.0, 55.0, 57.0, 2.2), (SH + 225.0, 45.0, 46.0, 2.1),
+             (SH + 234.0, 32.0, 32.0, 2.0)]  # Rev F egg: taller than wide (147 x 132), round crown, narrow chin
 HEAD_DX = -8.0  # Rev E: helmet grows 16 mm at the back only (egg plan, 130 deep); face stays put
 # Face window: the visor wraps the whole front (rounded rectangle seen from the front).
-FACE = dict(w=110.0, z0=SH + 122.0, z1=SH + 203.0, r=28.0, x0=HCX + 28.0)
+# Rev F: the dark visor wraps the whole front and curves round the sides, no frame: the shell stays only behind
+# the plane x0 and above the crown line z1 (it opens to the bottom edge, so the shell still prints crown-down).
+FACE = dict(w=240.0, z0=SHELL_Z0 - 14.0, z1=SH + 210.0, r=20.0, x0=HCX - 14.0)
 
 
 def _head_loft(inset=0.0, extend=0.0):
@@ -163,8 +168,19 @@ def _head_loft(inset=0.0, extend=0.0):
 def _face_prism(grow=0.0):
     f = FACE
     h = f["z1"] - f["z0"] + 2 * grow
-    return (cq.Workplane("YZ").workplane(offset=f["x0"]).center(0, (f["z0"] + f["z1"]) / 2).sketch()
-            .rect(f["w"] + 2 * grow, h).vertices().fillet(f["r"] + grow).finalize().extrude(60).val())
+    return (cq.Workplane("YZ").workplane(offset=f["x0"] - grow).center(0, (f["z0"] + f["z1"]) / 2).sketch()
+            .rect(f["w"] + 2 * grow, h).vertices().fillet(f["r"] + grow).finalize().extrude(80).val())
+
+
+def _wall_y(x, z):
+    """Half width of the outer shell wall at (x, z) from the loft sections."""
+    sec = HEAD_SECS
+    for (z0, a0, b0, n0), (z1, a1, b1, n1) in zip(sec, sec[1:]):
+        if z0 <= z <= z1:
+            t = (z - z0) / (z1 - z0)
+            a, b, n = a0 + t * (a1 - a0), b0 + t * (b1 - b0), n0 + t * (n1 - n0)
+            return b * max(0.0, 1.0 - (abs(x - (HCX + HEAD_DX)) / a) ** n) ** (1.0 / n)
+    return 0.0
 
 
 def head_shell() -> cq.Shape:
@@ -195,12 +211,12 @@ def visor() -> cq.Shape:
     return cut(s, cq.Solid.makeCone(r0, r0 + h, h, cq.Vector(xb, 0, CAM_Z), cq.Vector(1, 0, 0)))
 
 
-EYE_PLATE_X = (HX1 - HWALL - 9.5 - 4, HX1 - HWALL - 9.5)  # 3.5 mm further back: the rounder face curves in at the eyes
+EYE_PLATE_X = (HX1 - HWALL - 12.5 - 4, HX1 - HWALL - 12.5)  # 3.5 mm further back: the rounder face curves in at the eyes
 
 
 def eye_plate() -> cq.Shape:
     x0, x1 = EYE_PLATE_X
-    plate = cq.Workplane("YZ").workplane(offset=x0).center(0, EYE_Z).sketch().rect(86, 44).vertices().fillet(10) \
+    plate = cq.Workplane("YZ").workplane(offset=x0).center(0, EYE_Z).sketch().rect(82, 44).vertices().fillet(10) \
         .finalize().extrude(x1 - x0).val()
     arms = [box(POST_X[1], x0 + 0.5, y - 7, y + 7, EYE_Z - 7, EYE_Z + 7) for y in (-EYE_ARM_Y, EYE_ARM_Y)]
     s = fuse(plate, *arms)
