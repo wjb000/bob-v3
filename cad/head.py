@@ -9,7 +9,7 @@ import math
 import cadquery as cq
 
 import params as P
-from lib import Bought, Joint, Part, box, cbox, cut, cyl, cyl_between, fuse, hw, rrect, rrect_shell, tube_between
+from lib import Bought, Joint, Part, box, cbox, cut, cyl, cyl_between, fuse, hw, rrect, rrect_shell, se_loft, tube_between
 from arm import _horn_holes
 
 S = P.SHOULDER_Z0
@@ -19,8 +19,8 @@ TILT_Z = S + P.TILT_Z
 HX0, HX1 = P.HEAD_CX - P.HEAD_D / 2 + 4, P.HEAD_CX + P.HEAD_D / 2 + 4
 HCX = (HX0 + HX1) / 2
 HZ0, HZ1 = S + 104.0, S + 104.0 + P.HEAD_H
-HR = 22.0
-HWALL = 3.0
+HR = 34.0  # big corner radius: the floor plate follows the rounded head
+HWALL = 2.5
 # The shell is one open-bottom print that drops over the frame, eye plate and camera from
 # above, so its bottom edge is straight inside (no 8 mm chamfer that would narrow the
 # opening below the eye plate). The frame plate is the head's floor: it sits 8 mm up
@@ -125,45 +125,58 @@ def _corbel(x, sy) -> cq.Shape:
     return prof.val()
 
 
+# Faceless rounded head: superellipse sections (z, a = half depth, b = half width, n), round crown.
+# The crown roll-off stays at or under 45 degrees so the shell prints crown-down with no support.
+HEAD_SECS = [(SHELL_Z0, 60.0, 88.0, 5.0), (S + 150.0, 61.0, 89.0, 4.6), (S + 210.0, 60.0, 88.0, 4.2),
+             (S + 230.0, 56.0, 83.0, 3.6), (S + 242.0, 49.0, 74.0, 3.2), (S + 253.0, 38.0, 62.0, 2.8)]
+# Face window: the visor wraps the whole front (rounded rectangle seen from the front).
+FACE = dict(w=136.0, z0=S + 124.0, z1=S + 224.0, r=34.0, x0=HCX + 30.0)
+
+
+def _head_loft(inset=0.0, extend=0.0):
+    secs = []
+    for k, (z, a, b, n) in enumerate(HEAD_SECS):
+        if k == 0:
+            z -= extend
+        elif k == len(HEAD_SECS) - 1:
+            z -= inset
+        secs.append((z, HCX, a - inset, b - inset, n))
+    return se_loft(secs)
+
+
+def _face_prism(grow=0.0):
+    f = FACE
+    h = f["z1"] - f["z0"] + 2 * grow
+    return (cq.Workplane("YZ").workplane(offset=f["x0"]).center(0, (f["z0"] + f["z1"]) / 2).sketch()
+            .rect(f["w"] + 2 * grow, h).vertices().fillet(f["r"] + grow).finalize().extrude(60).val())
+
+
 def head_shell() -> cq.Shape:
-    """One print, open at the bottom. The skirt hides the frame plate, which is the floor."""
-    L, W = HX1 - HX0, P.HEAD_W
-    s = rrect_shell(HCX, 0, SHELL_Z0, HZ1, L, W, HR, HWALL, chamfer_top=HCHAMF_TOP, chamfer_bot=HCHAMF_BOT, open_bot=True)
+    """One print, crown-down, open at the bottom. The skirt hides the frame plate, which is the floor."""
+    outer = _head_loft()
+    s = cut(outer, _head_loft(HWALL, extend=2.0))
     adds, tools = [], []
     for x, y in _floor_pts():
         adds.append(_corbel(x, 1 if y > 0 else -1))
         tools.append(cyl((x, y, FRAME_Z[1] - 0.01), "z", P.M3_INSERT, P.M3_INSERT_DEPTH))
-    s = fuse(s, *adds)
-    s = s.intersect(rrect(HCX, 0, SHELL_Z0, HZ1, L, W, HR, chamfer_top=HCHAMF_TOP, chamfer_bot=HCHAMF_BOT))
-    # visor opening
-    v = VISOR
-    tools.append(cq.Workplane("YZ").workplane(offset=HX1 - HWALL - 1).center(0, v["zc"]).sketch().rect(v["w"], v["h"]).vertices()
-                 .fillet(v["r"]).finalize().extrude(20).val())
-    # ear pods: a press-fit spigot through each side wall
-    for sy in (1, -1):
-        tools.append(cyl_between("y", (EAR_X, EAR_Z), sy * (P.HEAD_W / 2 - 6), sy * (P.HEAD_W / 2 + 2), EAR_SPIGOT + 0.4))
+    s = fuse(s, *adds).intersect(outer)
+    tools.append(_face_prism(0.3))  # visor opening
     hw("M3x10 socket head", len(_floor_pts()))
     hw("M3 heat-set insert", len(_floor_pts()))
     return cut(s, *tools)
 
 
 def visor() -> cq.Shape:
-    """Black visor: a plug that fills the opening plus a lip behind the wall. The eye plate clamps the lip."""
-    v = VISOR
-    x0 = HX1 - HWALL
-    front = cq.Workplane("YZ").workplane(offset=x0).center(0, v["zc"]).sketch().rect(v["w"] - 0.6, v["h"] - 0.6).vertices() \
-        .fillet(v["r"] - 0.3).finalize().extrude(HWALL - 0.4).val()
-    lip = cq.Workplane("YZ").workplane(offset=x0 - 2).center(0, v["zc"]).sketch().rect(v["w"] + 8, v["h"] + 8).vertices() \
-        .fillet(v["r"] + 4).finalize().extrude(2.0).val()
-    s = fuse(front, lip)
-    tools = []
-    for y in (-EYE_Y, EYE_Y):
-        tools.append(cyl_between("x", (y, EYE_Z), x0 - 5, x0 + 10, P.EYE_GLASS + 0.6))
-    # round lens window, 45 degree cone opening to the face
-    r0, xb = 6.5, x0 - 2.01
-    h = HX1 - xb + 0.5
-    tools.append(cq.Solid.makeCone(r0, r0 + h, h, cq.Vector(xb, 0, CAM_Z), cq.Vector(1, 0, 0)))
-    return cut(s, *tools)
+    """Wrap-around face plate, translucent smoke PETG, 2.5 mm, flush with the shell. The eye TFTs glow through it
+    when on (faceless when off); the head camera looks out through a 13 mm window, black on black.
+    A 6 mm lip behind the shell wall holds it; 4 dabs of CA bond the lip. Prints lip-down, face up, no supports."""
+    face = cut(_head_loft().intersect(_face_prism()), _head_loft(HWALL))
+    band = cut(_head_loft(HWALL), _head_loft(HWALL + 1.6))
+    lip = band.intersect(cut(_face_prism(6.0), _face_prism(-3.0)))
+    s = fuse(face, lip)
+    r0, xb = 6.5, HX1 - HWALL - 4.0
+    h = 14.0
+    return cut(s, cq.Solid.makeCone(r0, r0 + h, h, cq.Vector(xb, 0, CAM_Z), cq.Vector(1, 0, 0)))
 
 
 EYE_PLATE_X = (HX1 - HWALL - 2 - 4, HX1 - HWALL - 2)
@@ -202,8 +215,6 @@ def ear(sy) -> cq.Shape:
 
 def parts() -> list[Part]:
     out = [
-        Part("ear_l", ear(1), "head_tilt", "head", color="dark", rot=(90, 0, 0), note="Press-fits into the head's left side. Speaker grille."),
-        Part("ear_r", ear(-1), "head_tilt", "head", color="dark", rot=(-90, 0, 0), note="Mic grille."),
         Part("neck_yoke", neck_yoke(), "head_pan", "head", color="dark",
              note="Pan horn below, tilt servo cradle above, and the neck collar printed on (hides the pan horn). "
                   "Prints on the disc and collar rim; support under the cradle."),
@@ -212,11 +223,12 @@ def parts() -> list[Part]:
                   "matches the visor, ears and neck. "
                   "Prints standing on the plate's back edge; use a brim."),
         Part("eye_plate", eye_plate(), "head_tilt", "head", color="frame", note="Two GC9A01 round TFTs."),
-        Part("visor", visor(), "head_tilt", "head", color="dark", rot=(0, -90, 0),
-             note="Black PETG, face down. Eye and camera windows."),
+        Part("visor", visor(), "head_tilt", "head", color="visor", rot=(0, -90, 0), material="PETG",
+             note="Translucent smoke PETG, 2.5 mm. Prints lip-down, face up. Eyes glow through; 13 mm camera window."),
     ]
     out.append(Part("head_shell", head_shell(), "head_tilt", "head", color="shell", rot=(180, 0, 0), walls=3, infill=15,
-                    note="One piece, top down, open at the bottom. Visor fits from inside. Drops over the frame; "
+                    note="One piece, crown down (45 degree crown roll-off, no supports), open at the bottom, 2.5 mm walls. "
+                         "Visor drops in from inside. Drops over the frame; "
                          "4 M3x10 up through the frame plate into the side-wall inserts."))
     return out
 

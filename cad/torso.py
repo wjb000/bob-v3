@@ -15,7 +15,7 @@ import math
 import cadquery as cq
 
 import params as P
-from lib import Bought, Part, box, cut, cyl, cyl_between, fuse, hw, rrect
+from lib import Bought, Part, box, cut, cyl, cyl_between, fuse, hw, rrect, se_loft
 from base import JOIN_OFF, split_one, tab_at
 
 S0 = P.SHOULDER_Z0  # shoulder axis at the zero pose
@@ -35,7 +35,7 @@ PI_BOSS = 7.0  # feet plane, inward of the inner side wall
 PI_HOLES = [(sx * 29.0, sy * 24.5) for sx in (-1, 1) for sy in (-1, 1)]
 HUB_HOLES = [(sx * 28.0, sy * 14.0) for sx in (-1, 1) for sy in (-1, 1)]  # 64 x 36 board, 4 mm inset
 # Bus boards are rotated (44 mm along Y, 30 mm along X) so they sit forward of the 74 mm Daygreens.
-BUS_X, BUS_Y, BUS_Z = 55.0, 92.0, 126.0  # origin of each bus board, z is below the shoulder
+BUS_X, BUS_Y, BUS_Z = 40.0, 76.0, 126.0  # origin of each bus board, z is below the shoulder
 
 # Electronics-check poses, robot frame mm at lift 0 (+X forward, +Y left, +Z up).
 CAP_PASS_X, CAP_PASS_Z, CAP_PASS_D = -40.0, 436.0, 16.0  # yoke: cap region → electronics bay
@@ -217,7 +217,7 @@ def _torso_top_pts():
 def _torso_seam_pairs(sz):
     """(a, b, inward normal) for joiner tabs. Vertical seam y=0, horizontal seam at the tier split."""
     out = []
-    zf = TX1 - P.TORSO_WALL
+    zf = TX1 - P.TORSO_WALL + 0.5  # bosses bite 0.5 mm into the sculpted front wall
     for dz in (-145.0, -40.0, 15.0):
         z = sz + dz
         out.append(((zf, -JOIN_OFF, z), (zf, JOIN_OFF, z), (-1, 0, 0)))
@@ -240,27 +240,47 @@ def _torso_seam_pairs(sz):
     return out
 
 
-WAIST_HW = 100.0  # half width at the bottom of the torso; the lower tier tapers out to TORSO_HW
+WAIST_HW = 106.0  # half width at the bottom of the torso (narrow waist); the chest swells out to TORSO_HW
+
+# Sculpted chest: superellipse sections (dz from the shoulder axis, half depth, half width, exponent).
+# Narrow waist at the bottom, full width through the shoulders and side boards, rolled-off shoulders.
+CHEST_PROFILE = [(-170.0, 70.0, 106.0, 2.6), (-145.0, 76.0, 115.0, 3.4), (-110.0, 76.0, 120.0, 4.0),
+                 (-80.0, 76.0, 121.0, 4.2), (20.0, 76.0, 121.0, 4.2), (40.0, 73.0, 115.5, 3.8),
+                 (50.0, 64.0, 104.0, 3.2)]  # top roll-off at or under ~45 degrees: prints top-down
+
+
+def _profile(dz):
+    pr = CHEST_PROFILE
+    if dz <= pr[0][0]:
+        return pr[0][1:]
+    for (z0, *p0), (z1, *p1) in zip(pr, pr[1:]):
+        if dz <= z1:
+            t = (dz - z0) / (z1 - z0)
+            return tuple(a + (b - a) * t for a, b in zip(p0, p1))
+    return pr[-1][1:]
 
 
 def half_width(z, sz=S0):
-    zs, z0 = sz + P.TORSO_SPLIT, sz - P.TORSO_BELOW
-    if z >= zs:
-        return P.TORSO_HW
-    t = max(0.0, (z - z0) / (zs - z0))
-    return WAIST_HW + (P.TORSO_HW - WAIST_HW) * t
+    return _profile(z - sz)[1]
 
 
 def _torso_solid(sz, inset):
-    z0, z1, zs = sz - P.TORSO_BELOW, sz + P.TORSO_ABOVE, sz + P.TORSO_SPLIT
-    lx, r = P.TORSO_D - 2 * inset, P.TORSO_R - inset
-    ch = max(16.0 - inset * (math.sqrt(2) - 1), 0.0)
-    upper = rrect(TCX, 0, zs - 0.01, z1 - inset, lx, 2 * (P.TORSO_HW - inset), r, chamfer_top=ch)
-    s0 = cq.Sketch().rect(lx, 2 * (WAIST_HW - inset)).vertices().fillet(r)
-    s1 = cq.Sketch().rect(lx, 2 * (P.TORSO_HW - inset)).vertices().fillet(r)
-    lower = (cq.Workplane("XY").placeSketch(s0.moved(cq.Location(cq.Vector(TCX, 0, z0 + inset))),
-                                            s1.moved(cq.Location(cq.Vector(TCX, 0, zs)))).loft().val())
-    return upper.fuse(lower).clean()
+    z0, z1 = sz - P.TORSO_BELOW + inset, sz + P.TORSO_ABOVE - inset
+    secs = []
+    for dz, a, b, n in CHEST_PROFILE:
+        z = min(max(sz + dz, z0), z1)
+        if secs and z <= secs[-1][0] + 0.5:
+            continue
+        secs.append((z, TCX, a - inset, b - inset, n))
+    if secs[-1][0] < z1 - 0.5:
+        a, b, n = _profile(z1 - sz)
+        secs.append((z1, TCX, a - inset, b - inset, n))
+    return se_loft(secs)
+
+
+def clip_inside(s, sz=S0):
+    """Keep internal frame parts inside the sculpted shell (0.3 mm clear of the inner wall)."""
+    return s.intersect(_torso_solid(sz, P.TORSO_WALL + 0.3))
 
 
 def _cap_bolts():
@@ -331,8 +351,9 @@ def torso_shell(sz=S0) -> cq.Shape:
             a = 2 * math.pi * i / n
             tools.append(cyl_between("x", (r * math.cos(a), sz - 114 + r * math.sin(a)), TX1 - 6, TX1 + 1, 3.2))
     # Inner retaining lip around the speaker so it seats against the grille.
-    adds.append(cyl((TX1 - P.TORSO_WALL, 0, sz - 114), "-x", 44, 4).cut(
-        cyl((TX1 - P.TORSO_WALL + 1, 0, sz - 114), "-x", 34, 6)))
+    xf = TCX + _profile(-114.0)[0] - P.TORSO_WALL + 0.8  # 0.8 mm into the sculpted front wall
+    adds.append(cyl((xf, 0, sz - 114), "-x", 44, 5).cut(
+        cyl((xf + 1, 0, sz - 114), "-x", 34, 7)))
     # Back vents for the Pi and the hub
     for i in range(6):
         for sy in (1, -1):
@@ -342,7 +363,7 @@ def torso_shell(sz=S0) -> cq.Shape:
     for side, holes in ((1, PI_HOLES), (-1, HUB_HOLES)):
         inner = side * (P.TORSO_HW - P.TORSO_WALL)
         for x, y, z in _side_board_holes(sz, side, holes):
-            adds.append(cyl_between("y", (x, z), inner, inner - side * PI_BOSS, 10))
+            adds.append(cyl_between("y", (x, z), inner + side * 3.0, inner - side * PI_BOSS, 10))  # 3 mm into the wall
             tools.append(cyl_between("y", (x, z), inner - side * (PI_BOSS + 1), inner - side * (PI_BOSS - P.M3_INSERT_DEPTH), P.M3_INSERT))
         hw("M3 heat-set insert", 4)
         hw("M3x10 socket head (electronics)", 4)
@@ -387,12 +408,12 @@ def torso_joiners(sz=S0) -> list[cq.Shape]:
 
 
 def torso_parts() -> list[Part]:
-    out = [Part("torso_back_plate", back_plate(), "lift", "torso", color="frame",
+    out = [Part("torso_back_plate", clip_inside(back_plate()), "lift", "torso", color="frame",
                 note="Yokes bolt to the front face. Thread-forming grid for extras; the Pi, hub, b5 and b12a have printed mounts.")]
-    out.append(Part("yoke_l", yoke(1), "lift", "torso", color="frame", rot=(90, 0, 0),
+    out.append(Part("yoke_l", clip_inside(yoke(1)), "lift", "torso", color="frame", rot=(90, 0, 0),
                     note="Holds the left J1 STS3095. Prints on its centre face, cup up. 5 walls, 30% infill."))
-    out.append(Part("yoke_r", yoke(-1), "lift", "torso", color="frame", rot=(-90, 0, 0), note="Mirror of yoke_l."))
-    out.append(Part("neck_mount", neck_mount(), "lift", "torso", color="frame", note="Pan servo cradle, bridges the yokes."))
+    out.append(Part("yoke_r", clip_inside(yoke(-1)), "lift", "torso", color="frame", rot=(-90, 0, 0), note="Mirror of yoke_l."))
+    out.append(Part("neck_mount", clip_inside(neck_mount()), "lift", "torso", color="frame", note="Pan servo cradle, bridges the yokes."))
     out += j1_modules()[0]
     full = torso_shell()
     zs = S0 + P.TORSO_SPLIT

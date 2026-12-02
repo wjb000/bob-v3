@@ -37,7 +37,7 @@ COLORS = {
     "shell": [22, 23, 26], "dark": [13, 13, 14], "frame": [41, 43, 48], "accent": [0, 127, 255],
     "actuator": [52, 52, 58], "electronics": [40, 110, 70], "battery": [90, 140, 50], "metal": [190, 192, 198],
     "wheel": [24, 24, 24], "anodised": [115, 120, 128], "alu": [166, 171, 178], "steel": [191, 194, 199],
-    "black": [20, 20, 23], "rubber": [30, 30, 30], "green": [132, 204, 22], "lime": [159, 226, 58], "skin": [207, 211, 215],
+    "black": [20, 20, 23], "rubber": [30, 30, 30], "green": [132, 204, 22], "lime": [159, 226, 58], "skin": [207, 211, 215], "visor": [8, 9, 12],
 }
 
 SKIP_LINKS = {"base", "lift_mid", "lift_upper", "wheel_l", "wheel_r"}

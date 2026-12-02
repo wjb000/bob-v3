@@ -193,3 +193,30 @@ def rr_boundary(x_or_y: str, value: float, lx: float, ly: float, r: float) -> fl
         return hb
     d = a - (ha - r)
     return hb - r + math.sqrt(max(r * r - d * d, 0.0))
+
+
+# ---------------------------------------------------------------- superellipse lofts (sculpted shells)
+
+def se_ring(cx, cy, z, a, b, n=2.6, N=56):
+    """Closed superellipse |x/a|^n + |y/b|^n = 1 at height z, as a periodic spline wire."""
+    import math as _m
+    pts = []
+    for i in range(N):
+        t = 2 * _m.pi * i / N
+        c, s = _m.cos(t), _m.sin(t)
+        pts.append(cq.Vector(cx + a * _m.copysign(abs(c) ** (2 / n), c), cy + b * _m.copysign(abs(s) ** (2 / n), s), z))
+    return cq.Wire.assembleEdges([cq.Edge.makeSpline(pts, periodic=True)])
+
+
+def se_loft(secs, cy=0.0, step=8.0):
+    """secs: [(z, cx, a, b, n)] bottom to top -> smooth solid. The key sections are resampled every `step` mm
+    with a monotone (PCHIP) fit, so the loft never bulges past its key sections."""
+    if step and len(secs) > 2:
+        import numpy as _np
+        from scipy.interpolate import PchipInterpolator
+        zs = _np.array([q[0] for q in secs])
+        cols = [PchipInterpolator(zs, _np.array([q[i] for q in secs])) for i in range(1, 5)]
+        k = max(int(round((zs[-1] - zs[0]) / step)), len(secs))
+        zz = _np.linspace(zs[0], zs[-1], k + 1)
+        secs = [(float(z),) + tuple(float(c(z)) for c in cols) for z in zz]
+    return cq.Solid.makeLoft([se_ring(s[1], cy, s[0], s[2], s[3], s[4]) for s in secs], False)

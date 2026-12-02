@@ -27,19 +27,11 @@
    ]
   },
   "lift": {
-   "mass_g": 3200.6,
+   "mass_g": 3157.4,
    "com": [
-    1.7,
-    2.9,
-    385.4
-   ]
-  },
-  "head_tilt": {
-   "mass_g": 427.3,
-   "com": [
-    36.7,
-    1.7,
-    577.7
+    1.4,
+    2.2,
+    384.6
    ]
   },
   "head_pan": {
@@ -48,6 +40,14 @@
     5.2,
     -3.7,
     502.5
+   ]
+  },
+  "head_tilt": {
+   "mass_g": 380.3,
+   "com": [
+    37.1,
+    1.9,
+    575.7
    ]
   },
   "l_link1": {
@@ -195,7 +195,7 @@
    ]
   }
  },
- "total_mass_g": 17632.3,
+ "total_mass_g": 17542.1,
  "joints": [
   {
    "name": "lift",
@@ -1471,7 +1471,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 95.1,
+   "mass_g": 94.9,
    "print": "torso_back_plate",
    "note": "Yokes bolt to the front face. Thread-forming grid for extras; the Pi, hub, b5 and b12a have printed mounts."
   },
@@ -1483,7 +1483,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 198.3,
+   "mass_g": 191.1,
    "print": "yoke_l",
    "note": "Holds the left J1 STS3095. Prints on its centre face, cup up. 5 walls, 30% infill."
   },
@@ -1495,7 +1495,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 198.3,
+   "mass_g": 191.1,
    "print": "yoke_r",
    "note": "Mirror of yoke_l."
   },
@@ -1519,7 +1519,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 120.8,
+   "mass_g": 115.0,
    "print": "torso_lower_l",
    "note": "Lower tier prints floor-down; upper tier prints top-down."
   },
@@ -1531,7 +1531,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 124.6,
+   "mass_g": 142.3,
    "print": "torso_lower_r",
    "note": "Lower tier prints floor-down; upper tier prints top-down."
   },
@@ -1543,7 +1543,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 193.1,
+   "mass_g": 174.8,
    "print": "torso_upper_l",
    "note": "Lower tier prints floor-down; upper tier prints top-down."
   },
@@ -1555,33 +1555,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 142.4,
+   "mass_g": 120.2,
    "print": "torso_upper_r",
    "note": "Lower tier prints floor-down; upper tier prints top-down."
-  },
-  {
-   "name": "ear_l",
-   "file": "ear_l.stl",
-   "link": "head_tilt",
-   "group": "head",
-   "kind": "print",
-   "color": "dark",
-   "material": "PETG",
-   "mass_g": 6.4,
-   "print": "ear_l",
-   "note": "Press-fits into the head's left side. Speaker grille."
-  },
-  {
-   "name": "ear_r",
-   "file": "ear_r.stl",
-   "link": "head_tilt",
-   "group": "head",
-   "kind": "print",
-   "color": "dark",
-   "material": "PETG",
-   "mass_g": 6.5,
-   "print": "ear_r",
-   "note": "Mic grille."
   },
   {
    "name": "neck_yoke",
@@ -1603,7 +1579,7 @@
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 86.2,
+   "mass_g": 85.5,
    "print": "head_frame",
    "note": "Tilt horn and idler, camera post, eye plate. Its plate is the head's floor, dark so the underside matches the visor, ears and neck. Prints standing on the plate's back edge; use a brim."
   },
@@ -1615,7 +1591,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 14.8,
+   "mass_g": 15.0,
    "print": "eye_plate",
    "note": "Two GC9A01 round TFTs."
   },
@@ -1625,11 +1601,11 @@
    "link": "head_tilt",
    "group": "head",
    "kind": "print",
-   "color": "dark",
+   "color": "visor",
    "material": "PETG",
-   "mass_g": 27.0,
+   "mass_g": 26.6,
    "print": "visor",
-   "note": "Black PETG, face down. Eye and camera windows."
+   "note": "Translucent smoke PETG, 2.5 mm. Prints lip-down, face up. Eyes glow through; 13 mm camera window."
   },
   {
    "name": "head_shell",
@@ -1639,9 +1615,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 175.6,
+   "mass_g": 142.4,
    "print": "head_shell",
-   "note": "One piece, top down, open at the bottom. Visor fits from inside. Drops over the frame; 4 M3x10 up through the frame plate into the side-wall inserts."
+   "note": "One piece, crown down (45 degree crown roll-off, no supports), open at the bottom, 2.5 mm walls. Visor drops in from inside. Drops over the frame; 4 M3x10 up through the frame plate into the side-wall inserts."
   },
   {
    "name": "shoulder_l",
@@ -1745,7 +1721,7 @@
    "link": "l_link6",
    "group": "arm",
    "kind": "print",
-   "color": "dark",
+   "color": "shell",
    "material": "PETG",
    "mass_g": 76.7,
    "print": "palm_l",
@@ -1793,7 +1769,7 @@
    "link": "l_link7",
    "group": "arm",
    "kind": "print",
-   "color": "accent",
+   "color": "dark",
    "material": "TPU",
    "mass_g": 9.5,
    "print": "finger_a_l",
@@ -1805,7 +1781,7 @@
    "link": "l_link8",
    "group": "arm",
    "kind": "print",
-   "color": "accent",
+   "color": "dark",
    "material": "TPU",
    "mass_g": 9.6,
    "print": "finger_b_l",
@@ -1817,7 +1793,7 @@
    "link": "l_link6",
    "group": "arm",
    "kind": "print",
-   "color": "dark",
+   "color": "shell",
    "material": "PETG",
    "mass_g": 5.9,
    "print": "palm_lid_l",
@@ -2105,7 +2081,7 @@
    "link": "r_link6",
    "group": "arm",
    "kind": "print",
-   "color": "dark",
+   "color": "shell",
    "material": "PETG",
    "mass_g": 76.7,
    "print": "palm_r",
@@ -2153,7 +2129,7 @@
    "link": "r_link7",
    "group": "arm",
    "kind": "print",
-   "color": "accent",
+   "color": "dark",
    "material": "TPU",
    "mass_g": 9.5,
    "print": "finger_a_r",
@@ -2165,7 +2141,7 @@
    "link": "r_link8",
    "group": "arm",
    "kind": "print",
-   "color": "accent",
+   "color": "dark",
    "material": "TPU",
    "mass_g": 9.6,
    "print": "finger_b_r",
@@ -2177,7 +2153,7 @@
    "link": "r_link6",
    "group": "arm",
    "kind": "print",
-   "color": "dark",
+   "color": "shell",
    "material": "PETG",
    "mass_g": 5.9,
    "print": "palm_lid_r",
