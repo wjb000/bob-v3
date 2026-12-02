@@ -30,7 +30,7 @@ HWALL = 2.5
 HCHAMF_TOP, HCHAMF_BOT = 20.0, 1.5
 SHELL_Z0 = HZ0 + 1.0 - 18.0  # Rev E: skirt 18 mm lower, hides the neck (head ~142 mm chin to crown, 12%)  # skirt 1 mm shorter than the old floor, so the square bottom edge keeps the old chin clearance
 FRAME_Z = (SH + 112.0, SH + 116.0)
-FLOOR = dict(lx=P.HEAD_D - 2 * HWALL - 1.0, ly=P.HEAD_W - 2 * HWALL - 1.0, r=HR - HWALL - 0.5)  # 0.5 mm inside the wall
+FLOOR = dict(lx=140.0, ly=140.0, r=30.0)  # Rev F: oversize, the plate is clipped to the egg section (head_frame intersects the loft)
 FLOOR_BOSS_H = 12.0  # shell corbel height above the frame plate
 VISOR = dict(w=128.0, h=80.0, zc=SH + 176.0, r=24.0)
 EYE_Z = SH + 146.0
