@@ -257,7 +257,9 @@ def elbow() -> cq.Shape:
     # Cable slot past J4, +X side (elbow_cover_b), through the flange into the forearm. Not the Ø14 shaft hole.
     tools.append(box(X0 + 17, X0 + 25, Y0 - 4.5, Y0 + 4.5, ELBOW_FLANGE[1] - 2, E - 8))
     hw("M3x16 socket head + nut (elbow flange)", 4)
-    return cut(s, *tools)
+    s = cut(s, *tools)
+    # Rev E: no lug sticking out past the forearm shell under the elbow cover
+    return cut(s, box(X0 - 40, X0 + 50, J4_FACE_Y + 10.6, J4_FACE_Y + 40, E - 76, E - 50))
 
 
 def _forearm_bolts():
@@ -337,7 +339,9 @@ def wrist() -> cq.Shape:
     sk = WRIST_SKIRT
     tools.append(box(X0 - sk["ro"] - 1, X0 - sk["ri"] + 2.5, Y0 - 3.5, Y0 + 3.5, sk["z0"] - 0.5, wz0 + 0.5))
     hw("M3x12 shoulder screw (idler)", 1)
-    return cut(s, *tools)
+    s = cut(s, *tools)
+    # Rev E: trim the corners of the cheek plates that poked out under the wrist cover
+    return cut(s, box(X0 - 40, X0 + 50, Y0 + 34.5, Y0 + 70, W - 96, W - 76))
 
 
 # ---------------------------------------------------------------- link 6: palm and parallel gripper (J6 out, holds J7)
@@ -544,9 +548,9 @@ def hand_cover() -> cq.Shape:
     z0, z1 = pb.zmin - 1.0, J6_HORN_Z - 12.0
     w = 2.4
     outer = cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0)) \
-        .edges("|Z").fillet(14.0).faces(">Z").edges().fillet(8.0).val()
+        .edges("|Z").fillet(20.0).faces(">Z").edges().fillet(11.0).val()
     inner = cq.Workplane("XY").box(x1 - x0 - 2 * w, y1 - y0 - 2 * w, z1 - z0 - w + 5, centered=False) \
-        .translate((x0 + w, y0 + w, z0 - 5)).edges("|Z").fillet(14.0 - w).val()
+        .translate((x0 + w, y0 + w, z0 - 5)).edges("|Z").fillet(20.0 - w).val()
     s = cut(outer, inner)
     sx0, sx1 = X0 - P.STS_SHAFT_FROM_END, X0 - P.STS_SHAFT_FROM_END + P.STS_L
     tools = [box(sx0 - 4.5, sx1 + 4.5, Y0 - P.STS_W / 2 - 4.5, Y0 + P.STS_W / 2 + 4.5, z1 - w - 1, z1 + 1),
