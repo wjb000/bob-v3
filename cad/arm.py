@@ -535,6 +535,29 @@ def palm() -> cq.Shape:
     return cut(s, *tools)
 
 
+def hand_cover() -> cq.Shape:
+    """Rev E: smooth one-piece hand shell over the palm, lid, pinion and finger roots. Open underneath for the
+    fingers, two rack slots in the ends, a sleeve hole on top for the J6 horn. 2.4 mm wall, prints top-down
+    with no supports; four M3x8 into the palm lid inserts from below."""
+    pb = palm().BoundingBox()
+    x0, x1, y0, y1 = pb.xmin - 3.0, pb.xmax + 3.0, pb.ymin - 3.0, pb.ymax + 3.0
+    z0, z1 = pb.zmin - 1.0, J6_HORN_Z - 12.0
+    w = 2.4
+    outer = cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0)) \
+        .edges("|Z").fillet(14.0).faces(">Z").edges().fillet(8.0).val()
+    inner = cq.Workplane("XY").box(x1 - x0 - 2 * w, y1 - y0 - 2 * w, z1 - z0 - w + 5, centered=False) \
+        .translate((x0 + w, y0 + w, z0 - 5)).edges("|Z").fillet(14.0 - w).val()
+    s = cut(outer, inner)
+    sx0, sx1 = X0 - P.STS_SHAFT_FROM_END, X0 - P.STS_SHAFT_FROM_END + P.STS_L
+    tools = [box(sx0 - 4.5, sx1 + 4.5, Y0 - P.STS_W / 2 - 4.5, Y0 + P.STS_W / 2 + 4.5, z1 - w - 1, z1 + 1),
+             cyl_between("z", (X0, Y0), z1 - w - 1, z1 + 1, 36)]
+    for sgn in (1, -1):
+        xa, xb = sorted((sgn * (RACK_X0 - 1.2), sgn * (RACK_X1 + 1.2)))
+        tools.append(box(X0 + xa, X0 + xb, y0 - 1, y1 + 1, z0 - 1, RACK_Z[1] + 1.2))
+    hw("M3x8 socket head (hand shell)", 4)
+    return cut(s, *tools)
+
+
 def palm_lid() -> cq.Shape:
     """PETG lid over the pinion and racks. 1.2 mm rack clearance, four M3x8 into the palm. One solid."""
     s = rrect(X0, Y0, LID_Z[0], LID_Z[1], 48, 2 * HOUSING_Y - 8, 5)
@@ -587,11 +610,12 @@ def parts(side: str) -> list[Part]:
     add("rack_b", rack(-1), "link8", color="dark", note="PETG rack and drop. Slides in from the -y end.")
     add("finger_a", finger(1), "link7", color="dark", material="TPU", note="TPU 95A, 34 mm curved pad, fingernail, FSR 402 pocket. Print pad-up, 100%, no supports.")
     add("finger_b", finger(-1), "link8", color="dark", material="TPU", note="TPU 95A, 34 mm curved pad, fingernail, FSR 402 pocket.")
+    add("hand_cover", hand_cover(), "link6", color="shell", note="Smooth hand shell over the palm and finger roots. Prints top-down, no supports. Four M3x8.")
     add("palm_lid", palm_lid(), "link6", color="shell", note="Covers the pinion. Print skin-down. Four M3x8 into the palm. No glue.")
     import arm_covers
 
     for name, solid, link, note in arm_covers.parts_left():
-        add(name, solid, link, color="dark" if name.startswith("seam_") else "shell", note=note)
+        add(name, solid, link, color="shell", note=note)
     return out
 
 

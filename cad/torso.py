@@ -245,8 +245,8 @@ WAIST_HW = 106.0  # half width at the bottom of the torso (narrow waist); the ch
 # Sculpted chest: superellipse sections (dz from the shoulder axis, half depth, half width, exponent).
 # Narrow waist at the bottom, full width through the shoulders and side boards, rolled-off shoulders.
 # Rev E: V-taper from the chest (242 mm) to a 184 mm waist, rounder sections (n 3.0-3.8, was 4.2).
-CHEST_PROFILE = [(-170.0, 74.0, 92.0, 3.0), (-145.0, 76.0, 104.0, 3.2), (-110.0, 76.0, 117.0, 3.6),
-                 (-80.0, 76.0, 121.0, 3.8), (20.0, 76.0, 121.0, 3.8), (40.0, 73.0, 115.5, 3.6),
+CHEST_PROFILE = [(-170.0, 74.0, 92.0, 3.0), (-145.0, 76.0, 101.0, 3.2), (-110.0, 76.0, 112.0, 3.6),
+                 (-80.0, 76.0, 119.0, 3.8), (20.0, 76.0, 121.0, 3.8), (40.0, 73.0, 115.5, 3.6),
                  (50.0, 64.0, 104.0, 3.2)]  # top roll-off at or under ~45 degrees: prints top-down
 
 

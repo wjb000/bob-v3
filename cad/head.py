@@ -53,6 +53,17 @@ CAM_BOARD_X = HX1 - HWALL - 2 - 20.5 - 0.3  # board front face (vendor.rgb_cam o
 CAM_HOLE = P.HEAD_CAM_HOLE
 
 
+def neck_cover() -> cq.Shape:
+    """Rev E: slim light neck sleeve round the yoke and tilt servo, turns with the pan. 3 mm clear of both,
+    3 mm above the chest top, tucks under the helmet skirt. Prints standing, no supports; 2 M3 into the yoke."""
+    z0, z1 = SH + 61.0, SH + 94.0
+    cx = NX + 2.5
+    outer = rrect(cx, 0, z0, z1, 84.0, 73.0, 14.0)
+    inner = rrect(cx, 0, z0 - 1, z1 + 1, 79.0, 68.0, 11.5)
+    hw("M3x8 socket head (neck sleeve)", 2)
+    return cut(outer, inner)
+
+
 def neck_yoke() -> cq.Shape:
     z0 = PAN_HORN_Z
     disc = cyl((NX, 0, z0), "z", 34, 5)
@@ -91,7 +102,7 @@ def head_frame() -> cq.Shape:
     bx0, bx1 = POST_X[1] - 0.01, CAM_BOARD_X - 1.6 - 0.2  # bosses stop 0.2 mm short of the board back
     cam_pts = [(y, CAM_Z + z) for y in (-CAM_HOLE / 2, CAM_HOLE / 2) for z in (-CAM_HOLE / 2, CAM_HOLE / 2)]
     bosses = [cyl_between("x", p, bx0, bx1, 5.0) for p in cam_pts]
-    s = fuse(plate, cheek_h, cheek_i, *rounds, post, *bosses)
+    s = fuse(plate, cheek_h, cheek_i, *rounds, post, *bosses).intersect(_head_loft(HWALL + 0.4, extend=60.0))  # Rev E: frame follows the round helmet
     tools = _horn_holes((NX, 0, TILT_Z), "y", TILT_HORN_Y, (0, 1, 0), depth=8)
     tools.append(cyl_between("y", (NX, TILT_Z), tb["y"][0] - 10, tb["y"][0] - 3, P.M3))
     for p in cam_pts:  # M2 thread-forming from the front, through the board into the boss
@@ -130,8 +141,9 @@ def _corbel(x, sy) -> cq.Shape:
 # Faceless rounded head: superellipse sections (z, a = half depth, b = half width, n), round crown.
 # The crown roll-off stays at or under 45 degrees so the shell prints crown-down with no support.
 # Rev E: smaller helmet, 140 wide x 114 deep x 121 tall (was 176 x 120 x 141), rounder sections.
-HEAD_SECS = [(SHELL_Z0, 56.0, 70.0, 4.2), (SH + 150.0, 57.0, 71.0, 3.8), (SH + 190.0, 56.0, 70.0, 3.4),
-             (SH + 206.0, 52.0, 64.0, 3.0), (SH + 218.0, 46.0, 57.0, 2.8), (SH + 228.0, 40.0, 50.0, 2.6)]
+HEAD_SECS = [(SHELL_Z0, 64.0, 70.0, 3.0), (SH + 150.0, 65.0, 71.0, 2.8), (SH + 190.0, 64.0, 70.0, 2.6),
+             (SH + 206.0, 59.0, 64.0, 2.4), (SH + 218.0, 52.0, 57.0, 2.3), (SH + 228.0, 44.0, 50.0, 2.2)]
+HEAD_DX = -8.0  # Rev E: helmet grows 16 mm at the back only (egg plan, 130 deep); face stays put
 # Face window: the visor wraps the whole front (rounded rectangle seen from the front).
 FACE = dict(w=110.0, z0=SH + 122.0, z1=SH + 203.0, r=28.0, x0=HCX + 28.0)
 
@@ -143,7 +155,7 @@ def _head_loft(inset=0.0, extend=0.0):
             z -= extend
         elif k == len(HEAD_SECS) - 1:
             z -= inset
-        secs.append((z, HCX, a - inset, b - inset, n))
+        secs.append((z, HCX + HEAD_DX, a - inset, b - inset, n))
     return se_loft(secs)
 
 
@@ -182,12 +194,12 @@ def visor() -> cq.Shape:
     return cut(s, cq.Solid.makeCone(r0, r0 + h, h, cq.Vector(xb, 0, CAM_Z), cq.Vector(1, 0, 0)))
 
 
-EYE_PLATE_X = (HX1 - HWALL - 5.5 - 4, HX1 - HWALL - 5.5)  # 3.5 mm further back: the rounder face curves in at the eyes
+EYE_PLATE_X = (HX1 - HWALL - 9.5 - 4, HX1 - HWALL - 9.5)  # 3.5 mm further back: the rounder face curves in at the eyes
 
 
 def eye_plate() -> cq.Shape:
     x0, x1 = EYE_PLATE_X
-    plate = cq.Workplane("YZ").workplane(offset=x0).center(0, EYE_Z).sketch().rect(92, 44).vertices().fillet(10) \
+    plate = cq.Workplane("YZ").workplane(offset=x0).center(0, EYE_Z).sketch().rect(86, 44).vertices().fillet(10) \
         .finalize().extrude(x1 - x0).val()
     arms = [box(POST_X[1], x0 + 0.5, y - 7, y + 7, EYE_Z - 7, EYE_Z + 7) for y in (-EYE_ARM_Y, EYE_ARM_Y)]
     s = fuse(plate, *arms)
@@ -218,7 +230,8 @@ def ear(sy) -> cq.Shape:
 
 def parts() -> list[Part]:
     out = [
-        Part("neck_yoke", neck_yoke(), "head_pan", "head", color="dark",
+        Part("neck_cover", neck_cover(), "head_pan", "head", color="skin", note="Slim neck sleeve, 2.5 mm wall. Slides up over the yoke; 2 M3."),
+        Part("neck_yoke", neck_yoke(), "head_pan", "head", color="skin",
              note="Pan horn below, tilt servo cradle above, and the neck collar printed on (hides the pan horn). "
                   "Prints on the disc and collar rim; support under the cradle."),
         Part("head_frame", head_frame().intersect(_head_loft(HWALL + 0.3, extend=2.0)), "head_tilt", "head", color="dark", rot=(0, -90, 0),

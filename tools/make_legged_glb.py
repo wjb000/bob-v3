@@ -122,8 +122,11 @@ def main():
             path = _SCENE_DIR / "placed" / it["file"]
         if not path.exists():
             continue
+        col = it.get("color", "shell")
+        if n.startswith("act_") and col in ("anodised", "black"):
+            col = "skin"  # Rev E: in-house actuator housings and caps in light grey PETG/anodise, so joints read as one body
         add(n, trimesh.load_mesh(path), it["link"], it.get("group", "torso"),
-            it.get("kind", "print"), it.get("color", "shell"), it.get("mass_g") or 0,
+            it.get("kind", "print"), col, it.get("mass_g") or 0,
             material=it.get("material", ""), print=it.get("print", ""), note=it.get("note", ""),
             bom=it.get("bom", ""))
         n_up += 1
@@ -138,8 +141,8 @@ def main():
             continue
         housing, cap, boss = loc[0], loc[1], loc[2]
         m = A.SIZES[s]["mass"]
-        add(name, _to_mesh(housing), pa, "base", "actuator", "anodised", m * (1 - A.CHILD_FRAC), bom=f"a1b_{s}")
-        add(f"{name}_cap", _to_mesh(cap), pa, "base", "actuator", "black", 0)
+        add(name, _to_mesh(housing), pa, "base", "actuator", "skin", m * (1 - A.CHILD_FRAC), bom=f"a1b_{s}")
+        add(f"{name}_cap", _to_mesh(cap), pa, "base", "actuator", "skin", 0)
         add(f"{name}_boss", _to_mesh(boss), ch, "base", "actuator", "steel", m * A.CHILD_FRAC)
         n_leg_act += 1
 

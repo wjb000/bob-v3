@@ -383,16 +383,16 @@ def rods_ankle() -> cq.Solid:
 
 def parts() -> list[Part]:
     out = []
-    out.append(Part("waist_mate", waist_mate(), "base", "base", color="frame", note="Waist top lip, PETG-CF. Eight M4 up into the chest floor."))
+    out.append(Part("waist_mate", waist_mate(), "base", "base", color="skin", note="Waist top lip, PETG-CF. Eight M4 up into the chest floor."))
     out.append(Part("waist", waist(), "base", "base", color="skin",
                     note="Lofted waist, one piece (prints upright, 3 walls / 15%). Covers the hip-yaw drives; holds the power board, lidar, IMU, e-stop, switch and charge port. No battery here."))
     n_shell = "Single lofted shell, 2.4 mm PETG wall. Slides over the drive and closes with M3 into heat-set inserts. Prints upright with tree supports."
     for side in ("l", "r"):
         m = (lambda s: s) if side == "l" else _mirr
         out.append(Part(f"yaw_collar_{side}", m(yaw_sleeve(side)), "base", "base", color="skin", note="Collar round the hip-yaw drive."))
-        out.append(Part(f"yaw_plate_{side}", m(yaw_plate()), f"{side}_hip_yaw", "base", color="frame", note="Hip-yaw output plate, PETG-CF."))
+        out.append(Part(f"yaw_plate_{side}", m(yaw_plate()), f"{side}_hip_yaw", "base", color="skin", note="Hip-yaw output plate, PETG-CF."))
         out.append(Part(f"glute_{side}", m(glute()), f"{side}_hip_yaw", "base", color="skin", note="Rounded skin over the hip-roll drive. " + n_shell))
-        out.append(Part(f"roll_bracket_{side}", m(roll_bracket()), f"{side}_hip_roll", "base", color="frame", note="Hip-roll output bracket to the hip-pitch drive, PETG-CF."))
+        out.append(Part(f"roll_bracket_{side}", m(roll_bracket()), f"{side}_hip_roll", "base", color="skin", note="Hip-roll output bracket to the hip-pitch drive, PETG-CF."))
         out.append(Part(f"hip_cover_{side}", m(hip_cover()), f"{side}_hip_roll", "base", color="skin", note="Crotch skin over the roll bracket, 2.5 mm PETG, two M3."))
         out.append(Part(f"hip_hub_{side}", m(hip_hub()), f"{side}_thigh", "base", color="skin", note="Hip hub round the hip-pitch drive."))
         out.append(Part(f"thigh_shell_{side}", m(thigh_shell()), f"{side}_thigh", "base", color="skin", note="Thigh: hip-pitch and knee drives inside. " + n_shell))
@@ -400,9 +400,9 @@ def parts() -> list[Part]:
                         note="Smooth dome over the hip-pitch drive, turns with the thigh. Prints dome-up; 2 M3 into the hub."))
         out.append(Part(f"knee_hub_{side}", m(knee_hub()), f"{side}_thigh", "base", color="skin", note="Knee bearing hub (2 x 6808). Driven by the rod from the knee drive."))
         out.append(Part(f"shin_shell_{side}", m(shank_shell()), f"{side}_shank", "base", color="skin", note="Shin: both ankle drives in the calf. " + n_shell))
-        out.append(Part(f"ankle_hub_{side}", m(ankle_hub()), f"{side}_ankle", "base", color="dark", note="Ankle cross-joint cover."))
+        out.append(Part(f"ankle_hub_{side}", m(ankle_hub()), f"{side}_ankle", "base", color="skin", note="Ankle cross-joint cover."))
         out.append(Part(f"foot_{side}", m(foot_shell()), f"{side}_foot", "base", color="skin", note="Egg-shaped foot with a dome into the ankle. Prints sole-down, 4 walls / 25%."))
-        out.append(Part(f"seam_knee_{side}", m(_thin_ring_y(HIP_X, HIP_Y + 33, KNEE_Z, 40.0)), f"{side}_thigh", "base", color="dark", note="Thin dark joint ring on the knee hub."))
+        out.append(Part(f"seam_knee_{side}", m(_thin_ring_y(HIP_X, HIP_Y + 33, KNEE_Z, 40.0)), f"{side}_thigh", "base", color="skin", note="Thin dark joint ring on the knee hub."))
     return out
 
 
