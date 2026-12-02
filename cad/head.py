@@ -124,7 +124,7 @@ def head_frame() -> cq.Shape:
 def _floor_pts():
     """Screw points: up through the frame plate into an insert in a corbel on each side wall."""
     pts = []
-    for x in (HCX - 54, HCX - 31):
+    for x in (HCX - 57, HCX - 40):
         yi = _wall_y(x, FRAME_Z[1] + 6) - HWALL - 7.0
         pts += [(x, -yi), (x, yi)]
     return pts
@@ -151,7 +151,7 @@ HEAD_DX = -8.0  # Rev E: helmet grows 16 mm at the back only (egg plan, 130 deep
 # Face window: the visor wraps the whole front (rounded rectangle seen from the front).
 # Rev F: the dark visor wraps the whole front and curves round the sides, no frame: the shell stays only behind
 # the plane x0 and above the crown line z1 (it opens to the bottom edge, so the shell still prints crown-down).
-FACE = dict(w=240.0, z0=SHELL_Z0 - 14.0, z1=SH + 210.0, r=20.0, x0=HCX - 14.0)
+FACE = dict(w=240.0, z0=SHELL_Z0 - 14.0, z1=SH + 270.0, r=20.0, x0=HCX - 26.0)
 
 
 def _head_loft(inset=0.0, extend=0.0):
@@ -169,7 +169,7 @@ def _face_prism(grow=0.0):
     f = FACE
     h = f["z1"] - f["z0"] + 2 * grow
     return (cq.Workplane("YZ").workplane(offset=f["x0"] - grow).center(0, (f["z0"] + f["z1"]) / 2).sketch()
-            .rect(f["w"] + 2 * grow, h).vertices().fillet(f["r"] + grow).finalize().extrude(80).val())
+            .rect(f["w"] + 2 * grow, h).vertices().fillet(f["r"] + grow).finalize().extrude(120).val())
 
 
 def _wall_y(x, z):
