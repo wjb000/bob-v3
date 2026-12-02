@@ -1,15 +1,16 @@
 """Seven-axis arm (six joints plus the jaw). Built as the left arm; the right is a mirror.
 
-J1 shoulder pitch  DM-J4340  axis Y   (in the torso yoke)
-J2 shoulder roll   DM-J4340  axis X   (in the shoulder cap)
-J3 upper-arm yaw   DM-J4310  axis Z   (in the clevis)
-J4 elbow           DM-J4310  axis Y   (bottom of the upper arm)
-J5 wrist pitch     STS3215   axis Y   (bottom of the forearm)
-J6 wrist roll      STS3215   axis Z   (in the wrist clevis)
-J7 jaw             STS3215   axis X   (in the palm)
+J1 shoulder pitch  c65 cycloid  axis Y   (rear cap on the torso side frame, output outboard)
+J2 shoulder roll   c65 cycloid  axis X   (rear cap on the shoulder bracket, output back)
+J3 upper-arm yaw   c50 cycloid  axis Z   (rear cap on the clevis, output down)
+J4 elbow           c50 cycloid  axis Y   (rear cap on the upper arm, output outboard)
+J5 wrist pitch     STS3250      axis Y   (bottom of the forearm)
+J6 wrist roll      STS3215      axis Z   (in the wrist clevis)
+J7 jaw             STS3215      axis X   (in the palm)
 
-Links that carry a motor across their split plane are printed as clamshell
-halves (split at x = SHOULDER_X), so the motor body is clamped between them.
+J1 to J4 are the Berkeley Humanoid Lite style cycloidal drives in cad/cycloid.py. The forearm, wrist and
+parallel gripper are Bob's own. The hand is turned 90 degrees about the forearm so the jaws open fore and
+aft: with the arm hanging, the palm faces the thigh like a person's.
 """
 
 from __future__ import annotations
@@ -18,9 +19,9 @@ import math
 
 import cadquery as cq
 
+import cycloid as C
 import params as P
-from lib import Bought, Joint, Part, box, cbox, cut, cyl, cyl_between, fuse, hexagon, hw, rrect, tube_between
-from base import split_one
+from lib import Bought, Joint, Part, box, cut, cyl, cyl_between, fuse, hexagon, hw, rrect, split_one, tube_between
 
 X0 = P.SHOULDER_X
 Y0 = P.SHOULDER_Y
@@ -28,58 +29,38 @@ S = P.SHOULDER_Z0
 E = S - P.UPPER_ARM
 W = E - P.FOREARM
 J3_FACE_Z = S + P.J3_FACE
-J2_FACE_X = X0 - 26.65
-J4_FACE_Y = Y0 + 23.0
-# GM-5 module frames: (origin, output direction, servo-offset direction), left arm
-GM = {
-    "j2": ((J2_FACE_X, Y0, S), (-1, 0, 0), (0, 1, 0)),
-    "j3": ((X0, Y0, J3_FACE_Z), (0, 0, -1), (-1, 0, 0)),
-    "j4": ((X0, J4_FACE_Y, E), (0, 1, 0), (0, 0, -1)),
+J4_FACE_Y = P.J4_FACE_Y
+HAND_TURN = 90.0  # degrees about the forearm axis, applied to the palm, the fingers and what rides on them
+# cycloid frames: (origin of the output face, output direction), left arm
+CY = {
+    "j1": ((X0, P.J1_FACE_Y, S), (0, 1, 0)),
+    "j2": ((P.J2_FACE_X, Y0, S), (-1, 0, 0)),
+    "j3": ((X0, Y0, J3_FACE_Z), (0, 0, -1)),
+    "j4": ((X0, J4_FACE_Y, E), (0, 1, 0)),
 }
+CY_JOINT = {"j1": "shoulder_pitch", "j2": "shoulder_roll", "j3": "upper_arm_yaw", "j4": "elbow"}
+
+
+def _xdir(z):
+    from leg import up_frame
+
+    return up_frame(tuple(z))
+
+
+def _rear(j, **kw):
+    o, z = CY[j]
+    return C.rear_mount(P.ACT[CY_JOINT[j]], o, z, _xdir(z), t=P.PLATE, **kw)
+
+
+def _out(j, **kw):
+    o, z = CY[j]
+    return C.out_plate(P.ACT[CY_JOINT[j]], o, z, _xdir(z), t=P.PLATE, **kw)
+
 
 # wrist-roll servo, shaft down on the arm axis
 J6_BODY_Z = (W - 81.0, W - 46.0)
 J6_HORN_Z = J6_BODY_Z[0] - 4.0
 # jaw servo, shaft along +X
-
-
-def _out_holes(center, axis, face, outward, pcd=P.DM_OUT_PCD, n=P.DM_OUT_N, depth=30.0, head_from=None):
-    """Clearance holes on the DM output bolt circle, drilled from `face` along `outward`."""
-    tools = []
-    for i in range(n):
-        a = 2 * math.pi * i / n
-        u, v = pcd / 2 * math.cos(a), pcd / 2 * math.sin(a)
-        if axis == "x":
-            p = (face, center[1] + u, center[2] + v)
-        elif axis == "y":
-            p = (center[0] + u, face, center[2] + v)
-        else:
-            p = (center[0] + u, center[1] + v, face)
-        d = outward
-        q = tuple(p[k] - d[k] * 1.0 for k in range(3))
-        tools.append(cyl(q, d, P.M3, depth))
-        if head_from is not None:
-            h = tuple(p[k] + d[k] * head_from for k in range(3))
-            tools.append(cyl(h, d, 6.6, depth))
-    hw("M3x8 socket head (DM output)", n)
-    return tools
-
-
-def _rear_holes(center, axis, face, inward, n=P.DM_REAR_N, pcd=P.DM_REAR_PCD):
-    tools = []
-    for i in range(n):
-        a = 2 * math.pi * (i + 0.5) / n
-        u, v = pcd / 2 * math.cos(a), pcd / 2 * math.sin(a)
-        if axis == "x":
-            p = (face, center[1] + u, center[2] + v)
-        elif axis == "y":
-            p = (center[0] + u, face, center[2] + v)
-        else:
-            p = (center[0] + u, center[1] + v, face)
-        q = tuple(p[k] - inward[k] * 8 for k in range(3))
-        tools.append(cyl(q, inward, P.M3, 10))
-    hw("M3x10 socket head (DM rear)", n)
-    return tools
 
 
 def _horn_holes(center, axis, face, outward, depth=12):
@@ -118,70 +99,49 @@ def _hex_x(x0, x1, y, z):
     return h.rotate((0, 0, 0), (0, 1, 0), 90).translate((x0, y, z))
 
 
-# ---------------------------------------------------------------- link 1: shoulder cap (J1 out, J2 cup)
+# ---------------------------------------------------------------- link 1: shoulder bracket (J1 out, J2 rear)
 
 def shoulder() -> cq.Shape:
-    import gearbox as G
-
-    hub = cyl_between("y", (X0, S), P.J1_FACE_Y + 2, P.J1_FACE_Y + 8, 52)
-    cup, inserts, keep = G.mount(*GM["j2"])
-    bridge = box(J2_FACE_X + 4, X0 + 8, P.J1_FACE_Y + 5, Y0 - (G.D + 0.6) / 2 + 1.0, S - 24, S + 24)
-    s = fuse(hub, cup, bridge)
-    tools = [cyl_between("y", (X0, S), P.J1_FACE_Y, Y0 + 40, 14), keep, inserts]
-    # J1 output screws: heads reached straight through the empty J2 cup, so drill on through
-    tools += _out_holes((X0, 0, S), "y", P.J1_FACE_Y + 2, (0, 1, 0), depth=12, head_from=6)
-    for i in range(P.DM_OUT_N):
-        a = 2 * math.pi * i / P.DM_OUT_N
-        u, v = P.DM_OUT_PCD / 2 * math.cos(a), P.DM_OUT_PCD / 2 * math.sin(a)
-        tools.append(cyl_between("y", (X0 + u, S + v), P.J1_FACE_Y + 8, Y0 + 40, 7.0))
-    hw("M3 heat-set insert", 4)
-    hw("M3x8 socket head (module flange)", 4)
-    return cut(s, *tools)
+    disc, holes = _out("j1")
+    plate, plate_holes, keep = _rear("j2")
+    y0 = P.J1_FACE_Y + P.FL("shoulder_pitch")
+    x1 = P.J2_REAR_X + P.PLATE
+    arm = box(18.0, x1, y0, Y0 - P.RH("shoulder_roll") + 8, S - 26, S + 26)
+    cheek = box(-20.0, 24.0, y0, y0 + P.PLATE, S - 26, S + 26)
+    s = fuse(disc, plate, arm, cheek)
+    return cut(s, holes, plate_holes, keep, _rear("j1")[2])
 
 
-# ---------------------------------------------------------------- link 2: clevis (J2 out, J3 cup)
+# ---------------------------------------------------------------- link 2: clevis (J2 out, J3 rear)
 
 def clevis() -> cq.Shape:
-    import gearbox as G
-
-    x0, x1 = J2_FACE_X - 2 - 6, J2_FACE_X - 2
-    disc = cyl_between("x", (Y0, S), x0, x1, 52)
-    cup, inserts, keep = G.mount(*GM["j3"])
-    plate = box(x0, x1, Y0 - 24, Y0 + 24, J3_FACE_Z + 3.5, S)
-    s = fuse(disc, plate, cup)
-    tools = _out_holes((0, Y0, S), "x", x1, (-1, 0, 0), depth=10, head_from=4)
-    tools += [cyl_between("x", (Y0, S), x0 - 1, x1 + 1, 14), keep, inserts]
-    hw("M3 heat-set insert", 4)
-    hw("M3x8 socket head (module flange)", 4)
-    return cut(s, *tools)
+    disc, holes = _out("j2")
+    top, top_holes, keep = _rear("j3")
+    x0 = P.J2_FACE_X - P.FL("shoulder_roll") - P.PLATE
+    x1 = x0 + P.PLATE
+    z_top = P.J3_REAR_Z + P.PLATE
+    web = box(x0, x1, Y0 - 26, Y0 + 26, P.J3_REAR_Z, S)
+    bridge = box(x0, -P.RH("upper_arm_yaw") + 6, Y0 - 26, Y0 + 26, P.J3_REAR_Z, z_top)
+    s = fuse(disc, top, web, bridge)
+    return cut(s, holes, top_holes, keep)
 
 
-# ---------------------------------------------------------------- link 3: upper arm (J3 out, J4 cup), clamshell
+# ---------------------------------------------------------------- link 3: upper arm (J3 out, J4 rear)
 
 def upper_arm() -> cq.Shape:
-    import gearbox as G
-
-    d1 = J3_FACE_Z - 2
-    d0 = d1 - 6
-    disc = cyl_between("z", (X0, Y0), d0, d1, P.ARM_TUBE_D)
-    tube = tube_between("z", (X0, Y0), E + 28, d0 + 0.5, P.ARM_TUBE_D, P.ARM_TUBE_D - 6)  # starts above the elbow disc
-    cup, inserts, keep = G.mount(*GM["j4"])
-    # carry the tube down past the elbow axis to tie into the cup, short of the elbow disc's swing
-    tie = tube_between("z", (X0, Y0), E - 12, E + 28.5, P.ARM_TUBE_D, P.ARM_TUBE_D - 6).intersect(box(0, 300, 0, J4_FACE_Y - 5, E - 20, E + 30))
-    s = fuse(disc, tube, cup, tie)
-    tools = []
-    adds = []
-    for y, z in ((Y0 - 26, d0 - 14), (Y0 + 26, d0 - 14), (Y0 - 26, E + 44), (Y0 + 26, E + 44),
-                 (Y0 + 4, E - 37), (Y0 + 16, E - 37)):
-        b, t = _clam_bolt(y, z)
-        adds.append(b)
-        tools += t
-    s = fuse(s, *adds)
-    tools += _out_holes((X0, Y0, 0), "z", d1, (0, 0, -1), depth=10, head_from=4)
-    tools += [cyl_between("z", (X0, Y0), d0 - 1, d1 + 1, 14), keep, inserts]
-    hw("M3 heat-set insert", 4)
-    hw("M3x8 socket head (module flange)", 4)
-    return cut(s, *tools)
+    disc, holes = _out("j3", d=P.ARM_TUBE_D)
+    side, side_holes, keep = _rear("j4")
+    d1 = J3_FACE_Z - P.FL("upper_arm_yaw")
+    d0 = d1 - P.PLATE
+    t0 = E + P.RH("elbow") + 3.0
+    tube = tube_between("z", (X0, Y0), t0, d0 + 0.5, P.ARM_TUBE_D, P.ARM_TUBE_D - 6)
+    y0 = J4_FACE_Y - C.length(P.ACT["elbow"]) - P.PLATE
+    y1 = y0 + P.PLATE
+    web = box(X0 - 26, X0 + 26, y0, y1, E, t0 + 6)
+    ring = tube_between("z", (X0, Y0), t0, t0 + 6, P.ARM_TUBE_D, P.ARM_TUBE_D - 16).intersect(box(-500, 500, y0, Y0 + 20, 0, 3000))
+    s = fuse(disc, tube, web, ring, side)
+    s = cut(s, holes, side_holes, keep)
+    return cut(s, cyl((X0, Y0, d0 - 1), "z", 16, 10))  # cable pass from the clevis
 
 
 # ---------------------------------------------------------------- link 4a: elbow (J4 out to the forearm flange)
@@ -190,14 +150,14 @@ ELBOW_FLANGE = (E - 70.0, E - 64.0)
 
 
 def elbow() -> cq.Shape:
-    y0, y1 = J4_FACE_Y + 2, J4_FACE_Y + 8
-    disc = cyl_between("y", (X0, E), y0, y1, 54)
+    disc, holes = _out("j4")
+    y0 = J4_FACE_Y + P.FL("elbow")
+    y1 = y0 + P.PLATE
     plate = box(X0 - 22, X0 + 22, y0, y1, ELBOW_FLANGE[1], E)
     bridge = box(X0 - 22, X0 + 22, Y0 - 26, y1, ELBOW_FLANGE[1], ELBOW_FLANGE[1] + 10)
     flange = cyl_between("z", (X0, Y0), ELBOW_FLANGE[1] - 0.01, ELBOW_FLANGE[1] + 10, 54)
     s = fuse(disc, plate, bridge, flange)
-    tools = _out_holes((X0, 0, E), "y", y0, (0, 1, 0), depth=10, head_from=4)
-    tools.append(cyl_between("y", (X0, E), y0 - 1, y1 + 1, 14))
+    tools = [holes]
     for x, y in _forearm_bolts():
         tools.append(cyl((x, y, ELBOW_FLANGE[1] - 1), "z", P.M3, 20))
         tools.append(hexagon(x, y, ELBOW_FLANGE[1] + 6, ELBOW_FLANGE[1] + 11, P.NUT_AF))
@@ -243,19 +203,46 @@ def forearm() -> cq.Shape:
 
 # ---------------------------------------------------------------- link 5: wrist clevis (J5 out, holds J6)
 
+def _rrect_y(x0, x1, y0, y1, z0, z1, r) -> cq.Shape:
+    """Rounded rectangle in XZ, extruded along Y. This is the profile seen through the cheek ring."""
+    x0, x1 = sorted((float(x0), float(x1)))
+    y0, y1 = sorted((float(y0), float(y1)))
+    z0, z1 = sorted((float(z0), float(z1)))
+    lx, lz = x1 - x0, z1 - z0
+    r = min(r, lx / 2 - 0.01, lz / 2 - 0.01)
+    # The XZ plane normal is -Y, so start at y1 and extrude toward -Y down to y0.
+    wp = (
+        cq.Workplane("XZ")
+        .workplane(offset=-y1)
+        .center((x0 + x1) / 2, (z0 + z1) / 2)
+        .sketch()
+        .rect(lx, lz)
+        .vertices()
+        .fillet(r)
+        .finalize()
+        .extrude(y1 - y0)
+    )
+    return wp.val()
+
+
 def wrist() -> cq.Shape:
+    """J5 clevis. The knuckle stops 3 mm outside the forearm pitch sweep so the cheeks stay round."""
     r = P.FOREARM_TUBE_D / 2
     ya0, ya1 = Y0 + r + 1, Y0 + r + 6  # horn cheek
     yb0, yb1 = Y0 - r - 6, Y0 - r - 1  # idler cheek
-    parts = []
+    j6x0 = X0 - P.STS_SHAFT_FROM_END
+    sx0, sx1 = j6x0 - 3, j6x0 + P.STS_L + 3
+    sy0, sy1 = Y0 - P.STS_W / 2 - 3, Y0 + P.STS_W / 2 + 3
+    # Servo housing. Rounded in XZ (the ring view) and in XY (the back view).
+    sleeve = _rrect_y(sx0, sx1, sy0, sy1, J6_BODY_Z[0] + 3, W - 36, 8).intersect(
+        rrect((sx0 + sx1) / 2, Y0, J6_BODY_Z[0] + 3, W - 36, sx1 - sx0, sy1 - sy0, 6))
+    # Round knuckle under the cheeks. Crown is 29 mm below the pitch axis; the tube radius is 26.
+    knuckle = cyl_between("y", (X0, W - 44), yb0, ya1, 30)
+    parts = [sleeve, knuckle]
     for y0, y1 in ((ya0, ya1), (yb0, yb1)):
         parts.append(cyl_between("y", (X0, W), y0, y1, 40))
-        parts.append(box(X0 - 20, X0 + 20, y0, y1, W - 46, W))
+        parts.append(_rrect_y(X0 - 7, X0 + 7, y0, y1, W - 46, W - 6, 5))
     parts.append(cyl_between("y", (X0, W), J5_BODY["y"][1] + 4.3, ya0 + 0.5, 21))  # horn boss into the window
-    parts.append(box(X0 - 20, X0 + 20, yb0, ya1, W - 46, W - 40))
-    j6x0 = X0 - P.STS_SHAFT_FROM_END
-    sleeve = box(j6x0 - 3, j6x0 + P.STS_L + 3, Y0 - P.STS_W / 2 - 3, Y0 + P.STS_W / 2 + 3, J6_BODY_Z[0] + 3, W - 40)
-    parts.append(sleeve)
     s = fuse(*parts)
     tools = [box(j6x0 - 0.3, j6x0 + P.STS_L + 0.3, Y0 - P.STS_W / 2 - 0.3, Y0 + P.STS_W / 2 + 0.3, J6_BODY_Z[0] - 1, J6_BODY_Z[1] + 0.3),
              cyl_between("y", (X0, W), yb0 - 1, yb1 + 1, P.M3)]
@@ -348,7 +335,7 @@ def finger(sign) -> cq.Shape:
         bx0, bx1 = X0 - RACK_X1, X0 - RACK_X1 + 5.0
     drop = box(bx0, bx1, y0, y1, FINGER_TOP - 8, RACK_Z[1])
     top = box(min(X0 - 12, bx0), max(X0 + 12, bx1), y0, y1, FINGER_TOP - 8, FINGER_TOP)
-    blade = box(X0 - 12, X0 + 12, y0, y1, TIP, FINGER_TOP - 7)
+    blade = rrect(X0, (y0 + y1) / 2, TIP, FINGER_TOP - 7, 24, y1 - y0, 2.0, chamfer_bot=1.2)
     s = fuse(rack, drop, top, blade)
     face = y0 if sign > 0 else y1
     tools = []
@@ -361,9 +348,15 @@ def palm() -> cq.Shape:
     top0, top1 = J6_HORN_Z - 5, J6_HORN_Z
     disc = cyl_between("z", (X0, Y0), top0, top1, 32)
     sx0, sx1 = X0 - P.STS_SHAFT_FROM_END, X0 - P.STS_SHAFT_FROM_END + P.STS_L
-    sleeve = box(sx0 - 3, sx1 + 3, Y0 - P.STS_W / 2 - 3, Y0 + P.STS_W / 2 + 3, HOUSING_Z[1] - 0.01, top0 + 0.5)
-    housing = rrect(X0, Y0, HOUSING_Z[0], HOUSING_Z[1], 50, 2 * HOUSING_Y, 6)
-    s = fuse(disc, sleeve, housing)
+    sleeve = rrect((sx0 + sx1) / 2, Y0, HOUSING_Z[1] - 0.01, top0 + 0.5, sx1 - sx0 + 6, P.STS_W + 6, 4)
+    housing = rrect(X0, Y0, HOUSING_Z[0], HOUSING_Z[1], 50, 2 * HOUSING_Y, 10, chamfer_bot=1.2)
+    zcam = (HOUSING_Z[0] + HOUSING_Z[1]) / 2
+    # Bezel covers the camera board. A shroud covers the lens holder. Both open on +Y so the camera slides in.
+    bx0, bx1 = WRIST_CAM_X - 4.6, WRIST_CAM_X + 3.0
+    bezel = rrect((bx0 + bx1) / 2, Y0, zcam - 19.0, zcam + 18.5, bx1 - bx0, 38.0, 4)
+    sxh0, sxh1 = WRIST_CAM_X - 11.4, WRIST_CAM_X - 2.0
+    shroud = rrect((sxh0 + sxh1) / 2, Y0, zcam - 18.5, zcam + 1.0, sxh1 - sxh0, 20.0, 3)
+    s = fuse(disc, sleeve, housing, bezel, shroud)
     tools = [box(sx0 - 0.3, sx1 + 0.3, Y0 - P.STS_W / 2 - 0.3, Y0 + P.STS_W / 2 + 0.3, J7_BODY_Z[0] - 0.01, J7_BODY_Z[1] + 0.3),
              cyl((X0, Y0, PINION_Z[0] - 1), "z", 2 * (GEAR_R + GEAR_M) + 2, J7_BODY_Z[0] - PINION_Z[0] + 1.5)]
     for sgn in (1, -1):
@@ -372,8 +365,14 @@ def palm() -> cq.Shape:
         fa, fb = sorted((sgn * (RACK_X1 - 5.6), sgn * (RACK_X1 + 0.6)))
         tools.append(box(X0 + fa, X0 + fb, Y0 - HOUSING_Y - 1, Y0 + HOUSING_Y + 1, FLOOR_Z[0] - 1, RACK_Z[0]))
     tools += _horn_holes((X0, Y0, 0), "z", top1, (0, 0, -1), depth=10)
-    for dy in (-12.0, 12.0):  # wrist camera, M2 thread-forming
-        tools.append(cyl_between("x", (Y0 + dy, (HOUSING_Z[0] + HOUSING_Z[1]) / 2), WRIST_CAM_X - 1, WRIST_CAM_X + 6, 1.8))
+    # Board slot, 0.6 mm clearance, through the +Y face. The -X wall stays so the PCB is covered.
+    tools.append(box(WRIST_CAM_X - 2.2, WRIST_CAM_X + 0.6, Y0 - 16.6, Y0 + 22.0, zcam - 16.6, zcam + 16.6))
+    # Holder cavity inside the shroud, also through +Y. Stops 0.4 mm short of the holder.
+    tools.append(box(WRIST_CAM_X - 9.0, WRIST_CAM_X - 1.2, Y0 - 7.8, Y0 + 22.0, zcam - 16.2, zcam - 0.2))
+    tools.append(cyl((WRIST_CAM_X - 5.1, Y0, zcam - 22), "z", 6.6, 8))  # aperture over the Ø6 lens
+    for dy in (-12.0, 12.0):  # M2 thread-forming through the bezel, head on the back
+        tools.append(cyl_between("x", (Y0 + dy, zcam), bx0 - 1, WRIST_CAM_X + 6, 1.8))
+        tools.append(cyl_between("x", (Y0 + dy, zcam), bx0 - 0.2, bx0 + 1.4, 4.4))
     hw("M2x6 thread-forming (wrist camera)", 2)
     return cut(s, *tools)
 
@@ -398,33 +397,39 @@ def _mirror(s):
     return s.mirror("XZ", (0, 0, 0))
 
 
+def _turn(shape):
+    """The hand turn: about the forearm axis (x = X0, y = Y0)."""
+    return shape.rotate((X0, Y0, 0), (X0, Y0, 1), HAND_TURN)
+
+
+HAND_LINKS = {"link6", "link7", "link8"}
+
+
 def parts(side: str) -> list[Part]:
     m = (lambda s: s) if side == "l" else _mirror
     out = []
     lk = lambda n: f"{side}_{n}"  # noqa: E731
 
     def add(name, solid, link, **kw):
+        if link in HAND_LINKS:
+            solid = _turn(solid)
         out.append(Part(f"{name}_{side}", m(solid), lk(link), "arm", **kw))
 
-    add("shoulder", shoulder(), "link1", color="shell", note="J1 output to the J2 cup. Screw it to J1 before J2 goes in.")
-    add("clevis", clevis(), "link2", color="frame", note="J2 output, holds J3.")
-    ua = upper_arm()
-    add("upper_arm_a", split_one(ua, box(-500, X0, -500, 500, -500, 2000), "upper_arm_a"), "link3", color="shell",
-        note="Clamshell half. Prints on the split face.")
-    add("upper_arm_b", split_one(ua, box(X0, 500, -500, 500, -500, 2000), "upper_arm_b"), "link3", color="shell",
-        note="Clamshell half with the nut traps.")
+    add("shoulder", shoulder(), "link1", color="frame", note="J1 output to the J2 cap. Screw it to J1 before J2 goes on.")
+    add("clevis", clevis(), "link2", color="frame", note="J2 output, holds the J3 cap.")
+    add("upper_arm", upper_arm(), "link3", color="shell", note="J3 output, tube, J4 cap on the inboard cheek.")
     add("elbow", elbow(), "link4", color="frame", note="J4 output to the forearm flange.")
     fa = forearm()
     add("forearm_a", split_one(fa, box(-500, X0, -500, 500, -500, 2000), "forearm_a"), "link4", color="shell")
     add("forearm_b", split_one(fa, box(X0, 500, -500, 500, -500, 2000), "forearm_b"), "link4", color="shell")
-    add("wrist", wrist(), "link5", color="dark", note="J5 horn and idler, holds J6.")
-    add("palm", palm(), "link6", color="dark", note="J6 horn on top, J7 inside, rack channels underneath.")
+    add("wrist", wrist(), "link5", color="dark", note="J5 horn and idler, holds J6. Rounded neck clears the forearm sweep.")
+    add("palm", palm(), "link6", color="dark", note="J6 horn on top, J7 inside, rack channels underneath, camera hood on the back.")
     add("pinion", pinion(), "link6", color="frame", note="16T module 1.5 on the J7 horn. 100% infill.")
-    add("finger_a", finger(1), "link7", color="dark", note="Rack, drop and finger in one piece. Slides in from the +y end.")
-    add("finger_b", finger(-1), "link8", color="dark", note="Rack, drop and finger. Slides in from the -y end.")
+    add("finger_a", finger(1), "link7", color="dark", note="Rack, drop and rounded finger. Slides in from the +y end.")
+    add("finger_b", finger(-1), "link8", color="dark", note="Rack, drop and rounded finger. Slides in from the -y end.")
     add("pad_a", pad(1), "link7", color="rubber", material="TPU", note="TPU 95A.")
     add("pad_b", pad(-1), "link8", color="rubber", material="TPU", note="TPU 95A.")
-    out += gm_instances(side)[0]
+    out += cy_instances(side)[0]
     return out
 
 
@@ -435,10 +440,11 @@ def bought(side: str) -> list[Bought]:
     out = []
 
     def add(name, pieces, link, kind, mass, key):
-        mirrored = [(sfx, m(shp), look) for sfx, shp, look in pieces]
+        t = _turn if link in HAND_LINKS else (lambda s: s)
+        mirrored = [(sfx, m(t(shp)), look) for sfx, shp, look in pieces]
         out.extend(V.boughts(f"{name}_{side}", mirrored, f"{side}_{link}", "arm", kind, mass, key))
 
-    out.extend(gm_instances(side)[1])
+    out.extend(cy_instances(side)[1])
     j5 = [(sfx, shp, "alu" if not sfx else look) for sfx, shp, look in V.sts3215()]  # STS3250: same case, aluminium middle
     add("j5", V.place(j5, (X0, J5_BODY["y"][1], W), xdir=(0, 0, 1), zdir=(0, 1, 0)), "link4", "actuator", 75.0, "sts3250")
     add("j6", V.place(V.sts3215(), (X0, Y0, J6_BODY_Z[0]), xdir=(1, 0, 0), zdir=(0, 0, -1)), "link5", "actuator", P.STS_MASS, "sts3215")
@@ -448,16 +454,17 @@ def bought(side: str) -> list[Bought]:
     return out
 
 
-def gm_instances(side: str):
-    """GM-5 modules J2..J4 of one arm: (parts, boughts)."""
-    import gearbox as G
-
+def cy_instances(side: str):
+    """Cycloid drives J2..J4 of one arm: (parts, boughts). J1 lives in the torso (body.actuators)."""
     parts, buys = [], []
     links = {"j2": ("link1", "link2"), "j3": ("link2", "link3"), "j4": ("link3", "link4")}
-    for j, frame in GM.items():
-        fr = frame if side == "l" else G.mirror_frame(*frame)
+    for j, (o, z) in CY.items():
+        if j == "j1":
+            continue
+        if side == "r":
+            o, z = (o[0], -o[1], o[2]), (z[0], -z[1], z[2])
         pa, ch = links[j]
-        p, b = G.instance(f"gm_{side}_{j}", *fr, f"{side}_{pa}", f"{side}_{ch}", "arm", servo="sts3250" if j == "j2" else "sts3215")
+        p, b = C.instance(f"act_{side}_{CY_JOINT[j]}", P.ACT[CY_JOINT[j]], o, z, _xdir(z), f"{side}_{pa}", f"{side}_{ch}", "arm")
         parts += p
         buys += b
     return parts, buys
@@ -471,22 +478,26 @@ def joints(side: str) -> list[Joint]:
     sy = 1 if side == "l" else -1
     L = P.LIMITS
     raw = [
-        ("shoulder_pitch", "lift", "link1", (X0, P.J1_FACE_Y, S), (0, 1, 0), "gm5"),
-        ("shoulder_roll", "link1", "link2", (X0, Y0, S), (1, 0, 0), "gm5"),
-        ("upper_arm_yaw", "link2", "link3", (X0, Y0, J3_FACE_Z), (0, 0, 1), "gm5s"),
-        ("elbow", "link3", "link4", (X0, Y0, E), (0, 1, 0), "gm5s"),
+        ("shoulder_pitch", "torso", "link1", (X0, P.J1_FACE_Y, S), (0, 1, 0), P.ACT["shoulder_pitch"]),
+        ("shoulder_roll", "link1", "link2", (X0, Y0, S), (1, 0, 0), P.ACT["shoulder_roll"]),
+        ("upper_arm_yaw", "link2", "link3", (X0, Y0, J3_FACE_Z), (0, 0, 1), P.ACT["upper_arm_yaw"]),
+        ("elbow", "link3", "link4", (X0, Y0, E), (0, 1, 0), P.ACT["elbow"]),
         ("wrist_pitch", "link4", "link5", (X0, Y0, W), (0, 1, 0), "sts3250"),
         ("wrist_roll", "link5", "link6", (X0, Y0, J6_HORN_Z), (0, 0, 1), "sts3215"),
     ]
     out = []
     for name, parent, child, anchor, axis, act in raw:
-        pa = parent if parent == "lift" else f"{side}_{parent}"
+        pa = parent if parent == "torso" else f"{side}_{parent}"
         an = (anchor[0], sy * anchor[1], anchor[2])
         ax = axis if sy > 0 else _mir_axis(axis)
         out.append(Joint(f"{side}_{name}", "hinge", pa, f"{side}_{child}", an, ax, L[name], act))
     # parallel gripper: two slides, the second mirrors the first (they share one pinion)
+    # The hand is turned HAND_TURN about the forearm axis, so the jaws that opened along y now open along x.
+    c, sn = math.cos(math.radians(HAND_TURN)), math.sin(math.radians(HAND_TURN))
+    ax = (-sn * 1.0, c * 1.0, 0.0)  # +y turned
+    ax = (round(ax[0], 9), round(sy * ax[1], 9), 0.0)
     g = (X0, sy * Y0, RACK_Z[0])
-    out.append(Joint(f"{side}_gripper", "slide", f"{side}_link6", f"{side}_link7", g, (0, sy * 1.0, 0), L["gripper"], "sts3215g"))
-    out.append(Joint(f"{side}_gripper_b", "slide", f"{side}_link6", f"{side}_link8", g, (0, -sy * 1.0, 0), L["gripper"], "sts3215g",
+    out.append(Joint(f"{side}_gripper", "slide", f"{side}_link6", f"{side}_link7", g, ax, L["gripper"], "sts3215g"))
+    out.append(Joint(f"{side}_gripper_b", "slide", f"{side}_link6", f"{side}_link8", g, (-ax[0], -ax[1], 0.0), L["gripper"], "sts3215g",
                      mimic=f"{side}_gripper"))
     return out

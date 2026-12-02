@@ -1,21 +1,24 @@
 """Bob v3 parameters. Millimetres, degrees, grams.
 
-Robot frame: ground z = 0, +X forward (nose), +Y left, +Z up.
-Origin is on the floor, midway between the two hub-motor centres.
-The zero pose is arms hanging straight down, lift at the bottom, head level.
+Bob v3 is a 1.3 m humanoid. The legs, waist and big arm joints follow the Berkeley Humanoid Lite:
+6-DoF legs in BHL's joint order (hip roll, hip yaw, hip pitch, knee, ankle pitch, ankle roll), every
+joint driven directly by a printed cycloidal actuator (cad/cycloid.py). The shell follows the
+Optimus / Figure / Unitree R1 school: smooth white covers over the limbs, a tapered chest, exposed dark
+joint drums, and a helmet head with a black face.
 
-Every printed part must fit BED x BED x BED_Z. That is a 200 mm cube, which
-fits a Prusa MK4 (250 x 210), an Ender-3 (220), a Bambu A1/P1/X1 (256) and
-a Prusa Core One. export.py fails the build if a part does not fit.
+Robot frame: ground z = 0, +X forward, +Y left, +Z up. Origin on the floor midway between the ankles.
+The zero pose stands straight: legs straight, arms hanging, head level. The pelvis is the floating base.
 
-Values marked VERIFY come from datasheets or listings, not from a part on the
-bench. Each one only touches a small adapter part, so a wrong guess costs a
-reprint of that adapter, not of the robot. See VERIFY.md.
+Every printed part must fit BED x BED x BED_Z. That is a 200 mm cube, which fits a Prusa MK4 (250 x 210),
+an Ender-3 (220), a Bambu A1/P1/X1 (256) and a Prusa Core One. export.py fails the build if a part
+does not fit. BHL prints on the same 200 mm cube.
+
+Values marked VERIFY come from datasheets or listings, not from a part on the bench. See VERIFY.md.
 """
 
 from __future__ import annotations
 
-import math
+import cycloid as C
 
 # ---------------------------------------------------------------- printer
 BED = 200.0
@@ -31,44 +34,9 @@ M3_INSERT_DEPTH = 6.5
 NUT_AF = 5.9  # M3 nut pocket across flats (nut is 5.5)
 NUT_T = 2.8
 M5 = 5.5
-M5_NUT_AF = 8.4
-M8 = 8.4
 
 # ---------------------------------------------------------------- bought parts
-# Hoverboard 6.5 in hub motor (the Bob v2 wheels). MEASURE before printing axle clamps.
-# Waveshare DDSM115 direct-drive hub motor, dimensions from Waveshare's STEP model:
-# tire 100.7 x 43, hub 67, stationary stub 19 mm with 3 x M2.5 on a 15.2 circle, 65.5 mm overall.
-WHEEL_OD = 100.7
-WHEEL_W = 43.0
-AXLE_D = 12.0  # VERIFY: most 6.5 in hubs are 12 mm with two flats
-AXLE_FLATS = 10.0  # VERIFY: across the flats
-HUB_MASS = 765.0
-DDSM_STUB_D = 19.0
-DDSM_PCD = 15.2
-DDSM_STUB_END = 36.5  # stub end face, inboard of the tire centre
-DDSM_ROTOR_IN = 21.5  # rotating hub starts this far inboard of the tire centre
-
-# Damiao DM-J4340-2EC (24 V, 40:1, CAN). 9 N·m rated, 27 N·m peak, 362 g.
-DM4340_D = 57.0
-DM4340_H = 53.3
-DM4340_MASS = 362.0
-DM4340_TAU_RATED = 9.0
-DM4340_TAU_PEAK = 27.0
-# Damiao DM-J4310-2EC V1.1 (24 V, 10:1, CAN). 3 N·m rated, 7 N·m peak, 300 g.
-DM4310_D = 56.0
-DM4310_H = 46.0
-DM4310_MASS = 300.0
-DM4310_TAU_RATED = 3.0
-DM4310_TAU_PEAK = 7.0
-# Output flange and rear face bolt patterns. VERIFY against the Damiao drawing.
-# Only the hub adapters and the motor cups carry these holes.
-DM_OUT_D = 44.0  # rotating output disc diameter
-DM_OUT_PCD = 32.0  # VERIFY
-DM_OUT_N = 6  # VERIFY
-DM_REAR_PCD = 44.0  # VERIFY
-DM_REAR_N = 4  # VERIFY
-
-# Feetech STS3215 C018 (12 V, 1/345). 45.2 x 24.7 x 35 mm, 55 g, 30 kg·cm stall.
+# Feetech STS3215 C018 (12 V, 1/345). 45.2 x 24.7 x 35 mm, 55 g, 30 kg·cm stall. Wrists, gripper, neck.
 STS_L = 45.2
 STS_W = 24.7
 STS_H = 35.0
@@ -79,168 +47,164 @@ STS_MASS = 55.0
 STS_TAU_STALL = 2.94  # N·m at 12 V
 STS_TAU_RATED = 0.98
 
-# NEMA 17 48 mm for the lift. TR8x2 leadscrew 900 mm. 12 mm rods 1000 mm, LM12UU.
-NEMA_SIZE = 42.3
-NEMA_LEN = 48.0
-NEMA_BOLT = 31.0
-NEMA_PILOT = 22.2
-NEMA_MASS = 360.0
-NEMA_HOLD = 0.55  # N·m holding torque, 17HS19-2004S1
-ROD_D = 12.0
-ROD_HOLE = 12.3
-LM12_OD = 21.0
-LM12_LEN = 30.0
-T8_FLANGE = 22.0
-T8_PCD = 16.0
-T8_LEAD = 2.0
+# Leg and arm tubes: 6063 aluminium square tube, 20 x 20 x 1.5, cut to length. 0.30 kg/m.
+TUBE = 20.0
+TUBE_KG_M = 0.30
 
 # Electronics envelopes (bought). MEASURE the battery.
-BATT = (80.0, 200.0, 70.0)  # x, y, z. The 36 V 10S2P hoverboard pack Bob v2 already has. MEASURE yours.
-BATT_MASS = 1200.0
-JETSON = (103.0, 90.5, 34.8)  # Jetson Orin Nano Super dev kit with heatsink
-D435 = (90.0, 25.0, 25.0)  # Intel RealSense D435i
+BATT = (48.0, 52.0, 145.0)  # 6S 5000 mAh LiPo, x y z standing up in the chest. BHL runs a 6S 4000. MEASURE.
+BATT_MASS = 760.0
+D435 = (90.0, 25.0, 25.0)  # head camera window size (RealSense D435i footprint; the stock camera is smaller)
 EYE_PCB = 39.0  # GC9A01 1.28 in round TFT module
 EYE_GLASS = 32.4
-LIDAR_D = 55.6  # Slamtec RPLIDAR C1
-LIDAR_H = 41.3
-ESTOP_HOLE = 22.5  # 22 mm panel e-stop
-CHARGE_XY = (150.0, -125.0)  # GX16 charge socket in the base top, where the right hand can reach it
-CHARGE_HOLE = 16.2
+ESTOP_HOLE = 22.5  # 22 mm panel e-stop, on the back
 
-# ---------------------------------------------------------------- base
-BASE_L = 480.0  # round: a 480 mm circle turns in its own footprint
-BASE_W = 480.0  # y
-BASE_R = 240.0  # plan corner radius (half the width: a circle)
-BASE_TOP = 212.0  # top surface of the shell
-BASE_WALL = 3.0
-SHELL_BOTTOM = 30.0
-GRID_X = (-100.0, 87.0)  # tile cut lines, shell and pan. Clear of the mast hole.
-GRID_Y = (-90.0, 90.0)
+# ---------------------------------------------------------------- actuators per joint (cad/cycloid.py)
+ACT = {
+    "hip_roll": "c80", "hip_yaw": "c65", "hip_pitch": "c80", "knee": "c80", "ankle_pitch": "c65", "ankle_roll": "c50",
+    "waist_yaw": "c65", "shoulder_pitch": "c65", "shoulder_roll": "c65", "upper_arm_yaw": "c50", "elbow": "c50",
+}
 
-PAN_INSET = 8.0  # pan outline sits this far inside the shell
-PAN_BOTTOM = 22.0  # rib bottoms (ground clearance)
-PAN_TOP = 37.0
-PAN_SKIN = 4.0
 
-WHEEL_Y = 185.0  # wheel centre, each side
-AXLE_Z = WHEEL_OD / 2.0
-WHEEL_ARCH_R = 60.0
-WHEEL_CUT_X = 58.0  # pan cutout half-length around the tire
-WHEEL_CUT_Y = 160.0  # pan cutout starts here
-CASTER_X = 185.0  # front and rear
-CASTER_WHEEL = 40.0
-CASTER_WHEEL_W = 22.0
-CASTER_TRAIL = 12.0
-CASTER_HOLE = 84.0  # pan cutout the fork swings in
-CASTER_PLATE_Z = 56.0  # bottom of the swivel bridge plate
+def L(j: str) -> float:
+    """Rear face to output face of the actuator on joint j."""
+    return C.length(ACT[j])
 
-LIDAR_X = 185.0  # on the front caster bridge
-LIDAR_Z0 = 108.0  # bottom of the lidar
-LIDAR_SCAN_Z = 134.0  # optical plane, roughly
 
-# ---------------------------------------------------------------- mast / lift
-MAST_X = -30.0  # mast centre
-MAST_DX = 92.0  # depth (x)
-MAST_DY = 120.0  # width (y)
-MAST_R = 34.0
-MAST_WALL = 4.0
-MAST_SLOT = 60.0  # front slot width the carriage tongue rides in
-ROD_X = MAST_X - 12.0
-ROD_Y = 36.0
-SCREW_X = ROD_X
-MAST_Z0 = PAN_TOP
-MAST_TOP = 1035.0  # top of the segment stack, bottom of the cap
-CAP_H = 92.0
-ROD_Z0 = MAST_Z0 + 6.0
-ROD_LEN = 1000.0
-SCREW_LEN = 900.0
-SCREW_Z1 = 1060.0  # top end of the screw, inside the coupler
-NEMA_FACE_Z = 1070.0  # motor face, pointing down, body above
+def RH(j: str) -> float:
+    """Housing radius of the actuator on joint j."""
+    return C.radius(ACT[j])
 
-LIFT_TRAVEL = 650.0
-SHOULDER_Z0 = 520.0  # shoulder axis at lift = 0
-CARRIAGE_BELOW = 300.0  # carriage bottom, below the shoulder axis
-CARRIAGE_H = 150.0
-BEARING_SPAN = 110.0  # lower to upper LM12UU centres
 
-# ---------------------------------------------------------------- torso (relative to the shoulder axis in z)
-TORSO_X0 = MAST_X + MAST_DX / 2 + 6.0  # back face, 6 mm in front of the mast
-TORSO_D = 150.0
-TORSO_HW = 120.0  # half width
-TORSO_BELOW = 200.0
-TORSO_ABOVE = 50.0
-TORSO_SPLIT = -80.0  # upper / lower tier
-TORSO_R = 32.0
-TORSO_WALL = 3.0
-SHOULDER_X = TORSO_X0 + 84.0
-SHOULDER_Y = 157.0  # J2/J3 axis line, each side
+def FL(j: str) -> float:
+    return C.SIZES[ACT[j]]["FL"]
 
-# ---------------------------------------------------------------- arm (left; right mirrors y)
-UPPER_ARM = 252.0  # shoulder axis to elbow axis
+
+PLATE = 5.0  # every actuator mount plate and output plate
+GAP = 2.0  # running clearance between parts that move against each other
+
+# ---------------------------------------------------------------- legs (left; the right mirrors y)
+HIP_Y = 85.0  # leg plane: hip yaw axis, knee, ankle, foot centre
+SHANK = 300.0  # knee axis to ankle axis
+THIGH = 300.0  # hip pitch axis to knee axis
+ANKLE_Z = 72.0
+KNEE_Z = ANKLE_Z + SHANK
+HIP_Z = KNEE_Z + THIGH  # hip pitch axis
+
+# Hip pitch: rear inboard on the yaw link, output outboard to the thigh.
+HP_FACE_Y = HIP_Y + 40.0
+HP_REAR_Y = HP_FACE_Y - L("hip_pitch")
+THIGH_PLATE_Y = (HP_FACE_Y + FL("hip_pitch"), HP_FACE_Y + FL("hip_pitch") + PLATE)
+# Knee: rear outboard on the thigh (same plate plane as the hip), output inboard to the shank.
+KN_REAR_Y = THIGH_PLATE_Y[0]
+KN_FACE_Y = KN_REAR_Y - L("knee")
+SHANK_PLATE_Y = (KN_FACE_Y - FL("knee") - PLATE, KN_FACE_Y - FL("knee"))
+# Ankle pitch: rear inboard on the shank (same plate plane as the knee), output outboard to the ankle link.
+AP_REAR_Y = SHANK_PLATE_Y[1]
+AP_FACE_Y = AP_REAR_Y + L("ankle_pitch")
+ANKLE_PLATE_Y = (AP_FACE_Y + FL("ankle_pitch"), AP_FACE_Y + FL("ankle_pitch") + PLATE)
+# Ankle roll: axis x in front of the ankle, output facing back to the foot plate.
+AR_FACE_X = RH("ankle_pitch") + GAP + PLATE + FL("ankle_roll") + 1.0
+AR_REAR_X = AR_FACE_X + L("ankle_roll")
+FOOT_PLATE_X = (AR_FACE_X - FL("ankle_roll") - PLATE, AR_FACE_X - FL("ankle_roll"))
+# Hip yaw: axis z on the leg plane, output down to the yaw link, rear up to the roll link.
+HY_FACE_Z = HIP_Z + RH("hip_pitch") + PLATE + FL("hip_yaw") + 0.5
+HY_REAR_Z = HY_FACE_Z + L("hip_yaw")
+# Hip roll: axis x behind the hip, output forward, level with the middle of the yaw drum.
+HR_Z = (HY_FACE_Z + HY_REAR_Z) / 2.0 + 8.0  # 8 mm up: a fully yawed hip pitch drum passes under the roll drum
+HR_FACE_X = -(RH("hip_yaw") + GAP + PLATE + FL("hip_roll"))
+HR_REAR_X = HR_FACE_X - L("hip_roll")
+# Waist: axis z on the centre line, rear on the pelvis deck, output up to the torso.
+WAIST_REAR_Z = HR_Z + 65.0  # above every reach of the roll links (export.py checks the hip roll limits)
+WAIST_FACE_Z = WAIST_REAR_Z + L("waist_yaw")
+TORSO_Z0 = WAIST_FACE_Z + FL("waist_yaw")  # bottom of the torso frame
+
+FOOT = dict(x0=-80.0, x1=160.0, hw=50.0, sole=(6.0, 20.0), pad=(0.0, 6.0), split_x=78.0)
+THIGH_TUBE = dict(x=0.0, y=HIP_Y + 27.0)  # square tube centre
+SHANK_TUBE = dict(x=0.0, y=HIP_Y - 27.0)
+
+# ---------------------------------------------------------------- torso and arms (left)
+SHOULDER_X = 0.0
+SHOULDER_Y = 195.0  # arm line: J2/J3 axes
+SHOULDER_Z0 = 1060.0  # shoulder pitch axis
+J1_FACE_Y = SHOULDER_Y - RH("shoulder_roll") - GAP - PLATE - FL("shoulder_pitch") - 2.0
+J1_REAR_Y = J1_FACE_Y - L("shoulder_pitch")
+J2_REAR_X = SHOULDER_X + 40.0  # roll drum in front of the shoulder line, output facing back
+J2_FACE_X = J2_REAR_X - L("shoulder_roll")
+J3_REAR_Z = SHOULDER_Z0 - RH("shoulder_roll") - PLATE - GAP - 2.0
+J3_FACE = J3_REAR_Z - L("upper_arm_yaw") - SHOULDER_Z0  # relative to the shoulder axis
+UPPER_ARM = 250.0  # shoulder axis to elbow axis
 FOREARM = 200.0  # elbow axis to wrist-pitch axis
-HAND = 196.0  # wrist-pitch axis to fingertip (arm.py derives the exact value from the gripper stack)
-J1_FACE_Y = TORSO_HW - 3.0  # DM4340 output face
-J3_FACE = -113.0  # J3 module output face, relative to the shoulder axis
-ARM_TUBE_D = 64.0
+J4_FACE_Y = SHOULDER_Y + L("elbow") / 2.0  # elbow output outboard, rear inboard on the upper arm
+ARM_TUBE_D = 74.0
 FOREARM_TUBE_D = 52.0
 GRIP_OPEN = 80.0  # max jaw gap
 
+CHEST = dict(
+    hw=J1_FACE_Y + 2.0,  # outer half width at the shoulder axis: the J1 flange turns in a hole in the side
+    z0=TORSO_Z0,  # shell hem, round the base plate
+    z1=SHOULDER_Z0 + 50.0,  # shell top: the neck plate
+    x0=-88.0, x1=92.0, wall=2.4,
+)
+
 # ---------------------------------------------------------------- head (relative to the shoulder axis in z)
-NECK_Z = TORSO_ABOVE
 TILT_Z = 100.0
 HEAD_W = 176.0
 HEAD_D = 120.0
 HEAD_H = 144.0
-HEAD_CZ = 168.0
-HEAD_CX = SHOULDER_X + 18.0  # head centre, ahead of the neck so it clears the mast
+HEAD_CX = SHOULDER_X + 18.0
 NECK_X = SHOULDER_X - 4.0  # pan axis
 
-# ---------------------------------------------------------------- joints, rad (lift in m)
+# ---------------------------------------------------------------- joints, rad
 LIMITS = {
-    "lift": (0.0, LIFT_TRAVEL / 1000.0),
-    "head_pan": (-0.6, 0.6),  # below 0.51 m of lift, wider and the head's back corners reach the mast
-    "head_tilt": (-0.35, 0.55),  # positive looks down; the chin meets the torso top past 0.55, the back meets the mast past -0.35
+    "waist_yaw": (-1.2, 1.2),
+    "hip_roll": (-0.30, 0.55),  # positive swings the leg out
+    "hip_yaw": (-0.6, 0.6),
+    "hip_pitch": (-1.75, 0.7),  # negative lifts the knee forward; the thigh cover meets the yaw drum past -1.8
+    "knee": (0.0, 2.1),  # positive folds the shank back; the covers meet past 2.1
+    "ankle_pitch": (-0.8, 0.7),  # negative lifts the toe
+    "ankle_roll": (-0.30, 0.30),
+    "head_pan": (-0.9, 0.9),
+    "head_tilt": (-0.35, 0.55),  # positive looks down
     "shoulder_pitch": (-3.1, 1.0),  # negative swings the arm forward and up
     "shoulder_roll": (-0.20, 1.75),  # positive raises the arm out to the side
     "upper_arm_yaw": (-1.6, 1.6),
-    "elbow": (-2.35, 0.0),  # negative bends the forearm forward
-    "wrist_pitch": (-2.3, 2.3),  # the J6 sleeve clears the forearm tube to about 2.4 rad
+    "elbow": (-2.0, 0.0),  # negative bends the forearm forward
+    "wrist_pitch": (-2.3, 2.3),
     "wrist_roll": (-2.8, 2.8),
     "gripper": (0.0, 0.040),  # metres per finger, 0 = closed
 }
 
 
 def shoulder_z(lift_mm: float = 0.0) -> float:
+    """Shoulder axis height at the zero pose. The lift is gone; the argument is kept for old callers."""
     return SHOULDER_Z0 + lift_mm
-
-
-def mast_segments() -> list[tuple[float, float]]:
-    """Segment z ranges from the pan to the cap. No piece taller than the bed."""
-    h = MAST_TOP - MAST_Z0
-    n = math.ceil(h / (BED_Z - 20.0))
-    step = h / n
-    return [(MAST_Z0 + i * step, MAST_Z0 + (i + 1) * step) for i in range(n)]
 
 
 def check() -> None:
     errs = []
-    if ROD_Y - ROD_D / 2 - NEMA_SIZE / 2 < 3:
-        errs.append("rods hit the NEMA 17")
-    if ROD_Y + LM12_OD / 2 + 5 > MAST_DY / 2 - MAST_WALL:
-        errs.append("bearing housings hit the mast wall")
-    car_top_max = SHOULDER_Z0 + LIFT_TRAVEL - CARRIAGE_BELOW + CARRIAGE_H
-    if car_top_max > MAST_TOP - 10:
-        errs.append(f"carriage top {car_top_max} runs into the cap")
-    if SHOULDER_Z0 - CARRIAGE_BELOW < SCREW_Z1 - SCREW_LEN + 30:
-        errs.append("carriage nut runs off the bottom of the screw")
-    if SHOULDER_Z0 - TORSO_BELOW < BASE_TOP + 40:
-        errs.append("torso hits the base at the bottom of travel")
-    if ROD_Z0 + ROD_LEN > MAST_TOP + CAP_H - 20:
-        errs.append("rods poke through the cap")
-    if WHEEL_Y + WHEEL_W / 2 > BASE_W / 2 - 4:
-        errs.append("tire rubs the shell")
-    if any(b - a > BED_Z for a, b in mast_segments()):
-        errs.append("mast segment too tall")
+    if HY_REAR_Z + PLATE > WAIST_REAR_Z - PLATE - 10:
+        errs.append("hip roll links reach the pelvis deck")
+    if THIGH_TUBE["y"] + TUBE / 2 > THIGH_PLATE_Y[0]:
+        errs.append("thigh tube outside the thigh plate")
+    if SHANK_TUBE["y"] - TUBE / 2 < SHANK_PLATE_Y[1]:
+        errs.append("shank tube inside the shank plate")
+    if KNEE_Z + RH("knee") + 30 > HIP_Z - RH("hip_pitch"):
+        errs.append("no room for the thigh tube clamps")
+    if ANKLE_Z + RH("ankle_pitch") + 30 > KNEE_Z - RH("knee"):
+        errs.append("no room for the shank tube clamps")
+    if ANKLE_Z - RH("ankle_pitch") < FOOT["sole"][1] + 3:
+        errs.append("ankle drum hits the sole")
+    if ANKLE_Z - RH("ankle_roll") < FOOT["sole"][1] + 8:
+        errs.append("ankle roll drum hits the sole")
+    if FOOT_PLATE_X[0] < RH("ankle_pitch") + GAP:
+        errs.append("foot plate hits the ankle drum")
+    if J1_FACE_Y + FL("shoulder_pitch") + PLATE + GAP > SHOULDER_Y - RH("shoulder_roll"):
+        errs.append("shoulder bracket hits the roll drum")
+    if J1_REAR_Y - PLATE < 40:
+        errs.append("shoulder drums meet in the chest")
+    if CHEST["z1"] - CHEST["z0"] > BED_Z:
+        errs.append("chest shell taller than the bed")
     if errs:
         raise ValueError("; ".join(errs))
 

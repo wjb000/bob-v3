@@ -42,6 +42,7 @@ The loop is `agent-loop.sh` → `tools/agent/cycle.py`. It does not take its tas
 - [ ] Apply first-principles review to one high-cost or high-part-count subsystem and simplify it
 
 ## Phase 2 — Reliability for real home use
+- [x] Actuator decision, in README.md, VERIFY.md, ASSEMBLY.md and BOM.md: sustained torque is 40–50% of stall until measured; if the thermal hold fails, upgrade only J1 and J2 to a stronger serial-bus servo; do not switch to a fully printed actuator.
 - [ ] Add a short “Expected wear items & inspection intervals” section (gripper teeth, TPU fingers, linear bearings, leadscrew nut, ball transfers)
 - [ ] Replace or redesign the printed PETG gripper pinion / finger rack with a more durable option (nylon, metal, or simpler non-geared approach)
 - [ ] Add a power/thermal budget paragraph and duty-cycle guidance for continuous cleaning tasks

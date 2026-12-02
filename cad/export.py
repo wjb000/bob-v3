@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Bob v3, check it, and write every file the build, the viewer and the sim need.
+"""Build Bob v3 (the humanoid), check it, and write every file the build, the viewer and the sim need.
 
     .venv/bin/python cad/export.py            # full build
     .venv/bin/python cad/export.py --fast     # skip STEP files
@@ -26,13 +26,10 @@ from pathlib import Path
 
 import cadquery as cq
 import numpy as np
-from OCP.BRepClass3d import BRepClass3d_SolidClassifier
-from OCP.TopAbs import TopAbs_IN
-from OCP.gp import gp_Pnt
 
+import cycloid as C
 import params as P
 import robot
-import base
 from lib import HARDWARE
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -114,6 +111,25 @@ def orient(part):
 
 # ---------------------------------------------------------------- geometry checks
 
+def fill_of(infill) -> float:
+    """Effective solid fraction for mass: P.FILL at 20% (4 walls), solid at 100%."""
+    return P.FILL + (1.0 - P.FILL) * max(0.0, float(infill) - 20.0) / 80.0
+
+
+ACT_SFX = sorted(["housing", "carrier", "spacer", "carrier_back", "disc1", "disc2", "ecc_hub", "rear_cap", "rotor", "stator", "brg",
+                  "ecc_brgs", "front_brg", "pins", "screws", "magnet", "encoder", "esc"], key=len, reverse=True)
+
+
+def actuator_of(name: str):
+    """'act_l_knee_housing' -> 'act_l_knee'. Parts inside one actuator turn against each other by design."""
+    if not name.startswith("act_"):
+        return None
+    for sfx in ACT_SFX:
+        if name.endswith("_" + sfx):
+            return name[: -len(sfx) - 1]
+    return None
+
+
 def placed_at(solid, T):
     if np.allclose(T, np.eye(4)):
         return solid
@@ -135,14 +151,16 @@ def _bb_hit(a, b, pad=0.05):
     return all(a[i] <= b[i + 3] + pad and b[i] <= a[i + 3] + pad for i in range(3))
 
 
-def overlaps(items, min_vol=30.0):
-    """items: [(name, link, solid)] -> [(a, b, mm3)] for real interpenetration."""
+def overlaps(items, min_vol=30.0, skip=None):
+    """items: [(name, link, solid)] -> [(a, b, mm3)] for real interpenetration. skip(a, b) drops a pair before the boolean."""
     boxes = [_bb(s) for _, _, s in items]
     out = []
     for i, j in combinations(range(len(items)), 2):
         if not _bb_hit(boxes[i], boxes[j]):
             continue
         a, b = items[i], items[j]
+        if skip is not None and skip(a[0], b[0]):
+            continue
         try:
             v = a[2].intersect(b[2]).Volume()
         except Exception:  # noqa: BLE001
@@ -152,29 +170,60 @@ def overlaps(items, min_vol=30.0):
     return out
 
 
-def _inside(solid, x, y, z) -> bool:
-    c = BRepClass3d_SolidClassifier(solid.wrapped, gp_Pnt(float(x), float(y), float(z)), 1e-4)
-    return c.State() == TopAbs_IN
+# ---------------------------------------------------------------- balance
+
+def support_polygon(pts):
+    """Convex hull (counter-clockwise) of 2D points."""
+    P2 = sorted(set((round(float(x), 3), round(float(y), 3)) for x, y in pts))
+    if len(P2) < 3:
+        return P2
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    lo, hi = [], []
+    for p in P2:
+        while len(lo) >= 2 and cross(lo[-2], lo[-1], p) <= 0:
+            lo.pop()
+        lo.append(p)
+    for p in reversed(P2):
+        while len(hi) >= 2 and cross(hi[-2], hi[-1], p) <= 0:
+            hi.pop()
+        hi.append(p)
+    return lo[:-1] + hi[:-1]
 
 
-def hole_mates(points, z, solids):
-    """Every pan insert needs a part above it with a clearance hole on the same axis."""
-    bad = []
-    for name, pts in points.items():
-        for x, y in pts:
-            ok = False
-            for s in solids:
-                b = s.BoundingBox()
-                if not (b.xmin - 1 <= x <= b.xmax + 1 and b.ymin - 1 <= y <= b.ymax + 1 and b.zmin - 1 <= z <= b.zmax + 1):
-                    continue
-                if _inside(s, x, y, z):
-                    continue
-                if any(_inside(s, x + dx, y + dy, z) for dx, dy in ((4, 0), (-4, 0), (0, 4), (0, -4))):
-                    ok = True
-                    break
-            if not ok:
-                bad.append(f"pan insert {name} at ({x:.0f},{y:.0f}) has no mating hole")
-    return bad
+def polygon_margin(poly, q):
+    """Signed distance from q to the polygon edge: positive inside."""
+    d = float("inf")
+    inside = True
+    for i in range(len(poly)):
+        a, b = np.array(poly[i]), np.array(poly[(i + 1) % len(poly)])
+        e = b - a
+        n = np.array([e[1], -e[0]]) / np.linalg.norm(e)  # outward for a CCW polygon
+        dist = float(np.dot(np.asarray(q) - a, n))
+        if dist > 0:
+            inside = False
+        d = min(d, abs(dist))
+    return d if inside else -d
+
+
+def line_extent(poly, c, axis):
+    """Where the line (y = c for axis 0, x = c for axis 1) crosses the polygon: (max, min) along the other axis."""
+    other = 1 - axis
+    vals = []
+    for i in range(len(poly)):
+        a, b = poly[i], poly[(i + 1) % len(poly)]
+        if (a[other] - c) * (b[other] - c) <= 0 and a[other] != b[other]:
+            t = (c - a[other]) / (b[other] - a[other])
+            vals.append(a[axis] + t * (b[axis] - a[axis]))
+    if not vals:
+        return 0.0, 0.0
+    return max(vals), min(vals)
+
+
+def height_mm(parts):
+    return max(p.solid.BoundingBox().zmax for p in parts) - min(p.solid.BoundingBox().zmin for p in parts)
 
 
 # ---------------------------------------------------------------- main
@@ -193,19 +242,11 @@ def main() -> int:
     log("building parts")
     parts = robot.parts()
     buys = robot.bought()
-    tabs = robot.joiners()
     joints = robot.joints()
-    log(f"  {len(parts)} parts, {len(buys)} bought, {len(tabs)} joiner tabs  ({time.time() - t0:.0f}s)")
+    log(f"  {len(parts)} parts, {len(buys)} bought  ({time.time() - t0:.0f}s)")
 
     # ---- print files
     rows = []
-    tab_solid = base.joiner_tab()
-
-    class _Tab:
-        name, qty, note, material, color, walls, infill, rot, link, group = (
-            "joiner_tab", len(tabs), "Joins shell and pan tiles from inside. M3x10 into heat-set inserts.", "PETG", "frame", 4, 40,
-            None, "base", "base")
-        solid = tab_solid
 
     # identical prints (print_as) collapse to one file with a quantity
     from types import SimpleNamespace
@@ -217,7 +258,7 @@ def main() -> int:
             continue
         shp = p.print_solid if p.print_solid is not None else p.solid
         groups[key] = SimpleNamespace(**{**p.__dict__, "name": key, "solid": shp})
-    print_list = [(k, g.solid, g) for k, g in groups.items()] + [("joiner_tab", tab_solid, _Tab)]
+    print_list = [(k, g.solid, g) for k, g in groups.items()]
     total_g = 0.0
     for name, solid, p in print_list:
         n = len(solid.Solids())
@@ -229,7 +270,7 @@ def main() -> int:
         if not _fits(oriented):
             errors.append(f"{name} does not fit the bed: {size[0]:.0f} x {size[1]:.0f} x {size[2]:.0f}")
         vol = solid.Volume()
-        g = vol / 1000 * P.DENSITY * P.FILL
+        g = vol / 1000 * P.DENSITY * fill_of(p.infill)
         qty = getattr(p, "qty", 1)
         total_g += g * qty
         cq.exporters.export(oriented, str(STL / f"{name}.stl"), tolerance=TOL, angularTolerance=ANG)
@@ -245,19 +286,11 @@ def main() -> int:
     items, solids = [], []
     for p in parts:
         items.append(dict(name=p.name, file=f"{p.name}.stl", link=p.link, group=p.group, kind="print",
-                          color=p.color, material=p.material, mass_g=round(p.solid.Volume() / 1000 * P.DENSITY * P.FILL, 1),
+                          color=p.color, material=p.material, mass_g=round(p.solid.Volume() / 1000 * P.DENSITY * fill_of(p.infill), 1),
                           print=p.print_as or p.name, note=p.note))
         solids.append(p.solid)
         cq.exporters.export(p.solid, str(PLACED / f"{p.name}.stl"), tolerance=TOL, angularTolerance=ANG)
         cq.exporters.export(p.solid, str(VIEW / f"{p.name}.stl"), tolerance=0.35, angularTolerance=0.5)
-    for i, (link, s) in enumerate(tabs):
-        name = f"joiner_{i:02d}"
-        grp = {"base": "base", "lift": "torso"}.get(link, "head")
-        items.append(dict(name=name, file=f"{name}.stl", link=link, group=grp, kind="print", color="frame", material="PETG",
-                          mass_g=round(s.Volume() / 1000 * P.DENSITY * 0.8, 1), print="joiner_tab", note="Joiner tab"))
-        solids.append(s)
-        cq.exporters.export(s, str(PLACED / f"{name}.stl"), tolerance=0.3, angularTolerance=0.5)
-        cq.exporters.export(s, str(VIEW / f"{name}.stl"), tolerance=0.5, angularTolerance=0.6)
     for b in buys:
         items.append(dict(name=b.name, file=f"{b.name}.stl", link=b.link, group=b.group, kind=b.kind, color=b.look or b.kind,
                           material="bought", mass_g=b.mass_g, bom=b.bom))
@@ -279,38 +312,28 @@ def main() -> int:
     total_mass = sum(L["mass_g"] for L in links.values())
 
     # ---- checks
-    log("checks: pan inserts")
-    pan_solids = [p.solid for p in parts if not p.name.startswith("base_pan_")]
-    errors += hole_mates(dict(base.PAN_PTS), P.PAN_TOP + 2.0, pan_solids)
-
-    log("checks: interference at the home and zero poses")
+    log("checks: interference at every named pose and at the joint limits")
     report_overlap = {}
-    extra = {"look_down": {**robot.HOME, "head_tilt": robot.joints and P.LIMITS["head_tilt"][1]},
-             "look_up": {**robot.HOME, "head_tilt": P.LIMITS["head_tilt"][0]},
-             # full pan at level gaze; looking up while turned is interlocked in software below 0.51 m of lift
-             "pan_left": {**robot.HOME, "head_pan": P.LIMITS["head_pan"][1]},
-             "pan_right": {**robot.HOME, "head_pan": P.LIMITS["head_pan"][0]},
-             "pan_down": {**robot.HOME, "head_pan": P.LIMITS["head_pan"][1], "head_tilt": P.LIMITS["head_tilt"][1]}}
-    for pose_name in ("home", "zero", "look_down", "look_up", "pan_left", "pan_right", "pan_down"):
-        T = robot.link_transforms(robot.POSES.get(pose_name) or extra[pose_name], joints)
-        pool = [(it["name"], it["link"], placed_at(s, T[it["link"]])) for it, s in zip(items, solids)]
-        # The pinion turns with the fingers on the real gripper; here it is frozen, so its mesh with the racks is expected.
-        def meshing(a, b):
-            if a.startswith("pinion_") and b.startswith("finger_"):
-                return True
-            # GM-5 gears: the planets spin as they orbit; frozen here, their teeth cross the sun's and the ring's
-            if a.startswith("gm_") and a.rsplit("_", 1)[0] == b.rsplit("_", 1)[0]:
-                kinds = {a.rsplit("_", 1)[1], b.rsplit("_", 1)[1]}
-                return any(k.startswith("planet") for k in kinds) and kinds & {"housing", "sun", "planet0", "planet1", "planet2"} == kinds
-            return False
+    check_poses = {**robot.POSES, **robot.CHECK_POSES}
 
-        hits = [h for h in overlaps(pool) if not meshing(h[0], h[1])]
+    def meshing(a, b):
+        # The pinion turns with the fingers on the real gripper; frozen here, its mesh with the racks is expected.
+        if a.startswith("pinion_") and b.startswith("finger_") or b.startswith("pinion_") and a.startswith("finger_"):
+            return True
+        # Inside one cycloid drive the discs orbit the pins and the output screws; frozen, they cross.
+        ka, kb = actuator_of(a), actuator_of(b)
+        return ka is not None and ka == kb
+
+    for pose_name, pose in check_poses.items():
+        T = robot.link_transforms(pose, joints)
+        pool = [(it["name"], it["link"], placed_at(s, T[it["link"]])) for it, s in zip(items, solids)]
+        hits = overlaps(pool, skip=meshing)
         report_overlap[pose_name] = hits
         for a, b, v in hits:
             errors.append(f"{pose_name}: {a} intersects {b} by {v} mm3")
         log(f"  {pose_name}: {len(hits)} hits ({time.time() - t0:.0f}s)")
 
-    # ---- tip stability per pose (static, rigid, wheels plus casters)
+    # ---- static balance per pose: CoM over the feet that touch the floor
     stability = {}
     for pose_name, pose in robot.POSES.items():
         T = robot.link_transforms(pose, joints)
@@ -320,22 +343,28 @@ def main() -> int:
             m += L["mass_g"]
             mc += L["mass_g"] * c[:3]
         com = mc / m
-        front = P.CASTER_X - P.CASTER_TRAIL
-        rear = -P.CASTER_X + P.CASTER_TRAIL
-        margin_f, margin_b = front - com[0], com[0] - rear
-        margin_s = P.WHEEL_Y - abs(com[1])
-        stability[pose_name] = dict(com_mm=[round(v, 1) for v in com], margin_front_mm=round(margin_f, 1),
-                                    margin_rear_mm=round(margin_b, 1), margin_side_mm=round(margin_s, 1),
-                                    tip_deg_front=round(math.degrees(math.atan2(margin_f, com[2])), 1),
-                                    tip_deg_rear=round(math.degrees(math.atan2(margin_b, com[2])), 1))
-        if min(margin_f, margin_b, margin_s) < 40:
-            errors.append(f"{pose_name}: CoM within 40 mm of the support polygon")
+        soles = robot.sole_points(pose, joints)
+        z_floor = min(p[2] for pts in soles.values() for p in pts)
+        down = [s for s, pts in soles.items() if max(p[2] for p in pts) - z_floor < 3.0]
+        poly = support_polygon([p[:2] for s in down for p in soles[s]])
+        margin = polygon_margin(poly, com[:2])
+        fx, rx = line_extent(poly, com[1], axis=0)
+        ly, ry = line_extent(poly, com[0], axis=1)
+        h = com[2] - z_floor
+        stability[pose_name] = dict(com_mm=[round(v, 1) for v in com], feet=down, com_height_mm=round(h, 1), margin_mm=round(margin, 1),
+                                    margin_front_mm=round(fx - com[0], 1), margin_rear_mm=round(com[0] - rx, 1),
+                                    margin_side_mm=round(min(ly - com[1], com[1] - ry), 1),
+                                    tip_deg_front=round(math.degrees(math.atan2(fx - com[0], h)), 1),
+                                    tip_deg_rear=round(math.degrees(math.atan2(com[0] - rx, h)), 1))
+        if margin < 15.0:
+            errors.append(f"{pose_name}: CoM {margin:.0f} mm from the edge of the feet (needs 15)")
 
     if not FAST:
         log("assembly step")
         T = robot.link_transforms(robot.HOME, joints)
         asm = cq.Assembly(name="bob_v3")
-        colors = {"shell": (0.085, 0.09, 0.1), "dark": (0.05, 0.05, 0.055), "frame": (0.16, 0.17, 0.19), "accent": (0.0, 0.5, 1.0)}
+        colors = {"shell": (0.90, 0.90, 0.88), "dark": (0.05, 0.05, 0.055), "frame": (0.22, 0.23, 0.25), "accent": (0.0, 0.5, 1.0),
+                  "rubber": (0.07, 0.07, 0.07)}
         for p in parts:
             asm.add(placed_at(p.solid, T[p.link]), name=p.name, color=cq.Color(*colors.get(p.color, (0.7, 0.7, 0.7))))
         for b in buys:
@@ -343,14 +372,15 @@ def main() -> int:
         asm.save(str(STEP / "bob_v3.step"))
 
     scene = dict(
-        units="mm", frame="x forward, y left, z up, origin on the floor between the wheels",
+        units="mm", frame="x forward, y left, z up, origin on the floor between the ankles (zero pose); root link: pelvis",
         links=links, total_mass_g=round(total_mass, 1),
         joints=[dict(name=j.name, kind=j.kind, parent=j.parent, child=j.child, anchor=list(j.anchor), axis=list(j.axis),
                      range=list(j.range), actuator=j.actuator, mimic=j.mimic) for j in joints],
         poses=robot.POSES, items=items,
-        dims=dict(shoulder_z0=P.SHOULDER_Z0, lift_travel=P.LIFT_TRAVEL, base=[P.BASE_L, P.BASE_W, P.BASE_TOP],
-                  wheel_od=P.WHEEL_OD, wheel_w=P.WHEEL_W, wheel_y=P.WHEEL_Y, caster_x=P.CASTER_X, caster_trail=P.CASTER_TRAIL,
-                  caster_wheel=P.CASTER_WHEEL, mast_top=P.MAST_TOP + P.CAP_H),
+        dims=dict(shoulder_z0=P.SHOULDER_Z0, hip_z=P.HIP_Z, knee_z=P.KNEE_Z, ankle_z=P.ANKLE_Z, hip_y=P.HIP_Y,
+                  foot=dict(x0=P.FOOT["x0"], x1=P.FOOT["x1"], hw=P.FOOT["hw"]), height=round(height_mm(parts), 1),
+                  actuators={k: dict(size=v, **{kk: C.SIZES[v][kk] for kk in ("tau_peak", "tau_rated", "vel", "armature")})
+                             for k, v in P.ACT.items()}),
     )
     (CAD / "scene.json").write_text(json.dumps(scene, indent=1) + "\n")
 
@@ -364,7 +394,8 @@ def main() -> int:
     (REPORTS / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
     log(f"{len(rows)} unique prints, {manifest['total_prints']} total, {total_g / 1000:.2f} kg PETG, robot {total_mass / 1000:.1f} kg")
     for k, v in stability.items():
-        log(f"  {k:8s} CoM {v['com_mm']}  front {v['margin_front_mm']} rear {v['margin_rear_mm']} side {v['margin_side_mm']}")
+        log(f"  {k:8s} CoM {v['com_mm']} on {'+'.join(v['feet'])}  margin {v['margin_mm']}  front {v['margin_front_mm']} "
+            f"rear {v['margin_rear_mm']} side {v['margin_side_mm']}")
     for e in errors:
         log("ERROR", e)
     log(f"done in {time.time() - t0:.0f}s, {len(errors)} errors")

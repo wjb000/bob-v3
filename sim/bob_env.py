@@ -10,10 +10,11 @@ Tasks
 Action (both tasks): 8 numbers in [-1, 1]
   0..5  right arm joint target deltas (pitch, roll, yaw, elbow, wrist pitch, wrist roll), 0.05 rad per step max
   6     gripper target, absolute (-1 closed .. 1 open)
-  7     lift target delta, LIFT_SPEED per step max
-The left arm, head and wheels hold their home targets. Control runs at 25 Hz (20 physics steps).
+  7     crouch target delta, CROUCH_SPEED per second max (0 standing at home, 1 the floor squat; feet stay flat)
+The legs follow the crouch target; the left arm, waist and head hold their home targets. Control runs at 25 Hz.
+The robot stands on its own feet under joint position control: nothing here walks.
 
-Observation (dict flattened to a vector): arm joints, velocities, gripper, lift, tool position,
+Observation (dict flattened to a vector): arm joints, velocities, gripper, crouch, tool position,
 tool-to-target vector, object pose (pick), finger touch (pick).
 Add obs_images=True to also get head_cam and wrist_cam_r images (for imitation learning).
 """
@@ -30,8 +31,9 @@ from gymnasium import spaces
 ROOT = Path(__file__).resolve().parent
 ARM = ["shoulder_pitch", "shoulder_roll", "upper_arm_yaw", "elbow", "wrist_pitch", "wrist_roll"]
 CTRL_DT = 0.04
-LIFT_SPEED = 0.025  # m/s, the stepper's real speed
+CROUCH_SPEED = 0.25  # crouch units per second: 4 s from standing to the floor squat
 MAX_DQ = 0.05
+READY = {"r_shoulder_pitch": -0.8, "r_elbow": -1.7, "r_wrist_pitch": 1.2, "r_wrist_roll": 1.57}
 
 
 def scene_xml(task: str) -> str:
@@ -64,6 +66,34 @@ def load_model(task: str) -> mujoco.MjModel:
     path = ROOT / f"scene_{task}.xml"
     path.write_text(scene_xml(task))
     return mujoco.MjModel.from_xml_path(str(path))
+
+
+# Crouch: one number in [0, 1] for the leg pose, from standing (home) to the floor squat. Feet stay flat.
+CROUCH_HOME = (-0.25, 0.5)  # hip pitch, knee at crouch 0 (cad/robot.py STAND)
+CROUCH_LOW = (-1.25, 2.0)  # at crouch 1 (cad/robot.py "floor")
+
+
+def crouch_pose(c: float) -> dict:
+    c = float(np.clip(c, 0.0, 1.0))
+    hip = CROUCH_HOME[0] + c * (CROUCH_LOW[0] - CROUCH_HOME[0])
+    knee = CROUCH_HOME[1] + c * (CROUCH_LOW[1] - CROUCH_HOME[1])
+    return {f"{s}_{k}": v for s in ("l", "r") for k, v in dict(hip_pitch=hip, knee=knee, ankle_pitch=-(hip + knee),
+                                                                hip_roll=0.0, ankle_roll=0.0).items()}
+
+
+def crouch_qpos(m: mujoco.MjModel, qpos: np.ndarray, c: float) -> np.ndarray:
+    """qpos with the legs at crouch c and the pelvis dropped (or raised) so the soles sit on z = 0, level."""
+    q = qpos.copy()
+    for k, v in crouch_pose(c).items():
+        q[m.jnt_qposadr[m.joint(k).id]] = v
+    q[3:7] = (1, 0, 0, 0)
+    d = mujoco.MjData(m)
+    d.qpos[:] = q
+    mujoco.mj_kinematics(m, d)
+    soles = [m.geom(f"foot_{p}_{s}").id for p in ("heel", "toe") for s in ("l", "r")]
+    low = min(d.geom_xpos[g][2] - np.abs(d.geom_xmat[g].reshape(3, 3)) @ m.geom_size[g] @ np.array([0, 0, 1]) for g in soles)
+    q[2] -= low - 0.0005
+    return q
 
 
 class Ik:
@@ -125,8 +155,9 @@ class BobV3Env(gym.Env):
         self.arm_v = np.array([self.m.jnt_dofadr[self.m.joint(f"r_{n}").id] for n in ARM])
         self.grip_act = self.m.actuator("r_gripper").id
         self.grip_q = self.m.jnt_qposadr[self.m.joint("r_gripper").id]
-        self.lift_act = self.m.actuator("lift").id
-        self.lift_q = self.m.jnt_qposadr[self.m.joint("lift").id]
+        self.leg_names = list(crouch_pose(0.0))
+        self.leg_act = np.array([self.m.actuator(n).id for n in self.leg_names])
+        self.crouch_target = 0.0
         self.tcp = self.m.site("tcp_r").id
         self.target_site = self.m.site("target").id
         self.cube_body = self.m.body("cube").id if task == "pick" else -1
@@ -155,12 +186,22 @@ class BobV3Env(gym.Env):
         d = self.d
         tcp = d.site_xpos[self.tcp]
         obj = d.xpos[self.cube_body] if self.cube_body >= 0 else self.target
-        parts = [d.qpos[self.arm_q], d.qvel[self.arm_v] * 0.1, [d.qpos[self.grip_q], d.qpos[self.lift_q]], tcp,
+        parts = [d.qpos[self.arm_q], d.qvel[self.arm_v] * 0.1, [d.qpos[self.grip_q], self.crouch_now()], tcp,
                  self.target - tcp, obj - tcp, obj]
         if self.cube_body >= 0:
             parts.append(d.xquat[self.cube_body])
             parts.append(np.tanh(np.array([d.sensordata[self.m.sensor_adr[s]] for s in self.touch]) / 5.0))
         return np.concatenate([np.ravel(p) for p in parts]).astype(np.float32)
+
+    def crouch_now(self) -> float:
+        """Measured crouch, from the right knee (0.5 rad standing, 2.0 rad at the floor squat)."""
+        k = self.d.qpos[self.m.jnt_qposadr[self.m.joint("r_knee").id]]
+        return float((k - CROUCH_HOME[1]) / (CROUCH_LOW[1] - CROUCH_HOME[1]))
+
+    def _set_crouch(self, c):
+        self.crouch_target = float(np.clip(c, 0.0, 1.0))
+        pose = crouch_pose(self.crouch_target)
+        self.d.ctrl[self.leg_act] = [pose[n] for n in self.leg_names]
 
     def _obs(self):
         if not self.obs_images:
@@ -175,9 +216,14 @@ class BobV3Env(gym.Env):
         super().reset(seed=seed)
         mujoco.mj_resetDataKeyframe(self.m, self.d, self.m.key("home").id)
         rng = self.np_random
-        lift = 0.50 if self.task == "pick" else rng.uniform(0.0, 0.4)  # shoulder ~0.27 m above the table top
-        self.d.qpos[self.lift_q] = lift
-        self.d.ctrl[self.lift_act] = lift
+        c0 = 0.0 if self.task == "pick" else rng.uniform(0.0, 0.5)  # standing: the shoulder is ~0.29 m above the table top
+        self.d.qpos[:] = crouch_qpos(self.m, self.d.qpos, c0)
+        self._set_crouch(c0)
+        # Ready pose: the right hand starts up in front of the chest, above the table top. A standing humanoid's
+        # hands hang below a 0.75 m table, and reaching from there sweeps the wrist under the table edge.
+        for k, v in READY.items():
+            self.d.qpos[self.m.jnt_qposadr[self.m.joint(k).id]] = v
+            self.d.ctrl[self.m.actuator(k).id] = v
         if self.task == "pick":
             # right-hand side of the robot; objects nearer the centreline are the left hand's job
             p = np.array([rng.uniform(0.40, 0.55), rng.uniform(-0.30, -0.12), 0.75 + 0.0225])
@@ -189,7 +235,7 @@ class BobV3Env(gym.Env):
             self.target = np.array([rng.uniform(0.35, 0.65), rng.uniform(-0.45, 0.05), rng.uniform(0.45, 1.25)])
         self.m.site_pos[self.target_site] = self.target
         mujoco.mj_forward(self.m, self.d)
-        for _ in range(20):
+        for _ in range(100):  # settle onto the feet
             mujoco.mj_step(self.m, self.d)
         self.steps = 0
         return self._obs(), {}
@@ -202,8 +248,7 @@ class BobV3Env(gym.Env):
         d.ctrl[self.arm_act] = np.clip(d.ctrl[self.arm_act] + a[:6] * MAX_DQ, lo, hi)
         glo, ghi = self.m.actuator_ctrlrange[self.grip_act]
         d.ctrl[self.grip_act] = glo + (a[6] + 1) / 2 * (ghi - glo)
-        llo, lhi = self.m.actuator_ctrlrange[self.lift_act]
-        d.ctrl[self.lift_act] = np.clip(d.ctrl[self.lift_act] + a[7] * LIFT_SPEED * CTRL_DT, llo, lhi)
+        self._set_crouch(self.crouch_target + a[7] * CROUCH_SPEED * CTRL_DT)
         for _ in range(self.nsub):
             mujoco.mj_step(self.m, d)
         self.steps += 1

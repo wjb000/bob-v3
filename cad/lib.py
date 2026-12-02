@@ -192,3 +192,85 @@ def rr_boundary(x_or_y: str, value: float, lx: float, ly: float, r: float) -> fl
         return hb
     d = a - (ha - r)
     return hb - r + math.sqrt(max(r * r - d * d, 0.0))
+
+
+def split_one(full, region, name) -> cq.Shape:
+    """Intersect and insist on one solid; a dropped island is a design error."""
+    piece = full.intersect(region)
+    solids = sorted(piece.Solids(), key=lambda s: -s.Volume())
+    if not solids:
+        raise ValueError(f"{name}: empty")
+    if len(solids) > 1 and solids[1].Volume() > 30:
+        raise ValueError(f"{name}: splits into {len(solids)} islands, second is {solids[1].Volume():.0f} mm^3")
+    return solids[0]
+
+
+# ---------------------------------------------------------------- smooth shells (lofts)
+#
+# The covers are lofts through a stack of sections, so a thigh tapers to the knee and the chest flares to
+# the shoulders. A section is (z, cx, cy, half_x, half_y, shape): shape "ell" is an ellipse, a number is
+# the corner radius of a rounded rectangle. Every section in one loft must use the same shape kind.
+
+
+def _section_wire(z, cx, cy, hx, hy, shape, axis="z"):
+    if shape == "ell":
+        a, b = max(hx, hy), min(hx, hy)
+        xdir = V(1, 0, 0) if hx >= hy else V(0, 1, 0)
+        e = cq.Edge.makeEllipse(a, b, V(cx, cy, z), V(0, 0, 1), xdir)
+        w = cq.Wire.assembleEdges([e])
+    else:
+        r = min(float(shape), hx - 0.05, hy - 0.05)
+        f = cq.Sketch().rect(2 * hx, 2 * hy).vertices().fillet(r)._faces.Faces()[0]
+        w = f.outerWire().moved(cq.Location(V(cx, cy, z)))
+    return w
+
+
+def loft(sections, ruled=False) -> cq.Solid:
+    wires = [_section_wire(*s) for s in sections]
+    return cq.Solid.makeLoft(wires, ruled)
+
+
+def loft_shell(sections, wall, open_top=True, open_bot=True) -> cq.Shape:
+    """A hollow loft. The inner surface is the same stack shrunk by the wall; open ends are cut through."""
+    outer = loft(sections)
+    inner_secs = []
+    for i, (z, cx, cy, hx, hy, shape) in enumerate(sections):
+        zz = z
+        if i == 0:
+            zz = z - 1 if open_bot else z + wall
+        if i == len(sections) - 1:
+            zz = z + 1 if open_top else z - wall
+        sh = shape if shape == "ell" else max(float(shape) - wall, 1.0)
+        inner_secs.append((zz, cx, cy, hx - wall, hy - wall, sh))
+    return outer.cut(loft(inner_secs))
+
+
+def rotate_to(shape, axis: str):
+    """Lofts are built along z. 'x' or 'y' turns the stack to run along that axis (z -> axis)."""
+    if axis == "z":
+        return shape
+    if axis == "x":
+        return shape.rotate((0, 0, 0), (0, 1, 0), 90)  # z -> x, x -> -z
+    return shape.rotate((0, 0, 0), (1, 0, 0), -90)  # z -> y, y -> -z
+
+
+def clam_bolt(axis: str, p, half: float, boss: float = 10.0):
+    """Boss and tools for one clamshell bolt across a split plane. p is a point on the plane, axis the bolt
+    direction; head on the - side, nut on the + side. Returns (boss, [tools])."""
+    i = "xyz".index(axis)
+    lo, hi = list(p), list(p)
+    lo[i] -= half
+    hi[i] += half
+    c = [p[k] for k in range(3) if k != i]
+    b = cyl_between(axis, c, lo[i], hi[i], boss)
+    # Cuts stay inside the boss (plus 2 mm out of each end), so they never sever a curved shell wall.
+    tools = [cyl_between(axis, c, lo[i] - 2, hi[i] + 2, P.M3),
+             cyl_between(axis, c, lo[i] - 2, p[i] - 3.0, P.M3_HEAD)]
+    h = hexagon(0, 0, 0, hi[i] + 2 - (p[i] + 3.0), P.NUT_AF)
+    rot = {"x": ((0, 1, 0), 90), "y": ((1, 0, 0), -90), "z": ((0, 0, 1), 0)}[axis]
+    h = h.rotate((0, 0, 0), rot[0], rot[1]) if rot[1] else h
+    q = list(p)
+    q[i] += 3.0
+    tools.append(h.translate(V(*q)))
+    hw("M3x16 socket head + nut (shell seam)", 1)
+    return b, tools

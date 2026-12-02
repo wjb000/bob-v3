@@ -10,7 +10,8 @@ Reads cad/scene.json and cad/placed/*.stl (written by cad/export.py), writes
 
 Everything the sim knows comes from the CAD: link masses are the printed
 volumes at the print fill plus listed masses of bought parts; joint axes and
-limits are the CAD joints; actuator limits are the datasheet torques.
+limits are the CAD joints; actuator limits are the cycloid drives' estimated
+torques (cad/cycloid.py) and the servo datasheets. The pelvis is the floating base.
 """
 
 from __future__ import annotations
@@ -29,39 +30,47 @@ ASSETS = ROOT / "sim" / "assets"
 OUT = ROOT / "sim"
 
 # Wiring, screws, inserts and paint are not in the CAD. Book them where they sit.
-MISC_G = {"base": 1200.0, "lift": 500.0}
+MISC_G = {"pelvis": 450.0, "torso": 900.0, "l_thigh": 120.0, "r_thigh": 120.0, "l_shank": 80.0, "r_shank": 80.0}
+ROOT = "pelvis"
 
 # Actuator models. Torques from the datasheets; armature is the reflected rotor
 # inertia (an estimate); kp/kv are the gains used for position control.
+def _cycloid_acts():
+    """c50 / c65 / c80 from the CAD scene: torque limit = peak, armature = reflected rotor inertia."""
+    out = {}
+    gains = {"c50": (150.0, 2.5), "c65": (400.0, 6.0), "c80": (600.0, 10.0)}
+    for j, a in SCENE["dims"]["actuators"].items():
+        k = a["size"]
+        kp, kv = gains[k]
+        out[k] = dict(force=a["tau_peak"], rated=a["tau_rated"], kp=kp, kv=kv, armature=a["armature"], damping=0.3,
+                      frictionloss=0.15 if k == "c50" else 0.25, vel=a["vel"])
+    return out
+
+
 ACT = {
-    # GM-5: STS3250 (4.9 N·m stall, 1.57 rated) through the printed 5:1 planetary at 85%. The servo's reflected
-    # inertia grows by 25; printed gears add friction.
-    # GM-5 with an STS3215 (J3, J4): 2.94 N·m stall, 0.98 rated
-    "gm5s": dict(force=12.5, rated=4.2, kp=120.0, kv=5.0, armature=0.10, damping=0.5, frictionloss=0.35, vel=1.57),
-    "gm5": dict(force=20.8, rated=6.7, kp=160.0, kv=6.0, armature=0.10, damping=0.5, frictionloss=0.35, vel=1.57),
+    # Feetech servos: wrists, gripper and neck
     "sts3250": dict(force=4.9, rated=1.57, kp=60.0, kv=0.8, armature=0.005, damping=0.05, frictionloss=0.04, vel=7.8),
     "sts3215": dict(force=2.94, rated=0.98, kp=40.0, kv=0.6, armature=0.004, damping=0.05, frictionloss=0.03, vel=4.8),
     # gripper: STS3215 through a 12 mm pitch-radius pinion, torque limit set to ~0.5 N·m -> ~40 N per finger
     "sts3215g": dict(force=40.0, rated=25.0, kp=2500.0, kv=60.0, armature=0.4, damping=5.0, frictionloss=0.8, vel=0.06),
-    "nema": dict(force=380.0, rated=250.0, kp=60000.0, kv=9000.0, armature=0.0, damping=1000.0, frictionloss=15.0, vel=0.03),
-    # DDSM115: 2.0 N·m locked, 0.96 rated, 200 rpm no-load, direct drive
-    "hub": dict(force=2.0, rated=0.96, kv=1.5, armature=0.004, damping=0.01, frictionloss=0.02, vel=13.9),  # 133 rpm at 12 V
+    **_cycloid_acts(),
 }
-# Collision classes: bit 1 floor, 2 body shell, 4 arm, 8 objects
+# Collision classes: bit 1 floor, 2 body shell, 4 arm, 8 objects, 16 legs, 32 soles
 CLS = {
-    "floor": (1, 1),
-    "wheel": (1, 0),
+    "floor": (1, 1 | 32 | 16 | 4 | 2),
+    "sole": (32, 1 | 8),
     "body": (2, 1 | 4 | 8),
-    "arm": (4, 1 | 2 | 4 | 8),
-    "obj": (8, 15),
+    "arm": (4, 1 | 2 | 4 | 8 | 16),
+    "leg": (16, 1 | 4 | 8 | 16),
+    "obj": (8, 2 | 4 | 8 | 16 | 32 | 1),
 }
 COLORS = {
-    "shell": "0.085 0.09 0.10 1", "dark": "0.05 0.05 0.055 1", "frame": "0.16 0.17 0.19 1", "accent": "0.0 0.5 1.0 1",
+    "shell": "0.90 0.90 0.88 1", "dark": "0.05 0.05 0.055 1", "frame": "0.22 0.23 0.25 1", "accent": "0.0 0.5 1.0 1",
     "actuator": "0.20 0.20 0.22 1", "electronics": "0.20 0.45 0.30 1", "battery": "0.35 0.55 0.20 1",
     "metal": "0.75 0.76 0.78 1", "wheel": "0.10 0.10 0.10 1",
     # looks of the modelled bought parts
     "anodised": "0.17 0.17 0.19 1", "alu": "0.78 0.79 0.81 1", "steel": "0.62 0.63 0.66 1", "chrome": "0.85 0.86 0.88 1",
-    "brass": "0.80 0.62 0.28 1", "copper": "0.78 0.45 0.25 1", "black": "0.05 0.05 0.055 1", "white": "0.085 0.09 0.10 1",
+    "brass": "0.80 0.62 0.28 1", "copper": "0.78 0.45 0.25 1", "black": "0.05 0.05 0.055 1", "white": "0.90 0.90 0.88 1",
     "grey": "0.40 0.40 0.42 1", "yellow": "0.95 0.75 0.10 1", "red": "0.82 0.10 0.10 1", "green": "0.15 0.55 0.25 1",
     "rubber": "0.07 0.07 0.07 1", "pcb": "0.10 0.40 0.20 1", "pcb_black": "0.06 0.07 0.07 1", "pcb_blue": "0.10 0.25 0.60 1",
     "glass": "0.05 0.06 0.08 1", "lens": "0.10 0.12 0.30 1", "smoke": "0.20 0.20 0.22 1", "eye": "0.25 0.85 1.0 1", "glow": "0.30 0.85 1.0 1",
@@ -69,7 +78,7 @@ COLORS = {
 
 
 def link_origins():
-    org = {"base": np.zeros(3)}
+    org = {ROOT: np.zeros(3)}
     for j in SCENE["joints"]:
         org[j["child"]] = np.asarray(j["anchor"], float) / 1000.0
     return org
@@ -80,13 +89,18 @@ def collides(item):
     n, link, kind = item["name"], item["link"], item["kind"]
     if kind != "print":
         return None
-    if link == "base":
-        return "body" if n.startswith(("base_shell_", "mast_")) else None
-    if link == "lift":
-        return "body" if n.startswith("torso_") and not n.startswith("torso_back") else None
+    if link == ROOT:
+        return "body" if n.startswith("pelvis_cover") else None
+    if link == "torso":
+        return "body" if n.startswith("chest_") else None
     if link.startswith("head"):
-        return "body" if n.startswith(("head_shell", "head_lower", "head_upper", "visor")) else None
+        return "body" if n.startswith(("head_shell", "visor")) else None
     if link.startswith(("l_", "r_")):
+        leg = link[2:] in ("hip_roll", "hip_yaw", "thigh", "shank", "ankle", "foot")
+        if leg:
+            if n.startswith(("sole_", "tread_")):
+                return None  # the soles are boxes, added per foot
+            return "leg" if n.startswith(("thigh_cover", "shank_cover", "foot_frame", "ankle_link")) else None
         return "arm"
     return None
 
@@ -173,10 +187,13 @@ def main():
 
     def body(link, indent):
         pad = "  " * indent
-        if link == "base":
-            w(f'{pad}<body name="base" pos="0 0 0.002">')
+        if link == ROOT:
+            imu = next(i for i in SCENE["items"] if i["name"] == "imu")
+            m_imu = trimesh.load_mesh(PLACED / imu["file"])
+            c = m_imu.bounds.mean(0) / 1000
+            w(f'{pad}<body name="{ROOT}" pos="0 0 0.002">')
             w(f'{pad}  <freejoint name="root"/>')
-            w(f'{pad}  <site name="imu" pos="0.13 -0.04 0.14" size="0.01"/>')
+            w(f'{pad}  <site name="imu" pos="{c[0]:.4f} {c[1]:.4f} {c[2]:.4f}" size="0.01"/>')
         else:
             j = joints_by_child[link]
             pos = org[link] - org[j["parent"]]
@@ -186,9 +203,6 @@ def main():
                 lo, hi = j["range"]
                 w(f'{pad}  <joint name="{j["name"]}" type="slide" axis="{" ".join(map(str, j["axis"]))}" range="{lo} {hi}" '
                   f'damping="{a["damping"]}" armature="{a.get("armature", 0)}" frictionloss="{a["frictionloss"]}"/>')
-            elif j["name"].startswith("wheel"):
-                w(f'{pad}  <joint name="{j["name"]}" type="hinge" axis="{" ".join(map(str, j["axis"]))}" damping="{a["damping"]}" '
-                  f'armature="{a["armature"]}" frictionloss="{a["frictionloss"]}"/>')
             else:
                 lo, hi = j["range"]
                 w(f'{pad}  <joint name="{j["name"]}" type="hinge" axis="{" ".join(map(str, j["axis"]))}" range="{lo} {hi}" '
@@ -196,9 +210,6 @@ def main():
             sensors.append(f'    <jointpos name="q_{j["name"]}" joint="{j["name"]}"/>')
             if j.get("mimic"):
                 equalities.append(f'    <joint joint1="{j["name"]}" joint2="{j["mimic"]}" polycoef="0 1 0 0 0" solref="0.005 1"/>')
-            elif j["name"].startswith("wheel"):
-                actuators.append(f'    <velocity name="{j["name"]}" joint="{j["name"]}" kv="{a["kv"]}" ctrlrange="{-a["vel"]} {a["vel"]}" '
-                                 f'forcerange="{-a["force"]} {a["force"]}"/>')
             else:
                 lo, hi = j["range"]
                 actuators.append(f'    <position name="{j["name"]}" joint="{j["name"]}" kp="{a["kp"]}" kv="{a["kv"]}" '
@@ -227,20 +238,19 @@ def main():
                 fr = "1.5 0.02 0.002" if "pad_" in it["name"] else "0.8 0.01 0.001"
                 w(f'{pad}  <geom name="c_{it["name"]}" class="col" type="mesh" mesh="{it["name"]}" contype="{ct}" conaffinity="{ca}" '
                   f'friction="{fr}" mass="0"/>')
-        if link.startswith("wheel"):
-            d = SCENE["dims"]
-            ct, ca = CLS["wheel"]
-            # A sphere of the tire radius rolls without the edge chatter a cylinder gets on a plane.
-            w(f'{pad}  <geom name="tire_{link}" class="col" type="sphere" size="{d["wheel_od"] / 2000:.4f}" '
-              f'contype="{ct}" conaffinity="{ca}" friction="1.0 0.005 0.0001" condim="3" mass="0"/>')
-        if link == "base":
-            d = SCENE["dims"]
-            ct, ca = CLS["wheel"]
-            r = d["caster_wheel"] / 2000
-            for sx, nm in ((1, "front"), (-1, "rear")):
-                x = sx * d["caster_x"] / 1000 - d["caster_trail"] / 1000
-                w(f'{pad}  <geom name="caster_{nm}" class="col" type="sphere" size="{r:.4f}" pos="{x:.4f} 0 {r:.4f}" '
-                  f'contype="{ct}" conaffinity="{ca}" condim="1" priority="1" friction="0 0 0" mass="0"/>')  # swivel casters: no drag
+        if link.endswith("_foot"):
+            side = link[0]
+            ct, ca = CLS["sole"]
+            for part in ("heel", "toe"):
+                tm = trimesh.load_mesh(PLACED / f"tread_{part}_{side}.stl")
+                lo, hi = tm.bounds / 1000 - org[link]
+                c, e = (lo + hi) / 2, (hi - lo) / 2
+                # A box per tread: flat contact, four corners, no chatter on the floor.
+                w(f'{pad}  <geom name="foot_{part}_{side}" class="col" type="box" pos="{c[0]:.4f} {c[1]:.4f} {c[2]:.4f}" '
+                  f'size="{e[0]:.4f} {e[1]:.4f} {e[2]:.4f}" contype="{ct}" conaffinity="{ca}" friction="1.0 0.01 0.001" condim="3" mass="0"/>')
+                w(f'{pad}  <site name="sole_{part}_{side}" type="box" pos="{c[0]:.4f} {c[1]:.4f} {c[2] - e[2] + 0.002:.4f}" '
+                  f'size="{e[0]:.4f} {e[1]:.4f} 0.004" rgba="0 0 0 0"/>')
+                sensors.append(f'    <touch name="touch_{part}_{side}" site="sole_{part}_{side}"/>')
         if link == "head_tilt":
             cam = next(i for i in SCENE["items"] if i["name"] == "head_cam_glass")
             mesh = trimesh.load_mesh(PLACED / cam["file"])
@@ -252,8 +262,9 @@ def main():
             cam = next(i for i in SCENE["items"] if i["name"] == f"wrist_cam_{side}")
             mesh = trimesh.load_mesh(PLACED / cam["file"])
             c = mesh.bounds.mean(0) / 1000 - org[link]
-            # looks down the fingers, tipped forward 20 degrees
-            w(f'{pad}  <camera name="wrist_cam_{side}" pos="{c[0]:.4f} {c[1]:.4f} {c[2]:.4f}" xyaxes="0 {-1 if side == "l" else -1} 0 0.94 0 0.34" fovy="80"/>')
+            # looks down the fingers, tipped 20 degrees toward them (the hand is turned 90 degrees about the forearm)
+            xy = "1 0 0 0 0.94 0.34" if side == "l" else "-1 0 0 0 -0.94 0.34"
+            w(f'{pad}  <camera name="wrist_cam_{side}" pos="{c[0]:.4f} {c[1]:.4f} {c[2]:.4f}" xyaxes="{xy}" fovy="80"/>')
             tip = SCENE_TIP[side] - org[link]
             w(f'{pad}  <site name="tcp_{side}" pos="{tip[0]:.4f} {tip[1]:.4f} {tip[2]:.4f}" size="0.006" rgba="1 0.3 0 1"/>')
         for fl, padname in (("link7", "a"), ("link8", "b")):
@@ -275,17 +286,21 @@ def main():
     w('    <light name="sun" pos="1.5 -1.5 3" dir="-0.5 0.5 -1" directional="true" castshadow="true" diffuse="0.7 0.7 0.7"/>')
     ct, ca = CLS["floor"]
     w(f'    <geom name="floor" type="plane" size="0 0 0.05" material="floor" contype="{ct}" conaffinity="{ca}" group="0" friction="1 0.01 0.001"/>')
-    body("base", 2)
+    body(ROOT, 2)
     w("  </worldbody>")
-    # The carriage and torso slide inside the mast: exclude that pair explicitly (they are parent/child, kept for clarity).
+    # Parent/child pairs are excluded by MuJoCo. Grandparents too: their convex hulls overlap across a joint.
     w("  <contact>")
-    w('    <exclude body1="base" body2="lift"/>')
-    w('    <exclude body1="lift" body2="head_tilt"/>')
-    for s in ("l", "r"):
-        w(f'    <exclude body1="lift" body2="{s}_link2"/>')
-        w(f'    <exclude body1="{s}_link5" body2="{s}_link7"/>')
-        w(f'    <exclude body1="{s}_link5" body2="{s}_link8"/>')
-        w(f'    <exclude body1="{s}_link7" body2="{s}_link8"/>')
+    parent = {j["child"]: j["parent"] for j in SCENE["joints"]}
+    for child, par in parent.items():
+        gp = parent.get(par)
+        if gp is not None:
+            w(f'    <exclude body1="{gp}" body2="{child}"/>')
+    for sd in ("l", "r"):
+        w(f'    <exclude body1="{ROOT}" body2="{sd}_thigh"/>')  # the pelvis cover's hull spans the hips
+        w(f'    <exclude body1="{sd}_link5" body2="{sd}_link7"/>')
+        w(f'    <exclude body1="{sd}_link5" body2="{sd}_link8"/>')
+        w(f'    <exclude body1="{sd}_link7" body2="{sd}_link8"/>')
+        w(f'    <exclude body1="torso" body2="{sd}_link2"/>')
     w("  </contact>")
     w("  <equality>")
     lines.extend(equalities)
@@ -297,6 +312,8 @@ def main():
     lines.extend(sensors)
     w('    <accelerometer name="imu_acc" site="imu"/>')
     w('    <gyro name="imu_gyro" site="imu"/>')
+    w(f'    <framequat name="pelvis_quat" objtype="body" objname="{ROOT}"/>')
+    w(f'    <subtreecom name="com" body="{ROOT}"/>')
     w("  </sensor>")
     w("</mujoco>")
     xml = "\n".join(lines) + "\n"
@@ -307,20 +324,32 @@ def main():
 
 
 def keyframes() -> str:
-    """One keyframe per CAD pose: qpos and matching position targets."""
+    """One keyframe per CAD pose: qpos and matching position targets. Each pose is dropped onto the floor."""
     import mujoco
 
     m = mujoco.MjModel.from_xml_path(str(OUT / "bob_v3.xml"))
+    d = mujoco.MjData(m)
+    soles = [m.geom(f"foot_{p}_{s}").id for p in ("heel", "toe") for s in ("l", "r")]
     out = ["  <keyframe>"]
     for name, pose in SCENE["poses"].items():
         q = m.qpos0.copy()
-        q[2] = 0.002
+        q[:3] = 0.0
+        q[3:7] = (1, 0, 0, 0)
         ctrl = np.zeros(m.nu)
         for i in range(m.nu):
             jn = m.joint(m.actuator_trnid[i, 0]).name
             v = pose.get(jn, 0.0)
             q[m.jnt_qposadr[m.actuator_trnid[i, 0]]] = v
-            ctrl[i] = 0.0 if jn.startswith("wheel") else v
+            ctrl[i] = v
+        for jn, v in pose.items():  # mimic joints (the second finger)
+            try:
+                q[m.jnt_qposadr[m.joint(jn).id]] = v
+            except KeyError:
+                pass
+        d.qpos[:] = q
+        mujoco.mj_kinematics(m, d)
+        low = min(d.geom_xpos[g][2] - abs(d.geom_xmat[g].reshape(3, 3)) @ m.geom_size[g] @ np.array([0, 0, 1]) for g in soles)
+        q[2] = -low + 0.0005
         out.append(f'    <key name="{name}" qpos="{" ".join(f"{v:.6g}" for v in q)}" ctrl="{" ".join(f"{v:.6g}" for v in ctrl)}"/>')
     out.append("  </keyframe>")
     return "\n".join(out) + "\n"

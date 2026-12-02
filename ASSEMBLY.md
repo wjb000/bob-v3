@@ -2,104 +2,97 @@
 
 **STATUS: CAD + simulation only — not yet built**
 
-Build it in this order. Several parts can't go on later: the centre base tile has to drop over the mast foot before the carriage goes in, and each arm's J1 screws have to go in before its J2 motor does.
+Build the drives first, test one of each size on the bench, then build up from the feet. Some steps can't be done later: each actuator's output bearing goes in from behind before its discs, every parent link's rear-cap screws must go in before the child link covers them, and the shell lugs are screwed from under the torso base plate before the waist drum goes on.
 
 ## Operating envelope
 
 Until the measurements in [VERIFY.md](VERIFY.md) are done on hardware, use the sim limits:
 
-- 400–500 g per hand, continuous. `sim/check.py` holds 0.5 kg. Heavier is not a cleared mode.
-- Lift above 200 mm: both arms in, elbows bent. `LIFT_TRAVEL` in `cad/params.py` is 650 mm. The 200 mm line is not `LIMITS["lift"]`.
-- First power-up stays on the current-limited bench supply in section 3. Do not stand the robot up with the arms out to check the sag.
+- 400–500 g per hand, continuous. `sim/check.py` holds 0.5 kg in each hand while standing.
+- The robot does not walk on position control alone. Standing, squatting and standing on one leg are checked in sim with joint position targets; walking needs a trained policy (BHL trains one in Isaac Lab). Until you have one, keep a gantry strap on the robot whenever its feet are on the floor.
+- Interlocks the software must keep, because the joint ranges alone allow these collisions:
+  - Hip roll inward past −0.08 rad, or hip yaw toe-in past −0.3 rad, while the other leg stands straight: the feet or shanks meet.
+  - Hip roll outward past 0.15 rad with the arm hanging: the thigh reaches the hand. Lift the arm first.
+  - Waist yaw past ±0.4 rad with the arms hanging: the elbow reaches the back of the pelvis cover. Bring the elbows forward first.
+- First power-up of every drive is on a current-limited bench supply, output disconnected.
 
 Tools you need:
 
-- soldering iron with a heat-set insert tip
-- hex keys 1.5, 2, 2.5 and 3 mm, including a long 2.5 mm key for the mast
-- 7 mm and 13 mm wrenches
-- crimpers, a multimeter, and a bench supply with a current limit for first power-up
+- soldering iron with a heat-set insert tip, and a fine tip for the AS5600 resistor change
+- hex keys 1.5, 2, 2.5, 3 and 4 mm
+- an arbor press or a vice with soft jaws for the bearings and ring pins
+- crimpers for XT30/XT60, a multimeter, and a 24 V bench supply with a current limit
+- a USB-CAN adapter for flashing and testing drives one at a time
 
 ## 0. Before printing
 
-1. Measure everything in [VERIFY.md](VERIFY.md), update `cad/params.py`, run `cad/export.py`.
-2. Print a `joiner_tab`, one `wheel_bracket` and one GM-5 module first. Check the inserts, the DDSM115 stub fit and the gear mesh before you commit 6 kg of filament.
+1. Measure everything in [VERIFY.md](VERIFY.md) (motors, bearings, the pack), update `cad/cycloid.py` and `cad/params.py`, and run `cad/export.py`.
+2. Print one drive of each size first (`c50_*`, `c65_*`, `c80_*`). Check the ring pin press fit, the bearing seats and the disc mesh, and run the bench test in VERIFY.md before you print the other 18.
 
-## 1. Floor pan
+## 1. Cycloid drives (21: c50 × 6, c65 × 9, c80 × 6)
 
-1. Press inserts into every Ø4.0 hole in the nine `base_pan_*` tiles. That is about 90 inserts.
-2. Lay the tiles ribs-down and join every seam with `joiner_tab`s and M3×10 screws from the top.
-3. Wheels: screw each DDSM115 to its `wheel_bracket_l/r` through the stub end (3 × M2.5 × 10 on the Ø15.2 circle), then bolt the brackets to the pan (4 × M3×10 each). Spin the wheels by hand; the tire must clear the pan cut-out.
+Every size goes together the same way. The layout follows the Berkeley Humanoid Lite actuator; their build guide (berkeley-humanoid-lite.gitbook.io) has photos of the same steps.
 
-## 2. Casters and lidar
+1. **Housing.** Press the 16 steel ring pins in from the front, flush with the disc chamber. Press the output bearing in from behind until it seats on the lip. Melt the rear-cap inserts into the back face.
+2. **Carrier.** Melt the output-flange inserts into the `carrier`. Press the nose bearing into its centre pocket. Push the carrier through the output bearing from the front.
+3. **Discs.** Fit an eccentric bearing into each `disc`. Push the `ecc_hub` through both discs so disc 1 sits on the front cam and disc 2 (the same print, turned 180°) on the rear cam. Slide the stack into the housing until the hub's nose enters the nose bearing.
+4. **Output pins.** Put the `spacer` behind the bearing, then run the output screws (M3/M4/M5 by size) from the flange face through the carrier, spacer and disc holes into the nuts in the `carrier_back`. Snug, not tight: the carrier must turn freely by hand with the discs orbiting. Grease the pins and discs.
+5. **Motor.** Screw the rotor bell to the `ecc_hub` (4 × M3). Screw the stator to the `rear_cap` (4 × M3). Fit the diametric magnet in the shaft end.
+6. **Electronics.** Change the AS5600's resistors as BHL describes and mount it behind the cap's window, 0.5–1 mm from the magnet. Mount the B-G431B-ESC1 in the cap's bay. Solder the three phases, the encoder and the CAN pair; XT30 out of the cable notch.
+7. Close the cap onto the housing with two screws for the bench test. The parent link's screws replace them later.
+8. Flash the Recoil firmware, set the CAN ID (table in `docs/wiring.py`), calibrate the encoder offset, and run the bench test in VERIFY.md.
 
-1. Press two 608ZZ into each `caster_wheel`. Bolt the wheel into its `caster_fork` with an M8×40 and a nyloc, snug but free.
-2. Press a 608ZZ into the pocket under each `caster_bridge`. Hang the fork from it with an M8×40, two washers and a nyloc. It should swivel freely.
-3. Bolt the bridges onto the pan, 4 × M3×10 each. Put the robot on a flat floor. Both casters and both tires must touch. Shim under a bridge if one caster floats.
-4. Bolt `lidar_mount` to the front bridge and the RPLIDAR C1 to the mount.
+## 2. Feet and ankles (left, then the mirrored right)
 
-## 3. Power and base electronics
+1. Melt inserts into `sole_heel` and `sole_toe`. Glue the TPU `tread_heel` and `tread_toe` underneath.
+2. Bolt `foot_frame` onto both sole pieces (4 × M3×12).
+3. Screw the foot frame to the ankle-roll drive's output flange (6 × M3×9).
+4. `ankle_link`: screw it to the ankle-roll rear cap first (through-screws into the housing inserts), then to the ankle-pitch output flange.
 
-Follow the wiring diagram on the page.
+## 3. Shanks and knees
 
-1. Strap the 36 V pack into the two `battery_cradle` halves.
-2. Front shelves (`shelf_front_l/r`): the DDSM Driver HAT (A), the TMC2209, the BNO085, the contactor, the fuse block and the two Pololu regulators.
-3. Rear shelves (`shelf_rear_l/r`): the two DROK 12 V 10 A converters, one per arm.
-4. Wire the power path: pack → main fuse → main switch → fuse block. The Pololu 5 V regulator is always on and feeds the Pi. The contactor sits between the fuse block and the two arm converters and the Pololu 12 V regulator (wheels and lift). The e-stop's NC contacts are in series with the contactor coil.
-5. First power-up on a current-limited bench supply at 36 V, 1 A. Check each rail before connecting any load.
+1. `shank_lower` onto the ankle-pitch rear cap. `shank_upper` onto the knee output flange.
+2. Slide the 167 mm square tube into both clamps and pin it with the M3×30 cross screws.
+3. Screw the two `shank_cover` halves to the clamps from the front and back.
+4. `thigh_lower` onto the knee rear cap. Then `thigh_upper` onto the hip-pitch output flange, the 190 mm tube into both clamps, and the thigh covers.
 
-## 4. Mast and lift
+## 4. Hips and pelvis
 
-1. Bolt `mast_0` to the pan, 8 × M3×10 through the foot flange. Fit the KW12 limit switch on its pad.
-2. Drop the centre base tile (`base_shell_mid_c`) over `mast_0`. It just rests there for now.
-3. Push the two 12 mm rods into the sockets and lock them with the grub screws.
-4. Carriage: press in four LM12UU, screw the TR8 nut on from below, and drop the four M5 nuts into the tongue slots. Slide it down the rods from the top.
-5. Stack `mast_1` to `mast_5`. Each joint takes 4 × M3×14 through the inner bosses, reached through the front slot with a long key.
-6. Cap: NEMA 17 on the plate (4 × M3×8), coupler on the shaft. Thread the leadscrew through the nut from above. Seat the cap and screw it up from below into its inserts. Tighten the coupler.
-7. Drive the lift end to end on the bench supply. It should run smoothly at 25 mm/s and stop on the switch.
+1. `hip_yaw_link` onto the hip-pitch rear cap (inboard), then onto the hip-yaw output flange.
+2. `hip_roll_link` onto the hip-yaw rear cap (top), then onto the hip-roll output flange.
+3. `pelvis_l` and `pelvis_r`: screw each to its hip-roll rear cap, then bolt the halves together across y = 0 (4 × M3×16 with nuts).
+4. Waist drive onto the pelvis deck, output up. The BNO085 goes in the pocket on the spine, behind it.
+5. Run each leg's CAN pair and XT30 chain up the inboard side of the leg and into the pelvis. Leave a loop at every joint for its full range.
+6. Screw the `pelvis_cover` halves to the pads on the roll caps.
 
-## 5. Base shell
+## 5. Torso
 
-1. Fit the eight outer `base_shell_*` tiles around the centre tile. Join every seam from inside with joiner tabs; there are about 60.
-2. Screw the shell lugs down to the pan inserts (12 × M3×10). Fit the e-stop and the main switch, and the GX16 charge socket in the top of the base (front right, where the right hand reaches it). The GX16 is the bench supply. Daily charging is the floor dock.
+1. Screw the chest lugs' inserts in place, then lay `torso_base` on the waist output flange (8 × M3).
+2. Shoulder pitch drives onto `side_frame_l` and `side_frame_r`. Screw the frames' feet to the base plate from below.
+3. Pan servo into the `neck_plate` cradle, then the neck plate across the frames.
+4. `battery_cage` and `electronics_plate` onto the base plate from below. Pi 5, the four USB-CAN adapters, the servo bus adapter, the two Pololu regulators and the power board as in `docs/wiring.py`.
+5. Fit the four `chest_*` pieces round the frame. Bolt the seams (8 × M3×16 with nuts) and screw the lugs up from under the base plate. The shoulder drums' front rings show through the round side openings.
+6. E-stop into the back of the chest.
 
-## 5b. Charge dock
+## 6. Arms (left, then mirror for the right)
 
-The hoverboard charger stays on the dock. He reverses onto it; he does not plug the GX16 in by hand. The GX16 is only the bench supply, wired in parallel to the same BMS input.
-
-1. Print the six `dock_*` tiles and the two `dock_pad_*` shims (`cad/station.py`). Each one lies flat and fits the bed.
-2. Screw each island into a row of three from below. Leave the middle open so the casters stay on the floor, and leave the outside open so the wheels do. The lipped tiles face the wall.
-3. Glue a brass shim on each pad. The +Y pad is pack positive. The −Y pad is pack negative. Wire them to the charger output.
-4. Epoxy the two `charge_strip_*` stems into the pockets under `base_pan_mid_c`. Run 18 AWG from each strip to the GX16 charge input, in parallel with the bench plug.
-5. On the viewer, Dock reverses him onto the pads. The button reads Charging when the strips are on the pads, and the drive stops there.
-
-## 6. Torso
-
-1. Build eight GM-5 modules: STS3250 into the housing sleeve, cap on; sun onto the horn (4 × M2); planets on the M3 × 20 pins between the carrier plates; 6807 into the housing; magnet into the carrier rim; hall sensor into its pocket. Turn each one by hand: it should run smoothly at 5:1.
-2. Yokes: a GM-5 into each `yoke` cup, flange screwed to the rim (4 × M3 × 8). Bolt both yokes to `torso_back_plate` (6 × M3×12 each, from behind).
-2. `neck_mount` bridges the two yoke beams. Put the pan STS3215 in its cradle.
-3. On the back plate grid: Pi 5, USB hub, XIAO ESP32-C3 for the hall sensors, two Waveshare bus adapters.
-4. Bolt the back plate to the carriage tongue with 4 × M5×30.
-5. Shells: the lower halves, then the upper halves. Join them from inside with joiner tabs, then screw them through the back wall into the plate. Run the umbilical (36 V pair, CAN ×2, servo bus, USB) down the mast with a service loop.
-
-## 7. Arms (left, then mirror for the right)
-
-1. `shoulder` onto the J1 output: 6 × M3×8, reached through the empty J2 cup.
-2. J2 into the shoulder cup, rear screws. `clevis` onto the J2 output.
-3. J3 into the clevis cup. Screw both `upper_arm` halves to the J3 output, put J4 in the cup, and close the clamshell (6 × M3×16 with nuts).
+1. `shoulder` onto the J1 output flange. Screw the J2 drive's rear cap to the shoulder's front plate.
+2. `clevis` onto the J2 output. J3 rear cap onto the clevis shelf, output down.
+3. `upper_arm` onto the J3 output. J4 rear cap onto the upper arm's inboard cheek.
 4. `elbow` onto the J4 output. Put J5 between the `forearm` halves, close them, and bolt the forearm flange to the elbow (4 × M3×16 with nuts).
 5. `wrist` clevis onto the J5 horn, with the idler screw on the other side. Put J6 in the wrist sleeve.
-6. `palm` onto the J6 horn, with J7 inside it. Centre J7 at mid-travel, press the `pinion` onto the horn, and slide `finger_a` and `finger_b` into their channels so they meet when the servo is at the "closed" end. Screw on the TPU `pad`s.
-7. Wiring: CAN runs down the hollow upper arm. The Feetech bus runs down the forearm. Leave slack at every joint.
-8. Set the Feetech IDs on each arm's bus: J1–J4 modules are 1–4, J5–J7 are 5–7; the head pan and tilt are 8 and 9 on the left bus. Put the module servos in multi-turn mode.
+6. `palm` onto the J6 horn, with J7 inside it. The hand is turned 90° about the forearm, so the jaws open front to back. Centre J7 at mid-travel, press the `pinion` onto the horn, slide `finger_a` and `finger_b` in, and screw on the TPU `pad`s.
+7. CAN and XT30 run down the hollow upper arm to J4; the Feetech bus runs down the forearm.
 
-## 8. Head
+## 7. Head
 
 1. `neck_yoke` onto the pan horn. Put the tilt STS3215 in its cradle.
 2. On the bench, slide `head_frame` into `head_shell` through the face until the tilt cheeks hang out of the neck slot. Screw the floor up into the frame (4 × M3×10). Bolt the camera to the post. Fit the `eye_plate` with both GC9A01 and the ESP32-S3. Press the ears in from the sides. Snap the `visor` in from the front.
 3. Lower the head onto the tilt horn and the idler.
 
-## 9. Bring-up
+## 8. Bring-up
 
-1. Home the lift and check every joint's direction and zero against the viewer (`sim/bob_v3.xml` uses the same conventions).
-2. Home every GM-5 to its hall index. Set torque limits: modules at 80% of stall, STS3215 gripper at about 0.5 N·m.
-3. Run the pick in sim with `sim/expert.py`. The first hardware checks are the list in [VERIFY.md](VERIFY.md): servo case temperature, the 500 g sag hold, centre of mass, lift friction, wheel traction, and grip force. Record those before treating any payload number as measured.
+1. Hang the robot from a gantry strap, feet just off the floor.
+2. Check every joint's direction and zero against the viewer (`sim/bob_v3.xml` uses the same conventions). Set every drive's current limit to its rated torque, not its peak, until the thermal test in VERIFY.md is done.
+3. Lower the robot to the floor in the `home` pose and run the stand, squat and one-leg sequences from `sim/check.py` on hardware, strap slack but attached.
+4. Walking: train a policy in sim (BHL's Isaac Lab setup is the reference) and deploy it with the strap on. That work is not in this repo yet.

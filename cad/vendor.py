@@ -18,7 +18,7 @@ import numpy as np
 from OCP.gp import gp_Trsf
 
 import params as P
-from lib import box, cbox, cut, cyl, cyl_between, fuse, rrect, tube_between
+from lib import box, cut, cyl, fuse, rrect, tube_between
 
 
 # ---------------------------------------------------------------- placement
@@ -64,28 +64,6 @@ def _fillet(shape, r):
         return shape
 
 
-# ---------------------------------------------------------------- Damiao DM-J4340 / DM-J4310
-
-def damiao(kind: str):
-    """Local frame: +z is the output, the output face is z = 0, the body is -H..0, the output disc 0..2."""
-    D, H = (P.DM4340_D, P.DM4340_H) if kind == "dm4340" else (P.DM4310_D, P.DM4310_H)
-    body = cyl((0, 0, -H + 2), "z", D, H - 4)
-    front = cyl((0, 0, -2), "z", D - 3, 2)  # stepped front ring around the output
-    rear = cyl((0, 0, -H), "z", D - 2, 2)  # rear cover
-    shell = fuse(body, front, rear)
-    shell = cut(shell, cyl((0, 0, -H - 1), "z", D - 12, 1.6))  # rear cover recess
-    shell = cut(shell, *[tube_between("z", (0, 0), z, z + 1.2, D + 1, D - 1.0) for z in (-H + 9, -H + 13, -H + 17)])
-    for x, y in [(P.DM_REAR_PCD / 2 * math.cos(a), P.DM_REAR_PCD / 2 * math.sin(a)) for a in
-                 [math.pi / 4 + i * math.pi / 2 for i in range(P.DM_REAR_N)]]:
-        shell = cut(shell, cyl((x, y, -H - 1), "z", 2.6, 4))
-    disc = cyl((0, 0, 0), "z", P.DM_OUT_D, 2)
-    disc = cut(disc, cyl((0, 0, -1), "z", 12, 4), *_ring_holes(P.DM_OUT_N, P.DM_OUT_PCD, 2.6, -1, 3))
-    # XT30 and CAN (GH 2-pin) on the rear face, inside the cup's cable hole
-    xt30 = cbox(-2.5, 0, -H - 2.4, 5.0, 10.0, 4.8)
-    can = cbox(5.0, 0, -H - 1.8, 4.0, 6.0, 3.6)
-    return [("", shell, "anodised"), ("out", disc, "alu"), ("conn", fuse(xt30, can), "yellow")]
-
-
 # ---------------------------------------------------------------- Feetech STS3215
 
 def sts3215():
@@ -109,42 +87,6 @@ def sts3215():
     return [("", shell, "black"), ("horn", fuse(boss, horn), "white")]
 
 
-# ---------------------------------------------------------------- NEMA 17, 48 mm
-
-def nema17():
-    """Local frame: face at z = 0, body +z, shaft -z."""
-    S, L = P.NEMA_SIZE, P.NEMA_LEN
-    cap_f = rrect(0, 0, 0, 9, S, S, 3)
-    cap_f = cap_f.intersect(cq.Workplane("XY").polygon(8, S * 1.235).extrude(9).val().rotate((0, 0, 0), (0, 0, 1), 22.5))
-    stack = rrect(0, 0, 9, L - 9, S - 0.6, S - 0.6, 2)
-    cap_r = cap_f.translate((0, 0, L - 9))
-    body = fuse(cap_f, cap_r)
-    for x in (-P.NEMA_BOLT / 2, P.NEMA_BOLT / 2):
-        for y in (-P.NEMA_BOLT / 2, P.NEMA_BOLT / 2):
-            body = cut(body, cyl((x, y, -1), "z", 3.0, 5))
-    pilot = cyl((0, 0, -2), "z", P.NEMA_PILOT, 2)
-    shaft = cyl((0, 0, -10), "z", 5.0, 8).cut(box(1.5, 4, -4, 4, -11, -3))
-    conn = cbox(0, S / 2 + 2.5, L - 6, 16, 5, 7)
-    return [("", fuse(body, pilot), "alu"), ("stack", stack, "black"), ("shaft", shaft, "steel"), ("conn", conn, "white")]
-
-
-# ---------------------------------------------------------------- hoverboard hub motor
-
-def hub_motor(side):
-    """Local frame: wheel axis +z pointing outboard, centred at the origin; the axle points -z."""
-    R, Wd = P.WHEEL_OD / 2, P.WHEEL_W
-    tire = cut(tube_between("z", (0, 0), -Wd / 2, Wd / 2, 2 * R, 2 * R - 34),
-               *[tube_between("z", (0, 0), z - 1.0, z + 1.0, 2 * R + 2, 2 * R - 5) for z in (-12.0, -4.0, 4.0, 12.0)])
-    hub = cyl((0, 0, -Wd / 2 - 2), "z", 2 * R - 34, Wd + 4)
-    hub = cut(hub, *[cyl((38 * math.cos(a), 38 * math.sin(a), Wd / 2 + 1), "z", 7, 2) for a in
-                     [i * 2 * math.pi / 5 for i in range(5)]])
-    axle_len = P.WHEEL_Y - P.WHEEL_W / 2 - 112.0
-    axle = cyl((0, 0, -Wd / 2 - axle_len), "z", P.AXLE_D, axle_len - 2.0).intersect(
-        box(-20, 20, -P.AXLE_FLATS / 2, P.AXLE_FLATS / 2, -200, 0))
-    cable = cyl((3.5, 0, -Wd / 2 - axle_len - 8), "z", 4.0, 8.01)
-    return [("", tire, "rubber"), ("hub", hub, "alu"), ("axle", fuse(axle, cable), "steel")]
-
-
 # ---------------------------------------------------------------- electronics
 
 def pcb(lx, ly, t=1.6, holes=()):
@@ -152,26 +94,6 @@ def pcb(lx, ly, t=1.6, holes=()):
     for x, y in holes:
         s = cut(s, cyl((x, y, -1), "z", 3.2, t + 2))
     return s
-
-
-def jetson():
-    """Orin Nano Super dev kit. Local: carrier board in XY (103 x 90.5), components up +z, 34.8 total."""
-    lx, ly = P.JETSON[0], P.JETSON[1]
-    board = pcb(lx, ly, holes=[(sx * 43, sy * 36) for sx in (-1, 1) for sy in (-1, 1)]).translate((0, 0, 3))
-    feet = fuse(*[cyl((sx * 43, sy * 36, 0), "z", 5, 3) for sx in (-1, 1) for sy in (-1, 1)])
-    module = box(-40, 30, -10, 35, 4.6, 7.6)
-    sink = box(-39, 29, -9, 34, 7.6, 12.0)
-    fins = fuse(*[box(-39 + i * 4.25, -39 + i * 4.25 + 1.4, -9, 34, 12.0, 27.0) for i in range(16)])
-    fan = cut(cyl((-5, 12, 27.0), "z", 40, 7.8), cyl((-5, 12, 33), "z", 14, 2))
-    ports = fuse(
-        box(lx / 2 - 18, lx / 2, -40, -26, 4.6, 20.6),  # USB-A stack
-        box(lx / 2 - 21, lx / 2, -22, -6, 4.6, 18.1),  # RJ45
-        box(lx / 2 - 9, lx / 2, 0, 17, 4.6, 9.6),  # DisplayPort
-        box(lx / 2 - 8, lx / 2, 22, 31, 4.6, 8.0),  # USB-C
-        cyl((lx / 2 - 7, 38, 4.6), "z", 9, 11),  # barrel jack
-    )
-    return [("", board, "pcb_black"), ("feet", feet, "steel"), ("module", module, "pcb"), ("sink", fuse(sink, fins), "alu"),
-            ("fan", fan, "black"), ("ports", ports, "steel")]
 
 
 def d435():
@@ -184,24 +106,6 @@ def d435():
         lenses.append(cyl((D / 2 - 0.2, y, 0), "x", d, 0.3))
     holes = [cyl((-D / 2 - 1, y, 0), "x", 3.0, 5) for y in (-22.5, 22.5)]
     return [("", cut(body, *holes), "alu"), ("glass", glass, "glass"), ("lens", fuse(*lenses), "lens")]
-
-
-def rplidar_c1():
-    """Local: base on z = 0, Ø55.6 x 41.3."""
-    base = cyl((0, 0, 0), "z", P.LIDAR_D, 22)
-    window = cyl((0, 0, 22), "z", P.LIDAR_D - 4, 14)
-    cap = cyl((0, 0, 36), "z", P.LIDAR_D - 6, P.LIDAR_H - 36)
-    cap = cut(cap, cyl((0, 0, P.LIDAR_H - 1.2), "z", 30, 2))
-    return [("", fuse(base, cap), "black"), ("window", window, "glass")]
-
-
-def zsx11h():
-    """ZS-X11H. Local: board on z = 0, 63 x 45, max 22 tall."""
-    b = pcb(63, 45)
-    sink = fuse(box(-30, 2, -20, 20, 1.6, 6.0), *[box(-30 + i * 3.6, -28.6 + i * 3.6, -20, 20, 6.0, 17.0) for i in range(9)])
-    caps = fuse(*[cyl((10 + 9 * i, 12, 1.6), "z", 8, 15) for i in range(2)], cyl((19, -10, 1.6), "z", 10, 18))
-    terms = fuse(box(26, 31.5, -22, 22, 1.6, 12), box(2, 24, 17, 22.5, 1.6, 9))
-    return [("", b, "pcb"), ("sink", sink, "alu"), ("caps", caps, "black"), ("terms", terms, "green")]
 
 
 def esp32_devkit():
@@ -256,14 +160,6 @@ def contactor(lx, ly, lz):
     return [("", body, "black"), ("studs", studs, "copper")]
 
 
-def battery():
-    bx, by, bz = P.BATT
-    pack = _fillet(box(-bx / 2, bx / 2, -by / 2, by / 2, 0, bz), 6)
-    label = box(-bx / 2 + 8, bx / 2 - 8, -by / 2 + 20, by / 2 - 20, bz, bz + 0.3)
-    lead = cyl((0, by / 2 - 12, bz), "z", 6, 3)
-    return [("", pack, "battery"), ("label", label, "white"), ("lead", lead, "red")]
-
-
 def estop():
     body = cyl((0, 0, -45), "z", 22, 45)
     ring = cyl((0, 0, 0), "z", 34, 6)
@@ -308,19 +204,6 @@ def usb_cam():
     return [("", b, "pcb"), ("holder", holder, "black"), ("lens", glass, "lens")]
 
 
-def lm12uu():
-    s = tube_between("z", (0, 0), -15, 15, P.LM12_OD, P.ROD_D)
-    s = cut(s, *[tube_between("z", (0, 0), z - 0.6, z + 0.6, P.LM12_OD + 1, P.LM12_OD - 1.2) for z in (-11.0, 11.0)])
-    return [("", s, "steel")]
-
-
-def coupler():
-    s = tube_between("z", (0, 0), 0, 25, 19, 8.2)
-    s = cut(s, *[tube_between("z", (0, 0), z, z + 0.8, 20, 12).intersect(box(-12, 12, -12, 3, z - 1, z + 2))
-                 for z in (7.0, 10.0, 13.0, 16.0)])
-    return [("", s, "alu")]
-
-
 def pi5():
     """Raspberry Pi 5 with the active cooler. Local: board in XY (85 x 56), parts up +z."""
     b = pcb(85, 56, holes=[(sx * 29, sy * 24.5) for sx in (-1, 1) for sy in (-1, 1)]).translate((0, 0, 3))
@@ -340,34 +223,6 @@ def rgb_cam():
     return [("", b, "pcb"), ("holder", holder, "black"), ("lens", lens, "black"), ("glass", glass, "lens")]
 
 
-def ddsm115():
-    """Waveshare DDSM115 from its published STEP: (rotating pieces, stationary pieces).
-    Local frame: z along the axle pointing outboard, origin at the tire centre."""
-    R, W = P.WHEEL_OD / 2, P.WHEEL_W
-    tire = cut(tube_between("z", (0, 0), -W / 2, W / 2, 2 * R, 67.0),
-               *[tube_between("z", (0, 0), z - 0.8, z + 0.8, 2 * R + 2, 2 * R - 4) for z in (-14.0, -5.0, 5.0, 14.0)])
-    hub = cyl((0, 0, -P.DDSM_ROTOR_IN), "z", 67.0, P.DDSM_ROTOR_IN + W / 2 + 2.0)
-    cover = cut(cyl((0, 0, W / 2 + 2.0), "z", 67.0, 7.0), *[cyl((10.5 * math.cos(a), 10.5 * math.sin(a), W / 2 + 7.5), "z", 4.5, 2)
-                                                         for a in (0.5, 2.6, 4.7)])
-    stub = cyl((0, 0, -P.DDSM_STUB_END), "z", P.DDSM_STUB_D, P.DDSM_STUB_END - P.DDSM_ROTOR_IN + 0.01)
-    for a in (90, 210, 330):
-        r = math.radians(a)
-        stub = cut(stub, cyl((P.DDSM_PCD / 2 * math.cos(r), P.DDSM_PCD / 2 * math.sin(r), -P.DDSM_STUB_END - 1), "z", 2.05, 7))
-    rot = [("", tire, "rubber"), ("hub", hub, "anodised"), ("cover", cover, "black")]
-    stat = [("", stub, "alu")]
-    return rot, stat
-
-
-def dewalt_pack():
-    """DeWalt 20V MAX pack on a wire adapter, as an envelope with margin. Local: base on z = 0."""
-    bx, by, bz = P.BATT
-    body = _fillet(box(-bx / 2 + 2, bx / 2 - 2, -by / 2 + 4, by / 2 - 4, 0, 62), 5)
-    band = box(-bx / 2 + 2, bx / 2 - 2, -by / 2 + 4, by / 2 - 4, 62, 70)
-    adapter = _fillet(box(-bx / 2 + 8, bx / 2 - 8, -by / 2 + 10, by / 2 - 10, 70, bz - 2), 3)
-    lead = cyl((0, by / 2 - 16, bz - 2), "z", 6, 2)
-    return [("", body, "black"), ("band", band, "yellow"), ("adapter", adapter, "black"), ("lead", lead, "red")]
-
-
 def gx16():
     """GX16 3-pin panel socket, the hoverboard charge connector. Local: panel top face at z = 0."""
     flange = cyl((0, 0, 0), "z", 21, 2.5)
@@ -375,3 +230,12 @@ def gx16():
     body = cyl((0, 0, -22), "z", 15.8, 22)
     face = cyl((0, 0, 2.5), "z", 15, 1.5).cut(cyl((0, 0, 3), "z", 11, 2))
     return [("", fuse(flange, face), "steel"), ("body", fuse(body, nut), "black")]
+
+
+def lipo():
+    """6S LiPo standing on its end. Local: base on z = 0, x the thin side. Leads out of the top."""
+    bx, by, bz = P.BATT
+    pack = _fillet(box(-bx / 2, bx / 2, -by / 2, by / 2, 0, bz), 4)
+    label = box(bx / 2, bx / 2 + 0.3, -by / 2 + 6, by / 2 - 6, 20, bz - 20)
+    lead = fuse(cyl((-6, 0, bz), "z", 5, 7), cyl((6, 0, bz), "z", 5, 7), box(-14, -8, -6, 6, bz, bz + 5))
+    return [("", pack, "battery"), ("label", label, "white"), ("lead", lead, "red")]

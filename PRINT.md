@@ -1,91 +1,104 @@
 # Print list
 
-93 unique files, 210 prints, about 6.3 kg of filament at the settings below.
+101 unique files, 248 prints, about 8.8 kg of filament at the settings below.
 Every part fits a 200 x 200 x 200 mm volume (Prusa MK4, Ender-3, Bambu A1/P1/X1, Core One).
 The STLs in `cad/stl/` are already oriented: flat face down, no rotating. Grams are at 4 walls and 20% gyroid.
 
 ## Settings
 
 - PETG, 0.4 mm nozzle, 0.2 mm layers, 4 walls, 5 top/bottom layers, 20% gyroid unless the table says otherwise.
-- Shell tiles (`base_shell_*`, `torso_*`, `head_*`): 3 walls, 15%. They print top-down; the lugs and the lidar slot want a little support.
-- Structural parts (`yoke_*`, `carriage`, `clevis_*`, `elbow_*`, `axle_*`, `mast_*`): 5 walls, 30%.
-- `pinion_*`: 100% infill. `pad_*`: TPU 95A, 100%.
+- Covers (`chest_*`, `thigh_cover_*`, `shank_cover_*`, `pelvis_cover_*`, `head_shell`): 3 walls, 15%.
+- Cycloid drives (`c50_*`, `c65_*`, `c80_*`): 5 walls. Discs and eccentric hubs 100% infill at 0.12 mm layers;
+  housings, carriers and caps 40%. BHL prints these in PLA; PETG-CF is stiffer if you have a hardened nozzle.
+- Structural parts (`pelvis_*`, `side_frame_*`, `*_link_*`, `thigh_*`, `shank_*`, `foot_frame_*`, `sole_*`, `shoulder_*`, `clevis_*`): 5 walls, 40%.
+- `pinion_*`: 100% infill. `pad_*` and `tread_*`: TPU 95A, 100%.
 - Heat-set inserts: M3 x 5.7. Every Ø4.0 hole is an insert. Ø3.4 is clearance, Ø2.6 is thread-forming.
 - Supports: the Support column is measured from each oriented STL (faces steeper than 45° not on the bed).
   'none' means under 5 cm². Use tree supports, touching the build plate only where you can.
 
-## Base (2.17 kg)
+## Pelvis and waist (2.60 kg)
 
 | File | Qty | Colour | Bed mm | g each | Support | Note |
 | --- | ---: | --- | --- | ---: | --- | --- |
-| `base_shell_rear_r.stl` | 1 | white PETG | 122 x 128 x 182 | 87 | 34 cm² | Print top-down. Heat-set inserts in the seam bosses. |
-| `base_shell_rear_c.stl` | 1 | white PETG | 140 x 180 x 182 | 118 | 37 cm² | Print top-down. Heat-set inserts in the seam bosses. |
-| `base_shell_rear_l.stl` | 1 | white PETG | 122 x 128 x 182 | 87 | 34 cm² | Print top-down. Heat-set inserts in the seam bosses. |
-| `base_shell_mid_r.stl` | 1 | white PETG | 187 x 150 x 182 | 110 | 28 cm² | Print top-down. Heat-set inserts in the seam bosses. |
-| `base_shell_mid_c.stl` | 1 | white PETG | 187 x 180 x 12 | 50 | none | Print top-down. Heat-set inserts in the seam bosses. |
-| `base_shell_mid_l.stl` | 1 | white PETG | 187 x 150 x 182 | 110 | 28 cm² | Print top-down. Heat-set inserts in the seam bosses. |
-| `base_shell_front_r.stl` | 1 | white PETG | 136 x 134 x 182 | 91 | 38 cm² | Print top-down. Heat-set inserts in the seam bosses. |
-| `base_shell_front_c.stl` | 1 | white PETG | 153 x 180 x 182 | 117 | 32 cm² | Print top-down. Heat-set inserts in the seam bosses. |
-| `base_shell_front_l.stl` | 1 | white PETG | 136 x 134 x 182 | 92 | 38 cm² | Print top-down. Heat-set inserts in the seam bosses. |
-| `base_pan_rear_r.stl` | 1 | grey PETG | 114 x 119 x 15 | 42 | none | Structure. Skin down on the bed, ribs up. 4 walls. |
-| `base_pan_rear_c.stl` | 1 | grey PETG | 132 x 180 x 15 | 86 | none | Structure. Skin down on the bed, ribs up. 4 walls. |
-| `base_pan_rear_l.stl` | 1 | grey PETG | 114 x 119 x 15 | 42 | none | Structure. Skin down on the bed, ribs up. 4 walls. |
-| `base_pan_mid_r.stl` | 1 | grey PETG | 187 x 135 x 15 | 80 | none | Structure. Skin down on the bed, ribs up. 4 walls. |
-| `base_pan_mid_c.stl` | 1 | grey PETG | 187 x 180 x 15 | 136 | none | Structure. Skin down on the bed, ribs up. 4 walls. |
-| `base_pan_mid_l.stl` | 1 | grey PETG | 187 x 135 x 15 | 80 | none | Structure. Skin down on the bed, ribs up. 4 walls. |
-| `base_pan_front_r.stl` | 1 | grey PETG | 127 x 125 x 15 | 48 | none | Structure. Skin down on the bed, ribs up. 4 walls. |
-| `base_pan_front_c.stl` | 1 | grey PETG | 145 x 180 x 15 | 93 | none | Structure. Skin down on the bed, ribs up. 4 walls. |
-| `base_pan_front_l.stl` | 1 | grey PETG | 127 x 125 x 15 | 48 | none | Structure. Skin down on the bed, ribs up. 4 walls. |
-| `wheel_bracket_l.stl` | 1 | grey PETG | 52 x 30 x 37 | 33 | 5 cm² | Holds a DDSM115 by its stub (3 x M2.5 x 10). 5 walls, 40% infill. |
-| `wheel_bracket_r.stl` | 1 | grey PETG | 52 x 30 x 37 | 33 | 5 cm² | Holds a DDSM115 by its stub (3 x M2.5 x 10). 5 walls, 40% infill. |
-| `caster_bridge_front.stl` | 1 | grey PETG | 66 x 136 x 29 | 64 | none | Swivel 608ZZ pocket underneath. Inserts on top for the lidar mount. |
-| `caster_bridge_rear.stl` | 1 | grey PETG | 66 x 136 x 29 | 64 | none |  |
-| `lidar_mount.stl` | 1 | black PETG | 74 x 74 x 42 | 34 | 11 cm² | Lifts the RPLIDAR C1 to the slot in the shell. |
-| `caster_fork_front.stl` | 1 | black PETG | 46 x 46 x 36 | 18 | none |  |
-| `caster_wheel_front.stl` | 1 | black PETG | 40 x 40 x 22 | 15 | none | Two 608ZZ pressed in. TPU 95A if your printer does it, PETG otherwise. |
-| `caster_fork_rear.stl` | 1 | black PETG | 46 x 46 x 36 | 18 | none |  |
-| `caster_wheel_rear.stl` | 1 | black PETG | 40 x 40 x 22 | 15 | none | Two 608ZZ pressed in. TPU 95A if your printer does it, PETG otherwise. |
-| `battery_cradle_l.stl` | 1 | grey PETG | 40 x 121 x 90 | 33 | 42 cm² | Two halves meet under the pack; the strap holds them together. |
-| `battery_cradle_r.stl` | 1 | grey PETG | 40 x 121 x 90 | 33 | 42 cm² | Two halves meet under the pack; the strap holds them together. |
-| `shelf_front_l.stl` | 1 | grey PETG | 128 x 118 x 109 | 55 | none | Motor drivers and the ESP32 on the 20 mm grid. |
-| `shelf_rear_l.stl` | 1 | grey PETG | 131 x 122 x 109 | 57 | none | Bucks, fuse block, contactor. |
-| `shelf_front_r.stl` | 1 | grey PETG | 128 x 118 x 109 | 55 | none | Motor drivers and the ESP32 on the 20 mm grid. |
-| `shelf_rear_r.stl` | 1 | grey PETG | 131 x 122 x 109 | 57 | none | Bucks, fuse block, contactor. |
-| `joiner_tab.stl` | 60 | grey PETG | 30 x 14 x 4 | 1 | none | Joins shell and pan tiles from inside. M3x10 into heat-set inserts. |
+| `pelvis_l.stl` | 1 | grey PETG | 198 x 118 x 138 | 192 | 6 cm² | Holds the left hip roll drum and half the waist deck. Bolts to pelvis_r across y = 0. |
+| `pelvis_r.stl` | 1 | grey PETG | 198 x 118 x 138 | 192 | 6 cm² |  |
+| `pelvis_cover_l.stl` | 1 | black PETG | 129 x 149 x 105 | 73 | 19 cm² | Wraps the hip roll drums. One screw into the roll cap's pad. |
+| `pelvis_cover_r.stl` | 1 | black PETG | 129 x 149 x 105 | 73 | 19 cm² |  |
+| `c65_housing.stl` | 9 | grey PETG | 90 x 90 x 58 | 127 | 19 cm² | Ring pins press in from the front, then the output bearing from behind. PETG-CF or PLA; BHL prints PLA. |
+| `c65_carrier.stl` | 9 | black PETG | 66 x 66 x 16 | 30 | none | Output flange. Inserts take the child link. Screw heads sit below the face. |
+| `c65_spacer.stl` | 9 | black PETG | 59 x 59 x 2 | 3 | none | Clamps the bearing's inner race. Output screws pass through. |
+| `c65_carrier_back.stl` | 9 | black PETG | 54 x 54 x 4 | 5 | none | Nuts for the output screws, behind disc 2. |
+| `c65_disc.stl` | 18 | TPU 95A | 58 x 58 x 5 | 11 | none | Cycloid disc, 15 lobes. Print 2 per actuator, 100% infill, 0.12 mm layers. |
+| `c65_ecc_hub.stl` | 9 | TPU 95A | 28 x 28 x 26 | 6 | none | Eccentric input. Screws to the rotor bell. 100% infill. |
+| `c65_rear_cap.stl` | 9 | grey PETG | 90 x 90 x 17 | 36 | none | Stator screws, magnet window, AS5600 and ESC bay. The parent link bolts through it. |
 
-## Mast and lift (1.35 kg)
+## Legs (4.36 kg)
 
 | File | Qty | Colour | Bed mm | g each | Support | Note |
 | --- | ---: | --- | --- | ---: | --- | --- |
-| `mast_0.stl` | 1 | white PETG | 120 x 148 x 166 | 206 | 17 cm² | Foot flange, rod sockets, screw bushing, homing pad. |
-| `mast_1.stl` | 1 | white PETG | 92 x 120 x 166 | 140 | none | Prints standing. Inserts in the top bosses. |
-| `mast_2.stl` | 1 | white PETG | 92 x 120 x 166 | 140 | none | Prints standing. Inserts in the top bosses. |
-| `mast_3.stl` | 1 | white PETG | 92 x 120 x 166 | 140 | none | Prints standing. Inserts in the top bosses. |
-| `mast_4.stl` | 1 | white PETG | 92 x 120 x 166 | 140 | none | Prints standing. Inserts in the top bosses. |
-| `mast_5.stl` | 1 | white PETG | 92 x 120 x 166 | 140 | none | Prints standing. Inserts in the top bosses. |
-| `mast_cap.stl` | 1 | black PETG | 92 x 120 x 92 | 170 | 98 cm² | NEMA 17 plate, rod tops, light ring groove. Prints upside down. |
-| `carriage.stl` | 1 | grey PETG | 84 x 102 x 172 | 270 | 61 cm² | Four LM12UU press in. T8 nut from below. Tongue nuts drop into the slots. |
+| `hip_roll_link_l.stl` | 1 | grey PETG | 82 x 90 x 97 | 38 | none | Roll output to the top of the yaw drum. 5 walls, 40%. |
+| `hip_yaw_link_l.stl` | 1 | grey PETG | 106 x 111 x 93 | 49 | none | Yaw output down the inboard side to the hip pitch drum. |
+| `thigh_upper_l.stl` | 1 | grey PETG | 106 x 134 x 37 | 47 | 9 cm² | Hip pitch output and the top tube clamp. |
+| `thigh_lower_l.stl` | 1 | grey PETG | 106 x 134 x 37 | 43 | 8 cm² | Knee rear cap and the bottom tube clamp. |
+| `shank_upper_l.stl` | 1 | grey PETG | 106 x 134 x 35 | 45 | 9 cm² | Knee output and the top tube clamp. |
+| `shank_lower_l.stl` | 1 | grey PETG | 90 x 149 x 35 | 38 | 8 cm² | Ankle pitch rear cap and the bottom tube clamp. |
+| `ankle_link_l.stl` | 1 | grey PETG | 179 x 90 x 79 | 50 | none | Ankle pitch output forward to the roll drum on the instep. |
+| `foot_frame_l.stl` | 1 | black PETG | 66 x 80 x 82 | 35 | none | Roll output plate; the flange bolts the two sole pieces together. |
+| `sole_heel_l.stl` | 1 | black PETG | 158 x 100 x 14 | 53 | none | 5 walls, 30%. |
+| `sole_toe_l.stl` | 1 | black PETG | 82 x 100 x 14 | 27 | none | 5 walls, 30%. |
+| `tread_heel_l.stl` | 1 | rubber | 156 x 98 x 6 | 58 | none | TPU 95A, glued under the sole. |
+| `tread_toe_l.stl` | 1 | rubber | 80 x 98 x 6 | 28 | none | TPU 95A. |
+| `thigh_cover_f_l.stl` | 1 | white PETG | 178 x 92 x 48 | 46 | 132 cm² | Cover. Two screws into the tube clamps. |
+| `thigh_cover_b_l.stl` | 1 | white PETG | 178 x 92 x 49 | 46 | 131 cm² | Cover. Two screws into the tube clamps. |
+| `shank_cover_f_l.stl` | 1 | white PETG | 160 x 88 x 37 | 35 | 118 cm² | Cover. Two screws into the tube clamps. |
+| `shank_cover_b_l.stl` | 1 | white PETG | 160 x 88 x 53 | 42 | 118 cm² | Cover. Two screws into the tube clamps. |
+| `c80_housing.stl` | 6 | grey PETG | 106 x 106 x 66 | 168 | 28 cm² | Ring pins press in from the front, then the output bearing from behind. PETG-CF or PLA; BHL prints PLA. |
+| `c80_carrier.stl` | 6 | black PETG | 82 x 82 x 18 | 56 | none | Output flange. Inserts take the child link. Screw heads sit below the face. |
+| `c80_spacer.stl` | 6 | black PETG | 74 x 74 x 2 | 5 | none | Clamps the bearing's inner race. Output screws pass through. |
+| `c80_carrier_back.stl` | 6 | black PETG | 69 x 69 x 5 | 11 | none | Nuts for the output screws, behind disc 2. |
+| `c80_disc.stl` | 12 | TPU 95A | 73 x 74 x 7 | 23 | none | Cycloid disc, 15 lobes. Print 2 per actuator, 100% infill, 0.12 mm layers. |
+| `c80_ecc_hub.stl` | 6 | TPU 95A | 33 x 33 x 32 | 14 | none | Eccentric input. Screws to the rotor bell. 100% infill. |
+| `c80_rear_cap.stl` | 6 | grey PETG | 106 x 106 x 17 | 46 | none | Stator screws, magnet window, AS5600 and ESC bay. The parent link bolts through it. |
+| `c50_housing.stl` | 6 | grey PETG | 74 x 74 x 55 | 96 | 10 cm² | Ring pins press in from the front, then the output bearing from behind. PETG-CF or PLA; BHL prints PLA. |
+| `c50_carrier.stl` | 6 | black PETG | 48 x 48 x 13 | 14 | none | Output flange. Inserts take the child link. Screw heads sit below the face. |
+| `c50_spacer.stl` | 6 | black PETG | 44 x 44 x 2 | 2 | none | Clamps the bearing's inner race. Output screws pass through. |
+| `c50_carrier_back.stl` | 6 | black PETG | 39 x 39 x 4 | 3 | none | Nuts for the output screws, behind disc 2. |
+| `c50_disc.stl` | 12 | TPU 95A | 42 x 42 x 5 | 6 | none | Cycloid disc, 15 lobes. Print 2 per actuator, 100% infill, 0.12 mm layers. |
+| `c50_ecc_hub.stl` | 6 | TPU 95A | 24 x 24 x 26 | 3 | none | Eccentric input. Screws to the rotor bell. 100% infill. |
+| `c50_rear_cap.stl` | 6 | grey PETG | 74 x 74 x 17 | 27 | none | Stator screws, magnet window, AS5600 and ESC bay. The parent link bolts through it. |
+| `hip_roll_link_r.stl` | 1 | grey PETG | 82 x 90 x 97 | 38 | none | Roll output to the top of the yaw drum. 5 walls, 40%. |
+| `hip_yaw_link_r.stl` | 1 | grey PETG | 106 x 111 x 93 | 49 | none | Yaw output down the inboard side to the hip pitch drum. |
+| `thigh_upper_r.stl` | 1 | grey PETG | 106 x 134 x 37 | 47 | 9 cm² | Hip pitch output and the top tube clamp. |
+| `thigh_lower_r.stl` | 1 | grey PETG | 106 x 134 x 37 | 43 | 8 cm² | Knee rear cap and the bottom tube clamp. |
+| `shank_upper_r.stl` | 1 | grey PETG | 106 x 134 x 35 | 45 | 9 cm² | Knee output and the top tube clamp. |
+| `shank_lower_r.stl` | 1 | grey PETG | 90 x 149 x 35 | 38 | 8 cm² | Ankle pitch rear cap and the bottom tube clamp. |
+| `ankle_link_r.stl` | 1 | grey PETG | 179 x 90 x 79 | 50 | none | Ankle pitch output forward to the roll drum on the instep. |
+| `foot_frame_r.stl` | 1 | black PETG | 66 x 80 x 82 | 35 | none | Roll output plate; the flange bolts the two sole pieces together. |
+| `sole_heel_r.stl` | 1 | black PETG | 158 x 100 x 14 | 53 | none | 5 walls, 30%. |
+| `sole_toe_r.stl` | 1 | black PETG | 82 x 100 x 14 | 27 | none | 5 walls, 30%. |
+| `tread_heel_r.stl` | 1 | rubber | 156 x 98 x 6 | 58 | none | TPU 95A, glued under the sole. |
+| `tread_toe_r.stl` | 1 | rubber | 80 x 98 x 6 | 28 | none | TPU 95A. |
+| `thigh_cover_f_r.stl` | 1 | white PETG | 178 x 92 x 48 | 46 | 132 cm² | Cover. Two screws into the tube clamps. |
+| `thigh_cover_b_r.stl` | 1 | white PETG | 178 x 92 x 49 | 46 | 132 cm² | Cover. Two screws into the tube clamps. |
+| `shank_cover_f_r.stl` | 1 | white PETG | 160 x 88 x 37 | 35 | 118 cm² | Cover. Two screws into the tube clamps. |
+| `shank_cover_b_r.stl` | 1 | white PETG | 160 x 88 x 53 | 42 | 118 cm² | Cover. Two screws into the tube clamps. |
 
-## Torso (1.60 kg)
+## Torso (0.65 kg)
 
 | File | Qty | Colour | Bed mm | g each | Support | Note |
 | --- | ---: | --- | --- | ---: | --- | --- |
-| `torso_back_plate.stl` | 1 | grey PETG | 163 x 140 x 8 | 124 | none | Takes the lift tongue, the yokes and the Pi and USB grid. |
-| `yoke_l.stl` | 1 | grey PETG | 105 x 143 x 116 | 256 | 19 cm² | Holds the left DM-J4340 (J1). Prints on its centre face, cup up. 5 walls, 30% infill. |
-| `yoke_r.stl` | 1 | grey PETG | 105 x 143 x 116 | 256 | 19 cm² | Mirror of yoke_l. |
-| `neck_mount.stl` | 1 | grey PETG | 108 x 70 x 28 | 42 | 8 cm² | Pan servo cradle, bridges the yokes. |
-| `gm_housing.stl` | 8 | white PETG | 70 x 66 x 71 | 34 | 17 cm² | Ring gear inside. Prints flange-down; PETG-CF or nylon if you have it. |
-| `gm_cap.stl` | 8 | white PETG | 52 x 31 x 3 | 3 | none | Closes the servo sleeve. |
-| `gm_carrier.stl` | 8 | black PETG | 44 x 44 x 13 | 9 | 6 cm² | Output: hub runs in the 6807, disc takes the link's 6 x M3. |
-| `gm_carrier_back.stl` | 8 | black PETG | 44 x 44 x 2 | 2 | none | Back plate; the three M3 x 20 pins screw through it. |
-| `gm_sun.stl` | 8 | TPU 95A | 21 x 21 x 21 | 2 | none | 12 T on the servo horn. 100% infill. |
-| `gm_planet.stl` | 24 | TPU 95A | 20 x 20 x 13 | 2 | none | 18 T planet. Print 3 per module, 100% infill. |
-| `torso_lower_l.stl` | 1 | white PETG | 150 x 120 x 120 | 111 | 7 cm² | Lower tier prints floor-down; upper tier prints top-down. |
-| `torso_lower_r.stl` | 1 | white PETG | 150 x 120 x 120 | 111 | 7 cm² | Lower tier prints floor-down; upper tier prints top-down. |
-| `torso_upper_l.stl` | 1 | white PETG | 150 x 120 x 130 | 122 | 13 cm² | Lower tier prints floor-down; upper tier prints top-down. |
-| `torso_upper_r.stl` | 1 | white PETG | 150 x 120 x 130 | 122 | 13 cm² | Lower tier prints floor-down; upper tier prints top-down. |
+| `torso_base.stl` | 1 | grey PETG | 136 x 174 x 5 | 93 | none | Waist output plate and the chest floor. |
+| `side_frame_l.stl` | 1 | grey PETG | 96 x 174 x 19 | 62 | 60 cm² | Left shoulder pitch drum's cap. |
+| `side_frame_r.stl` | 1 | grey PETG | 96 x 174 x 19 | 62 | 60 cm² |  |
+| `neck_plate.stl` | 1 | grey PETG | 120 x 112 x 28 | 75 | 8 cm² | Pan servo cradle; ties the frames. |
+| `battery_cage.stl` | 1 | grey PETG | 127 x 83 x 54 | 35 | 5 cm² | The pack stands in it; a strap closes the front. |
+| `electronics_plate.stl` | 1 | grey PETG | 80 x 112 x 18 | 30 | none | Pi 5 in front, CAN adapters and the power board behind. |
+| `chest_front_l.stl` | 1 | white PETG | 143 x 139 x 184 | 91 | 15 cm² | Chest shell. Seam bolts inside; lugs screw up from under the base plate. |
+| `chest_front_r.stl` | 1 | white PETG | 143 x 139 x 184 | 91 | 15 cm² | Chest shell. Seam bolts inside; lugs screw up from under the base plate. |
+| `chest_back_l.stl` | 1 | white PETG | 38 x 138 x 184 | 53 | 8 cm² | Chest shell. Seam bolts inside; lugs screw up from under the base plate. |
+| `chest_back_r.stl` | 1 | white PETG | 38 x 138 x 184 | 52 | 9 cm² | Chest shell. Seam bolts inside; lugs screw up from under the base plate. |
 
-## Head (0.36 kg)
+## Head (0.37 kg)
 
 | File | Qty | Colour | Bed mm | g each | Support | Note |
 | --- | ---: | --- | --- | ---: | --- | --- |
@@ -95,40 +108,37 @@ The STLs in `cad/stl/` are already oriented: flat face down, no rotating. Grams 
 | `neck_yoke.stl` | 1 | black PETG | 54 x 42 x 64 | 28 | 20 cm² | Pan horn below, tilt servo cradle above. |
 | `head_frame.stl` | 1 | grey PETG | 92 x 128 x 124 | 70 | 82 cm² | Tilt horn and idler, camera post, eye plate. |
 | `eye_plate.stl` | 1 | grey PETG | 46 x 110 x 25 | 15 | 17 cm² | Two GC9A01 round TFTs. |
-| `visor.stl` | 1 | black PETG | 88 x 136 x 5 | 23 | none | Black PETG, face down. Eye and camera windows. |
-| `head_lower.stl` | 1 | white PETG | 120 x 176 x 24 | 57 | 9 cm² | Floor down. |
-| `head_upper.stl` | 1 | white PETG | 120 x 176 x 120 | 147 | 14 cm² | Top down. Visor fits from inside. |
+| `visor.stl` | 1 | black PETG | 114 x 140 x 14 | 50 | 125 cm² | Snaps in from the front after the frame. Outer lip, three clips. |
+| `head_shell.stl` | 1 | white PETG | 144 x 176 x 120 | 183 | 70 cm² | One piece, face opening up. Frame slides in through the visor; four screws up through the floor. |
 
-## Arms (0.78 kg)
+## Arms (0.80 kg)
 
 | File | Qty | Colour | Bed mm | g each | Support | Note |
 | --- | ---: | --- | --- | ---: | --- | --- |
-| `shoulder_l.stl` | 1 | white PETG | 52 x 66 x 71 | 25 | 16 cm² | J1 output to the J2 cup. Screw it to J1 before J2 goes in. |
-| `clevis_l.stl` | 1 | grey PETG | 136 x 66 x 68 | 35 | 22 cm² | J2 output, holds J3. |
-| `upper_arm_a_l.stl` | 1 | white PETG | 179 x 64 x 33 | 40 | 68 cm² | Clamshell half. Prints on the split face. |
-| `upper_arm_b_l.stl` | 1 | white PETG | 179 x 64 x 33 | 40 | 68 cm² | Clamshell half with the nut traps. |
-| `elbow_l.stl` | 1 | grey PETG | 54 x 91 x 58 | 31 | none | J4 output to the forearm flange. |
+| `shoulder_l.stl` | 1 | grey PETG | 90 x 99 x 78 | 37 | none | J1 output to the J2 cap. Screw it to J1 before J2 goes on. |
+| `clevis_l.stl` | 1 | grey PETG | 87 x 74 x 82 | 29 | none | J2 output, holds the J3 cap. |
+| `upper_arm_l.stl` | 1 | white PETG | 74 x 156 x 78 | 66 | 91 cm² | J3 output, tube, J4 cap on the inboard cheek. |
+| `elbow_l.stl` | 1 | grey PETG | 54 x 88 x 72 | 32 | none | J4 output to the forearm flange. |
 | `forearm_a_l.stl` | 1 | white PETG | 162 x 54 x 27 | 51 | 54 cm² |  |
 | `forearm_b_l.stl` | 1 | white PETG | 162 x 54 x 27 | 51 | 52 cm² |  |
-| `wrist_l.stl` | 1 | black PETG | 57 x 98 x 64 | 39 | 54 cm² | J5 horn and idler, holds J6. |
-| `palm_l.stl` | 1 | black PETG | 62 x 110 x 58 | 52 | 36 cm² | J6 horn on top, J7 inside, rack channels underneath. |
+| `wrist_l.stl` | 1 | black PETG | 57 x 98 x 64 | 49 | 43 cm² | J5 horn and idler, holds J6. Rounded neck clears the forearm sweep. |
+| `palm_l.stl` | 1 | black PETG | 110 x 69 x 73 | 55 | 71 cm² | J6 horn on top, J7 inside, rack channels underneath, camera hood on the back. |
 | `pinion_l.stl` | 1 | grey PETG | 27 x 27 x 8 | 2 | none | 16T module 1.5 on the J7 horn. 100% infill. |
-| `finger_a_l.stl` | 1 | black PETG | 68 x 70 x 31 | 10 | none | Rack, drop and finger in one piece. Slides in from the +y end. |
-| `finger_b_l.stl` | 1 | black PETG | 68 x 70 x 31 | 10 | none | Rack, drop and finger. Slides in from the -y end. |
-| `pad_a_l.stl` | 1 | TPU 95A | 24 x 44 x 3 | 2 | none | TPU 95A. |
-| `pad_b_l.stl` | 1 | TPU 95A | 24 x 44 x 3 | 2 | none | TPU 95A. |
-| `shoulder_r.stl` | 1 | white PETG | 52 x 66 x 71 | 25 | 16 cm² | J1 output to the J2 cup. Screw it to J1 before J2 goes in. |
-| `clevis_r.stl` | 1 | grey PETG | 136 x 66 x 68 | 35 | 22 cm² | J2 output, holds J3. |
-| `upper_arm_a_r.stl` | 1 | white PETG | 179 x 64 x 33 | 40 | 68 cm² | Clamshell half. Prints on the split face. |
-| `upper_arm_b_r.stl` | 1 | white PETG | 179 x 64 x 33 | 40 | 68 cm² | Clamshell half with the nut traps. |
-| `elbow_r.stl` | 1 | grey PETG | 54 x 91 x 58 | 31 | none | J4 output to the forearm flange. |
+| `finger_a_l.stl` | 1 | black PETG | 70 x 68 x 31 | 10 | none | Rack, drop and rounded finger. Slides in from the +y end. |
+| `finger_b_l.stl` | 1 | black PETG | 70 x 68 x 31 | 10 | none | Rack, drop and rounded finger. Slides in from the -y end. |
+| `pad_a_l.stl` | 1 | rubber | 44 x 24 x 3 | 2 | none | TPU 95A. |
+| `pad_b_l.stl` | 1 | rubber | 44 x 24 x 3 | 2 | none | TPU 95A. |
+| `shoulder_r.stl` | 1 | grey PETG | 90 x 99 x 78 | 37 | none | J1 output to the J2 cap. Screw it to J1 before J2 goes on. |
+| `clevis_r.stl` | 1 | grey PETG | 87 x 74 x 82 | 29 | none | J2 output, holds the J3 cap. |
+| `upper_arm_r.stl` | 1 | white PETG | 74 x 156 x 78 | 66 | 91 cm² | J3 output, tube, J4 cap on the inboard cheek. |
+| `elbow_r.stl` | 1 | grey PETG | 54 x 88 x 72 | 32 | none | J4 output to the forearm flange. |
 | `forearm_a_r.stl` | 1 | white PETG | 162 x 54 x 27 | 51 | 54 cm² |  |
 | `forearm_b_r.stl` | 1 | white PETG | 162 x 54 x 27 | 51 | 52 cm² |  |
-| `wrist_r.stl` | 1 | black PETG | 57 x 98 x 64 | 39 | 54 cm² | J5 horn and idler, holds J6. |
-| `palm_r.stl` | 1 | black PETG | 62 x 110 x 58 | 52 | 36 cm² | J6 horn on top, J7 inside, rack channels underneath. |
+| `wrist_r.stl` | 1 | black PETG | 57 x 98 x 64 | 49 | 43 cm² | J5 horn and idler, holds J6. Rounded neck clears the forearm sweep. |
+| `palm_r.stl` | 1 | black PETG | 110 x 69 x 73 | 55 | 71 cm² | J6 horn on top, J7 inside, rack channels underneath, camera hood on the back. |
 | `pinion_r.stl` | 1 | grey PETG | 27 x 27 x 8 | 2 | none | 16T module 1.5 on the J7 horn. 100% infill. |
-| `finger_a_r.stl` | 1 | black PETG | 68 x 70 x 31 | 10 | none | Rack, drop and finger in one piece. Slides in from the +y end. |
-| `finger_b_r.stl` | 1 | black PETG | 68 x 70 x 31 | 10 | none | Rack, drop and finger. Slides in from the -y end. |
-| `pad_a_r.stl` | 1 | TPU 95A | 24 x 44 x 3 | 2 | none | TPU 95A. |
-| `pad_b_r.stl` | 1 | TPU 95A | 24 x 44 x 3 | 2 | none | TPU 95A. |
+| `finger_a_r.stl` | 1 | black PETG | 70 x 68 x 31 | 10 | none | Rack, drop and rounded finger. Slides in from the +y end. |
+| `finger_b_r.stl` | 1 | black PETG | 70 x 68 x 31 | 10 | none | Rack, drop and rounded finger. Slides in from the -y end. |
+| `pad_a_r.stl` | 1 | rubber | 44 x 24 x 3 | 2 | none | TPU 95A. |
+| `pad_b_r.stl` | 1 | rubber | 44 x 24 x 3 | 2 | none | TPU 95A. |
 

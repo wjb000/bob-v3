@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
-"""Physics checks for Bob v3. Each test prints a line and a PASS/FAIL.
+"""Physics checks for Bob v3, the humanoid. Each test prints a line and a PASS/FAIL.
 
     .venv/bin/python sim/check.py            # all tests, writes sim/reports/check.json
+    .venv/bin/python sim/check.py stand one_leg
 
-1 stand     settle at home for 3 s, base must not move or tilt
-2 torque    gravity torque at every arm joint, worst pose, 0.5 kg in the hand, vs rated and peak
-3 hold      hold the arm straight out with 0.5 kg using the modelled actuators
-4 lift      raise the torso 0 -> 650 mm and back, measure time and error
-5 brake     drive at 0.8 m/s with the lift up and arms out, stop at 1-6 m/s^2, measure tilt
-6 push      horizontal shove at the head that tips it, torso up and arms out
-7 slope     steepest ramp it can stand on, same pose
-8 reach     sample the arm workspace without self-collision
+The legs run the controller a real robot would start with: joint position targets with PD in the actuator
+and a slow integral term on top (Hold), so a joint that carries weight still reaches its target.
+Nothing here walks. Walking needs a learned or model-based policy, as on the Berkeley Humanoid Lite;
+these tests check that the hardware can hold the poses that policy will need.
+
+1 stand     settle at home for 4 s on both feet: no drift, no tilt, joints on target
+2 squat     home -> deep squat (floor pose) -> home in 3 s each way, feet stay planted
+3 one_leg   shift the pelvis over the right foot, lift the left foot 4 cm, hold 4 s
+4 torque    joint torques measured in 2 and 3 and with 0.5 kg in each hand, vs each actuator's rated and peak
+5 hold      both arms straight out with 0.5 kg each while standing
+6 push      steady shove at the chest that tips it, forward and sideways
+7 slope     steepest ramp it stands on in the home pose, nose down and sideways
+8 reach     sample the arm workspace (stand and crouch) without self-collision
 9 tasks     IK to a floor object, a 0.91 m counter and a 1.55 m shelf, collision-free
 10 pick     scripted pick of a cube off a 0.75 m table, 40 random placements
 """
@@ -30,6 +36,8 @@ XML = HERE / "bob_v3.xml"
 OUT = HERE / "reports"
 PAYLOAD = 0.5  # kg
 RESULTS = {}
+LEG_J = ["hip_roll", "hip_yaw", "hip_pitch", "knee", "ankle_pitch", "ankle_roll"]
+ARM_J = ["shoulder_pitch", "shoulder_roll", "upper_arm_yaw", "elbow", "wrist_pitch", "wrist_roll"]
 
 
 def load():
@@ -73,228 +81,381 @@ def add_payload(m, kg):
         m.body_ipos[b] = (m0 * c0 + kg * p) / (m0 + kg)
 
 
+def size_of(m, joint):
+    """Rated and peak torque of the actuator on a joint, from the model's force range and the scene."""
+    scene = json.loads((HERE.parent / "cad" / "scene.json").read_text()) if (HERE.parent / "cad" / "scene.json").exists() else None
+    j = joint[2:] if joint[:2] in ("l_", "r_") else joint
+    if scene and j in scene["dims"]["actuators"]:
+        a = scene["dims"]["actuators"][j]
+        return a["tau_rated"], a["tau_peak"], a["size"]
+    peak = float(m.actuator_forcerange[act(m, joint), 1])
+    rated = {4.9: 1.57, 2.94: 0.98}.get(round(peak, 2), peak / 3)
+    return rated, peak, "sts"
+
+
+class Hold:
+    """Position targets for every actuator plus a slow integral term, like a real joint controller."""
+
+    def __init__(self, m, d, ki=1.0):
+        self.m, self.d, self.ki = m, d, ki
+        self.target = d.ctrl.copy()
+        self.integ = np.zeros(m.nu)
+        self.q_adr = np.array([m.jnt_qposadr[m.actuator_trnid[i, 0]] for i in range(m.nu)])
+        lo, hi = m.actuator_ctrlrange[:, 0], m.actuator_ctrlrange[:, 1]
+        self.lo, self.hi = lo, hi
+        self.integ_cap = 0.25  # rad of offset at most
+
+    def set(self, pose: dict):
+        for k, v in pose.items():
+            try:
+                self.target[act(self.m, k)] = v
+            except KeyError:
+                pass
+
+    def step(self, n=1):
+        m, d = self.m, self.d
+        for _ in range(n):
+            err = self.target - d.qpos[self.q_adr]
+            self.integ = np.clip(self.integ + self.ki * err * m.opt.timestep, -self.integ_cap, self.integ_cap)
+            d.ctrl[:] = np.clip(self.target + self.integ, self.lo - self.integ_cap, self.hi + self.integ_cap)
+            mujoco.mj_step(m, d)
+
+    def err(self, names=None):
+        e = self.target - self.d.qpos[self.q_adr]
+        if names is None:
+            return float(np.max(np.abs(e)))
+        return float(max(abs(e[act(self.m, n)]) for n in names))
+
+
+def _all(m, base):
+    return [f"{s}_{j}" for s in ("l", "r") for j in base]
+
+
+def ramp(h: Hold, a: dict, b: dict, seconds: float, track=None):
+    """Move every target from pose a to pose b linearly; track(t) is called each 10 ms."""
+    m = h.m
+    n = int(seconds / m.opt.timestep)
+    keys = set(a) | set(b)
+    for i in range(n):
+        f = (i + 1) / n
+        f = f * f * (3 - 2 * f)  # smoothstep
+        h.set({k: (1 - f) * a.get(k, 0.0) + f * b.get(k, 0.0) for k in keys})
+        h.step()
+        if track and i % 5 == 0:
+            track(i * m.opt.timestep)
+
+
+def feet_force(m, d):
+    """Vertical floor force under each foot, N."""
+    out = {"l": 0.0, "r": 0.0}
+    f6 = np.zeros(6)
+    for i in range(d.ncon):
+        c = d.contact[i]
+        names = (m.geom(c.geom1).name, m.geom(c.geom2).name)
+        if "floor" not in names:
+            continue
+        other = names[1] if names[0] == "floor" else names[0]
+        if not other.startswith("foot_"):
+            continue
+        mujoco.mj_contactForce(m, d, i, f6)
+        out[other[-1]] += abs(f6[0])
+    return out
+
+
+def leg_pose(hip, knee, side=None, roll=0.0):
+    d = dict(hip_pitch=hip, knee=knee, ankle_pitch=-(hip + knee), hip_roll=roll, ankle_roll=-roll)
+    if side:
+        return {f"{side}_{k}": v for k, v in d.items()}
+    return {f"{s}_{k}": v for s in ("l", "r") for k, v in d.items()}
+
+
+def pose_of_key(m, name):
+    k = m.key(name).id
+    return {m.actuator(i).name: float(m.key_ctrl[k, i]) for i in range(m.nu)}
+
+
+TORQUE_LOG = {}
+
+
+def log_torques(m, d, label):
+    TORQUE_LOG[label] = {m.actuator(i).name: float(d.actuator_force[i]) for i in range(m.nu)}
+
+
 # ---------------------------------------------------------------- 1 stand
 
 def test_stand():
     m, d = load()
     key(m, d, "home")
+    h = Hold(m, d)
     p0 = d.qpos[:3].copy()
-    for _ in range(int(3.0 / m.opt.timestep)):
-        mujoco.mj_step(m, d)
+    h.step(int(4.0 / m.opt.timestep))
     drift = float(np.linalg.norm(d.qpos[:2] - p0[:2]) * 1000)
-    err = max(abs(jq(m, d, m.joint(m.actuator_trnid[i, 0]).name) - d.ctrl[i]) for i in range(m.nu)
-              if not m.actuator(i).name.startswith("wheel"))
     t = tilt_deg(d)
-    report("stand", drift < 5 and t < 1.5 and err < 0.03, drift_mm=round(drift, 2), tilt_deg=round(t, 2),
-           max_track_err=round(float(err), 4))
+    err = h.err()
+    f = feet_force(m, d)
+    log_torques(m, d, "stand")
+    w = float(sum(m.body_mass) * 9.81)
+    report("stand", drift < 10 and t < 2.0 and err < 0.02, drift_mm=round(drift, 2), tilt_deg=round(t, 2),
+           max_track_err_rad=round(err, 4), weight_N=round(w, 1), feet_N={k: round(v, 1) for k, v in f.items()})
 
 
-# ---------------------------------------------------------------- 2 torque
+# ---------------------------------------------------------------- 2 squat
 
-ARM_J = ["shoulder_pitch", "shoulder_roll", "upper_arm_yaw", "elbow", "wrist_pitch", "wrist_roll", "gripper"]
-RATING = {"shoulder_pitch": (6.7, 20.8), "shoulder_roll": (6.7, 20.8), "upper_arm_yaw": (4.2, 12.5), "elbow": (4.2, 12.5),
-          "wrist_pitch": (1.57, 4.9), "wrist_roll": (0.98, 2.94), "gripper": (0.98, 2.94)}
-
-
-def gravity_torques(m, d, pose):
+def test_squat():
+    m, d = load()
     key(m, d, "home")
-    for k, v in pose.items():
-        d.qpos[m.jnt_qposadr[m.joint(k).id]] = v
-    d.qvel[:] = 0
-    d.qacc[:] = 0
-    mujoco.mj_inverse(m, d)
-    return {j: float(d.qfrc_inverse[m.jnt_dofadr[m.joint(j).id]]) for j in (f"l_{n}" for n in ARM_J if n != "gripper")}
+    h = Hold(m, d)
+    h.step(int(1.0 / m.opt.timestep))
+    home = pose_of_key(m, "home")
+    floor = pose_of_key(m, "floor")
+    floor_legs = {k: v for k, v in floor.items() if any(k.endswith(j) for j in LEG_J)}
+    down = {**home, **floor_legs}
+    worst = {"tilt": 0.0, "err": 0.0}
+    feet0 = {s: d.xpos[m.body(f"{s}_foot").id].copy() for s in ("l", "r")}
 
+    def track(_t):
+        worst["tilt"] = max(worst["tilt"], tilt_deg(d))
+        worst["err"] = max(worst["err"], h.err(_all(m, LEG_J)))
+
+    ramp(h, home, down, 3.0, track)
+    h.step(int(1.0 / m.opt.timestep))
+    log_torques(m, d, "squat")
+    z_low = float(d.qpos[2])
+    ramp(h, down, home, 3.0, track)
+    h.step(int(1.0 / m.opt.timestep))
+    slip = max(float(np.linalg.norm((d.xpos[m.body(f"{s}_foot").id] - feet0[s])[:2]) * 1000) for s in ("l", "r"))
+    sat = {m.actuator(i).name: round(float(v), 1) for i, v in enumerate(TORQUE_LOG["squat"].values())
+           if abs(v) >= 0.99 * m.actuator_forcerange[i, 1]}
+    report("squat", worst["tilt"] < 8 and slip < 15 and not sat, pelvis_drop_mm=round((key_z(m, "home") - z_low) * 1000, 1),
+           worst_tilt_deg=round(worst["tilt"], 2), worst_leg_err_rad=round(worst["err"], 3), foot_slip_mm=round(slip, 1), saturated=sat)
+
+
+def key_z(m, name):
+    return float(m.key_qpos[m.key(name).id, 2])
+
+
+# ---------------------------------------------------------------- 3 one leg
+
+BAL_KP, BAL_KD = 4.0, 0.4  # rad of leg lean per metre of CoM offset, and per m/s
+SHIFT_M = 0.080  # first guess for the pelvis shift over the stance foot; corrected from the measured CoM
+
+
+def one_leg_poses(m, leg_len, phi=None):
+    """Lean both legs so the pelvis moves over the right foot, then fold the left leg."""
+    home = pose_of_key(m, "home")
+    phi = math.asin(SHIFT_M / leg_len) if phi is None else phi
+    shift = dict(home)
+    # pelvis moves -y over the right foot: both feet move +y relative to the pelvis
+    shift.update({"l_hip_roll": phi, "l_ankle_roll": -phi, "r_hip_roll": -phi, "r_ankle_roll": phi})
+    lift = dict(shift)
+    lift.update({"l_hip_pitch": home["l_hip_pitch"] - 0.30, "l_knee": home["l_knee"] + 0.60, "l_ankle_pitch": home["l_ankle_pitch"] - 0.30})
+    return home, shift, lift
+
+
+def _com_y_off(m, d):
+    """CoM y minus the right sole's centre y, metres."""
+    foot = np.mean([d.geom_xpos[m.geom(f"foot_{p}_r").id][1] for p in ("heel", "toe")])
+    return float(d.subtree_com[m.body("pelvis").id][1] - foot)
+
+
+def test_one_leg():
+    m, d = load()
+    key(m, d, "home")
+    h = Hold(m, d)
+    h.step(int(1.0 / m.opt.timestep))
+    leg_len = abs(d.xanchor[m.joint("r_hip_roll").id][2] - d.xanchor[m.joint("r_ankle_roll").id][2])
+    worst = {"tilt": 0.0}
+
+    def track(_t):
+        worst["tilt"] = max(worst["tilt"], tilt_deg(d))
+
+    # shift, measure how far the CoM moved per radian of lean, and correct until it is over the right foot
+    off0 = _com_y_off(m, d)
+    home, shift, _ = one_leg_poses(m, leg_len)
+    ramp(h, home, shift, 2.0, track)
+    h.step(int(0.5 / m.opt.timestep))
+    phi = shift["l_hip_roll"]
+    for _ in range(3):
+        off = _com_y_off(m, d)
+        gain = (off0 - off) / phi  # metres of CoM per rad, positive
+        new = phi + off / gain
+        _, nxt, _ = one_leg_poses(m, leg_len, new)
+        ramp(h, shift, nxt, 1.0, track)
+        h.step(int(0.5 / m.opt.timestep))
+        shift, phi = nxt, new
+    _, shift, lift = one_leg_poses(m, leg_len, phi)
+    com_off_mm = _com_y_off(m, d) * 1000
+    # Fold the left leg over 1.5 s and hold 4 s. A stabilizer keeps the CoM over the right foot: the leg lean
+    # follows the measured CoM offset and its rate (the ankle/hip strategy any standing controller runs).
+    lf = m.body("l_foot").id
+    clear = []
+    prev = _com_y_off(m, d)
+    n_up = int(1.5 / m.opt.timestep)
+    for i in range(n_up + int(4.0 / m.opt.timestep)):
+        f = min(1.0, i / n_up)
+        f = f * f * (3 - 2 * f)
+        off = _com_y_off(m, d)
+        lean = phi + BAL_KP * off + BAL_KD * (off - prev) / m.opt.timestep
+        prev = off
+        tgt = {k: (1 - f) * shift[k] + f * lift[k] for k in lift}
+        tgt.update({"l_hip_roll": lean, "l_ankle_roll": -lean, "r_hip_roll": -lean, "r_ankle_roll": lean})
+        h.set(tgt)
+        h.step()
+        if i % 50 == 0:
+            worst["tilt"] = max(worst["tilt"], tilt_deg(d))
+            if i > n_up:
+                clear.append(feet_force(m, d)["l"])
+    log_torques(m, d, "one_leg")
+    lift_mm = float((d.xpos[lf][2] - key_foot_z(m, "l")) * 1000)
+    ok = worst["tilt"] < 6 and max(clear) < 1.0 and lift_mm > 25
+    report("one_leg", ok, lean_rad=round(phi, 3), com_over_foot_mm=round(com_off_mm, 1), left_foot_up_mm=round(lift_mm, 1),
+           worst_tilt_deg=round(worst["tilt"], 2), left_foot_load_N=round(max(clear), 2),
+           stance_err_rad=round(h.err(["r_hip_roll", "r_hip_pitch", "r_knee", "r_ankle_pitch", "r_ankle_roll"]), 4))
+
+
+def key_foot_z(m, side):
+    dd = mujoco.MjData(m)
+    mujoco.mj_resetDataKeyframe(m, dd, m.key("home").id)
+    mujoco.mj_forward(m, dd)
+    return float(dd.xpos[m.body(f"{side}_foot").id][2])
+
+
+# ---------------------------------------------------------------- 4 torque
 
 def test_torque():
-    m, d = load()
-    add_payload(m, PAYLOAD)
-    poses = {
-        "arm forward": {"lift": 0.4, "l_shoulder_pitch": -1.5708, "l_elbow": 0.0, "l_wrist_pitch": 0.0},
-        "arm sideways": {"lift": 0.4, "l_shoulder_roll": 1.5708, "l_elbow": 0.0},
-        "forearm out": {"lift": 0.4, "l_shoulder_pitch": 0.0, "l_elbow": -1.5708, "l_wrist_pitch": 0.0},
-        "wrist out": {"lift": 0.4, "l_shoulder_pitch": 0.0, "l_elbow": -1.5708, "l_wrist_pitch": -1.5708 * 0 + 0.0},
-        "yaw loaded": {"lift": 0.4, "l_shoulder_pitch": -1.5708, "l_upper_arm_yaw": 1.5708, "l_elbow": -1.5708},
-    }
-    worst = {j: 0.0 for j in ARM_J if j != "gripper"}
-    table = {}
-    for pname, pose in poses.items():
-        tau = gravity_torques(m, d, pose)
-        table[pname] = {k[2:]: round(v, 2) for k, v in tau.items()}
-        for k, v in tau.items():
-            worst[k[2:]] = max(worst[k[2:]], abs(v))
+    """Holding torque per joint, measured, across stand, squat, one leg and arms out with payload."""
+    if "squat" not in TORQUE_LOG:
+        test_squat()
+    if "one_leg" not in TORQUE_LOG:
+        test_one_leg()
+    if "arms_out" not in TORQUE_LOG:
+        test_hold()
+    m, _ = load()
+    joints = _all(m, LEG_J) + ["waist_yaw"] + _all(m, ARM_J)
     rows = []
     ok = True
-    for j in worst:
-        rated, peak = RATING[j]
-        r = worst[j] / rated
-        rows.append(dict(joint=j, worst_Nm=round(worst[j], 2), rated_Nm=rated, peak_Nm=peak, of_rated=round(r, 2),
-                         of_peak=round(worst[j] / peak, 2)))
-        ok &= worst[j] <= peak * 0.8
+    for j in joints:
+        vals = {lab: abs(t.get(j, 0.0)) for lab, t in TORQUE_LOG.items()}
+        lab = max(vals, key=vals.get)
+        rated, peak, size = size_of(m, j)
+        w = vals[lab]
+        rows.append(dict(joint=j, actuator=size, worst_Nm=round(w, 2), pose=lab, rated_Nm=rated, peak_Nm=peak,
+                         of_rated=round(w / rated, 2), of_peak=round(w / peak, 2)))
+        ok &= w <= 0.8 * peak
     for r in rows:
-        print(f"        {r['joint']:15s} {r['worst_Nm']:6.2f} N·m  rated {r['rated_Nm']:5.2f}  peak {r['peak_Nm']:5.2f}"
-              f"  {100 * r['of_rated']:5.0f}% of rated  {100 * r['of_peak']:4.0f}% of peak")
-    report("torque", ok, payload_kg=PAYLOAD, rows=rows, poses=table)
+        if r["joint"].startswith("r_") and r["joint"][2:] in ARM_J:
+            continue
+        print(f"        {r['joint']:17s} {r['actuator']:4s} {r['worst_Nm']:6.2f} N·m in {r['pose']:8s} rated {r['rated_Nm']:5.2f} "
+              f"peak {r['peak_Nm']:5.1f}  {100 * r['of_rated']:4.0f}% of rated  {100 * r['of_peak']:4.0f}% of peak")
+    report("torque", ok, payload_kg=PAYLOAD, rows=rows)
 
 
-# ---------------------------------------------------------------- 3 hold
+# ---------------------------------------------------------------- 5 hold
+
+ARMS_OUT = {f"{s}_{k}": v for s in ("l", "r") for k, v in dict(shoulder_pitch=-1.5708, shoulder_roll=0.0, elbow=0.0, wrist_pitch=0.0).items()}
+
 
 def test_hold():
     m, d = load()
     add_payload(m, PAYLOAD)
     key(m, d, "home")
-    targets = {"lift": 0.4, "l_shoulder_pitch": -1.5708, "l_elbow": 0.0, "l_wrist_pitch": 0.0,
-               "r_shoulder_pitch": -1.5708, "r_elbow": 0.0, "r_wrist_pitch": 0.0}
-    for k, v in targets.items():
-        d.ctrl[act(m, k)] = v
-    for _ in range(int(4.0 / m.opt.timestep)):
-        mujoco.mj_step(m, d)
-    errs = {k: round(math.degrees(abs(jq(m, d, k) - v)), 2) for k, v in targets.items() if k != "lift"}
+    h = Hold(m, d)
+    h.step(int(0.5 / m.opt.timestep))
+    ramp(h, pose_of_key(m, "home"), {**pose_of_key(m, "home"), **ARMS_OUT}, 2.0)
+    h.step(int(3.0 / m.opt.timestep))
+    log_torques(m, d, "arms_out")
+    errs = {k: round(math.degrees(abs(jq(m, d, k) - v)), 2) for k, v in ARMS_OUT.items()}
     sat = {m.actuator(i).name: round(float(d.actuator_force[i]), 2) for i in range(m.nu)
-           if abs(d.actuator_force[i]) >= 0.99 * m.actuator_forcerange[i, 1] and not m.actuator(i).name.startswith("wheel")}
+           if abs(d.actuator_force[i]) >= 0.99 * m.actuator_forcerange[i, 1]}
     t = tilt_deg(d)
     worst = max(errs.values())
-    report("hold", worst < 3.0 and not sat and t < 3, worst_err_deg=worst, tilt_deg=round(t, 2), saturated=sat, errors=errs)
+    report("hold", worst < 2.0 and not sat and t < 3, worst_err_deg=worst, tilt_deg=round(t, 2), saturated=sat, errors=errs)
 
 
-# ---------------------------------------------------------------- 4 lift
+# ---------------------------------------------------------------- 6 push
 
-LIFT_SPEED = 0.025  # m/s: NEMA 17 at 750 rpm on a 2 mm lead. The controller ramps the target at this rate.
-DRIVE_ACCEL = 1.0  # m/s^2, the base controller's ramp
-WHEEL_R = 0.05035
-
-
-def ramp_lift(m, d, a, target, dt):
-    cur = d.ctrl[a]
-    step = LIFT_SPEED * dt
-    d.ctrl[a] = cur + max(-step, min(step, target - cur))
-
-
-def test_lift():
-    m, d = load()
-    add_payload(m, PAYLOAD)
-    key(m, d, "home")
-    a = act(m, "lift")
-    lo, hi = m.actuator_ctrlrange[a]
-    d.ctrl[a] = jq(m, d, "lift")
-    t_up = None
-    worst_lag = 0.0
-    for i in range(int(40.0 / m.opt.timestep)):
-        ramp_lift(m, d, a, hi, m.opt.timestep)
-        mujoco.mj_step(m, d)
-        worst_lag = max(worst_lag, abs(d.ctrl[a] - jq(m, d, "lift")))
-        if t_up is None and jq(m, d, "lift") > hi - 0.002:
-            t_up = d.time
-    err_up = abs(jq(m, d, "lift") - hi) * 1000
-    f = float(d.actuator_force[a])
-    report("lift", t_up is not None and err_up < 2.0 and abs(f) < m.actuator_forcerange[a, 1] * 0.9,
-           travel_mm=round((hi - lo) * 1000), speed_mm_s=LIFT_SPEED * 1000, time_s=round(t_up or -1, 1),
-           worst_lag_mm=round(worst_lag * 1000, 2), hold_err_mm=round(err_up, 2), hold_force_N=round(f, 1))
-
-
-# ---------------------------------------------------------------- 5 brake
-
-def _drive(decel, v=0.6):
-    """Raise the torso, arms out, drive at v with the ramp, then stop at `decel`. Returns max tilt and top speed."""
-    m, d = load()
-    add_payload(m, PAYLOAD)
-    key(m, d, "home")
-    up = {"lift": 0.65, "l_shoulder_pitch": -1.2, "r_shoulder_pitch": -1.2, "l_elbow": -0.3, "r_elbow": -0.3}
-    for k, val in up.items():
-        d.ctrl[act(m, k)] = val
-    for _ in range(int(3.0 / m.opt.timestep)):
-        mujoco.mj_step(m, d)
-    wl, wr = act(m, "wheel_l"), act(m, "wheel_r")
-    dt = m.opt.timestep
-    cmd, max_tilt, top = 0.0, 0.0, 0.0
-    for _ in range(int((v / DRIVE_ACCEL + 1.5) / dt)):
-        cmd = min(v, cmd + DRIVE_ACCEL * dt)
-        d.ctrl[wl] = d.ctrl[wr] = cmd / WHEEL_R
-        mujoco.mj_step(m, d)
-        max_tilt = max(max_tilt, tilt_deg(d))
-        top = max(top, float(d.qvel[0]))
-    for _ in range(int((v / decel + 2.0) / dt)):
-        cmd = max(0.0, cmd - decel * dt)
-        d.ctrl[wl] = d.ctrl[wr] = cmd / WHEEL_R
-        mujoco.mj_step(m, d)
-        max_tilt = max(max_tilt, tilt_deg(d))
-    return max_tilt, top
-
-
-def test_brake():
-    rows = {}
-    for dec in (1.0, 2.0, 4.0, 6.0):
-        t, top = _drive(dec)
-        rows[str(dec)] = round(t, 2)
-    worst = max(rows.values())
-    report("brake", worst < 5.0 and top > 0.55, speed_mps=round(top, 2), max_tilt_deg=worst, tilt_by_decel=rows)
+def _tips(m, d, h, body, direction, force, seconds=2.0):
+    b = m.body(body).id
+    for i in range(int(seconds / m.opt.timestep)):
+        f = min(1.0, i * m.opt.timestep / 0.5) * force
+        d.xfrc_applied[b, :3] = np.asarray(direction) * f
+        h.step()
+        if tilt_deg(d) > 12 or d.qpos[2] < key_z(m, "home") - 0.15:
+            d.xfrc_applied[b, :3] = 0
+            return True
+    d.xfrc_applied[b, :3] = 0
+    return False
 
 
 def test_push():
-    """Torso up, arms out with 0.5 kg: the horizontal force at the head that starts a tip, front and back."""
+    m, _ = load()
     out = {}
-    for sign, name in ((1, "push_forward_N"), (-1, "push_back_N")):
+    for label, direction in (("forward_N", (1, 0, 0)), ("backward_N", (-1, 0, 0)), ("sideways_N", (0, 1, 0))):
         lo, hi = 0.0, 300.0
         for _ in range(9):
-            f = (lo + hi) / 2
-            m, d = load()
-            add_payload(m, PAYLOAD)
+            mid = (lo + hi) / 2
+            d = mujoco.MjData(m)
             key(m, d, "home")
-            for k, v in {"lift": 0.65, "l_shoulder_pitch": -1.2, "r_shoulder_pitch": -1.2, "l_elbow": -0.3, "r_elbow": -0.3}.items():
-                d.ctrl[act(m, k)] = v
-                d.qpos[m.jnt_qposadr[m.joint(k).id]] = v
-            for _ in range(int(1.0 / m.opt.timestep)):
-                mujoco.mj_step(m, d)
-            hb = m.body("head_tilt").id
-            tip = False
-            for _ in range(int(2.0 / m.opt.timestep)):
-                d.xfrc_applied[hb, 0] = sign * f
-                mujoco.mj_step(m, d)
-                if tilt_deg(d) > 12:
-                    tip = True
-                    break
-            lo, hi = (lo, f) if tip else (f, hi)
-        out[name] = round(lo, 1)
-    report("push", min(out.values()) > 25, **out)
+            h = Hold(m, d)
+            h.step(int(0.5 / m.opt.timestep))
+            if _tips(m, d, h, "torso", direction, mid):
+                hi = mid
+            else:
+                lo = mid
+        out[label] = round(lo, 1)
+    report("push", min(out.values()) >= 15.0, **out)
+
+
+# ---------------------------------------------------------------- 7 slope
+
+def _stands(m, ang, axis):
+    g = 9.81
+    m.opt.gravity[:] = 0
+    if axis == "pitch":
+        m.opt.gravity[0], m.opt.gravity[2] = g * math.sin(ang), -g * math.cos(ang)
+    else:
+        m.opt.gravity[1], m.opt.gravity[2] = g * math.sin(ang), -g * math.cos(ang)
+    d = mujoco.MjData(m)
+    key(m, d, "home")
+    h = Hold(m, d)
+    p0 = d.qpos[:2].copy()
+    for i in range(int(3.0 / m.opt.timestep)):
+        h.step()
+        if tilt_deg(d) > 10:
+            return False
+    return float(np.linalg.norm(d.qpos[:2] - p0)) < 0.05
 
 
 def test_slope():
-    """Static: the steepest ramp the robot stands on (worst pose), from the CoM and the contact points."""
-    m, d = load()
-    add_payload(m, PAYLOAD)
-    key(m, d, "home")
-    for k, v in {"lift": 0.65, "l_shoulder_pitch": -1.2, "r_shoulder_pitch": -1.2, "l_elbow": -0.3, "r_elbow": -0.3}.items():
-        d.qpos[m.jnt_qposadr[m.joint(k).id]] = v
-    mujoco.mj_forward(m, d)
-    com = d.subtree_com[m.body("base").id]
-    fx = m.geom_pos[m.geom("caster_front").id][0]
-    rx = m.geom_pos[m.geom("caster_rear").id][0]
-    side = abs(m.body_pos[m.body("wheel_l").id][1])
-    ang = dict(down_deg=round(math.degrees(math.atan2(fx - com[0], com[2])), 1),
-               up_deg=round(math.degrees(math.atan2(com[0] - rx, com[2])), 1),
-               side_deg=round(math.degrees(math.atan2(side - abs(com[1]), com[2])), 1))
-    report("slope", min(ang.values()) > 10, com_m=[round(float(v), 3) for v in com], **ang)
+    m, _ = load()
+    out = {}
+    for label, axis in (("nose_down_deg", "pitch"), ("sideways_deg", "roll")):
+        lo, hi = 0.0, 0.5
+        for _ in range(8):
+            mid = (lo + hi) / 2
+            if _stands(m, mid, axis):
+                lo = mid
+            else:
+                hi = mid
+        out[label] = round(math.degrees(lo), 1)
+    m.opt.gravity[:] = (0, 0, -9.81)
+    report("slope", min(out.values()) >= 5.0, **out)
 
 
-# ---------------------------------------------------------------- 6 reach
+# ---------------------------------------------------------------- 8 reach
 
 def test_reach(n=6000, seed=0):
     m, d = load()
     rng = np.random.default_rng(seed)
-    key(m, d, "home")
-    names = [f"r_{j}" for j in ARM_J[:-1]]
+    names = [f"r_{j}" for j in ARM_J]
     adr = [m.jnt_qposadr[m.joint(n_).id] for n_ in names]
-    rng_lo = np.array([m.jnt_range[m.joint(n_).id][0] for n_ in names])
-    rng_hi = np.array([m.jnt_range[m.joint(n_).id][1] for n_ in names])
+    lo = np.array([m.jnt_range[m.joint(n_).id][0] for n_ in names])
+    hi = np.array([m.jnt_range[m.joint(n_).id][1] for n_ in names])
     tcp = m.site("tcp_r").id
-    lift_adr = m.jnt_qposadr[m.joint("lift").id]
-    lift_hi = m.jnt_range[m.joint("lift").id][1]
     pts = []
-    nose = 0.26
     for i in range(n):
-        key(m, d, "home")
-        d.qpos[lift_adr] = rng.uniform(0, lift_hi)
-        d.qpos[adr] = rng.uniform(rng_lo, rng_hi)
+        key(m, d, "home" if i % 2 else "floor")
+        d.qpos[adr] = rng.uniform(lo, hi)
         mujoco.mj_forward(m, d)
         if any(m.geom(c.geom1).name != "floor" and m.geom(c.geom2).name != "floor" for c in d.contact[:d.ncon]):
             continue
@@ -303,7 +464,8 @@ def test_reach(n=6000, seed=0):
             continue
         pts.append(p)
     P = np.array(pts)
-    front = P[P[:, 0] > nose + 0.03]
+    toe = 0.16
+    front = P[P[:, 0] > toe + 0.03]
     floor = front[front[:, 2] < 0.08]
     counter = front[(front[:, 2] > 0.88) & (front[:, 2] < 0.95)]
     out = dict(samples=n, valid=len(P), z_max_m=round(float(P[:, 2].max()), 3),
@@ -311,41 +473,38 @@ def test_reach(n=6000, seed=0):
                lowest_in_front_m=round(float(front[:, 2].min()), 3),
                counter_reach_x_m=round(float(counter[:, 0].max()), 3) if len(counter) else None,
                side_reach_y_m=round(float(-P[:, 1].min()), 3))
-    ok = len(floor) > 0 and len(counter) > 0 and out["z_max_m"] > 1.6
+    ok = len(counter) > 0 and out["z_max_m"] > 1.6 and out["lowest_in_front_m"] < 0.12
     report("reach", ok, **out)
+    OUT.mkdir(parents=True, exist_ok=True)
     np.save(OUT / "reach_r.npy", P)
 
 
 # ---------------------------------------------------------------- 9 tasks
 
 def test_tasks():
-    """IK to real household targets, no self-collision: floor, counter, top shelf."""
+    """IK to household targets with the legs at a chosen crouch, no self-collision: floor, counter, top shelf."""
     sys.path.insert(0, str(HERE))
     import bob_env
     import expert
+
     m, d = load()
     key(m, d, "home")
     ik = bob_env.Ik(m, "r")
-    lq = m.jnt_qposadr[m.joint("lift").id]
-    seeds = [d.qpos.copy()]
-    q2 = d.qpos.copy()
-    q2[ik.qadr] = [-1.0, 0, 0, -0.6, 1.2, 0]
-    seeds.append(q2)
-    q3 = d.qpos.copy()
-    q3[ik.qadr] = [-2.2, 0, 0, -0.3, 0.8, 0]
-    seeds.append(q3)
-    targets = {"floor 40 mm object, 0.36 m ahead": [0.36, -0.2, 0.022],
-               "kitchen counter 0.91 m": [0.55, -0.2, 0.93],
-               "top shelf 1.55 m": [0.40, -0.2, 1.55],
-               "own charge socket, base top": [0.150, -0.125, 0.265]}
+    seeds = []
+    for arm in ([-0.4, 0, 0, -0.6, 0.6, 0], [-1.0, 0, 0, -0.6, 1.2, 0], [-2.2, 0, 0, -0.3, 0.8, 0], [-0.9, 0, 0, -0.2, 0.9, 0]):
+        q = d.qpos.copy()
+        q[ik.qadr] = arm
+        seeds.append(q)
+    targets = {"floor 40 mm object, 0.30 m ahead": [0.30, -0.12, 0.022],
+               "kitchen counter 0.91 m": [0.45, -0.18, 0.93],
+               "top shelf 1.55 m": [0.32, -0.18, 1.55]}
     found = {}
     for name, t in targets.items():
         found[name] = None
-        for lift in np.arange(0.0, 0.651, 0.05):
-            for tilt in (0.0, 0.35, 0.7, 1.0, 1.4):
+        for crouch in np.arange(0.0, 1.001, 0.1):
+            for tilt in (0.0, 0.35, 0.7, 1.0, 1.4, 1.57):  # 1.57: hand level, fingers forward (shelves)
                 for sd in seeds:
-                    q0 = sd.copy()
-                    q0[lq] = lift
+                    q0 = bob_env.crouch_qpos(m, sd, crouch)
                     sol, ok = ik.solve(q0, np.array(t), expert._tilt(tilt))
                     if not ok:
                         continue
@@ -353,8 +512,11 @@ def test_tasks():
                     dd.qpos[:] = q0
                     dd.qpos[ik.qadr] = sol
                     mujoco.mj_forward(m, dd)
-                    if not any("floor" not in m.geom(c.geom1).name + m.geom(c.geom2).name for c in dd.contact[:dd.ncon]):
-                        found[name] = dict(lift_m=round(float(lift), 2), hand_tilt_rad=tilt)
+                    bad = [c for c in dd.contact[:dd.ncon]
+                           if not ("floor" in (m.geom(c.geom1).name, m.geom(c.geom2).name)
+                                   and any(n.startswith("foot_") for n in (m.geom(c.geom1).name, m.geom(c.geom2).name)))]
+                    if not bad:
+                        found[name] = dict(crouch=round(float(crouch), 2), hand_tilt_rad=tilt)
                         break
                 if found[name]:
                     break
@@ -369,6 +531,7 @@ def test_pick(n=40):
     sys.path.insert(0, str(HERE))
     import bob_env
     import expert
+
     env = bob_env.BobV3Env("pick", max_steps=400)
     ok = [expert.run_episode(env, seed=1000 + i)[0] for i in range(n)]
     rate = float(np.mean(ok))
@@ -377,7 +540,7 @@ def test_pick(n=40):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    tests = [test_stand, test_torque, test_hold, test_lift, test_brake, test_push, test_slope, test_reach, test_tasks, test_pick]
+    tests = [test_stand, test_squat, test_one_leg, test_hold, test_torque, test_push, test_slope, test_reach, test_tasks, test_pick]
     only = sys.argv[1:]
     for t in tests:
         if only and t.__name__[5:] not in only:

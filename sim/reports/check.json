@@ -1,190 +1,339 @@
 {
  "stand": {
   "ok": true,
-  "drift_mm": 0.0,
-  "tilt_deg": 0.02,
-  "max_track_err": 0.0097
+  "drift_mm": 0.05,
+  "tilt_deg": 0.08,
+  "max_track_err_rad": 0.0001,
+  "weight_N": 200.7,
+  "feet_N": {
+   "l": 100.2,
+   "r": 100.5
+  }
+ },
+ "squat": {
+  "ok": true,
+  "pelvis_drop_mm": 269.6,
+  "worst_tilt_deg": 1.28,
+  "worst_leg_err_rad": 0.016,
+  "foot_slip_mm": 1.2,
+  "saturated": {}
+ },
+ "one_leg": {
+  "ok": true,
+  "lean_rad": 0.15,
+  "com_over_foot_mm": -0.2,
+  "left_foot_up_mm": 68.7,
+  "worst_tilt_deg": 4.07,
+  "left_foot_load_N": 0.0,
+  "stance_err_rad": 0.0104
+ },
+ "hold": {
+  "ok": true,
+  "worst_err_deg": 0.05,
+  "tilt_deg": 0.01,
+  "saturated": {},
+  "errors": {
+   "l_shoulder_pitch": 0.01,
+   "l_shoulder_roll": 0.0,
+   "l_elbow": 0.05,
+   "l_wrist_pitch": 0.01,
+   "r_shoulder_pitch": 0.01,
+   "r_shoulder_roll": 0.0,
+   "r_elbow": 0.05,
+   "r_wrist_pitch": 0.01
+  }
  },
  "torque": {
   "ok": true,
   "payload_kg": 0.5,
   "rows": [
    {
-    "joint": "shoulder_pitch",
-    "worst_Nm": 5.84,
-    "rated_Nm": 6.7,
-    "peak_Nm": 20.8,
-    "of_rated": 0.87,
-    "of_peak": 0.28
+    "joint": "l_hip_roll",
+    "actuator": "c80",
+    "worst_Nm": 2.45,
+    "pose": "one_leg",
+    "rated_Nm": 15.0,
+    "peak_Nm": 38.0,
+    "of_rated": 0.16,
+    "of_peak": 0.06
    },
    {
-    "joint": "shoulder_roll",
-    "worst_Nm": 5.45,
-    "rated_Nm": 6.7,
-    "peak_Nm": 20.8,
-    "of_rated": 0.81,
-    "of_peak": 0.26
+    "joint": "l_hip_yaw",
+    "actuator": "c65",
+    "worst_Nm": 0.36,
+    "pose": "one_leg",
+    "rated_Nm": 7.5,
+    "peak_Nm": 21.0,
+    "of_rated": 0.05,
+    "of_peak": 0.02
    },
    {
-    "joint": "upper_arm_yaw",
-    "worst_Nm": 2.82,
-    "rated_Nm": 4.2,
-    "peak_Nm": 12.5,
-    "of_rated": 0.67,
+    "joint": "l_hip_pitch",
+    "actuator": "c80",
+    "worst_Nm": 5.23,
+    "pose": "arms_out",
+    "rated_Nm": 15.0,
+    "peak_Nm": 38.0,
+    "of_rated": 0.35,
+    "of_peak": 0.14
+   },
+   {
+    "joint": "l_knee",
+    "actuator": "c80",
+    "worst_Nm": 22.0,
+    "pose": "squat",
+    "rated_Nm": 15.0,
+    "peak_Nm": 38.0,
+    "of_rated": 1.47,
+    "of_peak": 0.58
+   },
+   {
+    "joint": "l_ankle_pitch",
+    "actuator": "c65",
+    "worst_Nm": 6.16,
+    "pose": "arms_out",
+    "rated_Nm": 7.5,
+    "peak_Nm": 21.0,
+    "of_rated": 0.82,
+    "of_peak": 0.29
+   },
+   {
+    "joint": "l_ankle_roll",
+    "actuator": "c50",
+    "worst_Nm": 0.02,
+    "pose": "one_leg",
+    "rated_Nm": 3.5,
+    "peak_Nm": 9.0,
+    "of_rated": 0.01,
+    "of_peak": 0.0
+   },
+   {
+    "joint": "r_hip_roll",
+    "actuator": "c80",
+    "worst_Nm": 18.96,
+    "pose": "one_leg",
+    "rated_Nm": 15.0,
+    "peak_Nm": 38.0,
+    "of_rated": 1.26,
+    "of_peak": 0.5
+   },
+   {
+    "joint": "r_hip_yaw",
+    "actuator": "c65",
+    "worst_Nm": 0.5,
+    "pose": "one_leg",
+    "rated_Nm": 7.5,
+    "peak_Nm": 21.0,
+    "of_rated": 0.07,
+    "of_peak": 0.02
+   },
+   {
+    "joint": "r_hip_pitch",
+    "actuator": "c80",
+    "worst_Nm": 5.24,
+    "pose": "arms_out",
+    "rated_Nm": 15.0,
+    "peak_Nm": 38.0,
+    "of_rated": 0.35,
+    "of_peak": 0.14
+   },
+   {
+    "joint": "r_knee",
+    "actuator": "c80",
+    "worst_Nm": 22.04,
+    "pose": "squat",
+    "rated_Nm": 15.0,
+    "peak_Nm": 38.0,
+    "of_rated": 1.47,
+    "of_peak": 0.58
+   },
+   {
+    "joint": "r_ankle_pitch",
+    "actuator": "c65",
+    "worst_Nm": 6.17,
+    "pose": "arms_out",
+    "rated_Nm": 7.5,
+    "peak_Nm": 21.0,
+    "of_rated": 0.82,
+    "of_peak": 0.29
+   },
+   {
+    "joint": "r_ankle_roll",
+    "actuator": "c50",
+    "worst_Nm": 0.24,
+    "pose": "one_leg",
+    "rated_Nm": 3.5,
+    "peak_Nm": 9.0,
+    "of_rated": 0.07,
+    "of_peak": 0.03
+   },
+   {
+    "joint": "waist_yaw",
+    "actuator": "c65",
+    "worst_Nm": 0.01,
+    "pose": "one_leg",
+    "rated_Nm": 7.5,
+    "peak_Nm": 21.0,
+    "of_rated": 0.0,
+    "of_peak": 0.0
+   },
+   {
+    "joint": "l_shoulder_pitch",
+    "actuator": "c65",
+    "worst_Nm": 6.57,
+    "pose": "arms_out",
+    "rated_Nm": 7.5,
+    "peak_Nm": 21.0,
+    "of_rated": 0.88,
+    "of_peak": 0.31
+   },
+   {
+    "joint": "l_shoulder_roll",
+    "actuator": "c65",
+    "worst_Nm": 0.29,
+    "pose": "one_leg",
+    "rated_Nm": 7.5,
+    "peak_Nm": 21.0,
+    "of_rated": 0.04,
+    "of_peak": 0.01
+   },
+   {
+    "joint": "l_upper_arm_yaw",
+    "actuator": "c50",
+    "worst_Nm": 0.04,
+    "pose": "stand",
+    "rated_Nm": 3.5,
+    "peak_Nm": 9.0,
+    "of_rated": 0.01,
+    "of_peak": 0.0
+   },
+   {
+    "joint": "l_elbow",
+    "actuator": "c50",
+    "worst_Nm": 2.07,
+    "pose": "arms_out",
+    "rated_Nm": 3.5,
+    "peak_Nm": 9.0,
+    "of_rated": 0.59,
     "of_peak": 0.23
    },
    {
-    "joint": "elbow",
-    "worst_Nm": 2.88,
-    "rated_Nm": 4.2,
-    "peak_Nm": 12.5,
-    "of_rated": 0.69,
-    "of_peak": 0.23
-   },
-   {
-    "joint": "wrist_pitch",
-    "worst_Nm": 1.11,
+    "joint": "l_wrist_pitch",
+    "actuator": "sts",
+    "worst_Nm": 1.12,
+    "pose": "arms_out",
     "rated_Nm": 1.57,
     "peak_Nm": 4.9,
     "of_rated": 0.71,
     "of_peak": 0.23
    },
    {
-    "joint": "wrist_roll",
-    "worst_Nm": 0.01,
+    "joint": "l_wrist_roll",
+    "actuator": "sts",
+    "worst_Nm": 0.0,
+    "pose": "arms_out",
     "rated_Nm": 0.98,
     "peak_Nm": 2.94,
+    "of_rated": 0.0,
+    "of_peak": 0.0
+   },
+   {
+    "joint": "r_shoulder_pitch",
+    "actuator": "c65",
+    "worst_Nm": 6.57,
+    "pose": "arms_out",
+    "rated_Nm": 7.5,
+    "peak_Nm": 21.0,
+    "of_rated": 0.88,
+    "of_peak": 0.31
+   },
+   {
+    "joint": "r_shoulder_roll",
+    "actuator": "c65",
+    "worst_Nm": 0.29,
+    "pose": "stand",
+    "rated_Nm": 7.5,
+    "peak_Nm": 21.0,
+    "of_rated": 0.04,
+    "of_peak": 0.01
+   },
+   {
+    "joint": "r_upper_arm_yaw",
+    "actuator": "c50",
+    "worst_Nm": 0.04,
+    "pose": "stand",
+    "rated_Nm": 3.5,
+    "peak_Nm": 9.0,
     "of_rated": 0.01,
     "of_peak": 0.0
+   },
+   {
+    "joint": "r_elbow",
+    "actuator": "c50",
+    "worst_Nm": 2.07,
+    "pose": "arms_out",
+    "rated_Nm": 3.5,
+    "peak_Nm": 9.0,
+    "of_rated": 0.59,
+    "of_peak": 0.23
+   },
+   {
+    "joint": "r_wrist_pitch",
+    "actuator": "sts",
+    "worst_Nm": 1.12,
+    "pose": "arms_out",
+    "rated_Nm": 1.57,
+    "peak_Nm": 4.9,
+    "of_rated": 0.71,
+    "of_peak": 0.23
+   },
+   {
+    "joint": "r_wrist_roll",
+    "actuator": "sts",
+    "worst_Nm": 0.0,
+    "pose": "arms_out",
+    "rated_Nm": 0.98,
+    "peak_Nm": 2.94,
+    "of_rated": 0.0,
+    "of_peak": 0.0
    }
-  ],
-  "poses": {
-   "arm forward": {
-    "shoulder_pitch": -5.84,
-    "shoulder_roll": -0.0,
-    "upper_arm_yaw": 0.01,
-    "elbow": -2.88,
-    "wrist_pitch": -1.11,
-    "wrist_roll": -0.0
-   },
-   "arm sideways": {
-    "shoulder_pitch": 0.34,
-    "shoulder_roll": 5.45,
-    "upper_arm_yaw": -0.34,
-    "elbow": -0.97,
-    "wrist_pitch": -0.36,
-    "wrist_roll": 0.0
-   },
-   "forearm out": {
-    "shoulder_pitch": -2.88,
-    "shoulder_roll": 0.29,
-    "upper_arm_yaw": 0.29,
-    "elbow": -2.87,
-    "wrist_pitch": -1.1,
-    "wrist_roll": -0.0
-   },
-   "wrist out": {
-    "shoulder_pitch": -2.88,
-    "shoulder_roll": 0.29,
-    "upper_arm_yaw": 0.29,
-    "elbow": -2.87,
-    "wrist_pitch": -1.1,
-    "wrist_roll": -0.0
-   },
-   "yaw loaded": {
-    "shoulder_pitch": -3.05,
-    "shoulder_roll": -0.0,
-    "upper_arm_yaw": -2.82,
-    "elbow": 0.0,
-    "wrist_pitch": 0.0,
-    "wrist_roll": -0.01
-   }
-  }
- },
- "hold": {
-  "ok": true,
-  "worst_err_deg": 2.1,
-  "tilt_deg": 0.04,
-  "saturated": {},
-  "errors": {
-   "l_shoulder_pitch": 2.1,
-   "l_elbow": 0.04,
-   "l_wrist_pitch": 1.06,
-   "r_shoulder_pitch": 2.1,
-   "r_elbow": 0.04,
-   "r_wrist_pitch": 1.06
-  }
- },
- "lift": {
-  "ok": true,
-  "travel_mm": 650,
-  "speed_mm_s": 25.0,
-  "time_s": 22.3,
-  "worst_lag_mm": 5.41,
-  "hold_err_mm": 1.04,
-  "hold_force_N": 62.6
- },
- "brake": {
-  "ok": true,
-  "speed_mps": 0.59,
-  "max_tilt_deg": 0.18,
-  "tilt_by_decel": {
-   "1.0": 0.12,
-   "2.0": 0.15,
-   "4.0": 0.16,
-   "6.0": 0.18
-  }
+  ]
  },
  "push": {
   "ok": false,
-  "push_forward_N": 14.6,
-  "push_back_N": 31.1
+  "forward_N": 19.9,
+  "backward_N": 11.7,
+  "sideways_N": 19.3
  },
  "slope": {
-  "ok": false,
-  "com_m": [
-   0.101,
-   -0.0,
-   0.653
-  ],
-  "down_deg": 6.3,
-  "up_deg": 24.5,
-  "side_deg": 15.8
+  "ok": true,
+  "nose_down_deg": 8.1,
+  "sideways_deg": 6.9
  },
  "reach": {
-  "ok": true,
+  "ok": false,
   "samples": 6000,
-  "valid": 5400,
-  "z_max_m": 1.749,
-  "floor_reach_x_m": 0.377,
-  "lowest_in_front_m": 0.042,
-  "counter_reach_x_m": 0.673,
-  "side_reach_y_m": 0.788
+  "valid": 5636,
+  "z_max_m": 1.657,
+  "floor_reach_x_m": null,
+  "lowest_in_front_m": 0.222,
+  "counter_reach_x_m": 0.608,
+  "side_reach_y_m": 0.825
  },
  "tasks": {
-  "ok": true,
+  "ok": false,
   "targets": {
-   "floor 40 mm object, 0.36 m ahead": {
-    "lift_m": 0.0,
-    "hand_tilt_rad": 0.0
-   },
+   "floor 40 mm object, 0.30 m ahead": null,
    "kitchen counter 0.91 m": {
-    "lift_m": 0.1,
-    "hand_tilt_rad": 1.4
+    "crouch": 0.0,
+    "hand_tilt_rad": 0.35
    },
-   "top shelf 1.55 m": {
-    "lift_m": 0.65,
-    "hand_tilt_rad": 1.4
-   },
-   "own charge socket, base top": {
-    "lift_m": 0.1,
-    "hand_tilt_rad": 1.4
-   }
+   "top shelf 1.55 m": null
   }
  },
  "pick": {
   "ok": true,
   "episodes": 40,
-  "success_rate": 1.0
+  "success_rate": 0.925
  }
 }

@@ -9,7 +9,7 @@ import math
 import cadquery as cq
 
 import params as P
-from lib import Bought, Joint, Part, box, cbox, cut, cyl, cyl_between, fuse, hw, rrect, rrect_shell, tube_between
+from lib import Bought, Joint, Part, box, cut, cyl, cyl_between, fuse, hw, rrect, rrect_shell, tube_between
 from arm import _horn_holes
 
 S = P.SHOULDER_Z0
@@ -22,12 +22,12 @@ HZ0, HZ1 = S + 104.0, S + 104.0 + P.HEAD_H
 HR = 22.0
 HWALL = 3.0
 FRAME_Z = (S + 112.0, S + 116.0)
-# Face door. Clears the frame plate (y ±64, z 632) and the camera post (z to 730).
+# Face door. Clears the frame plate (y ±64, z S+112) and the camera post (z to S+210).
 # The corner radius stays small so the plate's lower corners are not pinched.
 # The tilt cheeks are lower; they use the floor track, not this opening.
 VISOR = dict(w=136.0, h=110.0, zc=S + 161.0, r=12.0)
 # Floor groove from the neck slot to the face, so the frame slides in at its installed height.
-CHEEK_TRACK = dict(x0=130.0, y0=-36.0, y1=28.0, z0=HZ0 - 6.0, z1=632.0)
+CHEEK_TRACK = dict(x0=HX1 - 58.0, y0=-36.0, y1=28.0, z0=HZ0 - 6.0, z1=S + 112.0)
 EYE_Z = S + 158.0
 EYE_Y = 31.0
 EYE_ARM_Y = 13.0  # eye plate arms, inboard of the eye pin holes
@@ -129,7 +129,7 @@ def head_shell() -> cq.Shape:
     v = VISOR
     x_in = HX1 - HWALL
     # Carry the door back past the bottom chamfer so the frame plate does not catch a lip.
-    tools.append(_yz(176.0, HX1 + 4, v["w"], v["h"], v["zc"], v["r"]))
+    tools.append(_yz(HX1 - 12.0, HX1 + 4, v["w"], v["h"], v["zc"], v["r"]))
     tr = CHEEK_TRACK
     tools.append(box(tr["x0"], HX1 + 4, tr["y0"], tr["y1"], tr["z0"], tr["z1"]))
     for ey, ez, ny, nz in _snap_sites():
@@ -240,6 +240,6 @@ def bought() -> list[Bought]:
 def joints() -> list[Joint]:
     L = P.LIMITS
     return [
-        Joint("head_pan", "hinge", "lift", "head_pan", (NX, 0, PAN_HORN_Z), (0, 0, 1), L["head_pan"], "sts3215"),
+        Joint("head_pan", "hinge", "torso", "head_pan", (NX, 0, PAN_HORN_Z), (0, 0, 1), L["head_pan"], "sts3215"),
         Joint("head_tilt", "hinge", "head_pan", "head_tilt", (NX, 0, TILT_Z), (0, 1, 0), L["head_tilt"], "sts3215"),
     ]

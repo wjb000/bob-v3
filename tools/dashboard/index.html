@@ -1,113 +1,474 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <title>Bob v3 Agent Dashboard</title>
-    <style>
-        body {
-            font-family: system-ui;
-            max-width: 900px;
-            margin: 40px auto;
-            background: #111;
-            color: #eee;
-        }
-
-        button {
-            margin: 6px;
-            padding: 10px 16px;
-            font-size: 15px;
-            cursor: pointer;
-        }
-
-        .status {
-            background: #222;
-            padding: 16px;
-            border-radius: 8px;
-            margin: 16px 0;
-        }
-
-        textarea {
-            width: 100%;
-            height: 280px;
-            font-family: monospace;
-            background: #1a1a1a;
-            color: #ddd;
-        }
-
-        pre {
-            background: #1a1a1a;
-            padding: 12px;
-            overflow: auto;
-            max-height: 220px;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bob v3 agent</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c0d10;
+      --panel: #15171c;
+      --line: #2a2e37;
+      --text: #e7e8ea;
+      --muted: #9aa0ab;
+      --faint: #6b7280;
+      --accent: #7eb0ff;
+      --ok: #3dd68c;
+      --bad: #ff6b6b;
+      --warn: #e6b450;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .app {
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto auto auto auto minmax(140px, 0.8fr) minmax(160px, 1.1fr) auto;
+      gap: 12px;
+      padding: 16px 18px 14px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    h1 { font-size: 18px; font-weight: 650; letter-spacing: -0.03em; margin: 0; }
+    h1 span { color: var(--muted); font-weight: 500; }
+    .meta { color: var(--faint); font-family: var(--mono); font-size: 11px; }
+    .now {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px 16px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px 16px;
+      align-items: start;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      white-space: nowrap;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bad); }
+    .pill.run .dot { background: var(--ok); box-shadow: 0 0 0 4px rgba(61, 214, 140, 0.15); }
+    .pill.run { color: var(--ok); border-color: rgba(61, 214, 140, 0.35); }
+    .pill.stop { color: var(--bad); border-color: rgba(255, 107, 107, 0.35); }
+    .rail { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .rail span {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--faint);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 8px;
+    }
+    .rail span.on { color: var(--muted); }
+    .rail span.current { color: #06101f; background: var(--accent); border-color: transparent; }
+    .now h2 { margin: 0 0 4px; font-size: 16px; letter-spacing: -0.02em; }
+    .now p { margin: 0; color: var(--text); font-size: 15px; }
+    .files { margin-top: 6px; color: var(--muted); font-family: var(--mono); font-size: 12px; }
+    .views {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .views figure { margin: 0; }
+    .views img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      object-position: center 40%;
+      background: #000;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      display: block;
+    }
+    .views figcaption {
+      margin-top: 4px;
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .issues { color: var(--muted); font-size: 13px; min-height: 1.2em; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button {
+      font: inherit;
+      color: var(--text);
+      background: #1c1f26;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    button:hover { border-color: #4a5160; }
+    button.primary { background: var(--accent); color: #06101f; border-color: transparent; font-weight: 650; }
+    button.on { border-color: var(--accent); color: var(--accent); }
+    button.danger { color: var(--bad); }
+    .pane {
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: #0a0b0e;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .logbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    #feed, #log {
+      margin: 0;
+      overflow: auto;
+      flex: 1;
+      min-height: 0;
+    }
+    #feed { list-style: none; padding: 6px 0 10px; }
+    #feed li {
+      display: grid;
+      grid-template-columns: 92px 72px 1fr;
+      gap: 8px;
+      padding: 5px 14px;
+      font-size: 13px;
+      border-left: 2px solid transparent;
+    }
+    #feed li + li { border-top: 1px solid rgba(42, 46, 55, 0.65); }
+    #feed .at { color: var(--faint); font-family: var(--mono); font-size: 11px; }
+    #feed .kind {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    #feed li.job { border-left-color: var(--accent); }
+    #feed li.job .kind, #feed li.run .kind { color: var(--accent); }
+    #feed li.kept { border-left-color: var(--ok); }
+    #feed li.kept .kind { color: var(--ok); }
+    #feed li.fail, #feed li.warn { border-left-color: var(--bad); }
+    #feed li.fail .kind, #feed li.warn .kind { color: var(--bad); }
+    #feed li.noop, #feed li.idle, #feed li.skip { border-left-color: var(--warn); }
+    #feed li.noop .kind, #feed li.idle .kind, #feed li.skip .kind { color: var(--warn); }
+    #feed .empty { display: block; color: var(--faint); padding: 14px; }
+    #log {
+      padding: 12px 14px 18px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #d5d7dc;
+    }
+    details {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 12px 12px;
+    }
+    summary { cursor: pointer; color: var(--muted); }
+    textarea {
+      width: 100%;
+      height: 180px;
+      margin-top: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      background: #0e1014;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px;
+    }
+    .err { color: var(--warn); }
+    @media (max-width: 720px) {
+      .views { grid-template-columns: 1fr 1fr; }
+      .views img { height: 120px; }
+      .now { grid-template-columns: 1fr; }
+      #feed li { grid-template-columns: 1fr; gap: 2px; }
+      .app { height: auto; min-height: 100%; }
+      #feed, #log { max-height: 42vh; }
+    }
+  </style>
 </head>
-
 <body>
-    <h1>Bob v3 Local Agent Dashboard</h1>
-    <div class="status" id="status">Loading...</div>
+  <div class="app">
+    <header>
+      <h1>Bob v3 agent <span>· local design loop</span></h1>
+      <div class="meta" id="meta">connecting…</div>
+    </header>
 
-    <h2>Control</h2>
-    <button onclick="act('/stop')">Stop Any Loop</button>
-    <button onclick="act('/ollama-restart')">Restart Ollama</button>
-    <button onclick="act('/rebuild')">Rebuild CAD + Site</button>
-    <button onclick="refresh()">Refresh Status</button>
+    <section class="now">
+      <div class="pill stop" id="pill"><span class="dot"></span><span id="pilltext">stopped</span></div>
+      <div>
+        <div class="rail" id="rail">
+          <span data-phase="scan">Scan</span>
+          <span data-phase="edit">Job</span>
+          <span data-phase="model">Writing</span>
+          <span data-phase="check">Checks</span>
+          <span data-phase="done">Done</span>
+        </div>
+        <h2 id="job">Not running</h2>
+        <p id="detail">Start the loop. This page follows the job, the files, and the model output as they happen.</p>
+        <div class="files" id="files"></div>
+      </div>
+    </section>
 
-    <h2>Start Endless Loop (one area)</h2>
-    <button onclick="startLoop('docs')">Docs Loop</button>
-    <button onclick="startLoop('sim')">Sim Loop</button>
-    <button onclick="startLoop('cad')">CAD Loop</button>
-    <button onclick="startLoop('site')">Site Loop</button>
+    <section>
+      <div class="views" id="views"></div>
+      <p class="issues" id="issues"></p>
+    </section>
 
-    <h2>IMPROVEMENTS.md</h2>
-    <textarea id="improvements"></textarea><br>
-    <button onclick="saveImprovements()">Save Task List</button>
+    <div class="row">
+      <button class="primary" id="start" type="button">Start loop</button>
+      <button class="danger" id="stop" type="button">Stop</button>
+      <button type="button" data-mode="all">All</button>
+      <button type="button" data-mode="cad">CAD</button>
+      <button type="button" data-mode="site">Website</button>
+      <button type="button" data-mode="docs">Docs</button>
+      <button type="button" data-mode="sim">Sim</button>
+      <button type="button" data-mode="bugs">Bugs</button>
+      <span class="meta" id="focuslabel"></span>
+    </div>
 
-    <h2>Output</h2>
-    <pre id="output"></pre>
+    <section class="pane">
+      <div class="logbar">
+        <span>What it is working on</span>
+        <span id="feedfollow">following</span>
+      </div>
+      <ol id="feed"></ol>
+    </section>
 
-    <script>
-        async function refresh() {
-            const r = await fetch("/status").then(r => r.json());
-            document.getElementById("status").innerHTML = `
-        <b>Loop:</b> ${r.loop} &nbsp;|&nbsp;
-        <b>Ollama:</b> ${r.ollama} &nbsp;|&nbsp;
-        <b>Latest:</b> ${r.commit}<br>
-        <small>${r.log_tail.replace(/\\n/g, "<br>")}</small>
-      `;
-        }
-        async function act(path) {
-            const r = await fetch(path, { method: "POST" }).then(r => r.json());
-            document.getElementById("output").textContent = JSON.stringify(r, null, 2);
-            refresh();
-        }
-        async function startLoop(mode) {
-            const r = await fetch("/start-loop", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ mode })
-            }).then(r => r.json());
-            document.getElementById("output").textContent = "Started " + mode + " loop\\n" + JSON.stringify(r, null, 2);
-            refresh();
-        }
-        async function saveImprovements() {
-            const content = document.getElementById("improvements").value;
-            await fetch("/save-improvements", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ content })
-            });
-            alert("Saved");
-        }
-        async function loadImprovements() {
-            const r = await fetch("/improvements").then(r => r.json());
-            document.getElementById("improvements").value = r.content || "";
-        }
-        loadImprovements();
-        refresh();
-        setInterval(refresh, 10000);
-    </script>
+    <section class="pane">
+      <div class="logbar">
+        <span>Model output</span>
+        <span id="followlabel">following</span>
+      </div>
+      <pre id="log"></pre>
+    </section>
+
+    <details>
+      <summary>Task list (IMPROVEMENTS.md)</summary>
+      <textarea id="improvements" spellcheck="false"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button type="button" id="save">Save task list</button>
+        <span class="meta" id="saveresult"></span>
+      </div>
+    </details>
+  </div>
+
+  <script>
+    const logEl = document.getElementById("log");
+    const feedEl = document.getElementById("feed");
+    const phases = ["scan", "edit", "model", "check", "done"];
+    const phaseName = {
+      scan: "Checking the tree",
+      edit: "Job chosen",
+      model: "Model is writing",
+      check: "Running checks",
+      done: "Cycle finished",
+    };
+    const kindName = {
+      cycle: "cycle", start: "start", focus: "focus", job: "job",
+      run: "run", retry: "retry", noop: "no edit", idle: "waiting",
+      fail: "reverted", kept: "kept", skip: "skipped", warn: "problem",
+    };
+    let offset = null;
+    let follow = true;
+    let feedFollow = true;
+    let focus = "all";
+
+    function nearBottom(el) {
+      return el.scrollHeight - el.scrollTop - el.clientHeight < 48;
+    }
+    logEl.addEventListener("scroll", () => {
+      follow = nearBottom(logEl);
+      document.getElementById("followlabel").textContent = follow ? "following" : "paused — scroll to the bottom";
+    });
+    feedEl.addEventListener("scroll", () => {
+      feedFollow = nearBottom(feedEl);
+      document.getElementById("feedfollow").textContent = feedFollow ? "following" : "paused — scroll to the bottom";
+    });
+
+    function appendLog(text) {
+      if (!text) return;
+      const stick = follow || nearBottom(logEl);
+      logEl.textContent += text;
+      if (logEl.textContent.length > 180000) {
+        logEl.textContent = logEl.textContent.slice(-100000);
+      }
+      if (stick) logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function paintFeed(steps) {
+      const stick = feedFollow || nearBottom(feedEl);
+      const prev = feedEl.scrollTop;
+      if (!steps || !steps.length) {
+        feedEl.innerHTML = '<li class="empty">No cycle yet. Start the loop and the steps show up here.</li>';
+        return;
+      }
+      feedEl.innerHTML = steps.map((step) => {
+        const at = (step.at || "").replace(/^.*(\d\d:\d\d:\d\d).*$/, "$1");
+        const kind = kindName[step.kind] || step.kind || "";
+        const text = (step.text || "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+        return '<li class="' + (step.kind || "") + '"><span class="at">' + at + '</span><span class="kind">' + kind + '</span><span>' + text + '</span></li>';
+      }).join("");
+      feedEl.scrollTop = stick ? feedEl.scrollHeight : prev;
+    }
+
+    function paintViews(views) {
+      const row = document.getElementById("views");
+      const key = (views || []).map((view) => view.url).join("|");
+      if (row.dataset.key === key) return;
+      row.dataset.key = key;
+      row.innerHTML = (views || []).map((view) => (
+        '<figure><img alt="' + view.name + '" src="' + view.url + '?t=' + Date.now() + '">'
+        + '<figcaption>' + view.name + '</figcaption></figure>'
+      )).join("");
+    }
+
+    function paint(data) {
+      const running = data.loop === "running";
+      const pill = document.getElementById("pill");
+      pill.className = "pill " + (running ? "run" : "stop");
+      document.getElementById("pilltext").textContent = running ? "running" + (data.pid ? " · " + data.pid : "") : "stopped";
+      focus = data.focus || "all";
+      document.querySelectorAll("[data-mode]").forEach((btn) => {
+        btn.classList.toggle("on", btn.dataset.mode === focus);
+      });
+      document.getElementById("focuslabel").textContent = "next cycle · " + focus;
+
+      const live = data.live || {};
+      const phase = live.phase || "";
+      const idx = phases.indexOf(phase);
+      document.querySelectorAll("#rail span").forEach((el, i) => {
+        el.classList.toggle("on", idx >= 0 && i <= idx);
+        el.classList.toggle("current", i === idx);
+      });
+      document.getElementById("job").textContent = live.id
+        ? live.id + (live.goal ? " — " + live.goal : "")
+        : (running ? (phaseName[phase] || "Waiting for the next cycle") : "Not running");
+
+      let detail = (live.detail || "").trim();
+      const prose = detail.length > 20 && detail.includes(" ") && !/[{}=;]/.test(detail);
+      if (phase === "model" && !prose) {
+        detail = "Writing the edit. The code shows up in the model output as it arrives.";
+      }
+      if (!detail) detail = (data.last && data.last.note) || "";
+      if (running && focus === "bugs" && phase === "done" && /nothing to fix/i.test(detail)) {
+        detail = "No failing check. Bugs focus waits instead of changing the design. Choose All, CAD, Website, Docs, or Sim.";
+      }
+      const detailEl = document.getElementById("detail");
+      detailEl.textContent = detail;
+      detailEl.className = "";
+      const files = live.files || [];
+      document.getElementById("files").textContent = files.length ? "Editing " + files.join(", ") : "";
+
+      const bits = ["ollama " + (data.ollama || "?"), data.commit || ""];
+      if (data.last && data.last.status) bits.push("last " + data.last.id + " " + data.last.status);
+      document.getElementById("meta").textContent = bits.filter(Boolean).join("  ·  ");
+      paintFeed(data.steps);
+      paintViews(data.views);
+      const open = data.issues || [];
+      document.getElementById("issues").textContent = open.length
+        ? "Open issues: " + open.map((item) => item.title).join("  ·  ")
+        : "No measured issue in the latest look.";
+      if (data.log) appendLog(data.log);
+      if (typeof data.offset === "number") offset = data.offset;
+    }
+
+    async function poll() {
+      const q = offset == null ? "" : ("?offset=" + offset);
+      const res = await fetch("/events" + q, { cache: "no-store" });
+      if (!res.ok) throw new Error("events " + res.status);
+      paint(await res.json());
+    }
+
+    async function tick() {
+      try { await poll(); }
+      catch (err) {
+        const detailEl = document.getElementById("detail");
+        detailEl.textContent = "Dashboard request failed: " + err.message;
+        detailEl.className = "err";
+      }
+    }
+
+    async function start(mode) {
+      focus = mode || focus || "all";
+      const res = await fetch("/start-loop", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode: focus }),
+        cache: "no-store",
+      });
+      const data = await res.json();
+      const detailEl = document.getElementById("detail");
+      if (!data.ok) {
+        detailEl.textContent = data.err || "Start failed";
+        detailEl.className = "err";
+      } else if (data.note) {
+        detailEl.textContent = data.note;
+        detailEl.className = "";
+      }
+      if (data.started) {
+        offset = null;
+        logEl.textContent = "";
+      }
+      await tick();
+    }
+
+    document.getElementById("start").onclick = () => start(focus);
+    document.getElementById("stop").onclick = async () => {
+      await fetch("/stop", { method: "POST", cache: "no-store" });
+      await tick();
+    };
+    document.querySelectorAll("[data-mode]").forEach((btn) => {
+      btn.onclick = () => start(btn.dataset.mode);
+    });
+    document.getElementById("save").onclick = async () => {
+      await fetch("/save-improvements", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: document.getElementById("improvements").value }),
+      });
+      document.getElementById("saveresult").textContent = "saved";
+    };
+
+    fetch("/improvements", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => { document.getElementById("improvements").value = data.content || ""; })
+      .catch(() => {});
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
 </body>
-
 </html>

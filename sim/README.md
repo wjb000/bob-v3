@@ -4,27 +4,20 @@
 
 ```bash
 pip install -r ../requirements-sim.txt
-python -m mujoco.viewer --mjcf=bob_v3.xml        # look at it; keyframes: zero, home, counter, floor, shelf, wave
+python -m mujoco.viewer --mjcf=bob_v3.xml        # look at it; keyframes: zero, home, counter, floor, shelf, wave, step
 python check.py                                 # the physics checks
 ```
 
 ## What's modelled
 
-- **Links:** the printed meshes, with mass from the CAD volume at 4 walls and 20% infill, plus the bought parts at their listed mass, plus 1.7 kg of wiring and screws. Each link gets full inertia from its meshes.
-- **Joints:** the CAD axes and limits. The second gripper finger follows the first through an equality constraint, as the shared pinion does.
-- **Actuators:** position control with datasheet torque limits:
-  - GM-5 modules (J1–J4): 20.8 N·m
-  - STS3250 wrist pitch: 4.9 N·m
-  - STS3215: 2.94 N·m
-  - gripper: 40 N
-  - lift: 380 N
-  - hub wheels: velocity control at 18 N·m
-- **Armature:** an estimate of reflected rotor inertia.
-- **Contacts:** convex hulls of the printed parts. The finger blades are boxes with high-friction pads. The tires are spheres of the tire radius, and the casters are frictionless spheres.
-- **Sensors:** joint positions, an IMU in the base, and touch sensors on both pads.
+- **Links:** the printed meshes, with mass from the CAD volume at each part's infill, plus the bought parts at their listed mass, plus 1.8 kg of wiring and screws. Each link gets full inertia from its meshes. The pelvis is the floating base.
+- **Joints:** the CAD axes and limits: 12 leg joints (BHL order), waist yaw, 7 per arm, head pan and tilt. The second gripper finger follows the first through an equality constraint, as the shared pinion does.
+- **Actuators:** position control with torque limits at each drive's estimated peak: c50 9 N·m, c65 21 N·m, c80 38 N·m (`cad/cycloid.py`), STS3250 4.9 N·m, STS3215 2.94 N·m, gripper 40 N. Armature is the motor's reflected rotor inertia (an estimate).
+- **Contacts:** a box under each foot tread on the floor; convex hulls of the covers, the foot frames and the arm links; the finger blades are boxes with high-friction pads.
+- **Sensors:** joint positions, an IMU on the pelvis spine, pelvis orientation, CoM, touch under each tread and on both finger pads.
 - **Cameras:** `head_cam` (behind the visor window), `wrist_cam_l`, `wrist_cam_r`.
 
-The real lift runs at 25 mm/s, and the base controller ramps at 1 m/s². The checks and the environment use the same limits.
+Nothing here walks. `check.py` stands, squats, balances on one leg and holds loads with joint position targets (plus a CoM stabilizer for one leg). A walking policy, trained as BHL does in Isaac Lab or in MuJoCo, is the next step.
 
 ## Environments
 
@@ -37,14 +30,14 @@ The action is 8 numbers in [-1, 1]:
 
 - right-arm joint deltas (6)
 - gripper
-- lift delta
+- crouch delta (0 standing, 1 the floor squat; the legs follow, feet flat)
 
 The control rate is 25 Hz.
 
 ## Train
 
 ```bash
-python record_demos.py --episodes 400 --gif ../docs/img/pick.gif   # closed-loop scripted expert, ~97% success
+python record_demos.py --episodes 400 --gif ../docs/img/pick.gif   # closed-loop scripted expert, ~92% success in check.py
 python train.py bc --steps 30000                                   # behaviour cloning, MLP on state
 python train.py eval-bc --episodes 50                              # 39/50 on unseen placements here
 python train.py ppo --task reach --steps 500000                    # PPO with Stable-Baselines3

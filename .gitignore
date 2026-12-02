@@ -10,3 +10,12 @@ sim/scene_*.xml
 sim/data/
 sim/models/*.zip
 .aider*
+# local agent transcripts and the running loop's log
+agent-loop.log
+tools/agent/runs/
+tools/agent/state.json
+tools/agent/focus
+tools/agent/cycle.lock
+tools/agent/live.json
+tools/agent/loop.pid
+tools/agent/look/

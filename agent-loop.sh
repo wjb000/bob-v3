@@ -1,16 +1,15 @@
 #!/bin/bash
-cd ~/Desktop/bob-v3-repo
-export OLLAMA_API_BASE=http://127.0.0.1:11434
+# One checked design cycle, then sleep, then another.
+# Focus comes from tools/agent/focus (the dashboard writes it) or AGENT_FOCUS.
+# Set AGENT_PUSH=1 to push a green commit. The default is a local commit only.
+cd "$(dirname "$0")"
+export OLLAMA_API_BASE="${OLLAMA_API_BASE:-http://127.0.0.1:11434}"
+PY=".venv/bin/python"
+if [[ ! -x "$PY" ]]; then
+  PY="python3"
+fi
 while true; do
-  echo "=== SITE $(date) ==="
-  git stash push -m "tmp" || true
-  git pull --rebase || true
-  git stash pop || true
-  aider --model ollama_chat/qwen3-coder:30b --map-tokens 0 \
-    --file IMPROVEMENTS.md --file README.md --file ASSEMBLY.md --file BOM.md --file PRINT.md --file VERIFY.md \
-    --message "Work on the next unchecked SITE/presentation item. Small reversible improvement only in the added files. Mark done only if clean." \
-    --yes --no-auto-commits
-  git add -A && git commit -m "Agent(site): next improvement" || true
-  git push origin main || true
-  sleep 30
+  echo "=== CYCLE $(date) ==="
+  "$PY" tools/agent/cycle.py --once
+  sleep "${AGENT_SLEEP:-60}"
 done

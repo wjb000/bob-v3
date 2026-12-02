@@ -2,11 +2,13 @@
 
 **STATUS: CAD + simulation only — not yet built**
 
-*A two-armed home robot you can print on a 200 mm printer*
+*A 1.3 m printable humanoid: Berkeley Humanoid Lite legs and actuators, an Optimus / Figure / Unitree R1 style body*
 
-It has a rounded wheeled base, a torso that rides a 650 mm lift, two seven-axis arms with parallel grippers, and a head with a depth camera and two round "eye" displays. Everything structural and everything you see is printed PETG. You buy the motors, the electronics, two steel rods, a leadscrew, bearings and screws.
+Bob v3 stands on two 6-DoF legs, turns at the waist, and has two seven-axis arms with parallel grippers and a pan-tilt head with a camera and two round "eye" displays. Every big joint is a printed cycloidal drive on a drone motor, the design the UC Berkeley [Berkeley Humanoid Lite](https://github.com/HybridRobotics/Berkeley-Humanoid-Lite) uses. Everything structural and everything you see is printed. You buy the motors, driver boards, bearings, steel pins, two aluminium tubes, a 6S pack, the electronics and screws.
 
-[Page: wyat.dev/bob-v3](https://www.wyat.dev/bob-v3/)
+[Page: wyat.dev/bob-v3](https://www.wyat.dev/bob-v3/#legged)
+
+Earlier versions of Bob v3 were a wheeled base with a 650 mm lift. That design is in git history (`git log -- cad/base.py`).
 
 ## Important Status Notice
 
@@ -14,72 +16,84 @@ It has a rounded wheeled base, a torso that rides a 650 mm lift, two seven-axis 
 
 - CAD models and physics simulations are complete
 - No physical prototype has been built yet
-- All specifications and performance data are theoretical
-- Actual real-world performance may vary significantly
+- All specifications and performance data are theoretical; the drive torques are estimates (see [VERIFY.md](VERIFY.md))
+- **It does not walk yet.** Standing, squatting, one-leg stance and a scripted pick are checked in sim with joint position control. Walking needs a trained policy, as on the Berkeley Humanoid Lite. That work is not in this repo.
 
 ## Design Overview
-
-This is a design that has been checked in CAD and in physics simulation. It has not been built yet. The things the sim cannot prove are listed in [VERIFY.md](VERIFY.md). Measure those on the real parts before you print the parts that depend on them.
 
 ### Key Specifications
 
 | | |
 | --- | --- |
-| **Size** | Ø480 mm round base (turns in its own footprint), 240 mm wide torso, 1.11 m mast. The head top goes from 0.76 m to 1.41 m. |
-| **Reach** | Floor 0.32–0.45 m in front of the nose, a 0.91 m counter, a 1.55 m shelf. The hand reaches 1.74 m up and 0.81 m to the side. |
-| **Payload** | 400–500 g per hand, continuous. The sim's checked hold is 0.5 kg. See the envelope below. |
-| **Joints** | 19 driven: 2 hub wheels, lift, head pan and tilt, and 7 per arm (six joints plus the gripper). |
-| **Gripper** | Rack and pinion parallel jaw, 0–80 mm, about 40 N per finger. |
-| **Mass** | 14.2 kg in the CAD. The sim adds 1.7 kg for wiring and screws. |
-| **Prints** | 203 prints from 92 files, 6.25 kg of filament, all inside 200 × 200 × 200 mm. |
-| **Cost** | About $2,900 for every part at the linked stores, or $2,600 if you reuse the Bob v2 Pi 5, battery and charger. Every BOM line links to a specific product. See [BOM.md](BOM.md). |
-| **Compute** | Raspberry Pi 5 on the robot; big models run on a desktop GPU over Wi-Fi. A wide RGB camera in the head, a USB camera on each wrist, RPLIDAR C1 in the base. |
+| **Size** | 1.31 m tall, 0.46 m across the shoulders. Hips 170 mm apart, thigh and shank 300 mm each. Feet 240 × 100 mm. |
+| **Joints** | 29 driven: 12 in the legs, waist yaw, 7 per arm (six joints plus the gripper), head pan and tilt. |
+| **Actuators** | 21 printed 15:1 cycloidal drives (legs, waist, arm J1–J4) and 8 Feetech bus servos (wrists, grippers, neck). |
+| **Reach** | Hand to 1.66 m up and 0.83 m to the side; a 0.91 m counter standing. |
+| **Payload** | 0.5 kg per hand held with both arms straight out (sim). |
+| **Mass** | 18.7 kg in the CAD. The sim adds 1.8 kg for wiring and screws. |
+| **Prints** | 248 prints from 101 files, about 8.8 kg of filament, all inside 200 × 200 × 200 mm. |
+| **Cost** | About $4,750 for every part. The cycloid-drive lines are estimates from BHL's published per-actuator costs. See [BOM.md](BOM.md). |
+| **Compute** | Raspberry Pi 5, four USB-CAN buses (BHL's layout), a wide RGB camera in the head and a USB camera on each wrist, BNO085 IMU in the pelvis. |
+| **Power** | 6S 22.2 V 5000 mAh LiPo in the chest (BHL runs a 6S 4000 for about 30 minutes), e-stop on the back. |
 
-## Safe operating envelope
+## Where the design comes from
 
-Nothing in this section has been measured on a built robot. The numbers are the sim and the datasheet ratings. The procedure for checking them on hardware is in [VERIFY.md](VERIFY.md).
+**Berkeley Humanoid Lite** (Chi, Liao, Long, Huang, Shao, Nikolic, Li, Sreenath, RSS 2025, [arXiv 2504.17249](https://arxiv.org/abs/2504.17249); code MIT, hardware CC BY-SA 4.0). From BHL Bob takes the leg layout and joint order (hip roll, hip yaw, hip pitch, knee, ankle pitch, ankle roll, every joint driven directly), the actuator architecture (drone outrunner, 3D-printed cycloid at 15:1, AS5600 magnetic encoder, ST B-G431B-ESC1 with the Recoil firmware on CAN at 1 Mbps), the four CAN buses, the 6S pack, and the 200 mm print cube. The CAD here is a new parametric model at that layout, not BHL's Onshape files: BHL does not publish pin counts, eccentricity or torque ratings, so those are Bob's numbers.
 
-- **400–500 g per hand, continuous.** `sim/check.py` uses `PAYLOAD = 0.5` kg. At that load the shoulder pitch sits at 5.8 N·m, 87% of `gearbox.TAU_RATED` (6.7 N·m, from `STS3250_RATED` 1.57 N·m through the 5:1 at 85%). A heavier continuous hold is not checked.
-- **Arms in when the lift is above 200 mm.** `LIFT_TRAVEL` is 650 mm and `LIMITS["lift"]` still allows the full stroke. 200 mm is an operating limit, not a joint stop. With the lift at 650 mm and both arms partly out, the current sim tips forward at 14.6 N and stands on only a 6.3° nose-down ramp. Those two checks fail their bars (25 N and 10°). Driving, and anyone standing next to the robot, keeps the elbows bent and the hands near the torso.
-- **Printed joints.** The GM-5 suns and the gripper pinion are PETG. The continuous rating assumes the module torque limit stays at 80% of stall, and those gears are a wear item.
+**Optimus, Figure, Unitree R1** for the look: smooth white lofted covers over the thighs, calves, chest and upper arms, dark exposed joint drums, a chest that flares from a narrow waist to the shoulders with the shoulder drums showing through round openings, an exposed waist drum, and a head with a dark visor. Bob reproduces none of those robots' parts or proportions.
 
-## GM-5 Joint Module
+## Cycloidal drives
 
-The four big joints in each arm use the same printed module. A Feetech STS3250 drives a 12-tooth sun, three 18-tooth planets and a 48-tooth ring cut into the housing (module 1.0, 5:1). The carrier runs in a 6807 bearing and carries the same 6 × M3 output flange as the arm links. A hall sensor in the housing and a magnet in the carrier home each joint at power-up, because the servo's own encoder repeats every 72° of output. Print the gears in PETG-CF or nylon if you can. `cad/gearbox.py` has the geometry and `cad/stl/gm_*.stl` the files.
+`cad/cycloid.py`. A two-disc cycloid (15 lobes on 16 steel ring pins, discs 180° apart on two eccentric bearings) between the motor and a carrier that runs in a thin-section output bearing. The parent link bolts through the rear cap, the child to the output flange. The disc outline is generated from the epitrochoid equations and checked against every pin to 0.02 mm.
 
-## Head Limits
+| Size | Motor | Output bearing | Ø × length | Mass | Rated / peak (estimate) | Joints |
+| --- | --- | --- | --- | --- | --- | --- |
+| c50 | 5010 outrunner (BHL) | 6808 | 74 × 76 mm | 0.38 kg | 3.5 / 9 N·m | upper-arm yaw, elbow, ankle roll |
+| c65 | MAD M6C12 150KV (BHL "6512") | 6811 | 90 × 80 mm | 0.65 kg | 7.5 / 21 N·m | hip yaw, ankle pitch, waist, shoulder pitch and roll |
+| c80 | 8108 outrunner (Bob's) | 6814 | 106 × 88 mm | 1.02 kg | 15 / 38 N·m | hip roll, hip pitch, knee |
 
-The head pans ±0.6 rad and tilts −0.35 to +0.55 rad. Below 0.51 m of lift, the software must not combine full pan with looking up, because the back of the head would reach the mast. The CAD check tests full pan at level gaze, full tilt up and down, and pan with tilt down.
+The torques come from each motor's KV, the driver's current and BHL's measured ~90% efficiency. None is measured: [VERIFY.md](VERIFY.md) has the bench test. The c80 exists because the sim showed a c65 hip roll at 90% of its peak holding the robot on one leg.
 
-## Actuators
+### Worst holding torque in the sim
 
-| Joint | Actuator | Rated / peak | Worst gravity load, 0.5 kg in the hand |
-| --- | --- | --- | --- |
-| Shoulder pitch (J1) | GM-5: STS3250 + printed 5:1 planetary | 6.7 / 20.8 N·m | 5.8 N·m (87% of rated) |
-| Shoulder roll (J2) | GM-5 | 6.7 / 20.8 N·m | 5.4 N·m (81%) |
-| Upper-arm yaw (J3) | GM-5 with an STS3215 | 4.2 / 12.5 N·m | 2.8 N·m |
-| Elbow (J4) | GM-5 with an STS3215 | 4.2 / 12.5 N·m | 2.8 N·m |
-| Wrist pitch (J5) | Feetech STS3250 12 V | 1.57 / 4.9 N·m | 1.1 N·m (71%) |
-| Wrist roll (J6) | Feetech STS3215 12 V | 0.98 / 2.94 N·m | ~0 |
-| Gripper (J7) | Feetech STS3215 12 V, 12 mm pinion | about 40 N per finger | |
-| Head pan, tilt | Feetech STS3215 12 V | | |
-| Lift | NEMA 17 48 mm, TR8×2 leadscrew | about 380 N, 25 mm/s | 84 N |
-| Wheels | 2 × Waveshare DDSM115 direct-drive hub motor, 12 V | 0.96 / 2.0 N·m | about 0.6 m/s |
+From `sim/check.py torque`: the largest torque each joint holds across standing, a deep squat, standing on one leg, and both arms straight out with 0.5 kg in each hand.
 
-The torques come from `sim/check.py`. It runs MuJoCo inverse dynamics on the CAD masses at the worst pose for each joint.
+| Joint | Drive | Worst | Pose | Of rated | Of peak |
+| --- | --- | ---: | --- | ---: | ---: |
+| Knee | c80 | 22.0 N·m | deep squat | 147% | 58% |
+| Hip roll (stance) | c80 | 19.0 N·m | one leg | 126% | 50% |
+| Shoulder pitch | c65 | 6.6 N·m | arms out, 0.5 kg | 88% | 31% |
+| Ankle pitch | c65 | 6.2 N·m | arms out, 0.5 kg | 82% | 29% |
+| Hip pitch | c80 | 5.2 N·m | arms out, 0.5 kg | 35% | 14% |
+| Elbow | c50 | 2.1 N·m | arms out, 0.5 kg | 59% | 23% |
+| Wrist pitch | STS3250 | 1.1 N·m | arms out, 0.5 kg | 71% | 23% |
+
+The knee in a deep squat and the stance hip roll are over their estimated continuous rating: those are transient poses, and the bar is 80% of peak. They are the first two drives to put through the thermal test.
+
+## Interlocks
+
+The joint ranges alone allow these collisions, so the controller must keep them out:
+
+- Hip roll inward past −0.08 rad, or hip yaw toe-in past −0.3 rad, while the other leg stands straight: the legs meet.
+- Hip roll outward past 0.15 rad with the arm hanging: the thigh reaches the hand.
+- Waist yaw past ±0.4 rad with the arms hanging: the elbow reaches the pelvis cover.
+- The head pans ±0.9 rad and tilts −0.35 to +0.55 rad.
+
+`cad/export.py` checks every named pose plus joint-limit poses for these (`robot.CHECK_POSES`).
 
 ## What's in Here
 
 ```
-cad/          CadQuery source. params.py holds every dimension; export.py builds and checks everything
-  stl/        print-ready STLs, already oriented   (generated)
-  step/       STEP per part, plus bob_v3.step for the whole robot at the home pose  (generated)
-  scene.json  links, joints, poses, masses: the viewer and the sim both read this  (generated)
+cad/          CadQuery source. params.py holds the layout; export.py builds and checks everything
+  cycloid.py  the drive (three sizes)     leg.py   legs and feet     body.py  pelvis, waist, torso, chest
+  arm.py      arms and gripper            head.py  neck and head     robot.py joints, poses, check poses
+  stl/ step/  print-ready STLs and STEP files (generated)
+  scene.json  links, joints, poses, masses: the viewer and the sim both read this (generated)
 sim/          MuJoCo model, checks, gym environments, scripted expert, training
-docs/         bom.py (the BOM data), renders
+docs/         bom.py (the BOM data), wiring.py, renders
 tools/        make_docs.py (BOM.md, PRINT.md), publish.py (website files)
 PRINT.md      what to print, colours, settings, support
-BOM.md        what to buy, with links and prices
+BOM.md        what to buy
 ASSEMBLY.md   build order
 VERIFY.md     measure these before printing the parts that depend on them
 ```
@@ -89,7 +103,7 @@ VERIFY.md     measure these before printing the parts that depend on them
 ```bash
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt -r requirements-sim.txt
-.venv/bin/python cad/export.py          # CAD -> STL, STEP, scene.json; fails on any fit or collision error
+.venv/bin/python cad/export.py          # CAD -> STL, STEP, scene.json; fails on any fit, collision or balance error
 .venv/bin/python sim/build_mjcf.py      # scene.json -> sim/bob_v3.xml
 .venv/bin/python sim/check.py           # physics checks
 .venv/bin/python tools/make_docs.py     # BOM.md, PRINT.md
@@ -98,33 +112,31 @@ python3.12 -m venv .venv
 `export.py` fails the build if:
 
 - a part doesn't fit the 200 mm cube, or isn't one solid
-- any two parts or bought envelopes intersect at the home or zero pose
-- a heat-set insert in the floor pan has no mating hole above it
-- the centre of mass comes within 40 mm of the edge of the wheel-and-caster footprint at any named pose
+- any two parts or bought envelopes intersect at any named pose or check pose (the parts inside one drive, and the gripper pinion and racks, mesh by design)
+- the centre of mass comes within 15 mm of the edge of the feet on the floor at any named pose
 
 ## Simulation
 
-`sim/bob_v3.xml` is generated from the CAD, so the meshes, masses, joint axes and limits are the same ones you print. The actuator models use datasheet torque limits. Push and slope fail their bars. The other checks pass.
+`sim/bob_v3.xml` is generated from the CAD: the meshes, masses, joint axes and limits are the ones you print. The pelvis floats; the feet are box contacts under each tread. The legs run joint position targets with a slow integral term, and the one-leg test adds a CoM stabilizer (leg lean from the CoM offset and its rate), the simplest balance controller a real robot runs.
 
 | Check | Result |
 | --- | --- |
-| Stands at home | no drift, no tilt |
-| Holds both arms straight out with 0.5 kg each | 2.1° worst sag, no actuator saturated |
-| Lift 0 → 650 mm at the stepper's 25 mm/s | 22 s, holds within 1.0 mm, lags 5.4 mm while moving |
-| Drives with the torso up and arms out, stops at 1–6 m/s² | reached 0.59 m/s, 0.18° tilt |
-| Shove at the head, torso up, arms out, 0.5 kg each | fails: tips at 14.6 N forward, 31.1 N back (bar is 25 N) |
-| Steepest ramp in that worst pose | fails: 6.3° nose down, 24.5° up, 15.8° sideways (bar is 10°) |
-| Floor, counter, top shelf by IK, no self-collision | all reached |
-| Scripted pick off a 0.75 m table | 40/40 on the committed `sim/expert.py` |
-| Behaviour cloning on 390 scripted demos (MLP on state) | 39/50 picks on unseen placements |
+| Stands at home | 0.05 mm drift, 0.08° tilt |
+| Squat to the floor pose and back, 3 s each way | pelvis 270 mm lower, 1.3° worst tilt, 1.2 mm foot slip |
+| Stands on one leg, other foot lifted | foot 69 mm up, all weight on the stance foot, 4.1° worst tilt |
+| Holds both arms straight out with 0.5 kg each | 0.05° worst sag, no actuator saturated |
+| Holding torque, all poses | worst 58% of peak (knee, deep squat) |
+| Steady shove at the chest | **fails**: tips at 11.7 N backward (bar 15 N); 19.9 N forward, 19.3 N sideways |
+| Steepest ramp, home pose | 8.1° nose down, 6.9° sideways |
+| Workspace and IK tasks | **fails**: counter reached; a 1.55 m shelf and a floor object are not. The floor needs a forward lean the sim's balance doesn't do yet |
+| Scripted pick off a 0.75 m table | 37/40 random placements |
 
 To train your own policy, see [sim/README.md](sim/README.md).
 
 ## Safety
 
-The 36 V pack charges through a GX16 socket on top of the base; Bob can plug his own charger in. The e-stop drops a contactor in series with every motor converter. The Pi stays up. The leadscrew is self-locking, so the torso stays where it is with the power off. The arm servos go limp when they lose power; the 5:1 gearboxes slow the fall but do not stop it. The torso does not move. Keep the arms in, elbows bent, whenever the lift is above 200 mm, and whenever you are working near the robot. The checked continuous load is 400–500 g per hand.
+The e-stop on the back of the chest cuts the drives' 24 V rail; the Pi stays up. With the power off the cycloid drives are back-drivable and the robot falls: keep it on a gantry strap whenever the feet are on the floor until a walking policy has been tested. Set every drive's current limit to its rated torque, not its peak, until the thermal test in VERIFY.md is done.
 
 ## Older Versions
 
-The single-arm cart that used to be "Bob v3" is in git history (`git log -- cad/model.py`).
-```
+The wheeled Bob v3 (round base, 650 mm lift, GM-5 planetary arm joints) is in git history (`git log -- cad/base.py cad/torso.py cad/gearbox.py`). The single-arm cart before it is there too (`git log -- cad/model.py`).

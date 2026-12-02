@@ -151,9 +151,8 @@ def wiring_table() -> str:
                     f'<td>{html.escape(conn)}</td><td>{html.escape(fuse)}</td></tr>')
     return "\n".join(rows)
 
-COLORS = {"shell": [22, 23, 26], "dark": [13, 13, 14], "frame": [41, 43, 48], "accent": [0, 127, 255],
-          "actuator": [52, 52, 58], "electronics": [40, 110, 70], "battery": [90, 140, 50], "metal": [190, 192, 198],
-          "wheel": [24, 24, 24]}
+COLORS = {"shell": [230, 230, 225], "dark": [13, 13, 14], "frame": [56, 59, 64], "accent": [0, 127, 255], "rubber": [18, 18, 18],
+          "actuator": [52, 52, 58], "electronics": [40, 110, 70], "battery": [90, 140, 50], "metal": [190, 192, 198]}
 
 
 def bom_rows():
@@ -334,8 +333,8 @@ def main():
     t = fill(t, "BOM", "\n".join(out))
     # prints
     out = []
-    grp_names = {"base": "Base", "mast": "Mast and lift", "torso": "Torso", "head": "Head", "arm": "Arms"}
-    for g in ("base", "mast", "torso", "head", "arm"):
+    grp_names = {"pelvis": "Pelvis and waist", "leg": "Legs", "torso": "Torso", "head": "Head", "arm": "Arms"}
+    for g in ("pelvis", "leg", "torso", "head", "arm"):
         ps = [p for p in manifest["parts"] if p["group"] == g]
         if not ps:
             continue
@@ -348,22 +347,23 @@ def main():
                        f'<td class="n">{p["qty"]}</td><td>{col}</td><td class="n">{bed}</td><td class="n">{p["grams"] * p["qty"]:.0f} g</td></tr>')
     t = fill(t, "PRINTS", "\n".join(out))
     # checks
-    names = {"stand": "Stands still at home", "torque": "Arm torque, 0.5 kg in the hand", "hold": "Holds both arms straight out with 0.5 kg",
-             "lift": "Lift 0 → 650 mm at 25 mm/s", "brake": "Drives 0.6 m/s, stops at up to 6 m/s²", "push": "Shove at the head, torso up, arms out",
-             "slope": "Steepest ramp, worst pose", "reach": "Workspace sampling", "tasks": "Floor, counter and top shelf by IK",
-             "pick": "Scripted pick off a 0.75 m table"}
+    names = {"stand": "Stands on both feet at home", "squat": "Squats to the floor pose and back", "one_leg": "Stands on one leg, other foot up",
+             "torque": "Joint torque in every held pose, 0.5 kg per hand", "hold": "Holds both arms straight out with 0.5 kg",
+             "push": "Steady shove at the chest that tips it", "slope": "Steepest ramp it stands on",
+             "reach": "Workspace sampling", "tasks": "Floor, counter and top shelf by IK", "pick": "Scripted pick off a 0.75 m table"}
     out = []
     for k, v in checks.items():
         detail = {
             "stand": lambda v: f"drift {v['drift_mm']} mm, tilt {v['tilt_deg']}°",
-            "torque": lambda v: ", ".join(f"{r['joint'].replace('_', ' ')} {r['worst_Nm']} N·m ({100 * r['of_rated']:.0f}% rated)" for r in v["rows"][:5]),
+            "squat": lambda v: f"pelvis down {v['pelvis_drop_mm']} mm, worst tilt {v['worst_tilt_deg']}°, feet slip {v['foot_slip_mm']} mm",
+            "one_leg": lambda v: f"left foot {v['left_foot_up_mm']} mm up, worst tilt {v['worst_tilt_deg']}°",
+            "torque": lambda v: ", ".join(f"{r['joint'][2:].replace('_', ' ')} {r['worst_Nm']} N·m ({100 * r['of_rated']:.0f}% rated)"
+                                          for r in sorted(v["rows"], key=lambda r: -r["of_rated"])[:4]),
             "hold": lambda v: f"worst error {v['worst_err_deg']}°, nothing saturated",
-            "lift": lambda v: f"{v['time_s']} s, holds within {v['hold_err_mm']} mm at {v['hold_force_N']} N",
-            "brake": lambda v: f"max tilt {v['max_tilt_deg']}° at {v['speed_mps']} m/s",
-            "push": lambda v: f"tips at {v['push_forward_N']} N forward, {v['push_back_N']} N back",
-            "slope": lambda v: f"{v['down_deg']}° nose down, {v['up_deg']}° nose up, {v['side_deg']}° sideways",
+            "push": lambda v: f"{v['forward_N']} N forward, {v['backward_N']} N back, {v['sideways_N']} N sideways",
+            "slope": lambda v: f"{v['nose_down_deg']}° nose down, {v['sideways_deg']}° sideways",
             "reach": lambda v: f"hand to {v['z_max_m']} m up, {v['side_reach_y_m']} m sideways, counter reach {v['counter_reach_x_m']} m",
-            "tasks": lambda v: ", ".join(f"{n.split(',')[0]}: lift {x['lift_m']} m" for n, x in v["targets"].items() if x),
+            "tasks": lambda v: ", ".join(f"{n.split(',')[0]}: crouch {x['crouch']}" for n, x in v["targets"].items() if x),
             "pick": lambda v: f"{100 * v['success_rate']:.0f}% of {v['episodes']} random placements",
         }[k](v)
         out.append(f'<tr><td>{"✓" if v["ok"] else "✗"}</td><td>{names.get(k, k)}</td><td class="d2">{html.escape(detail)}</td></tr>')
