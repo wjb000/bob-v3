@@ -171,8 +171,17 @@ def waist() -> cq.Solid:
     body = cut(body, cyl((-82, 0, PELVIS_TOP - 30), "x", 42.0, 26))  # e-stop pocket
     body = cut(body, box(-57, -35, 96, 112, PELVIS_BOT + 7, PELVIS_BOT + 25))   # main rocker, left flank
     body = cut(body, cyl((-46, -112, PELVIS_BOT + 14), "y", 17.0, 16))  # charge port, right flank
+    # Rev E: 247 mm wide, so it prints as two halves split at y = 0. Seam ribs inside the
+    # wall (clipped to the outer skin) bolt the halves with M3 x 10 and nyloc nuts.
+    for x0, x1, z0, z1 in ((54.0, 72.0, PELVIS_BOT + 6, PELVIS_BOT + 18),
+                           (37.0, 54.0, PELVIS_TOP - 32, PELVIS_TOP - 12),
+                           (-70.0, -52.0, PELVIS_BOT + 40, PELVIS_BOT + 58)):
+        rib = box(x0, x1, -4.0, 4.0, z0, z1).intersect(outer)
+        body = body.fuse(rib).clean()
+        xm = (x0 + x1) / 2 - (3.0 if x0 > 0 else -3.0)
+        body = cut(body, cyl_between("y", (xm, (z0 + z1) / 2), -6.0, 6.0, P.M3))
     hw("M3 heat-set insert", 10)
-    hw("M3x10 socket head (waist halves)", 6)
+    hw("M3x10 socket head + nyloc (waist halves)", 3)
     return body
 
 
@@ -388,8 +397,11 @@ def rods_ankle() -> cq.Solid:
 def parts() -> list[Part]:
     out = []
     out.append(Part("waist_mate", waist_mate(), "base", "base", color="frame", note="Waist top lip, PETG-CF. Eight M4 up into the chest floor."))
-    out.append(Part("waist", waist(), "base", "base", color="frame",
-                    note="Lofted waist, one piece (prints upright, 3 walls / 15%). Covers the hip-yaw drives; holds the power board, lidar, IMU, e-stop, switch and charge port. No battery here."))
+    wfull = waist()
+    for sy, s_ in ((1, "l"), (-1, "r")):
+        half = sorted(wfull.intersect(box(-500, 500, 0, sy * 500, 0, 2000)).Solids(), key=lambda q: -q.Volume())[0]
+        out.append(Part(f"waist_{s_}", half, "base", "base", color="frame", rot=(90 * sy, 0, 0),
+                    note="Lofted waist half, prints seam-face down (3 walls / 15%). Three seam ribs, M3 + nyloc. Covers the hip-yaw drives; holds the power board, lidar, IMU, e-stop, switch and charge port. No battery here."))
     n_shell = "Single lofted shell, 2.4 mm PETG wall. Slides over the drive and closes with M3 into heat-set inserts. Prints upright with tree supports."
     for side in ("l", "r"):
         m = (lambda s: s) if side == "l" else _mirr

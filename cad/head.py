@@ -141,9 +141,9 @@ def _corbel(x, sy) -> cq.Shape:
 # Faceless rounded head: superellipse sections (z, a = half depth, b = half width, n), round crown.
 # The crown roll-off stays at or under 45 degrees so the shell prints crown-down with no support.
 # Rev E: smaller helmet, 140 wide x 114 deep x 121 tall (was 176 x 120 x 141), rounder sections.
-HEAD_SECS = [(SHELL_Z0, 62.0, 60.0, 2.6), (SH + 112.0, 63.0, 69.0, 2.8), (SH + 150.0, 65.0, 71.0, 2.8),
-             (SH + 190.0, 64.0, 70.0, 2.6), (SH + 206.0, 59.0, 64.0, 2.4), (SH + 218.0, 52.0, 57.0, 2.3),
-             (SH + 228.0, 44.0, 50.0, 2.2)]  # egg: narrow chin, full at the eyes, round crown
+HEAD_SECS = [(SHELL_Z0, 55.0, 52.0, 2.2), (SH + 112.0, 62.0, 67.0, 2.4), (SH + 150.0, 64.0, 70.0, 2.4),
+             (SH + 188.0, 62.0, 67.0, 2.3), (SH + 205.0, 55.0, 60.0, 2.2), (SH + 217.0, 45.0, 49.0, 2.1),
+             (SH + 226.0, 32.0, 35.0, 2.0)]  # egg: narrow chin, full at the eyes, round crown
 HEAD_DX = -8.0  # Rev E: helmet grows 16 mm at the back only (egg plan, 130 deep); face stays put
 # Face window: the visor wraps the whole front (rounded rectangle seen from the front).
 FACE = dict(w=110.0, z0=SH + 122.0, z1=SH + 203.0, r=28.0, x0=HCX + 28.0)

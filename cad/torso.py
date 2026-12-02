@@ -250,7 +250,7 @@ WAIST_HW = 106.0  # half width at the bottom of the torso (narrow waist); the ch
 # Rev E: V-taper from the chest (242 mm) to a 184 mm waist, rounder sections (n 3.0-3.8, was 4.2).
 CHEST_PROFILE = [(-170.0, 64.0, 78.0, 2.4, -8.0), (-150.0, 74.0, 98.0, 2.6, -3.0), (-125.0, 80.0, 112.0, 2.8, 1.0),
                  (-95.0, 83.0, 119.0, 2.9, 3.0), (-60.0, 84.0, 121.0, 3.0, 5.0), (0.0, 82.0, 121.0, 3.0, 6.0),
-                 (25.0, 78.0, 121.0, 3.0, 4.0), (42.0, 72.0, 114.0, 2.8, 2.0), (50.0, 62.0, 102.0, 2.6, 0.0)]
+                 (25.0, 78.0, 121.0, 3.0, 4.0), (42.0, 72.0, 116.0, 2.7, 2.0), (50.0, 58.0, 97.0, 2.3, 0.0)]
 # Rev E athletic torso: oval sections (n 2.6-3.0), the chest plate bows 15 mm forward of the old slab (dx = section
 # centre shift, so the back stays flat at the back plate), sides curve in to a 184 mm waist. Top roll-off <= ~45 deg.
 
