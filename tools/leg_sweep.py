@@ -72,7 +72,7 @@ print("HOME hits:", base)
 sweeps = []
 L = legs.LIMITS
 for jn, vals in (("hip_yaw", L["hip_yaw"]), ("hip_roll", L["hip_roll"]), ("hip_pitch", (-1.6, -1.2, -0.85, -0.5, 0.45, 0.6)),
-                 ("knee", (0.6, 1.2, 1.6, 1.9)), ("ankle_pitch", L["ankle_pitch"]), ("ankle_roll", L["ankle_roll"])):
+                 ("knee", (0.6, 1.2, 1.6, 1.75)), ("ankle_pitch", L["ankle_pitch"]), ("ankle_roll", L["ankle_roll"])):
     for v in vals:
         q = dict(home); q[f"l_{jn}"] = v
         sweeps.append((f"l_{jn}={v}", q))
@@ -87,7 +87,7 @@ for ph in (0.0, 0.25, 0.5, 0.75):
               "l_hip_yaw": 0.15 * math.sin(a), "r_hip_yaw": -0.15 * math.sin(a)})
     sweeps.append((f"walk{ph}", q))
 # squat and sit poses (both legs; the full -1.6 hip only with the knee bent)
-for kn in (1.2, 1.6, 1.9):
+for kn in (1.2, 1.6, 1.75):
     q = dict(home)
     for s_ in "lr":
         q.update({f"{s_}_knee": kn, f"{s_}_ankle_pitch": max(-0.7, -0.45 * kn), f"{s_}_hip_pitch": -(kn - 0.45 * kn) - 0.3})

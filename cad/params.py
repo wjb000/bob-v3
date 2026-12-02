@@ -275,7 +275,7 @@ NECK_X = SHOULDER_X - 4.0  # pan axis
 LIMITS = {
     "lift": (0.012, LIFT_TRAVEL / 1000.0),  # 12 mm bottom stop: the J1 A1-B L rear cap clears the outer column top
     "head_pan": (-0.8, 0.8),  # column is under the torso, so the head no longer hits a mast
-    "head_tilt": (-0.45, 0.45),  # positive looks down; the lower head meets the torso top past ~0.5
+    "head_tilt": (-0.40, 0.30) if LEGGED else (-0.45, 0.45),  # positive looks down; Rev E egg head meets the chest past ~0.35
     "shoulder_pitch": (-3.1, 1.0),  # negative swings the arm forward and up
     "shoulder_roll": (-0.20, 1.75),  # positive raises the arm out to the side
     "upper_arm_yaw": (-1.6, 1.6),

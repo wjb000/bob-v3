@@ -66,7 +66,7 @@ LIMITS = {
     "hip_yaw": (-0.70, 0.70),
     "hip_roll": (-0.15, 0.55),  # adduction stops before the legs cross
     "hip_pitch": (-1.60, 0.60),  # deep squat and stairs need ~-1.2 flexion
-    "knee": (0.0, 1.90),  # Rev E: shorter thigh; past ~1.95 rad the thigh shell meets the ankle-pitch drive
+    "knee": (0.0, 1.75),  # Rev E: shorter thigh; past ~1.8 rad the thigh shell meets the ankle-pitch drive
     "ankle_pitch": (-0.70, 0.70),
     "ankle_roll": (-0.35, 0.35),
 }
