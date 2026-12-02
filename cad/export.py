@@ -312,7 +312,7 @@ def main() -> int:
             if any(a.startswith(x) for x in drive) and any(b.startswith(x) for x in drive):
                 return True
             def is_shell(n):
-                return any(k in n for k in ("_shell", "wrist_cuff", "seam_", "yaw_shell"))
+                return any(k in n for k in ("_shell", "wrist_cuff", "seam_", "yaw_shell", "elbow_cover", "wrist_cover"))
             def is_struct(n):
                 if is_shell(n):
                     return False

@@ -1,54 +1,65 @@
-"""Bob v3 Legged lower body: a sculpted pelvis and tapered 6-DOF legs.
+"""Bob v3 Legged lower body, revision C: an anatomical hip, lofted limbs, slim ankles.
 
-The A1-B actuators sit in flush joint housings. Limb mid-sections taper down
-for stiffness, not constant-diameter tubes. The pelvis is a compact waist
-and hip, narrower than the torso; the two packs live in a rear backpack,
-not a front box. Same torso mate as the wheeled column cap (shoulder 880 mm).
+Layout (left leg, right is the mirror):
+  * Hip yaw (M) stands upright inside the waist. Hip roll (L) lies fore-aft
+    behind the hip, inside a rounded glute shell. Hip pitch (L) sits inside the
+    thigh's hip hub. Yaw and roll axes cross; yaw and pitch axes cross.
+  * The knee (M) and both ankle drives (2 x M) are moved up the limb, next to
+    the hip, and drive the knee and a 2-DOF parallel ankle through rods inside
+    the shells. The knee and ankle are only slim bearing hubs, so the limbs
+    taper hard: thick near the hip, slim at the knee and ankle.
+  * Shells are single lofted solids (superellipse sections), 2.4 mm PETG walls,
+    matte light grey; hubs and joints are dark; a thin lime ring per knee/hip.
+  * No battery in the lower body: one 360 Wh 10S2P 21700 pack lives inside the
+    chest (torso cavity), flush. The waist holds the power board, lidar, IMU,
+    e-stop, main switch and charge port.
 
-Proportions: hip pitch at 570 mm (~51% of the 1.12 m height), thigh 248 mm,
-shin 230 mm, feet 200 x 84 mm and low-profile.
+Proportions: thigh 262 mm, shin 250 mm, hip at 592 mm, ankle at 80 mm.
 """
 
 from __future__ import annotations
 
+import math
+
 import cadquery as cq
-import numpy as np
 
 import params as P
 from lib import Bought, Joint, Part, box, cut, cyl, cyl_between, fuse, hw, rrect
 
-STANDING_LIFT_M = 0.470
+STANDING_LIFT_M = 0.500
 STANDING_LIFT_MM = STANDING_LIFT_M * 1000.0
 
-PELVIS_TOP = P.SHOULDER_Z0 + STANDING_LIFT_MM - P.TORSO_BELOW  # 710
-HIP_X = P.SHOULDER_X
-HIP_Y = 100.0
+PELVIS_TOP = P.SHOULDER_Z0 + STANDING_LIFT_MM - P.TORSO_BELOW  # 740
+HIP_X = P.SHOULDER_X  # 9
+HIP_Y = 76.0
 
-ANKLE_Z = 92.0
-SHANK = 230.0
-THIGH = 248.0
-KNEE_Z = ANKLE_Z + SHANK
-HIP_PITCH_Z = KNEE_Z + THIGH
+ANKLE_Z = 80.0
+SHANK = 250.0
+THIGH = 262.0
+KNEE_Z = ANKLE_Z + SHANK          # 330
+HIP_PITCH_Z = KNEE_Z + THIGH      # 592
 HIP_Z = HIP_PITCH_Z
-ROLL_Z = HIP_PITCH_Z + 24.0
-YAW_Z = HIP_PITCH_Z + 52.0
-PELVIS_BOT = HIP_PITCH_Z - 28.0  # higher crotch than the old box, more clearance
+ROLL_Z = HIP_PITCH_Z + 55.0       # 647, roll axis (crosses the yaw axis)
+YAW_Z = 672.0                     # yaw output face (axis is vertical through the leg line)
+PELVIS_BOT = 694.0
 
 FOOT_L = 200.0
-FOOT_BACK = 52.0
+FOOT_BACK = 50.0
 FOOT_W = 84.0
-FOOT_H = 14.0
-PAD_H = 6.0
+FOOT_H = 12.0
+PAD_H = 5.0
 
 WALL = 2.4
-CLEAR = 1.0
-D_L = 86.0   # L/M can housing
-D_M = 86.0
-D_THIGH_MID = 58.0
-D_SHANK_MID = 50.0
-SEAM = 1.6
-RING_T = 1.2
-RING_OD = 0.8
+D_HIP_HUB = 88.0
+D_KNEE_HUB = 62.0
+D_ANKLE = 54.0
+RING_T = 1.0
+
+# can positions (centres of the moved drives)
+KNEE_CAN_Z = 488.0
+ANK_CAN_Z = (256.0, 172.0)
+ANK_CAN_X = HIP_X - 8.0
+ROLL_CAN_X0 = HIP_X - 58.0        # roll can output face (M drive, housing behind it)
 
 LIMITS = {
     "hip_yaw": (-0.70, 0.70),
@@ -61,7 +72,7 @@ LIMITS = {
 
 HOME = {
     "hip_yaw": 0.0,
-    "hip_roll": 0.04,
+    "hip_roll": 0.03,
     "hip_pitch": -0.14,
     "knee": 0.28,
     "ankle_pitch": -0.14,
@@ -69,55 +80,56 @@ HOME = {
 }
 
 
-def split_keep(full, region, name):
-    piece = full.intersect(region)
-    solids = [s for s in piece.Solids() if s.Volume() > 1]
-    if not solids:
-        raise ValueError(f"{name}: empty")
-    out = solids[0]
-    for s in solids[1:]:
-        out = fuse(out, s)
-    leftover = [s for s in out.Solids() if s.Volume() > 1]
-    if len(leftover) > 1:
-        acc = leftover[0]
-        for s in leftover[1:]:
-            c0, c1 = acc.CenterOfBoundBox(), s.CenterOfBoundBox()
-            v = cq.Vector(c1.x - c0.x, c1.y - c0.y, c1.z - c0.z)
-            h = v.Length
-            if h < 0.8:
-                acc = fuse(acc, s)
-                continue
-            acc = fuse(acc, s, cq.Solid.makeCylinder(5.0, h, cq.Vector(c0.x, c0.y, c0.z), v))
-        out = acc
-    return out
+# ---------------------------------------------------------------- loft helpers
+
+def ring(cx, cy, z, a, b, n=2.3, bh=None, N=48):
+    """Closed superellipse section at height z. a = half depth (x), b = half width (y).
+    bh: half width at the back (x < cx); b at the front, blended (egg shapes)."""
+    pts = []
+    for i in range(N):
+        t = 2 * math.pi * i / N
+        c, s = math.cos(t), math.sin(t)
+        bb = b if bh is None else 0.5 * (b + bh) + 0.5 * (b - bh) * c
+        x = cx + a * math.copysign(abs(c) ** (2 / n), c)
+        y = cy + bb * math.copysign(abs(s) ** (2 / n), s)
+        pts.append(cq.Vector(x, y, z))
+    return cq.Wire.assembleEdges([cq.Edge.makeSpline(pts, periodic=True)])
+
+
+def loft(secs, cy, n=2.3):
+    """secs: [(z, cx, a, b[, n[, bh]])] bottom to top."""
+    ws = [ring(s[1], cy, s[0], s[2], s[3], s[4] if len(s) > 4 and s[4] else n, s[5] if len(s) > 5 else None) for s in secs]
+    return cq.Solid.makeLoft(ws, False)
+
+
+def hollow(secs, cy, wall=WALL, n=2.3, extend=(2.0, 2.0)):
+    """Thin-wall shell: outer loft minus an inner loft offset by `wall`; inner open past both ends."""
+    outer = loft(secs, cy, n)
+    inner = []
+    for i, s in enumerate(secs):
+        z = s[0] - extend[0] if i == 0 else (s[0] + extend[1] if i == len(secs) - 1 else s[0])
+        inner.append((z, s[1], max(s[2] - wall, 2), max(s[3] - wall, 2)) + tuple(s[4:5]) + ((max(s[5] - wall, 2),) if len(s) > 5 else ()))
+    return cut(outer, loft(inner, cy, n))
 
 
 def ball(x, y, z, d):
-    return cq.Workplane("XY").transformed(offset=cq.Vector(x, y, z)).sphere(d / 2).val()
+    return cq.Solid.makeSphere(d / 2.0, cq.Vector(x, y, z), angleDegrees1=-90, angleDegrees2=90)
 
 
-def taper_z(x, y, z0, d0, z1, d1):
-    lo_z, lo_d, hi_z, hi_d = (z0, d0, z1, d1) if z0 <= z1 else (z1, d1, z0, d0)
-    h = hi_z - lo_z
-    if h < 0.8:
-        return cyl_between("z", (x, y), lo_z, hi_z, max(lo_d, hi_d))
-    return cq.Solid.makeCone(lo_d / 2.0, hi_d / 2.0, h, cq.Vector(x, y, lo_z), cq.Vector(0, 0, 1))
-
-
-def capsule_z(x, y, z0, z1, d):
-    lo, hi = (min(z0, z1), max(z0, z1))
-    r = d / 2
-    if hi - lo <= d + 0.5:
-        return ball(x, y, (lo + hi) / 2, d)
-    return fuse(cyl_between("z", (x, y), lo + r, hi - r, d), ball(x, y, lo + r, d), ball(x, y, hi - r, d))
+def tube_y(x, z, y0, y1, d, din):
+    return cut(cyl_between("y", (x, z), y0, y1, d), cyl_between("y", (x, z), y0 - 1, y1 + 1, din))
 
 
 def _fillet(s, r):
     try:
         out = s.edges().fillet(r)
-        return out if out.Volume() > 1 else s
+        return out if out.isValid() and out.Volume() > 1 else s
     except Exception:  # noqa: BLE001
         return s
+
+
+def _mirr(s):
+    return s.mirror("XZ", (0, 0, 0))
 
 
 def _cap_bolts():
@@ -125,251 +137,222 @@ def _cap_bolts():
     return [(P.COL_X + sx * b, sy * b) for sx in (1, -1) for sy in (1, -1)]
 
 
-def _mirr(s):
-    return s.mirror("XZ", (0, 0, 0))
+def _thin_ring_y(x, y, z, d):
+    """Lime accent: a 1 mm ring proud of a hub's outer face."""
+    return cut(cyl_between("y", (x, z), y, y + RING_T, d), cyl_between("y", (x, z), y - 1, y + RING_T + 1, d - 3.0))
 
 
-# ---------------------------------------------------------------- pelvis
+# ---------------------------------------------------------------- waist (base link)
 
-def pelvis() -> cq.Solid:
-    """Sculpted waist and hips, narrower than the torso. No front battery box.
-
-    A stacked-oval loft from a 176 mm waist down to a 90 mm crotch, plus
-    compact knuckles that hold the hip yaw/roll/pitch stack.
-    """
-    top, bot = PELVIS_TOP, PELVIS_BOT
-    cx = HIP_X
-    # Waist narrower than the 240 mm torso, moderate depth.
-    slices = [
-        (top, 118, 176),
-        (top - 36, 112, 164),
-        (ROLL_Z + 8, 108, 130),
-        (HIP_PITCH_Z, 100, 96),
-        (bot + 6, 96, 84),
+def waist() -> cq.Solid:
+    """Smooth lofted waist from the chest down over the two hip-yaw drives. No box, no pack."""
+    cx = 0.0
+    secs = [
+        (PELVIS_BOT, cx + 4, 60, 104, None, 98),
+        (PELVIS_BOT + 6, cx + 2, 68, 120, None, 114),
+        (PELVIS_BOT + 22, cx, 70, 121),
+        (PELVIS_TOP - 14, cx, 68, 114),
+        (PELVIS_TOP, cx, 73, 118),
     ]
-    body = None
-    for z, dx, dy in slices:
-        sl = rrect(cx, 0, z - 14, z + 14, dx, dy, min(dx, dy) / 2 - 2)
-        body = sl if body is None else fuse(body, sl)
-    # Hip knuckles: yaw/roll/pitch cans tucked against the waist
-    for sy in (1, -1):
-        y = sy * HIP_Y
-        kn = fuse(
-            ball(cx, y, ROLL_Z, D_L),
-            capsule_z(cx, y, HIP_PITCH_Z - 8, YAW_Z + 14, D_M),
-        )
-        body = fuse(body, kn)
-    # Torso mate shelf (column-cap M5 square)
-    body = fuse(body, rrect(P.COL_X, 0, top - 7, top, 86, 86, 14))
-    # Light cavity (wiring only — packs are in the backpack)
-    body = cut(body, rrect(cx, 0, bot + 8, top - 14, 78, 64, 18))
-    for sy in (1, -1):
-        y = sy * HIP_Y
-        body = cut(body, cyl((cx, y, YAW_Z - 36), "z", 82.0, 70.0))
-        body = cut(body, cyl_between("x", (y, ROLL_Z), cx - 44, cx + 44, 82.0))
-        body = cut(body, cyl_between("y", (cx, HIP_PITCH_Z), y - 44, y + 44, 82.0))
-        ya, yb = (y - 8, y + 50) if sy > 0 else (y - 50, y + 8)
-        body = cut(body, cyl_between("y", (cx, HIP_PITCH_Z), ya, yb, D_L - 8))
-    for x, y in _cap_bolts():
-        body = cut(body, cyl((x, y, top - 16), "z", P.M5, 20))
-        hw("M5x16 socket head + nut (torso to pelvis)", 1)
-    body = cut(body, cyl((P.COL_X, 0, top - 16), "z", 22.0, 20))
-    # small front lidar bezel
-    body = cut(body, cyl_between("x", (0, top - 42), cx + 48, cx + 72, 44.0))
-    # switch / charge / e-stop on the rear of the waist
-    body = cut(body, cyl((cx - 62, 36, top - 28), "x", 17, 16))
-    body = cut(body, cyl((cx - 62, -36, bot + 28), "x", 11, 16))
-    body = cut(body, cyl((cx - 28, 0, top + 2), "z", 23, 16))
-    hw("M3 heat-set insert", 12)
-    hw("M3x16 socket head (pelvis seam)", 6)
+    outer = loft(secs, 0.0, n=2.6)
+    inner = loft([(PELVIS_BOT + WALL, cx + 4, 58, 102, None, 96), (PELVIS_BOT + 6, cx + 2, 65.6, 117.6, None, 111.6),
+                  (PELVIS_BOT + 22, cx, 67.6, 118.6), (PELVIS_TOP - 14, cx, 65.6, 111.6),
+                  (PELVIS_TOP + 2, cx, 70.6, 115.6)], 0.0, n=2.6)
+    body = cut(outer, inner)
+    for sy in (1, -1):  # yaw drive clearance through the floor
+        body = cut(body, cyl_between("z", (HIP_X, sy * HIP_Y), PELVIS_BOT - 2, PELVIS_BOT + 30, 85.0))
+    # torso mate ring + column-cap M5 square
+    # lidar window (front), e-stop / switch / charge (rear), all flush
+    body = cut(body, box(30, 80, -44, 44, PELVIS_BOT + 24, PELVIS_BOT + 36))  # lidar scan slot
+    body = cut(body, cyl((-82, 0, PELVIS_TOP - 22), "x", 42.0, 26))  # e-stop pocket
+    body = cut(body, box(-57, -35, 96, 112, PELVIS_BOT + 13, PELVIS_BOT + 31))   # main rocker, left flank
+    body = cut(body, cyl((-46, -112, PELVIS_BOT + 22), "y", 17.0, 16))  # charge port, right flank
+    hw("M3 heat-set insert", 10)
+    hw("M3x10 socket head (waist halves)", 6)
     return body
 
 
-def backpack() -> cq.Solid:
-    """Smooth rear pack shell. Holds both 36 V packs, flush and black."""
-    # Sits on the back of the waist and rises up the torso back.
-    z0, z1 = PELVIS_BOT + 8, PELVIS_TOP + 150
-    cx = HIP_X - 78
-    body = rrect(cx, 0, z0, z1, 74, 168, 28)
-    body = _fillet(body, 12)
-    # hollow for two packs (70 mm thick, 200 mm across, 80 mm tall each)
-    body = cut(body, rrect(cx, 0, z0 + 8, z1 - 8, 62, 152, 18))
-    # hatch face (rear)
-    body = cut(body, box(cx - 40, cx - 28, -60, 60, z0 + 20, z1 - 20))
-    hw("M3x10 socket head (backpack hatch)", 4)
-    hw("M3 heat-set insert", 4)
+def waist_mate() -> cq.Solid:
+    """Perimeter lip in the top of the waist; eight M4 up into heat-set inserts in the chest floor."""
+    t = PELVIS_TOP
+    m = cut(loft([(t - 6, 0.0, 70.4, 115.4), (t, 0.0, 70.4, 115.4)], 0.0, n=2.6),
+            loft([(t - 7, 0.0, 62.0, 107.0), (t + 1, 0.0, 62.0, 107.0)], 0.0, n=2.6))
+    hw("M4x12 socket head (chest to waist)", 8)
+    hw("M4 heat-set insert (chest floor)", 8)
+    return m
+
+
+def yaw_sleeve(side) -> cq.Solid:
+    """Dark collar round the hip-yaw drive, under the waist (base link, static)."""
+    y = HIP_Y
+    s = cut(cyl_between("z", (HIP_X, y), 669.0, PELVIS_BOT + 3, 92.0),
+            cyl_between("z", (HIP_X, y), 660.0, PELVIS_BOT + 10, 84.0))
+    return s
+
+
+# ---------------------------------------------------------------- hip (hip_yaw / hip_roll links)
+
+def yaw_plate() -> cq.Solid:
+    """hip_yaw link: output disc under the yaw drive, bridged outboard to the glute (PETG-CF)."""
+    y = HIP_Y
+    p = cyl_between("z", (HIP_X, y), 662.0, 668.0, 86.0)
+    bridge = box(ROLL_CAN_X0 + 4, HIP_X - 30, y + 24, y + 45, 662.0, 668.0)
+    hw("M4x10 socket head (yaw plate)", 8)
+    return fuse(p, bridge)
+
+
+def _xloft(stations, y, z):
+    ws = [cq.Wire.makeCircle(r, cq.Vector(x, y, z), cq.Vector(-1, 0, 0)) for x, r in stations]
+    return cq.Solid.makeLoft(ws, False)
+
+
+def glute() -> cq.Solid:
+    """hip_yaw link: rounded skin over the hip-roll drive, behind the hip. Turns with the yaw."""
+    y = HIP_Y
+    xf = ROLL_CAN_X0 - 4.0
+    st = [(xf, 44.0), (xf - 30, 45.0), (xf - 44, 42.0), (xf - 52, 34.0), (xf - 56, 22.0)]
+    body = _xloft(st, y, ROLL_Z)
+    body = cut(body, _xloft([(xf + 1, 41.6), (xf - 30, 42.6), (xf - 44, 39.6), (xf - 51, 31.6), (xf - 53.5, 19.6)], y, ROLL_Z))
+    body = cut(body, box(-300, 300, -300, 300, 668.0 - 0.5, 900))  # under the yaw plate line
+    body = cut(body, cyl_between("z", (HIP_X, y), 600, 700, 98.0))  # clear of the yaw collar
     return body
 
 
-def backpack_hatch() -> cq.Solid:
-    cx = HIP_X - 86
-    z0, z1 = PELVIS_BOT + 28, PELVIS_TOP + 130
-    s = rrect(cx, 0, z0, z1, 6, 120, 10)
-    for dz in (-40, 40):
-        for dy in (-36, 36):
-            s = cut(s, cyl((cx, dy, (z0 + z1) / 2 + dz), "x", P.M3, 10))
-    return s
+def roll_bracket() -> cq.Solid:
+    """hip_roll link: L bracket from the roll output (behind) to the pitch output (inboard), PETG-CF."""
+    y = HIP_Y
+    xb = ROLL_CAN_X0 + 4.0
+    rear = rrect(xb + 2.5, y - 6, 610.0, 659.0, 5, 72, 10)
+    side = _fillet(box(xb, HIP_X + 30, 29.0, 35.0, 560.0, 640.0), 2.0)
+    web = box(xb, xb + 5, 29.0, 42.0, 610.0, 650.0)
+    disc = cyl_between("y", (HIP_X, HIP_PITCH_Z), 34.0, 42.0, 40.0)
+    hw("M4x10 socket head (roll bracket)", 12)
+    return fuse(rear, side, web, disc)
 
 
-def power_shelf() -> cq.Solid:
-    """Small shelf in the backpack for the contactor, fuses and 12 V converter."""
-    z = PELVIS_BOT + 12
-    s = rrect(HIP_X - 78, 0, z, z + 4, 50, 140, 8)
-    for dy in (-45, 0, 45):
-        s = cut(s, cyl((HIP_X - 78, dy, z - 1), "z", P.M3, 8))
-        hw("M3x8 socket head (power shelf)", 1)
-        hw("M3 heat-set insert", 1)
-    return s
+# ---------------------------------------------------------------- thigh / shin / foot
 
-
-# ---------------------------------------------------------------- legs
-
-def thigh(side: str) -> cq.Solid:
-    """Tapered thigh: L housings at hip and knee, slim mid-section."""
-    sy = 1 if side == "l" else -1
-    y = sy * HIP_Y
-    mid_z = (HIP_PITCH_Z + KNEE_Z) / 2
-    body = fuse(
-        taper_z(HIP_X, y, HIP_PITCH_Z - 8, D_L - 4, mid_z, D_THIGH_MID),
-        taper_z(HIP_X, y, mid_z, D_THIGH_MID, KNEE_Z + 8, D_L - 4),
-        ball(HIP_X, y, mid_z, D_THIGH_MID),
-        ball(HIP_X, y, HIP_PITCH_Z, D_L),
-        ball(HIP_X, y, KNEE_Z, D_L),
-        cyl_between("y", (HIP_X, HIP_PITCH_Z), y - 28, y + 28, D_L),
-        cyl_between("y", (HIP_X, KNEE_Z), y - 28, y + 28, D_L),
-    )
-    body = cut(body, cyl_between("z", (HIP_X, y), KNEE_Z + 16, HIP_PITCH_Z - 16, D_THIGH_MID - 2 * WALL))
-    body = cut(body, cyl_between("y", (HIP_X, HIP_PITCH_Z), y - 46, y + 46, 82.0))
-    body = cut(body, cyl_between("y", (HIP_X, KNEE_Z), y - 46, y + 46, 82.0))
-    body = cut(body, cyl_between("y", (HIP_X, HIP_PITCH_Z), y - 8, y - 52 * sy if sy > 0 else y + 52, D_L - 8))
-    body = cut(body, cyl_between("y", (HIP_X, KNEE_Z), y - 8, y + 52 * sy if sy > 0 else y - 52, D_L - 8))
-    hw("M3x16 socket head (thigh shell)", 8)
-    hw("M3 heat-set insert", 8)
-    return _fillet(body, 1.6)
-
-
-def shank(side: str) -> cq.Solid:
-    """Tapered shin: L housing at the knee, slimmer toward the ankle."""
-    sy = 1 if side == "l" else -1
-    y = sy * HIP_Y
-    mid_z = (KNEE_Z + ANKLE_Z) / 2
-    body = fuse(
-        taper_z(HIP_X, y, KNEE_Z - 8, D_L - 4, mid_z, D_SHANK_MID),
-        taper_z(HIP_X, y, mid_z, D_SHANK_MID, ANKLE_Z + 8, D_L - 6),
-        ball(HIP_X, y, mid_z, D_SHANK_MID),
-        ball(HIP_X, y, ANKLE_Z, D_L),
-        cyl_between("y", (HIP_X, ANKLE_Z), y - 24, y + 24, D_L),
-    )
-    body = cut(body, cyl_between("y", (HIP_X, KNEE_Z), y - 80, y + 80, D_L + 2 * SEAM))
-    body = cut(body, ball(HIP_X, y, KNEE_Z, D_L + 2 * SEAM))
-    body = cut(body, cyl_between("z", (HIP_X, y), ANKLE_Z + 14, KNEE_Z - 20, D_SHANK_MID - 2 * WALL))
-    body = cut(body, cyl_between("y", (HIP_X, ANKLE_Z), y - 42, y + 42, 82.0))
-    hw("M3x16 socket head (shank shell)", 6)
+def thigh_shell() -> cq.Solid:
+    y = HIP_Y
+    secs = [
+        (KNEE_Z + 12, HIP_X, 30.5, 31.0, 2.3),
+        (KNEE_Z + 34, HIP_X, 32.5, 32.0, 2.3),
+        (KNEE_Z + 95, HIP_X, 40.0, 32.0, 2.6),
+        (KNEE_CAN_Z - 40, HIP_X + 1, 49.0, 33.5, 3.3),
+        (KNEE_CAN_Z, HIP_X + 1, 52.5, 33.5, 3.5),
+        (KNEE_CAN_Z + 40, HIP_X + 1, 50.0, 35.0, 3.2),
+        (HIP_PITCH_Z - 50, HIP_X, 46.0, 38.0, 2.6),
+        (HIP_PITCH_Z - 16, HIP_X, 40.0, 37.0, 2.3),
+    ]
+    body = hollow(secs, y)
+    body = cut(body, cyl_between("y", (HIP_X, HIP_PITCH_Z), y - 60, y + 60, D_HIP_HUB - 1))
+    body = cut(body, cyl_between("y", (HIP_X, KNEE_Z), y - 60, y + 60, D_KNEE_HUB - 1))
+    hw("M3x12 socket head (thigh shell)", 6)
     hw("M3 heat-set insert", 6)
-    return _fillet(body, 1.6)
+    return body
 
 
-def foot(side: str) -> cq.Solid:
-    """Low-profile shaped foot: narrower heel, rounded toe, short ankle fairing."""
-    sy = 1 if side == "l" else -1
-    y = sy * HIP_Y
-    x0, x1 = HIP_X - FOOT_BACK, HIP_X + (FOOT_L - FOOT_BACK)
-    # heel narrower than the ball
-    heel = rrect(x0 + 28, y, PAD_H, PAD_H + FOOT_H, 58, FOOT_W - 18, 16)
-    ball_ = rrect(x1 - 70, y, PAD_H, PAD_H + FOOT_H, 90, FOOT_W, 22)
-    toe = rrect(x1 - 28, y, PAD_H, PAD_H + FOOT_H - 1, 56, FOOT_W - 14, 16)
-    sole = fuse(heel, ball_, toe)
-    house = cyl_between("z", (HIP_X, y), PAD_H + FOOT_H - 2, ANKLE_Z + 6, 64.0)
-    joint = cyl_between("y", (HIP_X, ANKLE_Z), y - 22, y + 22, 80.0)
-    body = fuse(sole, house, joint)
-    # actuator bores leave a wall; do not use the housing OD or the column disappears
-    body = cut(body, cyl_between("y", (HIP_X, ANKLE_Z), y - 40, y + 40, 72.0))
-    body = cut(body, cyl_between("x", (y, ANKLE_Z), HIP_X - 40, HIP_X + 40, 72.0))
-    heel_p = rrect(x0 + 26, y, 0, PAD_H + 0.5, 50, FOOT_W - 22, 12)
-    toe_p = rrect(x1 - 32, y, 0, PAD_H + 0.5, 64, FOOT_W - 18, 14)
-    body = cut(body, heel_p, toe_p)
-    hw("M3x10 socket head (foot / ankle)", 4)
+def hip_hub() -> cq.Solid:
+    """Thigh link: dark hub round the hip-pitch drive; inboard face open for the roll bracket boss."""
+    y = HIP_Y
+    s = tube_y(HIP_X, HIP_PITCH_Z, y - 39, y + 39, D_HIP_HUB, D_HIP_HUB - 2 * WALL)
+    s = fuse(s, cyl_between("y", (HIP_X, HIP_PITCH_Z), y + 36, y + 39, D_HIP_HUB - 2))  # outer cap
+    return s
+
+
+def knee_hub() -> cq.Solid:
+    y = HIP_Y
+    s = tube_y(HIP_X, KNEE_Z, y - 33, y + 33, D_KNEE_HUB, D_KNEE_HUB - 2 * WALL)
+    s = fuse(s, cyl_between("y", (HIP_X, KNEE_Z), y + 30, y + 33, D_KNEE_HUB - 2),
+             cyl_between("y", (HIP_X, KNEE_Z), y - 33, y - 30, D_KNEE_HUB - 2))
+    return s
+
+
+def shank_shell() -> cq.Solid:
+    y = HIP_Y
+    xc = ANK_CAN_X
+    secs = [
+        (ANKLE_Z + 20, HIP_X, 24.0, 23.0, 2.3),
+        (ANKLE_Z + 36, HIP_X - 1, 28.0, 25.0, 2.4),
+        (ANK_CAN_Z[1] - 38, xc + 1, 42.0, 30.0, 3.0),
+        (ANK_CAN_Z[1], xc, 52.5, 33.5, 3.5),
+        ((ANK_CAN_Z[0] + ANK_CAN_Z[1]) / 2, xc, 50.0, 33.5, 3.3),
+        (ANK_CAN_Z[0], xc, 52.5, 33.5, 3.5),
+        (KNEE_Z - 34, xc + 2, 44.0, 32.5, 2.8),
+        (KNEE_Z - 16, HIP_X, 36.0, 32.0, 2.4),
+    ]
+    body = hollow(secs, y)
+    body = cut(body, cyl_between("y", (HIP_X, KNEE_Z), y - 60, y + 60, D_KNEE_HUB + 3))
+    body = cut(body, ball(HIP_X, y, ANKLE_Z, D_ANKLE + 3))
+    hw("M3x12 socket head (shin shell)", 6)
+    hw("M3 heat-set insert", 6)
+    return body
+
+
+def ankle_hub() -> cq.Solid:
+    """Ankle link: dark sphere over the 2-DOF cross joint."""
+    s = cut(ball(HIP_X, HIP_Y, ANKLE_Z, D_ANKLE), ball(HIP_X, HIP_Y, ANKLE_Z, D_ANKLE - 2 * WALL))
+    return s
+
+
+def foot_shell() -> cq.Solid:
+    """Slim egg-shaped foot that rises in a smooth dome into the ankle."""
+    y = HIP_Y
+    x0 = HIP_X - FOOT_BACK
+    cxs = x0 + FOOT_L / 2
+    a = FOOT_L / 2
+    secs = [
+        (PAD_H, cxs, a, FOOT_W / 2, None, 29.0),
+        (PAD_H + FOOT_H - 4, cxs - 1, a - 2, FOOT_W / 2 - 2, None, 27.0),
+        (PAD_H + FOOT_H + 6, cxs - 22, a - 30, 33.0, None, 26.0),
+        (ANKLE_Z - 30, HIP_X + 8, 40.0, 29.0),
+        (ANKLE_Z - 14, HIP_X + 2, 29.0, 27.0),
+    ]
+    body = loft(secs, y, n=2.2)
+    body = cut(body, ball(HIP_X, y, ANKLE_Z, D_ANKLE + 3))
+    # lighten: hollow the dome above the sole plate
+    body = cut(body, loft([(PAD_H + 4, cxs - 1, a - 6, FOOT_W / 2 - 6, None, 24.0),
+                           (PAD_H + FOOT_H + 4, cxs - 22, a - 34, 29.0, None, 22.0),
+                           (ANKLE_Z - 30, HIP_X + 8, 36.0, 25.0),
+                           (ANKLE_Z - 12, HIP_X + 2, 25.0, 23.0)], y, n=2.2))
+    hw("M3x10 socket head (foot / ankle cross)", 4)
     hw("M3 heat-set insert", 4)
     return body
 
 
-def _seam_ring_y(x, y, z, d):
-    return cut(cyl_between("y", (x, z), y - RING_T / 2, y + RING_T / 2, d + RING_OD),
-               cyl_between("y", (x, z), y - RING_T / 2 - 1, y + RING_T / 2 + 1, d - 1.2))
+def rods_knee() -> cq.Solid:
+    y = HIP_Y
+    return cyl_between("z", (HIP_X + 18, y), KNEE_Z + 36, KNEE_CAN_Z, 8.0)  # front rod to the knee lever, inside the thigh
 
 
-def _halves_x(solid, name):
-    return (split_keep(solid, box(-500, HIP_X, -500, 500, -500, 2000), f"{name}_a"),
-            split_keep(solid, box(HIP_X, 500, -500, 500, -500, 2000), f"{name}_b"))
+def rods_ankle() -> cq.Solid:
+    y = HIP_Y
+    return fuse(cyl_between("z", (HIP_X - 16, y - 12), ANKLE_Z + 24, ANK_CAN_Z[0], 6.0),
+                cyl_between("z", (HIP_X - 16, y + 12), ANKLE_Z + 24, ANK_CAN_Z[1], 6.0))
 
 
-def _halves_y(solid, name):
-    return (split_keep(solid, box(-500, 500, -500, 0, -500, 2000), f"{name}_l"),
-            split_keep(solid, box(-500, 500, 0, 500, -500, 2000), f"{name}_r"))
-
-
-def _thigh_segments(solid, side):
-    mid = (HIP_PITCH_Z + KNEE_Z) / 2
-    upper = split_keep(solid, box(-500, 500, -500, 500, mid, 2000), f"thigh_upper_{side}")
-    lower = split_keep(solid, box(-500, 500, -500, 500, -500, mid), f"thigh_lower_{side}")
-    return upper, lower
-
-
-def _shank_segments(solid, side):
-    mid = (KNEE_Z + ANKLE_Z) / 2
-    upper = split_keep(solid, box(-500, 500, -500, 500, mid, 2000), f"shank_upper_{side}")
-    lower = split_keep(solid, box(-500, 500, -500, 500, -500, mid), f"shank_lower_{side}")
-    return upper, lower
-
+# ---------------------------------------------------------------- assembly
 
 def parts() -> list[Part]:
     out = []
-    pel = pelvis()
-    pl, pr = _halves_y(pel, "pelvis")
-    n_p = "Sculpted pelvis half. Prints on the mid-plane. Bolts to the other half and to the torso on the column-cap M5 square."
-    out.append(Part("pelvis_l", pl, "base", "base", color="shell", note=n_p))
-    out.append(Part("pelvis_r", pr, "base", "base", color="shell", note=n_p))
-    out.append(Part("backpack", backpack(), "base", "base", color="dark",
-                    note="Rear backpack shell. Holds both packs, flush on the back. No front battery panel."))
-    out.append(Part("backpack_hatch", backpack_hatch(), "base", "base", color="dark",
-                    note="Rear backpack hatch. Four M3x10."))
-    out.append(Part("pelvis_shelf", power_shelf(), "base", "base", color="frame",
-                    note="Power shelf in the backpack: contactor, fuse block, 12 V converter."))
-    n_half = "Clamshell half of the tapered limb. Prints on the split face. The A1-B actuator sits inside; the CAN-FD lead runs in the wall."
-    n_seg = "Segment of the limb shell, so each print fits a 200 mm bed. Bolts to the neighbouring segment with four M3."
+    out.append(Part("waist_mate", waist_mate(), "base", "base", color="frame", note="Waist top lip, PETG-CF. Eight M4 up into the chest floor."))
+    out.append(Part("waist", waist(), "base", "base", color="skin",
+                    note="Lofted waist, one piece (prints upright, 3 walls / 15%). Covers the hip-yaw drives; holds the power board, lidar, IMU, e-stop, switch and charge port. No battery here."))
+    n_shell = "Single lofted shell, 2.4 mm PETG wall. Slides over the drive and closes with M3 into heat-set inserts. Prints upright with tree supports."
     for side in ("l", "r"):
-        sfx = (lambda s: s) if side == "l" else _mirr
-        th = sfx(thigh("l")) if side == "r" else thigh("l")
-        sh = sfx(shank("l")) if side == "r" else shank("l")
-        ft = sfx(foot("l")) if side == "r" else foot("l")
-        tu, tl = _thigh_segments(th, side)
-        su, sl_ = _shank_segments(sh, side)
-        for name, solid, link, note in (
-            (f"thigh_upper_{side}", tu, f"{side}_thigh", n_seg),
-            (f"thigh_lower_{side}", tl, f"{side}_thigh", n_seg),
-            (f"shank_upper_{side}", su, f"{side}_shank", n_seg),
-            (f"shank_lower_{side}", sl_, f"{side}_shank", n_seg),
-        ):
-            a, b = _halves_x(solid, name)
-            out.append(Part(f"{name}_a", a, link, "base", color="shell", note=n_half))
-            out.append(Part(f"{name}_b", b, link, "base", color="shell", note=n_half))
-        fa, fb = _halves_x(ft, f"foot_{side}")
-        out.append(Part(f"foot_{side}_a", fa, f"{side}_foot", "base", color="dark",
-                        note="Low-profile foot clamshell with a short ankle fairing."))
-        out.append(Part(f"foot_{side}_b", fb, f"{side}_foot", "base", color="dark",
-                        note="Low-profile foot clamshell."))
-        out.append(Part(f"seam_hip_{side}", sfx(_seam_ring_y(HIP_X, HIP_Y, HIP_PITCH_Z, D_L - 2)) if side == "r"
-                        else _seam_ring_y(HIP_X, HIP_Y, HIP_PITCH_Z, D_L - 2),
-                        "base", "base", color="green",
-                        note="Thin lime joint ring at the hip pitch."))
-        out.append(Part(f"seam_knee_{side}", sfx(_seam_ring_y(HIP_X, HIP_Y, KNEE_Z, D_L - 2)) if side == "r"
-                        else _seam_ring_y(HIP_X, HIP_Y, KNEE_Z, D_L - 2),
-                        f"{side}_thigh", "base", color="green",
-                        note="Thin lime joint ring at the knee."))
-        out.append(Part(f"seam_ankle_{side}", sfx(_seam_ring_y(HIP_X, HIP_Y, ANKLE_Z, D_L - 2)) if side == "r"
-                        else _seam_ring_y(HIP_X, HIP_Y, ANKLE_Z, D_L - 2),
-                        f"{side}_shank", "base", color="green",
-                        note="Thin lime joint ring at the ankle."))
+        m = (lambda s: s) if side == "l" else _mirr
+        out.append(Part(f"yaw_collar_{side}", m(yaw_sleeve(side)), "base", "base", color="dark", note="Collar round the hip-yaw drive."))
+        out.append(Part(f"yaw_plate_{side}", m(yaw_plate()), f"{side}_hip_yaw", "base", color="frame", note="Hip-yaw output plate, PETG-CF."))
+        out.append(Part(f"glute_{side}", m(glute()), f"{side}_hip_yaw", "base", color="skin", note="Rounded skin over the hip-roll drive. " + n_shell))
+        out.append(Part(f"roll_bracket_{side}", m(roll_bracket()), f"{side}_hip_roll", "base", color="frame", note="Hip-roll output bracket to the hip-pitch drive, PETG-CF."))
+        out.append(Part(f"hip_hub_{side}", m(hip_hub()), f"{side}_thigh", "base", color="skin", note="Hip hub round the hip-pitch drive."))
+        out.append(Part(f"thigh_shell_{side}", m(thigh_shell()), f"{side}_thigh", "base", color="skin", note="Thigh: hip-pitch and knee drives inside. " + n_shell))
+        out.append(Part(f"knee_hub_{side}", m(knee_hub()), f"{side}_thigh", "base", color="dark", note="Knee bearing hub (2 x 6808). Driven by the rod from the knee drive."))
+        out.append(Part(f"shin_shell_{side}", m(shank_shell()), f"{side}_shank", "base", color="skin", note="Shin: both ankle drives in the calf. " + n_shell))
+        out.append(Part(f"ankle_hub_{side}", m(ankle_hub()), f"{side}_ankle", "base", color="dark", note="Ankle cross-joint cover."))
+        out.append(Part(f"foot_{side}", m(foot_shell()), f"{side}_foot", "base", color="skin", note="Egg-shaped foot with a dome into the ankle. Prints sole-down, 4 walls / 25%."))
+        out.append(Part(f"seam_hip_{side}", m(_thin_ring_y(HIP_X, HIP_Y + 39, HIP_PITCH_Z, 60.0)), f"{side}_thigh", "base", color="lime", note="Lime accent ring on the hip hub."))
+        out.append(Part(f"seam_knee_{side}", m(_thin_ring_y(HIP_X, HIP_Y + 33, KNEE_Z, 40.0)), f"{side}_thigh", "base", color="lime", note="Lime accent ring on the knee hub."))
     return out
 
 
@@ -377,44 +360,36 @@ def bought() -> list[Bought]:
     import vendor as V
 
     out = []
-    cx, top, bot = HIP_X, PELVIS_TOP, PELVIS_BOT
-    # Two packs in the backpack, 70 mm thick in X (depth), 200 mm across Y, 80 mm tall, stacked in Z.
-    # vendor.battery() local: 80 in X, 200 in Y, 70 tall. Map local X→Z, local Y→Y, local Z→−X.
-    pack_x = cx - 78
-    for i, sz in enumerate((bot + 16, bot + 16 + 82)):
-        origin = (pack_x, 0, sz)
-        pieces = V.place(V.battery(), origin, xdir=(0, 0, 1), zdir=(-1, 0, 0))
-        name = "battery_l" if i == 0 else "battery_r"
-        # dark so they don't read as a coloured front panel
-        out += V.boughts(name, pieces, "base", "base", "battery", P.BATT_MASS, "batt36")
-        # override look on the pack body
-        for b in out[-len(pieces):]:
-            if getattr(b, "look", "") == "battery" or (hasattr(b, "look") and b.look == "battery"):
-                b.look = "dark"
-    lid = V.place(V.rplidar_c1(), (cx + 58, 0, top - 42), xdir=(0, 1, 0), zdir=(1, 0, 0))
+    top, bot = PELVIS_TOP, PELVIS_BOT
+    # One 10S2P 21700 pack (20 x 5 Ah cells, 36 V, 360 Wh) inside the chest cavity.
+    # Torso frame (lift link, lift = 0): centre column of the chest, between the side boards.
+    pack = rrect(-12.0, 0.0, 256.0, 336.0, 112.0, 92.0, 10.0)
+    out.append(Bought("battery_pack", pack, "lift", "torso", "battery", 1550.0, "pack21700", "dark"))
+    bms = V.place(V.small_board(70, 40, (12, 12, 2), look="pcb_black"), (-12.0, 0.0, 337.0), xdir=(1, 0, 0), zdir=(0, 0, 1))
+    out += V.boughts("bms", bms, "lift", "torso", "electronics", 40, "bms10s")
+    # waist electronics (base link, standing frame)
+    lid = V.place(V.rplidar_c1(), (34.0, 0, bot + 3), xdir=(1, 0, 0), zdir=(0, 0, 1))
     out += V.boughts("lidar", lid, "base", "base", "electronics", 150, "rplidar")
-    imu = V.place(V.small_board(25.6, 22.7), (cx + 8, 0, top - 12), xdir=(1, 0, 0), zdir=(0, 0, 1))
+    pb = V.place(V.small_board(62, 50, (14, 14, 3), look="pcb_black"), (-38.0, 0, bot + 6), xdir=(1, 0, 0), zdir=(0, 0, 1))
+    out += V.boughts("power_board", pb, "base", "base", "electronics", 60, "powerboard")
+    imu = V.place(V.small_board(25.6, 22.7), (-38.0, 0, bot + 24), xdir=(1, 0, 0), zdir=(0, 0, 1))
     out += V.boughts("imu", imu, "base", "base", "electronics", 8, "bno085")
-    es = V.place(V.estop(), (cx - 28, 0, top), xdir=(1, 0, 0), zdir=(0, 0, 1))
+    es = V.place(V.estop(), (-56.0, 0, top - 22), xdir=(0, 1, 0), zdir=(-1, 0, 0))
     out += V.boughts("estop", es, "base", "base", "electronics", 40, "estop")
-    sw = V.place(V.battery_switch(), (cx - 62, 36, top - 28), xdir=(0, 0, 1), zdir=(-1, 0, 0))
-    out += V.boughts("main_switch", sw, "base", "base", "electronics", 290, "switch")
-    ch = V.place(V.gx16(), (cx - 62, -36, bot + 28), xdir=(0, 0, 1), zdir=(-1, 0, 0))
+    rocker = fuse(box(-56, -36, 80, 103, bot + 14, bot + 30), box(-54, -38, 103, 104.5, bot + 16, bot + 28))
+    out.append(Bought("main_switch", rocker, "base", "base", "electronics", 25, "rocker", "black"))
+    ch = V.place(V.gx16(), (-46.0, -103.5, bot + 22), xdir=(1, 0, 0), zdir=(0, -1, 0))
     out += V.boughts("charge", ch, "base", "base", "electronics", 20, "gx16")
-    shelf_z = bot + 16
-    out += V.boughts("contactor", V.place(V.contactor(50, 50, 48), (cx - 78, -40, shelf_z), xdir=(1, 0, 0), zdir=(0, 0, 1)),
-                     "base", "base", "electronics", 180, "contactor")
-    out += V.boughts("fuses", V.place(V.fuse_block(70, 32, 28), (cx - 78, 16, shelf_z), xdir=(1, 0, 0), zdir=(0, 0, 1)),
-                     "base", "base", "electronics", 40, "fuses")
-    out += V.boughts("buck_12v", V.place(V.finned_buck(25.4, 25.4, 18), (cx - 78, 50, shelf_z), xdir=(1, 0, 0), zdir=(0, 0, 1)),
-                     "base", "base", "electronics", 20, "buck12")
     for side, sy in (("l", 1), ("r", -1)):
         y = sy * HIP_Y
-        x0, x1 = HIP_X - FOOT_BACK, HIP_X + (FOOT_L - FOOT_BACK)
-        heel = rrect(x0 + 26, y, 0, PAD_H, 50, FOOT_W - 22, 12)
-        toe = rrect(x1 - 32, y, 0, PAD_H, 64, FOOT_W - 18, 14)
-        out += V.boughts(f"foot_pad_heel_{side}", [("", heel, "rubber")], f"{side}_foot", "base", "wheel", 30, "footpad")
-        out += V.boughts(f"foot_pad_toe_{side}", [("", toe, "rubber")], f"{side}_foot", "base", "wheel", 40, "footpad")
+        x0 = HIP_X - FOOT_BACK
+        heel = rrect(x0 + 32, y, 0, PAD_H, 52, 50, 16)
+        toe = rrect(x0 + 140, y, 0, PAD_H, 80, 70, 22)
+        out.append(Bought(f"foot_pad_heel_{side}", heel, f"{side}_foot", "base", "wheel", 25, "footpad", "rubber"))
+        out.append(Bought(f"foot_pad_toe_{side}", toe, f"{side}_foot", "base", "wheel", 35, "footpad", "rubber"))
+        m = (lambda s: s) if sy > 0 else _mirr
+        out.append(Bought(f"knee_rod_{side}", m(rods_knee()), f"{side}_thigh", "base", "metal", 30, "rod", "steel"))
+        out.append(Bought(f"ankle_rods_{side}", m(rods_ankle()), f"{side}_shank", "base", "metal", 40, "rod", "steel"))
     return out
 
 
@@ -425,10 +400,10 @@ def joints() -> list[Joint]:
         y = sy * HIP_Y
         raw = [
             ("hip_yaw", "base", "hip_yaw", (HIP_X, y, YAW_Z), (0, 0, 1), "a1b_M"),
-            ("hip_roll", "hip_yaw", "hip_roll", (HIP_X, y, ROLL_Z), (1, 0, 0), "a1b_L"),
+            ("hip_roll", "hip_yaw", "hip_roll", (HIP_X, y, ROLL_Z), (1, 0, 0), "a1b_M"),
             ("hip_pitch", "hip_roll", "thigh", (HIP_X, y, HIP_PITCH_Z), (0, 1, 0), "a1b_L"),
-            ("knee", "thigh", "shank", (HIP_X, y, KNEE_Z), (0, 1, 0), "a1b_L"),
-            ("ankle_pitch", "shank", "ankle", (HIP_X, y, ANKLE_Z), (0, 1, 0), "a1b_L"),
+            ("knee", "thigh", "shank", (HIP_X, y, KNEE_Z), (0, 1, 0), "a1b_M"),
+            ("ankle_pitch", "shank", "ankle", (HIP_X, y, ANKLE_Z), (0, 1, 0), "a1b_M"),
             ("ankle_roll", "ankle", "foot", (HIP_X, y, ANKLE_Z), (1, 0, 0), "a1b_M"),
         ]
         for name, pa, ch, anchor, axis, act in raw:
@@ -441,11 +416,15 @@ def joints() -> list[Joint]:
 
 
 def frames():
+    """Drive placements: (output face, axis out of the face, x ref, size, housing link, boss link).
+    The knee and ankle drives sit up the limb (housing and boss on the same link) and drive
+    through rods; the hip drives sit at the joint."""
+    y = HIP_Y
     return {
-        "hip_yaw": ((HIP_X, HIP_Y, YAW_Z), (0, 0, -1), (1, 0, 0), "M", "base", "hip_yaw"),
-        "hip_roll": ((HIP_X, HIP_Y, ROLL_Z), (1, 0, 0), (0, 0, -1), "L", "hip_yaw", "hip_roll"),
-        "hip_pitch": ((HIP_X, HIP_Y, HIP_PITCH_Z), (0, 1, 0), (0, 0, -1), "L", "hip_roll", "thigh"),
-        "knee": ((HIP_X, HIP_Y, KNEE_Z), (0, -1, 0), (0, 0, 1), "L", "thigh", "shank"),
-        "ankle_pitch": ((HIP_X, HIP_Y, ANKLE_Z), (0, -1, 0), (0, 0, 1), "L", "shank", "ankle"),
-        "ankle_roll": ((HIP_X, HIP_Y, ANKLE_Z + 4.0), (1, 0, 0), (0, 0, 1), "M", "ankle", "foot"),
+        "hip_yaw": ((HIP_X, y, YAW_Z), (0, 0, -1), (1, 0, 0), "M", "base", "hip_yaw"),
+        "hip_roll": ((ROLL_CAN_X0, y, ROLL_Z), (1, 0, 0), (0, 0, -1), "M", "hip_yaw", "hip_roll"),
+        "hip_pitch": ((HIP_X, y - 30, HIP_PITCH_Z), (0, -1, 0), (0, 0, -1), "L", "thigh", "hip_roll"),
+        "knee": ((HIP_X, y + 21.25, KNEE_CAN_Z), (0, 1, 0), (0, 0, 1), "M", "thigh", "thigh"),
+        "ankle_pitch": ((ANK_CAN_X, y + 21.25, ANK_CAN_Z[0]), (0, 1, 0), (0, 0, 1), "M", "shank", "shank"),
+        "ankle_roll": ((ANK_CAN_X, y + 21.25, ANK_CAN_Z[1]), (0, 1, 0), (0, 0, 1), "M", "shank", "shank"),
     }

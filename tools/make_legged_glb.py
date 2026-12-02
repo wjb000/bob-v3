@@ -37,7 +37,7 @@ COLORS = {
     "shell": [22, 23, 26], "dark": [13, 13, 14], "frame": [41, 43, 48], "accent": [0, 127, 255],
     "actuator": [52, 52, 58], "electronics": [40, 110, 70], "battery": [90, 140, 50], "metal": [190, 192, 198],
     "wheel": [24, 24, 24], "anodised": [115, 120, 128], "alu": [166, 171, 178], "steel": [191, 194, 199],
-    "black": [20, 20, 23], "rubber": [30, 30, 30], "green": [132, 204, 22], "lime": [132, 204, 22],
+    "black": [20, 20, 23], "rubber": [30, 30, 30], "green": [132, 204, 22], "lime": [159, 226, 58], "skin": [207, 211, 215],
 }
 
 SKIP_LINKS = {"base", "lift_mid", "lift_upper", "wheel_l", "wheel_r"}
@@ -65,7 +65,7 @@ def _to_mesh(solid):
     shape = solid.val() if hasattr(solid, "val") else solid
     with tempfile.NamedTemporaryFile(suffix=".stl", delete=False) as f:
         path = f.name
-    exporters.export(shape, path)
+    exporters.export(shape, path, tolerance=0.12, angularTolerance=0.25)
     mesh = trimesh.load_mesh(path)
     Path(path).unlink(missing_ok=True)
     if isinstance(mesh, trimesh.Scene):
@@ -165,8 +165,8 @@ def main():
     sys.path.insert(0, str(ROOT / "docs"))
     from bom_legged import rows as bom_rows
     brow, total, have = bom_rows()
-    data["bom"] = dict(rows=brow, total=total, have=have, energy_wh=316,
-                       runtime="About 55–75 minutes of walking at a rough 250–300 W, or around two hours of mixed duty, from two 158 Wh packs in the pelvis.")
+    data["bom"] = dict(rows=brow, total=total, have=have, energy_wh=360,
+                       runtime="About 70–85 minutes of walking at a rough 250–300 W, or around two hours of mixed duty, from one 360 Wh 21700 pack inside the chest.")
     # Parts list follows the variant: drop wheeled-base prints, add the new lower-body shells.
     drop = {"base", "mast"}  # group names on the wheeled prints
     name_drop = ("base_", "col_", "wheel_", "caster", "hub_", "battery_cradle", "joiner_")

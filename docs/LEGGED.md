@@ -1,41 +1,32 @@
-# Bob v3 Legged
+# Legged Bob (revision C)
 
-Same upper body as the wheeled Bob, on a sculpted pelvis (narrower than the
-torso, no front battery box) and two tapered 6-DOF legs. The two packs sit in a
-rear backpack. The pelvis bolts to the torso on the column-cap M5 pattern. The A1-B actuators (the ones we build) sit inside smooth capsule
-limb shells on both the arms and the legs, so each limb is a complete unit, not
-a can on a stick.
+Same upper body as the wheeled Bob (arms, head, chest). The wheeled base, lift column and wheels
+come out; a waist and two 6-DOF legs go in. Build it with `BOB_VARIANT=legged`.
 
-## Size
+## Layout
 
-- Shoulder at 880 mm (the wheeled column at 470 mm of lift).
-- Head top about 1.12 m.
-- Hip pitch at 570 mm (about 51% of height), knee at 322 mm, ankle at 92 mm.
-- Feet 220 x 100 mm, TPU toe and heel pads.
+- **Hip:** yaw (A1-B M) stands upright inside the waist; roll (M) lies fore-aft behind the hip
+  inside a rounded glute shell; pitch (L) sits inside the thigh's hip hub. The yaw axis crosses
+  both the roll and the pitch axes. The leg roots are under the body (hip joints 152 mm apart,
+  waist 244 mm wide), nothing sticks out at the sides.
+- **Knee and ankle:** the knee drive (M) sits high in the thigh and the two ankle drives (M) sit in
+  the calf. Rods inside the shells drive the knee and a 2-DOF parallel ankle (cross joint). The
+  knee and ankle are slim bearing hubs, so the limbs taper from the hip to the ankle.
+- **Shells:** single lofted solids (superellipse sections), 2.4 mm PETG walls, matte light grey.
+  Hubs, collars and brackets are dark (PETG-CF). One thin lime ring on each hip and knee hub.
+- **Feet:** 200 x 84 mm egg-shaped feet with a dome into the ankle, TPU heel and toe pads.
+- **Power:** one 36 V 10S2P pack of 20 x 21700 cells (360 Wh, ~1.55 kg) inside the chest, between
+  the side boards, flush. No battery in the waist or on the back. The waist holds the in-house
+  power board (e-stop MOSFET cut-off, fuses, 12 V / 5 V), lidar, IMU; the e-stop sits in a pocket on
+  the back of the waist; rocker switch on the left flank, charge port on the right.
 
-## Power
+## Numbers
 
-Two 36 V 10S2P hoverboard packs in the pelvis, in parallel: **316 Wh**, 8.8 Ah,
-2.4 kg, low and centred. A rough 250–300 W walking draw is **about 55–75
-minutes of walking**, or around two hours of mixed stand / walk / chore duty.
-The pelvis also holds the e-stop, Blue Sea 6006 main switch, contactor, fuse
-block, always-on 12 V converter, charge port, RPLIDAR C1 and BNO085. A CAN-FD
-daisy-chain runs down each leg inside the shell wall.
+Hip pitch at 592 mm, thigh 262 mm, shin 250 mm, ankle at 80 mm. Chest at the wheeled column's
+500 mm standing height. About 22.1 kg in the sim model.
 
-The 18 V wheel/lift supply, the hub motors and the lift stepper are not used.
+## Checks
 
-## Joints (each leg)
-
-| Joint | Size | Axis |
-|---|---|---|
-| Hip yaw | M | Z |
-| Hip roll | L | X |
-| Hip pitch | L | Y |
-| Knee | L | Y |
-| Ankle pitch | L | Y |
-| Ankle roll | M | X |
-
-## What is not done
-
-There is no walking controller yet. The simulator checks a stand, a 1 kg hold
-and shoves, and that the centre of mass stays in the support of the feet.
+`python3 sim/build_legged.py && python3 sim/check_legged.py` (stand, 1 kg hold, shoves, CoM).
+`tools/leg_sweep.py` (needs trimesh + manifold3d) checks leg self-intersection at the joint limits and through
+a walk cycle (mesh booleans).

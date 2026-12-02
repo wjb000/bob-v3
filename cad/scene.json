@@ -67,27 +67,27 @@
    ]
   },
   "l_link3": {
-   "mass_g": 661.2,
+   "mass_g": 662.2,
    "com": [
     9.0,
-    165.3,
+    165.2,
     183.8
    ]
   },
   "l_link4": {
-   "mass_g": 505.1,
+   "mass_g": 515.1,
    "com": [
     8.9,
-    168.6,
-    8.7
+    169.0,
+    11.3
    ]
   },
   "l_link5": {
-   "mass_g": 383.2,
+   "mass_g": 389.9,
    "com": [
     9.4,
-    166.1,
-    -97.3
+    166.5,
+    -96.4
    ]
   },
   "l_link6": {
@@ -131,27 +131,27 @@
    ]
   },
   "r_link3": {
-   "mass_g": 661.2,
+   "mass_g": 662.2,
    "com": [
     9.0,
-    -165.3,
+    -165.2,
     183.8
    ]
   },
   "r_link4": {
-   "mass_g": 505.1,
+   "mass_g": 515.1,
    "com": [
     8.9,
-    -168.6,
-    8.7
+    -169.0,
+    11.3
    ]
   },
   "r_link5": {
-   "mass_g": 383.2,
+   "mass_g": 389.9,
    "com": [
     9.4,
-    -166.1,
-    -97.3
+    -166.5,
+    -96.4
    ]
   },
   "r_link6": {
@@ -195,7 +195,7 @@
    ]
   }
  },
- "total_mass_g": 17596.9,
+ "total_mass_g": 17632.3,
  "joints": [
   {
    "name": "lift",
@@ -1879,7 +1879,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 27.7,
+   "mass_g": 28.2,
    "print": "upper_arm_shell_a_l",
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
@@ -1891,7 +1891,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 27.7,
+   "mass_g": 28.2,
    "print": "upper_arm_shell_b_l",
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
@@ -1903,7 +1903,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 23.8,
+   "mass_g": 24.2,
    "print": "forearm_shell_a_l",
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
@@ -1915,7 +1915,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 23.8,
+   "mass_g": 24.2,
    "print": "forearm_shell_b_l",
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
@@ -1942,6 +1942,30 @@
    "mass_g": 5.2,
    "print": "wrist_cuff_b_l",
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
+  },
+  {
+   "name": "elbow_cover_l",
+   "file": "elbow_cover_l.stl",
+   "link": "l_link4",
+   "group": "arm",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 9.2,
+   "print": "elbow_cover_l",
+   "note": "Elbow cover disc over the output boss, flush, turns with the forearm. Two M3 into the forearm adapter."
+  },
+  {
+   "name": "wrist_cover_l",
+   "file": "wrist_cover_l.stl",
+   "link": "l_link5",
+   "group": "arm",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 6.7,
+   "print": "wrist_cover_l",
+   "note": "Wrist cover disc over the wrist-pitch boss, flush. Two M3."
   },
   {
    "name": "seam_elbow_l",
@@ -2215,7 +2239,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 27.7,
+   "mass_g": 28.2,
    "print": "upper_arm_shell_a_r",
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
@@ -2227,7 +2251,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 27.7,
+   "mass_g": 28.2,
    "print": "upper_arm_shell_b_r",
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
@@ -2239,7 +2263,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 23.8,
+   "mass_g": 24.2,
    "print": "forearm_shell_a_r",
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
@@ -2251,7 +2275,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 23.8,
+   "mass_g": 24.2,
    "print": "forearm_shell_b_r",
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
@@ -2278,6 +2302,30 @@
    "mass_g": 5.2,
    "print": "wrist_cuff_b_r",
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
+  },
+  {
+   "name": "elbow_cover_r",
+   "file": "elbow_cover_r.stl",
+   "link": "r_link4",
+   "group": "arm",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 9.2,
+   "print": "elbow_cover_r",
+   "note": "Elbow cover disc over the output boss, flush, turns with the forearm. Two M3 into the forearm adapter."
+  },
+  {
+   "name": "wrist_cover_r",
+   "file": "wrist_cover_r.stl",
+   "link": "r_link5",
+   "group": "arm",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 6.7,
+   "print": "wrist_cover_r",
+   "note": "Wrist cover disc over the wrist-pitch boss, flush. Two M3."
   },
   {
    "name": "seam_elbow_r",

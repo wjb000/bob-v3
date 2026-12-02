@@ -135,6 +135,8 @@ def upper_arm_shell():
     body = cut(body, inner)
     body = cut(body, cyl_between("y", (X0, E), Y0 - 44, Y0 + 44, 80.0))
     body = cut(body, cyl_between("y", (X0, E), Y0 - 50, Y0 + 8, D_M - 8))
+    # closed inboard end over the elbow drive's rear cap (the boss side is outboard)
+    body = fuse(body, cyl_between("y", (X0, E), Y0 - 28.4, Y0 - 25.5, D_M))
     hw("M3x16 socket head (upper-arm shell)", 6)
     hw("M3 heat-set insert", 6)
     return body
@@ -158,6 +160,7 @@ def forearm_shell():
     )
     body = cut(body, inner)
     body = cut(body, cyl_between("y", (X0, W), Y0 - 36, Y0 + 36, 68.0))
+    body = fuse(body, cyl_between("y", (X0, W), Y0 - 24.4, Y0 - 21.5, D_S))  # closed inboard end
     hw("M3x16 socket head (forearm shell)", 6)
     hw("M3 heat-set insert", 6)
     return body
@@ -172,6 +175,17 @@ def wrist_cuff():
     hw("M3x10 socket head (wrist cuff)", 4)
     hw("M3 heat-set insert", 4)
     return body
+
+
+def elbow_cover():
+    """Forearm side: smooth disc over the elbow drive's output boss, turns with the forearm."""
+    from arm import J4_FACE_Y
+    return _fillet(cyl_between("y", (X0, E), J4_FACE_Y + 5.0, J4_FACE_Y + 7.4, D_M - 2), 1.0)
+
+
+def wrist_cover():
+    """Wrist side: disc over the wrist-pitch output boss, turns with link 5."""
+    return _fillet(cyl_between("y", (X0, W), Y0 + 22.5, Y0 + 24.9, D_S - 2), 1.0)
 
 
 def _ring_y(x, y, z, d, t=RING_T):
@@ -203,6 +217,8 @@ def parts_left():
         a, b = _halves_x(solid, name)
         out.append((f"{name}_a", a, link, n_half))
         out.append((f"{name}_b", b, link, n_half))
+    out.append(("elbow_cover", elbow_cover(), "link4", "Elbow cover disc over the output boss, flush, turns with the forearm. Two M3 into the forearm adapter."))
+    out.append(("wrist_cover", wrist_cover(), "link5", "Wrist cover disc over the wrist-pitch boss, flush. Two M3."))
     out.append(("seam_elbow", _ring_y(X0, Y0, E, D_M - 2), "link3",
                 "Thin lime joint ring at the elbow."))
     out.append(("seam_wrist", _ring_y(X0, Y0, W, D_S - 2), "link4",
