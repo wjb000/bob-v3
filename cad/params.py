@@ -249,8 +249,11 @@ SHOULDER_Y = 164.0  # J2/J3 axis line, each side
 CAP_BOLT = 22.0  # M5 square that holds the torso shelf down on the cap
 
 # ---------------------------------------------------------------- arm (left; right mirrors y)
-UPPER_ARM = 252.0  # shoulder axis to elbow axis
-FOREARM = 200.0  # elbow axis to wrist-pitch axis
+# Rev E: the legged Bob gets human-proportioned arms (fingertips at mid-thigh when they hang).
+# The wheeled Bob keeps the long arms: it needs them for the floor and top-shelf reach off its lift.
+LEGGED = __import__("os").environ.get("BOB_VARIANT", "wheeled") == "legged"
+UPPER_ARM = 218.0 if LEGGED else 252.0  # shoulder axis to elbow axis
+FOREARM = 172.0 if LEGGED else 200.0  # elbow axis to wrist-pitch axis
 HAND = 200.0  # wrist-pitch axis to fingernail (arm.py derives the exact value from the gripper stack)
 J1_FACE_Y = TORSO_HW - 3.0  # DM4340 output face
 J3_FACE = -113.0  # J3 module output face, relative to the shoulder axis
@@ -261,9 +264,9 @@ GRIP_OPEN = 100.0  # max jaw gap, 50 mm per finger
 # ---------------------------------------------------------------- head (relative to the shoulder axis in z)
 NECK_Z = TORSO_ABOVE
 TILT_Z = 100.0
-HEAD_W = 176.0
-HEAD_D = 120.0
-HEAD_H = 144.0
+HEAD_W = 140.0  # Rev E: helmet head, ~0.34 x the shoulder span
+HEAD_D = 114.0
+HEAD_H = 122.0
 HEAD_CZ = 168.0
 HEAD_CX = SHOULDER_X + 18.0  # head centre, ahead of the neck
 NECK_X = SHOULDER_X - 4.0  # pan axis

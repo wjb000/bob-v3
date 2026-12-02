@@ -46,8 +46,12 @@ SKIP_PREFIX = (
     "light_base", "main_switch", "reg_12v", "cable_trough", "joiner_", "leadscrew",
     "coupler", "t8_nut", "lift_motor", "tmc2209",
 )
-WHEELED_SCENE = json.loads((ROOT / "cad" / "scene.json").read_text())
-VIEWER = ROOT / "cad" / "viewer"
+# Prefer the legged export (BOB_VARIANT=legged python3 cad/export.py): its upper body has the
+# legged arm lengths. Fall back to the wheeled meshes.
+LEGGED_EXPORT = (ROOT / "cad" / "legged" / "scene.json").exists()
+_SCENE_DIR = ROOT / "cad" / "legged" if LEGGED_EXPORT else ROOT / "cad"
+WHEELED_SCENE = json.loads((_SCENE_DIR / "scene.json").read_text())
+VIEWER = _SCENE_DIR / "viewer"
 if not VIEWER.exists():
     VIEWER = ROOT / "cad" / "placed"
 SITE_DATA = ROOT.parent / "site-patch" / "bob-v3" / "data.json"
@@ -102,13 +106,20 @@ def main():
                           print=kw.get("print", ""), note=kw.get("note", ""), bom=kw.get("bom", "")))
 
     n_up = 0
+    leg_names = {p.name for p in legs.parts()} | {b.name for b in legs.bought()}
+    for name, j, s, pa, ch, loc in A.placed():
+        if any(k in j for k in ("hip_", "knee", "ankle_")):
+            leg_names |= {name, f"{name}_cap", f"{name}_boss"}
     for it in WHEELED_SCENE["items"]:
         n = it["name"]
-        if it["link"] in SKIP_LINKS or n in SKIP_PREFIX or n.startswith(SKIP_PREFIX):
+        if LEGGED_EXPORT:
+            if n in leg_names:
+                continue
+        elif it["link"] in SKIP_LINKS or n in SKIP_PREFIX or n.startswith(SKIP_PREFIX):
             continue
         path = VIEWER / it["file"]
         if not path.exists():
-            path = ROOT / "cad" / "placed" / it["file"]
+            path = _SCENE_DIR / "placed" / it["file"]
         if not path.exists():
             continue
         add(n, trimesh.load_mesh(path), it["link"], it.get("group", "torso"),
@@ -186,6 +197,22 @@ def main():
                                   link=it["link"], material="PETG", color=it.get("color") or "shell",
                                   note=it.get("note") or "", walls=5, infill=30))
     data["parts"] = old_parts + new_parts
+    man = ROOT / "cad" / "legged" / "reports" / "manifest.json"
+    if LEGGED_EXPORT and man.exists():
+        # print list and zip straight from the legged export: every STL oriented for the bed
+        import zipfile
+        mf = json.loads(man.read_text())
+        data["parts"] = mf["parts"]
+        data["print_mass_g"] = mf.get("print_mass_g")
+        stl = ROOT / "cad" / "legged" / "stl"
+        with zipfile.ZipFile(dst / "bob-v3-legged-print-files.zip", "w", zipfile.ZIP_DEFLATED) as z:
+            for q in mf["parts"]:
+                z.write(stl / f"{q['name']}.stl", f"bob-v3-legged/stl/{q['name']}.stl")
+            z.writestr("bob-v3-legged/manifest.json", man.read_text())
+            for doc in ("PRINT.md", "docs/LEGGED.md"):
+                if (ROOT / doc).exists():
+                    z.write(ROOT / doc, f"bob-v3-legged/{Path(doc).name}")
+        print(f"wrote {dst / 'bob-v3-legged-print-files.zip'} ({len(mf['parts'])} prints)")
     text = json.dumps(data, separators=(",", ":"))
     (dst / "data_legged.json").write_text(text)
     md5 = hashlib.md5(text.encode()).hexdigest()[:10]

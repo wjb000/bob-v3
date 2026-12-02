@@ -144,8 +144,10 @@ def link_transforms(pose: dict, js: list[Joint] | None = None) -> dict[str, np.n
 
 
 def legged_home():
-    """Standing pose: torso at the wheeled column's 470 mm height, knees slightly bent."""
-    h = {**HOME, "lift": legs.STANDING_LIFT_M}
+    """Neutral standing pose: arms hanging, head level, knees slightly bent."""
+    h = {**HOME, "lift": legs.STANDING_LIFT_M, "head_tilt": 0.0}
+    for s in ("l", "r"):  # neutral stance: arms hanging, slight elbow bend, hands by mid-thigh
+        h.update({f"{s}_shoulder_pitch": 0.0, f"{s}_shoulder_roll": 0.08, f"{s}_elbow": -0.15, f"{s}_wrist_pitch": 0.0})
     for s in ("l", "r"):
         for k, v in legs.HOME.items():
             h[f"{s}_{k}"] = v

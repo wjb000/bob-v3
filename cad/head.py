@@ -33,10 +33,10 @@ FRAME_Z = (SH + 112.0, SH + 116.0)
 FLOOR = dict(lx=P.HEAD_D - 2 * HWALL - 1.0, ly=P.HEAD_W - 2 * HWALL - 1.0, r=HR - HWALL - 0.5)  # 0.5 mm inside the wall
 FLOOR_BOSS_H = 12.0  # shell corbel height above the frame plate
 VISOR = dict(w=128.0, h=80.0, zc=SH + 176.0, r=24.0)
-EYE_Z = SH + 158.0
-EYE_Y = 31.0
+EYE_Z = SH + 146.0
+EYE_Y = 23.0
 EYE_ARM_Y = 13.0  # eye plate arms, inboard of the eye pin holes
-CAM_Z = SH + 196.0
+CAM_Z = SH + 184.0
 # tilt servo: shaft along +Y at (NX, TILT_Z), body forward of the shaft
 TILT_BODY = dict(x=(NX - P.STS_SHAFT_FROM_END, NX - P.STS_SHAFT_FROM_END + P.STS_L), y=(-22.0, 13.0),
                  z=(TILT_Z - P.STS_W / 2, TILT_Z + P.STS_W / 2))
@@ -129,10 +129,11 @@ def _corbel(x, sy) -> cq.Shape:
 
 # Faceless rounded head: superellipse sections (z, a = half depth, b = half width, n), round crown.
 # The crown roll-off stays at or under 45 degrees so the shell prints crown-down with no support.
-HEAD_SECS = [(SHELL_Z0, 60.0, 88.0, 5.0), (SH + 150.0, 61.0, 89.0, 4.6), (SH + 205.0, 60.0, 88.0, 4.2),
-             (SH + 223.0, 56.0, 83.0, 3.6), (SH + 234.0, 49.0, 74.0, 3.2), (SH + 245.0, 38.0, 62.0, 2.8)]
+# Rev E: smaller helmet, 140 wide x 114 deep x 121 tall (was 176 x 120 x 141), rounder sections.
+HEAD_SECS = [(SHELL_Z0, 56.0, 70.0, 4.2), (SH + 150.0, 57.0, 71.0, 3.8), (SH + 190.0, 56.0, 70.0, 3.4),
+             (SH + 206.0, 52.0, 64.0, 3.0), (SH + 218.0, 46.0, 57.0, 2.8), (SH + 228.0, 40.0, 50.0, 2.6)]
 # Face window: the visor wraps the whole front (rounded rectangle seen from the front).
-FACE = dict(w=136.0, z0=SH + 124.0, z1=SH + 218.0, r=34.0, x0=HCX + 30.0)
+FACE = dict(w=110.0, z0=SH + 122.0, z1=SH + 203.0, r=28.0, x0=HCX + 28.0)
 
 
 def _head_loft(inset=0.0, extend=0.0):
@@ -181,12 +182,12 @@ def visor() -> cq.Shape:
     return cut(s, cq.Solid.makeCone(r0, r0 + h, h, cq.Vector(xb, 0, CAM_Z), cq.Vector(1, 0, 0)))
 
 
-EYE_PLATE_X = (HX1 - HWALL - 2 - 4, HX1 - HWALL - 2)
+EYE_PLATE_X = (HX1 - HWALL - 5.5 - 4, HX1 - HWALL - 5.5)  # 3.5 mm further back: the rounder face curves in at the eyes
 
 
 def eye_plate() -> cq.Shape:
     x0, x1 = EYE_PLATE_X
-    plate = cq.Workplane("YZ").workplane(offset=x0).center(0, EYE_Z).sketch().rect(110, 46).vertices().fillet(10) \
+    plate = cq.Workplane("YZ").workplane(offset=x0).center(0, EYE_Z).sketch().rect(92, 44).vertices().fillet(10) \
         .finalize().extrude(x1 - x0).val()
     arms = [box(POST_X[1], x0 + 0.5, y - 7, y + 7, EYE_Z - 7, EYE_Z + 7) for y in (-EYE_ARM_Y, EYE_ARM_Y)]
     s = fuse(plate, *arms)
@@ -244,7 +245,7 @@ def bought() -> list[Bought]:
     out += V.boughts("head_cam", V.place(V.rgb_cam(), (HX1 - HWALL - 2 - 20.5 - 0.3, 0, CAM_Z)), "head_tilt", "head", "electronics", 25, "headcam")
     out += V.boughts("esp32s3_head", V.place(V.small_board(25, 52, (10, 10, 1.5)), (HCX - 30, 0, SH + 135)), "head_tilt", "head",
                      "electronics", 10, "esp32s3")
-    out += V.boughts("mic_array", V.place(V.mic_array(), (HCX - 10, 0, SH + 224.0)), "head_tilt", "head", "electronics", 20, "mic")
+    out += V.boughts("mic_array", V.place(V.mic_array(), (HCX - 10, 0, SH + 208.0)), "head_tilt", "head", "electronics", 20, "mic")
     for y in (-EYE_Y, EYE_Y):
         pcs = V.place(V.round_tft(), (EYE_PLATE_X[1] - 2.2, y, EYE_Z), xdir=(0, 1, 0), zdir=(1, 0, 0))
         out += V.boughts(f"eye_{'l' if y > 0 else 'r'}", pcs, "head_tilt", "head", "electronics", 8, "eye")

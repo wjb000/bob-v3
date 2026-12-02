@@ -35,7 +35,7 @@ PI_BOSS = 7.5  # feet plane, inward of the inner side wall (2.5 mm wall keeps th
 PI_HOLES = [(sx * 29.0, sy * 24.5) for sx in (-1, 1) for sy in (-1, 1)]
 HUB_HOLES = [(sx * 12.0, sy * 22.0) for sx in (-1, 1) for sy in (-1, 1)]  # 32 x 52 slim 4-port hub board, upright, 4 mm inset
 # Bus boards are rotated (44 mm along Y, 30 mm along X) so they sit forward of the 74 mm Daygreens.
-BUS_X, BUS_Y, BUS_Z = 40.0, 76.0, 126.0  # origin of each bus board, z is below the shoulder
+BUS_X, BUS_Y, BUS_Z = 40.0, 70.0, 126.0  # Rev E: 6 mm inboard for the waist taper; origin of each bus board, z is below the shoulder
 
 # Electronics-check poses, robot frame mm at lift 0 (+X forward, +Y left, +Z up).
 CAP_PASS_X, CAP_PASS_Z, CAP_PASS_D = -40.0, 436.0, 16.0  # yoke: cap region → electronics bay
@@ -244,8 +244,9 @@ WAIST_HW = 106.0  # half width at the bottom of the torso (narrow waist); the ch
 
 # Sculpted chest: superellipse sections (dz from the shoulder axis, half depth, half width, exponent).
 # Narrow waist at the bottom, full width through the shoulders and side boards, rolled-off shoulders.
-CHEST_PROFILE = [(-170.0, 70.0, 106.0, 2.6), (-145.0, 76.0, 115.0, 3.4), (-110.0, 76.0, 120.0, 4.0),
-                 (-80.0, 76.0, 121.0, 4.2), (20.0, 76.0, 121.0, 4.2), (40.0, 73.0, 115.5, 3.8),
+# Rev E: V-taper from the chest (242 mm) to a 184 mm waist, rounder sections (n 3.0-3.8, was 4.2).
+CHEST_PROFILE = [(-170.0, 74.0, 92.0, 3.0), (-145.0, 76.0, 104.0, 3.2), (-110.0, 76.0, 117.0, 3.6),
+                 (-80.0, 76.0, 121.0, 3.8), (20.0, 76.0, 121.0, 3.8), (40.0, 73.0, 115.5, 3.6),
                  (50.0, 64.0, 104.0, 3.2)]  # top roll-off at or under ~45 degrees: prints top-down
 
 

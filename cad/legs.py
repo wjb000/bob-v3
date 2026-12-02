@@ -43,8 +43,8 @@ ROLL_Z = HIP_PITCH_Z + 55.0       # 647, roll axis (crosses the yaw axis)
 YAW_Z = 672.0                     # yaw output face (axis is vertical through the leg line)
 PELVIS_BOT = 694.0
 
-FOOT_L = 200.0
-FOOT_BACK = 50.0
+FOOT_L = 182.0  # Rev E: ~15% of height (was 200)
+FOOT_BACK = 46.0
 FOOT_W = 84.0
 FOOT_H = 12.0
 PAD_H = 5.0
@@ -151,13 +151,13 @@ def waist() -> cq.Solid:
         (PELVIS_BOT, cx + 4, 60, 104, None, 98),
         (PELVIS_BOT + 6, cx + 2, 68, 120, None, 114),
         (PELVIS_BOT + 22, cx, 70, 121),
-        (PELVIS_TOP - 14, cx, 69, 110),
-        (PELVIS_TOP, cx, 70, 106),  # narrow waist, matches the chest bottom
+        (PELVIS_TOP - 14, cx, 73, 98, 2.8),
+        (PELVIS_TOP, cx, 74, 92, 3.0),  # Rev E: 184 mm waist, matches the tapered chest bottom
     ]
     outer = loft(secs, 0.0, n=2.6)
     inner = loft([(PELVIS_BOT + WALL, cx + 4, 58, 102, None, 96), (PELVIS_BOT + 6, cx + 2, 65.6, 117.6, None, 111.6),
-                  (PELVIS_BOT + 22, cx, 67.6, 118.6), (PELVIS_TOP - 14, cx, 66.6, 107.6),
-                  (PELVIS_TOP + 2, cx, 67.6, 103.6)], 0.0, n=2.6)
+                  (PELVIS_BOT + 22, cx, 67.6, 118.6), (PELVIS_TOP - 14, cx, 70.6, 95.6, 2.8),
+                  (PELVIS_TOP + 2, cx, 71.6, 89.6, 3.0)], 0.0, n=2.6)
     body = cut(outer, inner)
     for sy in (1, -1):  # yaw drive clearance through the floor
         body = cut(body, cyl_between("z", (HIP_X, sy * HIP_Y), PELVIS_BOT - 2, PELVIS_BOT + 30, 85.0))
@@ -175,8 +175,8 @@ def waist() -> cq.Solid:
 def waist_mate() -> cq.Solid:
     """Perimeter lip in the top of the waist; eight M4 up into heat-set inserts in the chest floor."""
     t = PELVIS_TOP
-    m = cut(loft([(t - 6, 0.0, 67.4, 103.4), (t, 0.0, 67.4, 103.4)], 0.0, n=2.6),
-            loft([(t - 7, 0.0, 60.0, 96.0), (t + 1, 0.0, 60.0, 96.0)], 0.0, n=2.6))
+    m = cut(loft([(t - 6, 0.0, 71.4, 89.4), (t, 0.0, 71.4, 89.4)], 0.0, n=3.0),
+            loft([(t - 7, 0.0, 64.0, 82.0), (t + 1, 0.0, 64.0, 82.0)], 0.0, n=3.0))
     hw("M4x12 socket head (chest to waist)", 8)
     hw("M4 heat-set insert (chest floor)", 8)
     return m
@@ -247,9 +247,8 @@ def hip_cover() -> cq.Solid:
 
 # ---------------------------------------------------------------- thigh / shin / foot
 
-def thigh_shell() -> cq.Solid:
-    y = HIP_Y
-    secs = [
+def _thigh_secs():
+    return [
         (KNEE_Z + 12, HIP_X, 30.5, 31.0, 2.3),
         (KNEE_Z + 34, HIP_X, 32.5, 32.0, 2.3),
         (KNEE_Z + 95, HIP_X, 40.0, 32.0, 2.6),
@@ -259,12 +258,46 @@ def thigh_shell() -> cq.Solid:
         (HIP_PITCH_Z - 50, HIP_X, 46.0, 38.0, 2.6),
         (HIP_PITCH_Z - 16, HIP_X, 40.0, 37.0, 2.3),
     ]
+
+
+def thigh_shell() -> cq.Solid:
+    y = HIP_Y
+    secs = _thigh_secs()
     body = hollow(secs, y)
     body = cut(body, cyl_between("y", (HIP_X, HIP_PITCH_Z), y - 60, y + 60, D_HIP_HUB - 1))
     body = cut(body, cyl_between("y", (HIP_X, KNEE_Z), y - 60, y + 60, D_KNEE_HUB - 1))
     hw("M3x12 socket head (thigh shell)", 6)
     hw("M3 heat-set insert", 6)
     return body
+
+
+def _yloft(stations, x, z):
+    ws = [cq.Wire.makeCircle(r, cq.Vector(x, yy, z), cq.Vector(0, 1, 0)) for yy, r in stations]
+    return cq.Solid.makeLoft(ws, True)
+
+
+def _dome(y0, y1, yd, r0, r1, rend, n=10):
+    """Ruled stations: straight band y0..y1 (r0->r1), then an elliptical dome y1..yd down to rend."""
+    import math
+    st = [(y0, r0), (y1, r1)]
+    for k in range(1, n + 1):
+        t = k / n
+        yy = y1 + (yd - y1) * math.sin(t * math.pi / 2)
+        st.append((yy, max(rend, r1 * math.cos(t * math.pi / 2))))
+    return st
+
+
+def hip_cap() -> cq.Solid:
+    """Thigh link: smooth dome over the hip-pitch drive and hub, revolved about the pitch axis so it clears
+    the pelvis at every pitch angle. Open inboard for the roll bracket. Prints dome-up, no supports; 2 M3 into the hub."""
+    y = HIP_Y
+    outer = _yloft(_dome(y - 30, y + 40, y + 54, 47.5, 48.0, 8.0), HIP_X, HIP_PITCH_Z)
+    inner = _yloft(_dome(y - 31, y + 40, y + 51.5, 45.5, 45.5, 6.0), HIP_X, HIP_PITCH_Z)
+    body = cut(outer, inner)
+    body = cut(body, loft(_thigh_secs(), y, 2.3))  # sits on the thigh shell
+    hw("M3x8 socket head (hip cap)", 2)
+    hw("M3 heat-set insert", 2)
+    return max(body.Solids(), key=lambda s: s.Volume())
 
 
 def hip_hub() -> cq.Solid:
@@ -356,19 +389,20 @@ def parts() -> list[Part]:
     n_shell = "Single lofted shell, 2.4 mm PETG wall. Slides over the drive and closes with M3 into heat-set inserts. Prints upright with tree supports."
     for side in ("l", "r"):
         m = (lambda s: s) if side == "l" else _mirr
-        out.append(Part(f"yaw_collar_{side}", m(yaw_sleeve(side)), "base", "base", color="dark", note="Collar round the hip-yaw drive."))
+        out.append(Part(f"yaw_collar_{side}", m(yaw_sleeve(side)), "base", "base", color="skin", note="Collar round the hip-yaw drive."))
         out.append(Part(f"yaw_plate_{side}", m(yaw_plate()), f"{side}_hip_yaw", "base", color="frame", note="Hip-yaw output plate, PETG-CF."))
         out.append(Part(f"glute_{side}", m(glute()), f"{side}_hip_yaw", "base", color="skin", note="Rounded skin over the hip-roll drive. " + n_shell))
         out.append(Part(f"roll_bracket_{side}", m(roll_bracket()), f"{side}_hip_roll", "base", color="frame", note="Hip-roll output bracket to the hip-pitch drive, PETG-CF."))
         out.append(Part(f"hip_cover_{side}", m(hip_cover()), f"{side}_hip_roll", "base", color="skin", note="Crotch skin over the roll bracket, 2.5 mm PETG, two M3."))
         out.append(Part(f"hip_hub_{side}", m(hip_hub()), f"{side}_thigh", "base", color="skin", note="Hip hub round the hip-pitch drive."))
         out.append(Part(f"thigh_shell_{side}", m(thigh_shell()), f"{side}_thigh", "base", color="skin", note="Thigh: hip-pitch and knee drives inside. " + n_shell))
-        out.append(Part(f"knee_hub_{side}", m(knee_hub()), f"{side}_thigh", "base", color="dark", note="Knee bearing hub (2 x 6808). Driven by the rod from the knee drive."))
+        out.append(Part(f"hip_cap_{side}", m(hip_cap()), f"{side}_thigh", "base", color="skin",
+                        note="Smooth dome over the hip-pitch drive, turns with the thigh. Prints dome-up; 2 M3 into the hub."))
+        out.append(Part(f"knee_hub_{side}", m(knee_hub()), f"{side}_thigh", "base", color="skin", note="Knee bearing hub (2 x 6808). Driven by the rod from the knee drive."))
         out.append(Part(f"shin_shell_{side}", m(shank_shell()), f"{side}_shank", "base", color="skin", note="Shin: both ankle drives in the calf. " + n_shell))
         out.append(Part(f"ankle_hub_{side}", m(ankle_hub()), f"{side}_ankle", "base", color="dark", note="Ankle cross-joint cover."))
         out.append(Part(f"foot_{side}", m(foot_shell()), f"{side}_foot", "base", color="skin", note="Egg-shaped foot with a dome into the ankle. Prints sole-down, 4 walls / 25%."))
-        out.append(Part(f"seam_hip_{side}", m(_thin_ring_y(HIP_X, HIP_Y + 39, HIP_PITCH_Z, 60.0)), f"{side}_thigh", "base", color="lime", note="Lime accent ring on the hip hub."))
-        out.append(Part(f"seam_knee_{side}", m(_thin_ring_y(HIP_X, HIP_Y + 33, KNEE_Z, 40.0)), f"{side}_thigh", "base", color="lime", note="Lime accent ring on the knee hub."))
+        out.append(Part(f"seam_knee_{side}", m(_thin_ring_y(HIP_X, HIP_Y + 33, KNEE_Z, 40.0)), f"{side}_thigh", "base", color="dark", note="Thin dark joint ring on the knee hub."))
     return out
 
 
@@ -400,7 +434,7 @@ def bought() -> list[Bought]:
         y = sy * HIP_Y
         x0 = HIP_X - FOOT_BACK
         heel = rrect(x0 + 32, y, 0, PAD_H, 52, 50, 16)
-        toe = rrect(x0 + 140, y, 0, PAD_H, 80, 70, 22)
+        toe = rrect(x0 + 124, y, 0, PAD_H, 72, 64, 22)
         out.append(Bought(f"foot_pad_heel_{side}", heel, f"{side}_foot", "base", "wheel", 25, "footpad", "rubber"))
         out.append(Bought(f"foot_pad_toe_{side}", toe, f"{side}_foot", "base", "wheel", 35, "footpad", "rubber"))
         m = (lambda s: s) if sy > 0 else _mirr
@@ -418,7 +452,7 @@ def joints() -> list[Joint]:
             ("hip_yaw", "base", "hip_yaw", (HIP_X, y, YAW_Z), (0, 0, 1), "a1b_M"),
             ("hip_roll", "hip_yaw", "hip_roll", (HIP_X, y, ROLL_Z), (1, 0, 0), "a1b_M"),
             ("hip_pitch", "hip_roll", "thigh", (HIP_X, y, HIP_PITCH_Z), (0, 1, 0), "a1b_L"),
-            ("knee", "thigh", "shank", (HIP_X, y, KNEE_Z), (0, 1, 0), "a1b_M"),
+            ("knee", "thigh", "shank", (HIP_X, y, KNEE_Z), (0, 1, 0), "a1b_L"),
             ("ankle_pitch", "shank", "ankle", (HIP_X, y, ANKLE_Z), (0, 1, 0), "a1b_M"),
             ("ankle_roll", "ankle", "foot", (HIP_X, y, ANKLE_Z), (1, 0, 0), "a1b_M"),
         ]

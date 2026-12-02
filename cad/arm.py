@@ -570,17 +570,17 @@ def parts(side: str) -> list[Part]:
         out.append(Part(f"{name}_{side}", m(solid), lk(link), "arm", **kw))
 
     add("shoulder", shoulder(), "link1", color="shell", note="J1 output to the J2 cup. Screw it to J1 before J2 goes in.")
-    add("clevis", clevis(), "link2", color="frame", note="J2 output, holds J3.")
+    add("clevis", clevis(), "link2", color="shell", note="J2 output, holds J3.")
     ua = upper_arm()
     add("upper_arm_a", split_one(ua, box(-500, X0, -500, 500, -500, 2000), "upper_arm_a"), "link3", color="shell",
         note="Clamshell half. Prints on the split face.")
     add("upper_arm_b", split_one(ua, box(X0, 500, -500, 500, -500, 2000), "upper_arm_b"), "link3", color="shell",
         note="Clamshell half with the nut traps.")
-    add("elbow", elbow(), "link4", color="frame", note="J4 output to the forearm flange.")
+    add("elbow", elbow(), "link4", color="shell", note="J4 output to the forearm flange.")
     fa = forearm()
     add("forearm_a", split_one(fa, box(-500, X0, -500, 500, -500, 2000), "forearm_a"), "link4", color="shell")
     add("forearm_b", split_one(fa, box(X0, 500, -500, 500, -500, 2000), "forearm_b"), "link4", color="shell")
-    add("wrist", wrist(), "link5", color="dark", note="J5 horn and idler, holds J6. Camera cable enters the skirt at the back.")
+    add("wrist", wrist(), "link5", color="shell", note="J5 horn and idler, holds J6. Camera cable enters the skirt at the back.")
     add("palm", palm(), "link6", color="shell", note="J6 horn on top, J7 inside, rack channels, camera shroud (28 mm pitch) and lid inserts. Print with the horn disc down.")
     add("pinion", pinion(), "link6", color="frame", note="16T module-1.5 involute on the J7 horn. 100% PETG, or use a bought metal pinion of the same size.")
     add("rack_a", rack(1), "link7", color="dark", note="PETG rack and drop. Slides in from the +y end.")
@@ -591,7 +591,7 @@ def parts(side: str) -> list[Part]:
     import arm_covers
 
     for name, solid, link, note in arm_covers.parts_left():
-        add(name, solid, link, color="green" if name.startswith("seam_") else "shell", note=note)
+        add(name, solid, link, color="dark" if name.startswith("seam_") else "shell", note=note)
     return out
 
 

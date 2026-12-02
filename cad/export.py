@@ -37,6 +37,9 @@ from lib import HARDWARE
 
 ROOT = Path(__file__).resolve().parents[1]
 CAD = ROOT / "cad"
+LEG = robot.LEGGED  # BOB_VARIANT=legged writes everything under cad/legged/
+if LEG:
+    CAD = CAD / "legged"
 STL, STEP, PLACED, REPORTS = CAD / "stl", CAD / "step", CAD / "placed", CAD / "reports"
 VIEW = CAD / "viewer"  # coarse meshes for the web viewer
 TOL, ANG = 0.15, 0.25
@@ -191,6 +194,8 @@ def main() -> int:
     parts = robot.parts()
     buys = robot.bought()
     tabs = robot.joiners()
+    if LEG:
+        tabs = [t for t in tabs if t[0] != "base"]
     joints = robot.joints()
     log(f"  {len(parts)} parts, {len(buys)} bought, {len(tabs)} joiner tabs  ({time.time() - t0:.0f}s)")
 
@@ -277,8 +282,9 @@ def main() -> int:
 
     # ---- checks
     log("checks: pan inserts")
-    pan_solids = [p.solid for p in parts if not p.name.startswith("base_pan_")]
-    errors += hole_mates(dict(base.PAN_PTS), P.PAN_TOP + 2.0, pan_solids)
+    if not LEG:
+        pan_solids = [p.solid for p in parts if not p.name.startswith("base_pan_")]
+        errors += hole_mates(dict(base.PAN_PTS), P.PAN_TOP + 2.0, pan_solids)
 
     log("checks: interference at the home and zero poses")
     report_overlap = {}
@@ -292,9 +298,17 @@ def main() -> int:
              "lift_bottom": {**robot.HOME, "lift": P.LIMITS["lift"][0]},
              "lift_middle": {**robot.HOME, "lift": P.LIFT_TRAVEL / 2000.0},
              "lift_top": {**robot.HOME, "lift": P.LIFT_TRAVEL / 1000.0}}
-    for pose_name in ("home", "zero", "floor", "shelf", "look_down", "look_up", "pan_left", "pan_right", "pan_down",
-                      "lift_bottom", "lift_middle", "lift_top"):
-        T = robot.link_transforms(robot.POSES.get(pose_name) or extra[pose_name], joints)
+    pose_names = ("home", "zero", "floor", "shelf", "look_down", "look_up", "pan_left", "pan_right", "pan_down",
+                  "lift_bottom", "lift_middle", "lift_top")
+    POSES = robot.POSES
+    if LEG:
+        H = robot.legged_home()
+        POSES = {"home": H, "carry": {**H, **{k: v for k, v in robot.HOME.items() if k[:2] in ("l_", "r_")}}}
+        extra = {"look_down": {**H, "head_tilt": P.LIMITS["head_tilt"][1]}, "look_up": {**H, "head_tilt": P.LIMITS["head_tilt"][0]},
+                 "pan_left": {**H, "head_pan": P.LIMITS["head_pan"][1]}, "pan_right": {**H, "head_pan": P.LIMITS["head_pan"][0]}}
+        pose_names = ("home", "carry", "look_down", "look_up", "pan_left", "pan_right")
+    for pose_name in pose_names:
+        T = robot.link_transforms(POSES.get(pose_name) or extra[pose_name], joints)
         pool = [(it["name"], it["link"], placed_at(s, T[it["link"]])) for it, s in zip(items, solids)]
         # The pinion turns with the fingers on the real gripper; here it is frozen, so its mesh with the racks is expected.
         def meshing(a, b):
@@ -341,7 +355,7 @@ def main() -> int:
 
     # ---- tip stability per pose (static, rigid, wheels plus casters)
     stability = {}
-    for pose_name, pose in robot.POSES.items():
+    for pose_name, pose in ({} if LEG else robot.POSES).items():  # legged balance: sim/check_legged.py
         T = robot.link_transforms(pose, joints)
         m, mc = 0.0, np.zeros(3)
         for name, L in links.items():
@@ -362,7 +376,7 @@ def main() -> int:
 
     if not FAST:
         log("assembly step")
-        T = robot.link_transforms(robot.HOME, joints)
+        T = robot.link_transforms(robot.legged_home() if LEG else robot.HOME, joints)
         asm = cq.Assembly(name="bob_v3")
         colors = {"shell": (0.085, 0.09, 0.1), "dark": (0.05, 0.05, 0.055), "frame": (0.16, 0.17, 0.19), "accent": (0.0, 0.5, 1.0)}
         for p in parts:
@@ -376,7 +390,7 @@ def main() -> int:
         links=links, total_mass_g=round(total_mass, 1),
         joints=[dict(name=j.name, kind=j.kind, parent=j.parent, child=j.child, anchor=list(j.anchor), axis=list(j.axis),
                      range=list(j.range), actuator=j.actuator, mimic=j.mimic, mimic_coef=j.mimic_coef) for j in joints],
-        poses=robot.POSES, items=items,
+        poses=POSES, items=items,
         dims=dict(shoulder_z0=P.SHOULDER_Z0, lift_travel=P.LIFT_TRAVEL, base=[P.BASE_L, P.BASE_W, P.BASE_TOP],
                   wheel_od=P.WHEEL_OD, wheel_w=P.WHEEL_W, wheel_y=P.WHEEL_Y, caster_x=P.CASTER_XF, caster_x_rear=P.CASTER_XR, base_cx=P.BASE_CX, caster_trail=P.CASTER_TRAIL,
                   caster_wheel=P.CASTER_WHEEL, caster_y=P.CASTER_Y, caster_lift=P.CASTER_LIFT, mast_top=P.COL_TOP0),
