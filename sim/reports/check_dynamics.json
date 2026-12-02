@@ -1,0 +1,183 @@
+{
+ "ok": true,
+ "joints": [
+  {
+   "joint": "hip_yaw",
+   "size": "M",
+   "peak_walk_Nm": 2.5,
+   "peak_squat_Nm": 4.4,
+   "peak_rating_Nm": 25.9,
+   "of_peak": 0.17,
+   "walk_rms_Nm": 0.9,
+   "cont_Nm": 12.0,
+   "of_cont_derated": 0.09,
+   "winding_C": 31,
+   "ok": true
+  },
+  {
+   "joint": "hip_roll",
+   "size": "M",
+   "peak_walk_Nm": 5.7,
+   "peak_squat_Nm": 8.7,
+   "peak_rating_Nm": 25.9,
+   "of_peak": 0.34,
+   "walk_rms_Nm": 3.9,
+   "cont_Nm": 12.0,
+   "of_cont_derated": 0.38,
+   "winding_C": 40,
+   "ok": true
+  },
+  {
+   "joint": "hip_pitch",
+   "size": "L",
+   "peak_walk_Nm": 16.3,
+   "peak_squat_Nm": 9.3,
+   "peak_rating_Nm": 51.8,
+   "of_peak": 0.31,
+   "walk_rms_Nm": 8.6,
+   "cont_Nm": 24.4,
+   "of_cont_derated": 0.41,
+   "winding_C": 42,
+   "ok": true
+  },
+  {
+   "joint": "knee",
+   "size": "L",
+   "peak_walk_Nm": 30.2,
+   "peak_squat_Nm": 19.9,
+   "peak_rating_Nm": 51.8,
+   "of_peak": 0.58,
+   "walk_rms_Nm": 17.5,
+   "cont_Nm": 24.4,
+   "of_cont_derated": 0.84,
+   "winding_C": 80,
+   "ok": true
+  },
+  {
+   "joint": "ankle_pitch",
+   "size": "MM",
+   "peak_walk_Nm": 34.3,
+   "peak_squat_Nm": 10.8,
+   "peak_rating_Nm": 51.8,
+   "of_peak": 0.66,
+   "walk_rms_Nm": 15.2,
+   "cont_Nm": 24.0,
+   "of_cont_derated": 0.74,
+   "winding_C": 69,
+   "ok": true
+  },
+  {
+   "joint": "ankle_roll",
+   "size": "MM",
+   "peak_walk_Nm": 0.8,
+   "peak_squat_Nm": 1.7,
+   "peak_rating_Nm": 25.9,
+   "of_peak": 0.07,
+   "walk_rms_Nm": 0.5,
+   "cont_Nm": 12.0,
+   "of_cont_derated": 0.05,
+   "winding_C": 30,
+   "ok": true
+  }
+ ],
+ "phases": [
+  {
+   "phase": "heel_strike",
+   "hip_yaw": -1.6,
+   "hip_roll": -5.3,
+   "hip_pitch": -6.5,
+   "knee": 2.4,
+   "ankle_pitch": 4.0,
+   "ankle_roll": -0.7
+  },
+  {
+   "phase": "loading",
+   "hip_yaw": -0.9,
+   "hip_roll": -5.7,
+   "hip_pitch": -3.2,
+   "knee": 10.4,
+   "ankle_pitch": -5.2,
+   "ankle_roll": -0.8
+  },
+  {
+   "phase": "mid_stance",
+   "hip_yaw": -0.2,
+   "hip_roll": -4.2,
+   "hip_pitch": 0.2,
+   "knee": -1.0,
+   "ankle_pitch": -14.3,
+   "ankle_roll": -0.6
+  },
+  {
+   "phase": "terminal",
+   "hip_yaw": 0.4,
+   "hip_roll": -5.3,
+   "hip_pitch": 4.3,
+   "knee": -9.3,
+   "ankle_pitch": -34.3,
+   "ankle_roll": -0.7
+  },
+  {
+   "phase": "push_off",
+   "hip_yaw": 2.5,
+   "hip_roll": -5.1,
+   "hip_pitch": 11.3,
+   "knee": 14.3,
+   "ankle_pitch": -12.0,
+   "ankle_roll": -0.3
+  },
+  {
+   "phase": "swing_early",
+   "hip_yaw": -0.2,
+   "hip_roll": 0.3,
+   "hip_pitch": -16.3,
+   "knee": 19.9,
+   "ankle_pitch": -0.1,
+   "ankle_roll": 0.0
+  },
+  {
+   "phase": "swing_late",
+   "hip_yaw": -0.1,
+   "hip_roll": 0.2,
+   "hip_pitch": 3.2,
+   "knee": -30.2,
+   "ankle_pitch": -0.4,
+   "ankle_roll": 0.0
+  },
+  {
+   "phase": "squat_knee_0.8",
+   "hip_yaw": -3.7,
+   "hip_roll": -8.6,
+   "hip_pitch": -7.0,
+   "knee": 7.1,
+   "ankle_pitch": -10.8,
+   "ankle_roll": -1.4
+  },
+  {
+   "phase": "squat_knee_1.2",
+   "hip_yaw": -4.0,
+   "hip_roll": -8.7,
+   "hip_pitch": -8.2,
+   "knee": 13.9,
+   "ankle_pitch": -10.7,
+   "ankle_roll": -1.5
+  },
+  {
+   "phase": "squat_knee_1.6",
+   "hip_yaw": -4.4,
+   "hip_roll": -8.7,
+   "hip_pitch": -9.3,
+   "knee": 19.9,
+   "ankle_pitch": -10.5,
+   "ankle_roll": -1.7
+  }
+ ],
+ "power_W": {
+  "mech": 145,
+  "copper": 75,
+  "electronics": 35.0,
+  "total": 333
+ },
+ "runtime_walk_min": 58,
+ "runtime_stand_h": 6.9
+}

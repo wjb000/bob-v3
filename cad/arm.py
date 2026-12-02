@@ -359,11 +359,11 @@ PINION_Z = (J7_HORN_Z[0] - 8, J7_HORN_Z[0])
 RACK_Z = (PINION_Z[0] - 0.0, PINION_Z[1])
 HOUSING_Z = (PINION_Z[0] - 4.5, J7_BODY_Z[0] - 1)
 FLOOR_Z = (HOUSING_Z[0], PINION_Z[0] - 0.5)
-HOUSING_Y = 72.0
+HOUSING_Y = 52.0  # 104 mm palm
 FINGER_T = 9.0
 FINGER_W = 34.0  # pad width, mm
 PAD_T = 0.0  # inner faces meet at the mid-plane when closed (~0 mm gap)
-GRIP_TRAVEL = 50.0  # mm per finger; 100 mm opening
+GRIP_TRAVEL = 40.0  # mm per finger; 80 mm opening (cups, bottles, boxes)
 NAIL = 3.5  # fingertip hook past the pad, mm
 HAND = W - (PINION_Z[0] - 60.0 - NAIL)  # wrist axis to fingernail
 TIP = W - HAND
@@ -373,7 +373,7 @@ RACK_X1 = GEAR_R + BACKLASH + 1.25 * GEAR_M + 5.0  # back of the rack body
 WRIST_CAM_X = X0 - 35.5  # USB camera board on the back of the palm, looking at the fingertips
 CAM_PITCH = 28.0  # UB0234 hole pitch, 28 x 28 mm square
 LID_Z = (HOUSING_Z[0] - 2.6, HOUSING_Z[0])
-LID_SCREWS = ((18.0, 48.0), (18.0, -48.0), (-18.0, 48.0), (-18.0, -48.0))
+LID_SCREWS = ((18.0, 40.0), (18.0, -40.0), (-18.0, 40.0), (-18.0, -40.0))
 
 
 def _involute_pt(r_base, r):
@@ -451,11 +451,11 @@ def rack(sign) -> cq.Shape:
     """PETG rack + drop. Bolts to the TPU finger. sign=+1 is the +y finger (rack on +x)."""
     span = GRIP_TRAVEL + 12.0
     if sign > 0:
-        body = _rack(1, Y0 - span, Y0 + 25)
+        body = _rack(1, Y0 - span, Y0 + 12)
         y0, y1 = Y0 + PAD_T, Y0 + PAD_T + FINGER_T
         bx0, bx1 = X0 + RACK_X1 - 5.0, X0 + RACK_X1
     else:
-        body = _rack(-1, Y0 - 25, Y0 + span)
+        body = _rack(-1, Y0 - 12, Y0 + span)
         y0, y1 = Y0 - PAD_T - FINGER_T, Y0 - PAD_T
         bx0, bx1 = X0 - RACK_X1, X0 - RACK_X1 + 5.0
     drop = box(bx0, bx1, y0, y1, FINGER_TOP - 8, RACK_Z[1])

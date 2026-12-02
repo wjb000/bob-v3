@@ -31,9 +31,9 @@ BP_Z = (-146.0, -22.0)  # bottom stays above the belly joiner tabs
 YOKE_FACE_X = BP_X1
 
 # Electronics mounts (printed bosses / shelves, existing M3 inserts, no new bought parts)
-PI_BOSS = 7.0  # feet plane, inward of the inner side wall
+PI_BOSS = 7.5  # feet plane, inward of the inner side wall (2.5 mm wall keeps the boards where they were)
 PI_HOLES = [(sx * 29.0, sy * 24.5) for sx in (-1, 1) for sy in (-1, 1)]
-HUB_HOLES = [(sx * 28.0, sy * 14.0) for sx in (-1, 1) for sy in (-1, 1)]  # 64 x 36 board, 4 mm inset
+HUB_HOLES = [(sx * 12.0, sy * 22.0) for sx in (-1, 1) for sy in (-1, 1)]  # 32 x 52 slim 4-port hub board, upright, 4 mm inset
 # Bus boards are rotated (44 mm along Y, 30 mm along X) so they sit forward of the 74 mm Daygreens.
 BUS_X, BUS_Y, BUS_Z = 40.0, 76.0, 126.0  # origin of each bus board, z is below the shoulder
 
@@ -54,7 +54,7 @@ BUCK_HOLES = [(sx * 33.0, sy * 28.0) for sx in (-1, 1) for sy in (-1, 1)]  # fla
 def _side_board_origin(sz, side, boss=PI_BOSS):
     """Feet plane against bosses on the inner side wall. +z (parts) points inward."""
     y = side * (P.TORSO_HW - P.TORSO_WALL - boss)
-    return (0.0, y, sz - (72.0 if side > 0 else 60.0))  # 12 mm lower than v3.0 so the Pi clears the J1 A1-B L housing
+    return (0.0, y, sz - (72.0 if side > 0 else 67.0))  # Pi 12 mm lower than v3.0 (clears the J1 A1-B L housing); hub upright between the seam tabs, under J1
 
 
 def _side_board_frame(sz, side, boss=PI_BOSS):
@@ -436,7 +436,7 @@ def bought(sz=S0) -> list[Bought]:
     po, pz, px = _side_board_frame(sz, 1)
     out += V.boughts("pi5", V.place(V.pi5(), po, xdir=px, zdir=pz), "lift", "torso", "electronics", 75, "pi5")
     ho, hz, hx = _side_board_frame(sz, -1)
-    out += V.boughts("usb_hub", V.place(V.usb_board(64, 36, 16, ports=2), ho, xdir=hx, zdir=hz),
+    out += V.boughts("usb_hub", V.place(V.usb_board(32, 52, 16, ports=2), ho, xdir=hx, zdir=hz),
                      "lift", "torso", "electronics", 60, "usbhub")
     for name, sy in (("servo_bus", 1), ("servo_bus_r", -1)):
         out += V.boughts(name, V.place(V.usb_board(44, 30, 14, ports=2),

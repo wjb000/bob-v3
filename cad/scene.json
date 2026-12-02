@@ -27,43 +27,43 @@
    ]
   },
   "lift": {
-   "mass_g": 3157.4,
+   "mass_g": 3158.1,
    "com": [
     1.4,
     2.2,
-    384.6
+    384.4
    ]
   },
   "head_pan": {
-   "mass_g": 362.0,
+   "mass_g": 352.4,
    "com": [
-    5.2,
+    5.1,
     -3.7,
-    502.5
+    496.3
    ]
   },
   "head_tilt": {
-   "mass_g": 380.3,
+   "mass_g": 371.6,
    "com": [
-    37.1,
+    37.3,
     1.9,
-    575.7
+    565.7
    ]
   },
   "l_link1": {
-   "mass_g": 899.2,
+   "mass_g": 1066.5,
    "com": [
-    11.1,
-    157.1,
+    10.0,
+    158.3,
     410.0
    ]
   },
   "l_link2": {
-   "mass_g": 621.4,
+   "mass_g": 613.8,
    "com": [
-    3.8,
+    3.7,
     164.0,
-    335.1
+    334.8
    ]
   },
   "l_link3": {
@@ -91,43 +91,43 @@
    ]
   },
   "l_link6": {
-   "mass_g": 471.7,
+   "mass_g": 454.3,
    "com": [
     7.8,
     164.0,
-    -154.2
+    -153.3
    ]
   },
   "l_link7": {
-   "mass_g": 14.9,
+   "mass_g": 14.0,
    "com": [
-    12.8,
-    163.3,
-    -204.6
+    12.1,
+    164.1,
+    -206.4
    ]
   },
   "l_link8": {
-   "mass_g": 15.0,
+   "mass_g": 14.1,
    "com": [
-    5.2,
-    164.7,
-    -204.7
+    5.9,
+    163.8,
+    -206.5
    ]
   },
   "r_link1": {
-   "mass_g": 899.2,
+   "mass_g": 1066.5,
    "com": [
-    11.1,
-    -157.1,
+    10.0,
+    -158.3,
     410.0
    ]
   },
   "r_link2": {
-   "mass_g": 621.4,
+   "mass_g": 613.8,
    "com": [
-    3.8,
+    3.7,
     -164.0,
-    335.1
+    334.8
    ]
   },
   "r_link3": {
@@ -155,27 +155,27 @@
    ]
   },
   "r_link6": {
-   "mass_g": 471.7,
+   "mass_g": 454.3,
    "com": [
     7.8,
     -164.0,
-    -154.2
+    -153.3
    ]
   },
   "r_link7": {
-   "mass_g": 14.9,
+   "mass_g": 14.0,
    "com": [
-    12.8,
-    -163.3,
-    -204.6
+    12.1,
+    -164.1,
+    -206.4
    ]
   },
   "r_link8": {
-   "mass_g": 15.0,
+   "mass_g": 14.1,
    "com": [
-    5.2,
-    -164.7,
-    -204.7
+    5.9,
+    -163.8,
+    -206.5
    ]
   },
   "wheel_l": {
@@ -195,7 +195,7 @@
    ]
   }
  },
- "total_mass_g": 17542.1,
+ "total_mass_g": 17805.5,
  "joints": [
   {
    "name": "lift",
@@ -343,7 +343,7 @@
    "anchor": [
     5.0,
     0,
-    510.0
+    502.0
    ],
    "axis": [
     0,
@@ -352,7 +352,7 @@
    ],
    "range": [
     -0.45,
-    0.55
+    0.45
    ],
    "actuator": "a1b_S",
    "mimic": "",
@@ -513,7 +513,7 @@
    ],
    "range": [
     0.0,
-    0.05
+    0.04
    ],
    "actuator": "a1b_S",
    "mimic": "",
@@ -536,7 +536,7 @@
    ],
    "range": [
     0.0,
-    0.05
+    0.04
    ],
    "actuator": "a1b_g",
    "mimic": "l_gripper",
@@ -697,7 +697,7 @@
    ],
    "range": [
     0.0,
-    0.05
+    0.04
    ],
    "actuator": "a1b_S",
    "mimic": "",
@@ -720,7 +720,7 @@
    ],
    "range": [
     0.0,
-    0.05
+    0.04
    ],
    "actuator": "a1b_g",
    "mimic": "r_gripper",
@@ -1531,7 +1531,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 142.3,
+   "mass_g": 143.1,
    "print": "torso_lower_r",
    "note": "Lower tier prints floor-down; upper tier prints top-down."
   },
@@ -1555,7 +1555,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 120.2,
+   "mass_g": 120.1,
    "print": "torso_upper_r",
    "note": "Lower tier prints floor-down; upper tier prints top-down."
   },
@@ -1567,7 +1567,7 @@
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 30.0,
+   "mass_g": 20.4,
    "print": "neck_yoke",
    "note": "Pan horn below, tilt servo cradle above, and the neck collar printed on (hides the pan horn). Prints on the disc and collar rim; support under the cradle."
   },
@@ -1579,7 +1579,7 @@
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 85.5,
+   "mass_g": 83.8,
    "print": "head_frame",
    "note": "Tilt horn and idler, camera post, eye plate. Its plate is the head's floor, dark so the underside matches the visor, ears and neck. Prints standing on the plate's back edge; use a brim."
   },
@@ -1603,7 +1603,7 @@
    "kind": "print",
    "color": "visor",
    "material": "PETG",
-   "mass_g": 26.6,
+   "mass_g": 24.9,
    "print": "visor",
    "note": "Translucent smoke PETG, 2.5 mm. Prints lip-down, face up. Eyes glow through; 13 mm camera window."
   },
@@ -1615,7 +1615,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 142.4,
+   "mass_g": 137.1,
    "print": "head_shell",
    "note": "One piece, crown down (45 degree crown roll-off, no supports), open at the bottom, 2.5 mm walls. Visor drops in from inside. Drops over the frame; 4 M3x10 up through the frame plate into the side-wall inserts."
   },
@@ -1723,7 +1723,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 76.7,
+   "mass_g": 61.2,
    "print": "palm_l",
    "note": "J6 horn on top, J7 inside, rack channels, camera shroud (28 mm pitch) and lid inserts. Print with the horn disc down."
   },
@@ -1747,7 +1747,7 @@
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 5.4,
+   "mass_g": 4.5,
    "print": "rack_a_l",
    "note": "PETG rack and drop. Slides in from the +y end."
   },
@@ -1759,7 +1759,7 @@
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 5.4,
+   "mass_g": 4.5,
    "print": "rack_b_l",
    "note": "PETG rack and drop. Slides in from the -y end."
   },
@@ -1795,7 +1795,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 5.9,
+   "mass_g": 4.0,
    "print": "palm_lid_l",
    "note": "Covers the pinion. Print skin-down. Four M3x8 into the palm. No glue."
   },
@@ -1807,7 +1807,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 27.9,
+   "mass_g": 115.5,
    "print": "shoulder_shell_a_l",
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
@@ -1819,7 +1819,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 7.6,
+   "mass_g": 87.3,
    "print": "shoulder_shell_b_l",
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
@@ -1831,7 +1831,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 11.0,
+   "mass_g": 7.2,
    "print": "yaw_shell_a_l",
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
@@ -1843,7 +1843,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 11.2,
+   "mass_g": 7.4,
    "print": "yaw_shell_b_l",
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
@@ -2083,7 +2083,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 76.7,
+   "mass_g": 61.2,
    "print": "palm_r",
    "note": "J6 horn on top, J7 inside, rack channels, camera shroud (28 mm pitch) and lid inserts. Print with the horn disc down."
   },
@@ -2107,7 +2107,7 @@
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 5.4,
+   "mass_g": 4.5,
    "print": "rack_a_r",
    "note": "PETG rack and drop. Slides in from the +y end."
   },
@@ -2119,7 +2119,7 @@
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 5.4,
+   "mass_g": 4.5,
    "print": "rack_b_r",
    "note": "PETG rack and drop. Slides in from the -y end."
   },
@@ -2155,7 +2155,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 5.9,
+   "mass_g": 4.0,
    "print": "palm_lid_r",
    "note": "Covers the pinion. Print skin-down. Four M3x8 into the palm. No glue."
   },
@@ -2167,7 +2167,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 27.9,
+   "mass_g": 115.5,
    "print": "shoulder_shell_a_r",
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
@@ -2179,7 +2179,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 7.6,
+   "mass_g": 87.3,
    "print": "shoulder_shell_b_r",
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
@@ -2191,7 +2191,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 11.0,
+   "mass_g": 7.2,
    "print": "yaw_shell_a_r",
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },
@@ -2203,7 +2203,7 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 11.2,
+   "mass_g": 7.4,
    "print": "yaw_shell_b_r",
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall."
   },

@@ -26,7 +26,7 @@ import cadquery as cq
 import params as P
 from lib import Bought, Joint, Part, box, cut, cyl, cyl_between, fuse, hw, rrect
 
-STANDING_LIFT_M = 0.500
+STANDING_LIFT_M = 0.535  # taller abdomen: hip-to-shoulder ~30% of height
 STANDING_LIFT_MM = STANDING_LIFT_M * 1000.0
 
 PELVIS_TOP = P.SHOULDER_Z0 + STANDING_LIFT_MM - P.TORSO_BELOW  # 740
@@ -63,8 +63,8 @@ ROLL_CAN_X0 = HIP_X - 58.0        # roll can output face (M drive, housing behin
 
 LIMITS = {
     "hip_yaw": (-0.70, 0.70),
-    "hip_roll": (-0.40, 0.55),
-    "hip_pitch": (-0.85, 0.70),
+    "hip_roll": (-0.15, 0.55),  # adduction stops before the legs cross
+    "hip_pitch": (-1.60, 0.60),  # deep squat and stairs need ~-1.2 flexion
     "knee": (0.0, 2.20),
     "ankle_pitch": (-0.70, 0.70),
     "ankle_roll": (-0.35, 0.35),
@@ -253,9 +253,9 @@ def thigh_shell() -> cq.Solid:
         (KNEE_Z + 12, HIP_X, 30.5, 31.0, 2.3),
         (KNEE_Z + 34, HIP_X, 32.5, 32.0, 2.3),
         (KNEE_Z + 95, HIP_X, 40.0, 32.0, 2.6),
-        (KNEE_CAN_Z - 40, HIP_X + 1, 49.0, 33.5, 3.3),
-        (KNEE_CAN_Z, HIP_X + 1, 52.5, 33.5, 3.5),
-        (KNEE_CAN_Z + 40, HIP_X + 1, 50.0, 35.0, 3.2),
+        (KNEE_CAN_Z - 40, HIP_X + 1, 49.0, 37.0, 3.3),
+        (KNEE_CAN_Z, HIP_X + 1, 52.5, 39.0, 3.5),
+        (KNEE_CAN_Z + 40, HIP_X + 1, 50.0, 39.0, 3.2),
         (HIP_PITCH_Z - 50, HIP_X, 46.0, 38.0, 2.6),
         (HIP_PITCH_Z - 16, HIP_X, 40.0, 37.0, 2.3),
     ]
@@ -440,7 +440,7 @@ def frames():
         "hip_yaw": ((HIP_X, y, YAW_Z), (0, 0, -1), (1, 0, 0), "M", "base", "hip_yaw"),
         "hip_roll": ((ROLL_CAN_X0, y, ROLL_Z), (1, 0, 0), (0, 0, -1), "M", "hip_yaw", "hip_roll"),
         "hip_pitch": ((HIP_X, y - 30, HIP_PITCH_Z), (0, -1, 0), (0, 0, -1), "L", "thigh", "hip_roll"),
-        "knee": ((HIP_X, y + 21.25, KNEE_CAN_Z), (0, 1, 0), (0, 0, 1), "M", "thigh", "thigh"),
+        "knee": ((HIP_X, y + 34.25, KNEE_CAN_Z), (0, 1, 0), (0, 0, 1), "L", "thigh", "thigh"),  # L: walking RMS overheats an M
         "ankle_pitch": ((ANK_CAN_X, y + 21.25, ANK_CAN_Z[0]), (0, 1, 0), (0, 0, 1), "M", "shank", "shank"),
         "ankle_roll": ((ANK_CAN_X, y + 21.25, ANK_CAN_Z[1]), (0, 1, 0), (0, 0, 1), "M", "shank", "shank"),
     }

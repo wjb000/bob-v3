@@ -9,8 +9,8 @@
  "fill": 0.55,
  "unique_prints": 122,
  "total_prints": 171,
- "print_mass_g": 5053.0,
- "robot_mass_g": 17542.0,
+ "print_mass_g": 5317.0,
+ "robot_mass_g": 17806.0,
  "parts": [
   {
    "name": "base_shell_rear_r",
@@ -1291,7 +1291,7 @@
    "link": "lift",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 23.2,
+   "support_cm2": 24.9,
    "walls": 3,
    "infill": 15,
    "note": "Lower tier prints floor-down; upper tier prints top-down.",
@@ -1305,8 +1305,8 @@
     121.0,
     90.0
    ],
-   "volume_cm3": 203.7,
-   "grams": 142.3
+   "volume_cm3": 204.8,
+   "grams": 143.1
   },
   {
    "name": "torso_upper_l",
@@ -1339,7 +1339,7 @@
    "link": "lift",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 71.8,
+   "support_cm2": 71.5,
    "walls": 3,
    "infill": 15,
    "note": "Lower tier prints floor-down; upper tier prints top-down.",
@@ -1353,8 +1353,8 @@
     121.1,
     130.2
    ],
-   "volume_cm3": 172.1,
-   "grams": 120.2
+   "volume_cm3": 171.9,
+   "grams": 120.1
   },
   {
    "name": "neck_yoke",
@@ -1363,22 +1363,22 @@
    "link": "head_pan",
    "material": "PETG",
    "color": "dark",
-   "support_cm2": 4.4,
+   "support_cm2": 21.3,
    "walls": 4,
    "infill": 20,
    "note": "Pan horn below, tilt servo cradle above, and the neck collar printed on (hides the pan horn). Prints on the disc and collar rim; support under the cradle.",
    "rot_deg": [
-    0,
+    90,
     0,
     0
    ],
    "bed_mm": [
-    83.0,
-    58.0,
-    83.0
+    72.8,
+    75.0,
+    50.1
    ],
-   "volume_cm3": 42.9,
-   "grams": 30.0
+   "volume_cm3": 29.1,
+   "grams": 20.4
   },
   {
    "name": "head_frame",
@@ -1387,7 +1387,7 @@
    "link": "head_tilt",
    "material": "PETG",
    "color": "dark",
-   "support_cm2": 83.8,
+   "support_cm2": 83.0,
    "walls": 4,
    "infill": 20,
    "note": "Tilt horn and idler, camera post, eye plate. Its plate is the head's floor, dark so the underside matches the visor, ears and neck. Prints standing on the plate's back edge; use a brim.",
@@ -1397,12 +1397,12 @@
     0
    ],
    "bed_mm": [
-    132.0,
+    115.0,
     170.0,
     114.0
    ],
-   "volume_cm3": 122.4,
-   "grams": 85.5
+   "volume_cm3": 120.0,
+   "grams": 83.8
   },
   {
    "name": "eye_plate",
@@ -1435,7 +1435,7 @@
    "link": "head_tilt",
    "material": "PETG",
    "color": "visor",
-   "support_cm2": 151.0,
+   "support_cm2": 142.1,
    "walls": 4,
    "infill": 20,
    "note": "Translucent smoke PETG, 2.5 mm. Prints lip-down, face up. Eyes glow through; 13 mm camera window.",
@@ -1445,12 +1445,12 @@
     0
    ],
    "bed_mm": [
-    112.0,
+    106.0,
     148.0,
-    14.5
+    14.3
    ],
-   "volume_cm3": 38.0,
-   "grams": 26.6
+   "volume_cm3": 35.7,
+   "grams": 24.9
   },
   {
    "name": "head_shell",
@@ -1459,7 +1459,7 @@
    "link": "head_tilt",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 54.5,
+   "support_cm2": 51.7,
    "walls": 3,
    "infill": 15,
    "note": "One piece, crown down (45 degree crown roll-off, no supports), open at the bottom, 2.5 mm walls. Visor drops in from inside. Drops over the frame; 4 M3x10 up through the frame plate into the side-wall inserts.",
@@ -1471,10 +1471,10 @@
    "bed_mm": [
     121.9,
     178.1,
-    148.0
+    140.0
    ],
-   "volume_cm3": 203.8,
-   "grams": 142.4
+   "volume_cm3": 196.3,
+   "grams": 137.1
   },
   {
    "name": "shoulder_l",
@@ -1675,7 +1675,7 @@
    "link": "l_link6",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 98.7,
+   "support_cm2": 76.0,
    "walls": 4,
    "infill": 20,
    "note": "J6 horn on top, J7 inside, rack channels, camera shroud (28 mm pitch) and lid inserts. Print with the horn disc down.",
@@ -1686,11 +1686,11 @@
    ],
    "bed_mm": [
     84.0,
-    144.0,
+    104.0,
     70.9
    ],
-   "volume_cm3": 109.8,
-   "grams": 76.7
+   "volume_cm3": 87.6,
+   "grams": 61.2
   },
   {
    "name": "pinion_l",
@@ -1734,11 +1734,11 @@
    ],
    "bed_mm": [
     23.6,
-    87.0,
+    64.0,
     36.0
    ],
-   "volume_cm3": 7.7,
-   "grams": 5.4
+   "volume_cm3": 6.4,
+   "grams": 4.5
   },
   {
    "name": "rack_b_l",
@@ -1758,11 +1758,11 @@
    ],
    "bed_mm": [
     23.6,
-    87.0,
+    64.0,
     36.0
    ],
-   "volume_cm3": 7.7,
-   "grams": 5.4
+   "volume_cm3": 6.4,
+   "grams": 4.5
   },
   {
    "name": "finger_a_l",
@@ -1830,11 +1830,11 @@
    ],
    "bed_mm": [
     48.0,
-    136.0,
+    96.0,
     2.6
    ],
-   "volume_cm3": 8.4,
-   "grams": 5.9
+   "volume_cm3": 5.7,
+   "grams": 4.0
   },
   {
    "name": "shoulder_shell_a_l",
@@ -1843,31 +1843,7 @@
    "link": "l_link1",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 33.5,
-   "walls": 4,
-   "infill": 20,
-   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall.",
-   "rot_deg": [
-    0,
-    90,
-    0
-   ],
-   "bed_mm": [
-    86.0,
-    85.4,
-    58.0
-   ],
-   "volume_cm3": 40.0,
-   "grams": 27.9
-  },
-  {
-   "name": "shoulder_shell_b_l",
-   "qty": 1,
-   "group": "arm",
-   "link": "l_link1",
-   "material": "PETG",
-   "color": "shell",
-   "support_cm2": 10.5,
+   "support_cm2": 11.4,
    "walls": 4,
    "infill": 20,
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall.",
@@ -1877,12 +1853,36 @@
     0
    ],
    "bed_mm": [
-    86.0,
-    85.4,
-    48.0
+    89.0,
+    86.9,
+    67.3
    ],
-   "volume_cm3": 10.9,
-   "grams": 7.6
+   "volume_cm3": 165.4,
+   "grams": 115.5
+  },
+  {
+   "name": "shoulder_shell_b_l",
+   "qty": 1,
+   "group": "arm",
+   "link": "l_link1",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 11.7,
+   "walls": 4,
+   "infill": 20,
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall.",
+   "rot_deg": [
+    0,
+    90,
+    0
+   ],
+   "bed_mm": [
+    89.0,
+    86.9,
+    61.3
+   ],
+   "volume_cm3": 125.0,
+   "grams": 87.3
   },
   {
    "name": "yaw_shell_a_l",
@@ -1891,7 +1891,7 @@
    "link": "l_link2",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 27.2,
+   "support_cm2": 24.4,
    "walls": 4,
    "infill": 20,
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall.",
@@ -1902,11 +1902,11 @@
    ],
    "bed_mm": [
     43.0,
-    62.0,
+    42.9,
     85.4
    ],
-   "volume_cm3": 15.8,
-   "grams": 11.0
+   "volume_cm3": 10.4,
+   "grams": 7.2
   },
   {
    "name": "yaw_shell_b_l",
@@ -1915,7 +1915,7 @@
    "link": "l_link2",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 26.9,
+   "support_cm2": 23.8,
    "walls": 4,
    "infill": 20,
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall.",
@@ -1926,11 +1926,11 @@
    ],
    "bed_mm": [
     43.0,
-    62.0,
+    42.9,
     85.4
    ],
-   "volume_cm3": 16.0,
-   "grams": 11.2
+   "volume_cm3": 10.6,
+   "grams": 7.4
   },
   {
    "name": "upper_arm_shell_a_l",
@@ -2395,7 +2395,7 @@
    "link": "r_link6",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 98.7,
+   "support_cm2": 76.0,
    "walls": 4,
    "infill": 20,
    "note": "J6 horn on top, J7 inside, rack channels, camera shroud (28 mm pitch) and lid inserts. Print with the horn disc down.",
@@ -2406,11 +2406,11 @@
    ],
    "bed_mm": [
     84.0,
-    144.0,
+    104.0,
     70.8
    ],
-   "volume_cm3": 109.8,
-   "grams": 76.7
+   "volume_cm3": 87.6,
+   "grams": 61.2
   },
   {
    "name": "pinion_r",
@@ -2454,11 +2454,11 @@
    ],
    "bed_mm": [
     23.6,
-    87.0,
+    64.0,
     36.0
    ],
-   "volume_cm3": 7.7,
-   "grams": 5.4
+   "volume_cm3": 6.4,
+   "grams": 4.5
   },
   {
    "name": "rack_b_r",
@@ -2478,11 +2478,11 @@
    ],
    "bed_mm": [
     23.6,
-    87.0,
+    64.0,
     36.0
    ],
-   "volume_cm3": 7.7,
-   "grams": 5.4
+   "volume_cm3": 6.4,
+   "grams": 4.5
   },
   {
    "name": "finger_a_r",
@@ -2550,11 +2550,11 @@
    ],
    "bed_mm": [
     48.0,
-    136.0,
+    96.0,
     2.6
    ],
-   "volume_cm3": 8.4,
-   "grams": 5.9
+   "volume_cm3": 5.7,
+   "grams": 4.0
   },
   {
    "name": "shoulder_shell_a_r",
@@ -2563,7 +2563,31 @@
    "link": "r_link1",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 33.5,
+   "support_cm2": 11.4,
+   "walls": 4,
+   "infill": 20,
+   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall.",
+   "rot_deg": [
+    0,
+    -90,
+    0
+   ],
+   "bed_mm": [
+    89.0,
+    86.9,
+    67.3
+   ],
+   "volume_cm3": 165.4,
+   "grams": 115.5
+  },
+  {
+   "name": "shoulder_shell_b_r",
+   "qty": 1,
+   "group": "arm",
+   "link": "r_link1",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 11.7,
    "walls": 4,
    "infill": 20,
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall.",
@@ -2573,36 +2597,12 @@
     0
    ],
    "bed_mm": [
-    86.0,
-    85.4,
-    58.0
+    89.0,
+    86.9,
+    61.3
    ],
-   "volume_cm3": 40.0,
-   "grams": 27.9
-  },
-  {
-   "name": "shoulder_shell_b_r",
-   "qty": 1,
-   "group": "arm",
-   "link": "r_link1",
-   "material": "PETG",
-   "color": "shell",
-   "support_cm2": 10.5,
-   "walls": 4,
-   "infill": 20,
-   "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall.",
-   "rot_deg": [
-    0,
-    -90,
-    0
-   ],
-   "bed_mm": [
-    86.0,
-    85.4,
-    48.0
-   ],
-   "volume_cm3": 10.9,
-   "grams": 7.6
+   "volume_cm3": 125.0,
+   "grams": 87.3
   },
   {
    "name": "yaw_shell_a_r",
@@ -2611,7 +2611,7 @@
    "link": "r_link2",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 27.2,
+   "support_cm2": 24.4,
    "walls": 4,
    "infill": 20,
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall.",
@@ -2622,11 +2622,11 @@
    ],
    "bed_mm": [
     43.0,
-    62.0,
+    42.9,
     85.4
    ],
-   "volume_cm3": 15.8,
-   "grams": 11.0
+   "volume_cm3": 10.4,
+   "grams": 7.2
   },
   {
    "name": "yaw_shell_b_r",
@@ -2635,7 +2635,7 @@
    "link": "r_link2",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 26.8,
+   "support_cm2": 23.8,
    "walls": 4,
    "infill": 20,
    "note": "Clamshell half of the tapered limb shell. Prints on the split face. M3 into heat-set inserts. The actuator sits inside; cables run in the wall.",
@@ -2646,11 +2646,11 @@
    ],
    "bed_mm": [
     43.0,
-    62.0,
+    42.9,
     85.4
    ],
-   "volume_cm3": 16.0,
-   "grams": 11.2
+   "volume_cm3": 10.6,
+   "grams": 7.4
   },
   {
    "name": "upper_arm_shell_a_r",
@@ -2986,74 +2986,74 @@
   "zero": {
    "com_mm": [
     4.5,
-    7.4,
-    494.6
+    7.2,
+    500.8
    ],
    "margin_front_mm": 172.5,
    "margin_rear_mm": 131.5,
-   "margin_side_mm": 142.6,
-   "tip_deg_front": 19.2,
-   "tip_deg_rear": 14.9
+   "margin_side_mm": 142.8,
+   "tip_deg_front": 19.0,
+   "tip_deg_rear": 14.7
   },
   "home": {
    "com_mm": [
-    81.8,
-    7.4,
-    342.0
+    79.5,
+    7.2,
+    344.0
    ],
-   "margin_front_mm": 95.2,
-   "margin_rear_mm": 208.8,
-   "margin_side_mm": 142.6,
-   "tip_deg_front": 15.6,
-   "tip_deg_rear": 31.4
+   "margin_front_mm": 97.5,
+   "margin_rear_mm": 206.5,
+   "margin_side_mm": 142.8,
+   "tip_deg_front": 15.8,
+   "tip_deg_rear": 31.0
   },
   "counter": {
    "com_mm": [
-    82.6,
-    7.4,
-    545.1
+    80.5,
+    7.2,
+    547.5
    ],
-   "margin_front_mm": 94.4,
-   "margin_rear_mm": 209.6,
-   "margin_side_mm": 142.6,
-   "tip_deg_front": 9.8,
-   "tip_deg_rear": 21.0
+   "margin_front_mm": 96.5,
+   "margin_rear_mm": 207.5,
+   "margin_side_mm": 142.8,
+   "tip_deg_front": 10.0,
+   "tip_deg_rear": 20.8
   },
   "floor": {
    "com_mm": [
-    77.8,
-    7.4,
-    239.0
+    75.8,
+    7.2,
+    242.1
    ],
-   "margin_front_mm": 99.2,
-   "margin_rear_mm": 204.8,
-   "margin_side_mm": 142.6,
-   "tip_deg_front": 22.5,
-   "tip_deg_rear": 40.6
+   "margin_front_mm": 101.2,
+   "margin_rear_mm": 202.8,
+   "margin_side_mm": 142.8,
+   "tip_deg_front": 22.7,
+   "tip_deg_rear": 39.9
   },
   "shelf": {
    "com_mm": [
-    17.7,
-    7.4,
-    697.1
+    17.5,
+    7.2,
+    698.0
    ],
-   "margin_front_mm": 159.3,
-   "margin_rear_mm": 144.7,
-   "margin_side_mm": 142.6,
+   "margin_front_mm": 159.5,
+   "margin_rear_mm": 144.5,
+   "margin_side_mm": 142.8,
    "tip_deg_front": 12.9,
    "tip_deg_rear": 11.7
   },
   "wave": {
    "com_mm": [
-    62.4,
-    38.3,
-    483.9
+    60.6,
+    37.4,
+    486.6
    ],
-   "margin_front_mm": 114.6,
-   "margin_rear_mm": 189.4,
-   "margin_side_mm": 111.7,
-   "tip_deg_front": 13.3,
-   "tip_deg_rear": 21.4
+   "margin_front_mm": 116.4,
+   "margin_rear_mm": 187.6,
+   "margin_side_mm": 112.6,
+   "tip_deg_front": 13.5,
+   "tip_deg_rear": 21.1
   }
  },
  "overlaps": {
@@ -3171,12 +3171,12 @@
    [
     "torso_lower_l",
     "joiner_38",
-    789.6
+    789.4
    ],
    [
     "torso_lower_l",
     "joiner_39",
-    789.6
+    789.2
    ],
    [
     "torso_lower_l",
@@ -3195,13 +3195,8 @@
    ],
    [
     "torso_lower_l",
-    "pi5_fan",
-    103.1
-   ],
-   [
-    "torso_lower_l",
     "pi5_ports",
-    1729.8
+    1641.8
    ],
    [
     "torso_upper_l",
@@ -3230,23 +3225,8 @@
    ],
    [
     "torso_upper_l",
-    "pi5_fan",
-    250.3
-   ],
-   [
-    "torso_upper_l",
     "pi5_ports",
-    3583.8
-   ],
-   [
-    "torso_upper_r",
-    "usb_hub",
-    117.8
-   ],
-   [
-    "head_frame",
-    "head_shell",
-    138.1
+    3402.8
    ],
    [
     "joiner_38",
@@ -3254,34 +3234,9 @@
     650.0
    ],
    [
-    "joiner_38",
-    "pi5_cooler",
-    188.0
-   ],
-   [
     "joiner_39",
     "pi5",
     649.9
-   ],
-   [
-    "joiner_39",
-    "pi5_ports",
-    108.4
-   ],
-   [
-    "joiner_40",
-    "usb_hub",
-    75.0
-   ],
-   [
-    "joiner_41",
-    "usb_hub",
-    55.5
-   ],
-   [
-    "joiner_41",
-    "usb_hub_ports",
-    268.7
    ]
   ],
   "zero": [
@@ -3398,12 +3353,12 @@
    [
     "torso_lower_l",
     "joiner_38",
-    789.6
+    789.4
    ],
    [
     "torso_lower_l",
     "joiner_39",
-    789.6
+    789.2
    ],
    [
     "torso_lower_l",
@@ -3422,13 +3377,8 @@
    ],
    [
     "torso_lower_l",
-    "pi5_fan",
-    103.1
-   ],
-   [
-    "torso_lower_l",
     "pi5_ports",
-    1729.8
+    1641.8
    ],
    [
     "torso_upper_l",
@@ -3457,23 +3407,8 @@
    ],
    [
     "torso_upper_l",
-    "pi5_fan",
-    250.3
-   ],
-   [
-    "torso_upper_l",
     "pi5_ports",
-    3583.8
-   ],
-   [
-    "torso_upper_r",
-    "usb_hub",
-    117.8
-   ],
-   [
-    "head_frame",
-    "head_shell",
-    138.1
+    3402.8
    ],
    [
     "joiner_38",
@@ -3481,34 +3416,9 @@
     650.0
    ],
    [
-    "joiner_38",
-    "pi5_cooler",
-    188.0
-   ],
-   [
     "joiner_39",
     "pi5",
     649.9
-   ],
-   [
-    "joiner_39",
-    "pi5_ports",
-    108.4
-   ],
-   [
-    "joiner_40",
-    "usb_hub",
-    75.0
-   ],
-   [
-    "joiner_41",
-    "usb_hub",
-    55.5
-   ],
-   [
-    "joiner_41",
-    "usb_hub_ports",
-    268.7
    ]
   ],
   "floor": [
@@ -3625,12 +3535,12 @@
    [
     "torso_lower_l",
     "joiner_38",
-    789.6
+    789.4
    ],
    [
     "torso_lower_l",
     "joiner_39",
-    789.6
+    789.2
    ],
    [
     "torso_lower_l",
@@ -3649,13 +3559,8 @@
    ],
    [
     "torso_lower_l",
-    "pi5_fan",
-    103.1
-   ],
-   [
-    "torso_lower_l",
     "pi5_ports",
-    1729.8
+    1641.8
    ],
    [
     "torso_upper_l",
@@ -3684,23 +3589,8 @@
    ],
    [
     "torso_upper_l",
-    "pi5_fan",
-    250.3
-   ],
-   [
-    "torso_upper_l",
     "pi5_ports",
-    3583.8
-   ],
-   [
-    "torso_upper_r",
-    "usb_hub",
-    117.8
-   ],
-   [
-    "head_frame",
-    "head_shell",
-    138.1
+    3402.8
    ],
    [
     "joiner_38",
@@ -3708,34 +3598,9 @@
     650.0
    ],
    [
-    "joiner_38",
-    "pi5_cooler",
-    188.0
-   ],
-   [
     "joiner_39",
     "pi5",
     649.9
-   ],
-   [
-    "joiner_39",
-    "pi5_ports",
-    108.4
-   ],
-   [
-    "joiner_40",
-    "usb_hub",
-    75.0
-   ],
-   [
-    "joiner_41",
-    "usb_hub",
-    55.5
-   ],
-   [
-    "joiner_41",
-    "usb_hub_ports",
-    268.7
    ]
   ],
   "shelf": [
@@ -3852,12 +3717,12 @@
    [
     "torso_lower_l",
     "joiner_38",
-    789.6
+    789.4
    ],
    [
     "torso_lower_l",
     "joiner_39",
-    789.6
+    789.2
    ],
    [
     "torso_lower_l",
@@ -3876,13 +3741,8 @@
    ],
    [
     "torso_lower_l",
-    "pi5_fan",
-    103.1
-   ],
-   [
-    "torso_lower_l",
     "pi5_ports",
-    1729.8
+    1641.8
    ],
    [
     "torso_upper_l",
@@ -3911,23 +3771,8 @@
    ],
    [
     "torso_upper_l",
-    "pi5_fan",
-    250.3
-   ],
-   [
-    "torso_upper_l",
     "pi5_ports",
-    3583.8
-   ],
-   [
-    "torso_upper_r",
-    "usb_hub",
-    117.8
-   ],
-   [
-    "head_frame",
-    "head_shell",
-    138.1
+    3402.8
    ],
    [
     "joiner_38",
@@ -3935,34 +3780,9 @@
     650.0
    ],
    [
-    "joiner_38",
-    "pi5_cooler",
-    188.0
-   ],
-   [
     "joiner_39",
     "pi5",
     649.9
-   ],
-   [
-    "joiner_39",
-    "pi5_ports",
-    108.4
-   ],
-   [
-    "joiner_40",
-    "usb_hub",
-    75.0
-   ],
-   [
-    "joiner_41",
-    "usb_hub",
-    55.5
-   ],
-   [
-    "joiner_41",
-    "usb_hub_ports",
-    268.7
    ]
   ],
   "look_down": [
@@ -4079,12 +3899,12 @@
    [
     "torso_lower_l",
     "joiner_38",
-    789.6
+    789.4
    ],
    [
     "torso_lower_l",
     "joiner_39",
-    789.6
+    789.2
    ],
    [
     "torso_lower_l",
@@ -4103,13 +3923,8 @@
    ],
    [
     "torso_lower_l",
-    "pi5_fan",
-    103.1
-   ],
-   [
-    "torso_lower_l",
     "pi5_ports",
-    1729.8
+    1641.8
    ],
    [
     "torso_upper_l",
@@ -4138,23 +3953,8 @@
    ],
    [
     "torso_upper_l",
-    "pi5_fan",
-    250.3
-   ],
-   [
-    "torso_upper_l",
     "pi5_ports",
-    3583.8
-   ],
-   [
-    "torso_upper_r",
-    "usb_hub",
-    117.8
-   ],
-   [
-    "head_frame",
-    "head_shell",
-    138.1
+    3402.8
    ],
    [
     "joiner_38",
@@ -4162,34 +3962,9 @@
     650.0
    ],
    [
-    "joiner_38",
-    "pi5_cooler",
-    188.0
-   ],
-   [
     "joiner_39",
     "pi5",
     649.9
-   ],
-   [
-    "joiner_39",
-    "pi5_ports",
-    108.4
-   ],
-   [
-    "joiner_40",
-    "usb_hub",
-    75.0
-   ],
-   [
-    "joiner_41",
-    "usb_hub",
-    55.5
-   ],
-   [
-    "joiner_41",
-    "usb_hub_ports",
-    268.7
    ]
   ],
   "look_up": [
@@ -4306,12 +4081,12 @@
    [
     "torso_lower_l",
     "joiner_38",
-    789.6
+    789.4
    ],
    [
     "torso_lower_l",
     "joiner_39",
-    789.6
+    789.2
    ],
    [
     "torso_lower_l",
@@ -4330,13 +4105,8 @@
    ],
    [
     "torso_lower_l",
-    "pi5_fan",
-    103.1
-   ],
-   [
-    "torso_lower_l",
     "pi5_ports",
-    1729.8
+    1641.8
    ],
    [
     "torso_upper_l",
@@ -4365,23 +4135,8 @@
    ],
    [
     "torso_upper_l",
-    "pi5_fan",
-    250.3
-   ],
-   [
-    "torso_upper_l",
     "pi5_ports",
-    3583.8
-   ],
-   [
-    "torso_upper_r",
-    "usb_hub",
-    117.8
-   ],
-   [
-    "head_frame",
-    "head_shell",
-    138.1
+    3402.8
    ],
    [
     "joiner_38",
@@ -4389,34 +4144,9 @@
     650.0
    ],
    [
-    "joiner_38",
-    "pi5_cooler",
-    188.0
-   ],
-   [
     "joiner_39",
     "pi5",
     649.9
-   ],
-   [
-    "joiner_39",
-    "pi5_ports",
-    108.4
-   ],
-   [
-    "joiner_40",
-    "usb_hub",
-    75.0
-   ],
-   [
-    "joiner_41",
-    "usb_hub",
-    55.5
-   ],
-   [
-    "joiner_41",
-    "usb_hub_ports",
-    268.7
    ]
   ],
   "pan_left": [
@@ -4533,12 +4263,12 @@
    [
     "torso_lower_l",
     "joiner_38",
-    789.6
+    789.4
    ],
    [
     "torso_lower_l",
     "joiner_39",
-    789.6
+    789.2
    ],
    [
     "torso_lower_l",
@@ -4557,13 +4287,8 @@
    ],
    [
     "torso_lower_l",
-    "pi5_fan",
-    103.1
-   ],
-   [
-    "torso_lower_l",
     "pi5_ports",
-    1729.8
+    1641.8
    ],
    [
     "torso_upper_l",
@@ -4592,23 +4317,8 @@
    ],
    [
     "torso_upper_l",
-    "pi5_fan",
-    250.3
-   ],
-   [
-    "torso_upper_l",
     "pi5_ports",
-    3583.8
-   ],
-   [
-    "torso_upper_r",
-    "usb_hub",
-    117.8
-   ],
-   [
-    "head_frame",
-    "head_shell",
-    138.1
+    3402.8
    ],
    [
     "joiner_38",
@@ -4616,34 +4326,9 @@
     650.0
    ],
    [
-    "joiner_38",
-    "pi5_cooler",
-    188.0
-   ],
-   [
     "joiner_39",
     "pi5",
     649.9
-   ],
-   [
-    "joiner_39",
-    "pi5_ports",
-    108.4
-   ],
-   [
-    "joiner_40",
-    "usb_hub",
-    75.0
-   ],
-   [
-    "joiner_41",
-    "usb_hub",
-    55.5
-   ],
-   [
-    "joiner_41",
-    "usb_hub_ports",
-    268.7
    ]
   ],
   "pan_right": [
@@ -4760,12 +4445,12 @@
    [
     "torso_lower_l",
     "joiner_38",
-    789.6
+    789.4
    ],
    [
     "torso_lower_l",
     "joiner_39",
-    789.6
+    789.2
    ],
    [
     "torso_lower_l",
@@ -4784,13 +4469,8 @@
    ],
    [
     "torso_lower_l",
-    "pi5_fan",
-    103.1
-   ],
-   [
-    "torso_lower_l",
     "pi5_ports",
-    1729.8
+    1641.8
    ],
    [
     "torso_upper_l",
@@ -4819,23 +4499,8 @@
    ],
    [
     "torso_upper_l",
-    "pi5_fan",
-    250.3
-   ],
-   [
-    "torso_upper_l",
     "pi5_ports",
-    3583.8
-   ],
-   [
-    "torso_upper_r",
-    "usb_hub",
-    117.8
-   ],
-   [
-    "head_frame",
-    "head_shell",
-    138.1
+    3402.8
    ],
    [
     "joiner_38",
@@ -4843,34 +4508,9 @@
     650.0
    ],
    [
-    "joiner_38",
-    "pi5_cooler",
-    188.0
-   ],
-   [
     "joiner_39",
     "pi5",
     649.9
-   ],
-   [
-    "joiner_39",
-    "pi5_ports",
-    108.4
-   ],
-   [
-    "joiner_40",
-    "usb_hub",
-    75.0
-   ],
-   [
-    "joiner_41",
-    "usb_hub",
-    55.5
-   ],
-   [
-    "joiner_41",
-    "usb_hub_ports",
-    268.7
    ]
   ],
   "pan_down": [
@@ -4987,12 +4627,12 @@
    [
     "torso_lower_l",
     "joiner_38",
-    789.6
+    789.4
    ],
    [
     "torso_lower_l",
     "joiner_39",
-    789.6
+    789.2
    ],
    [
     "torso_lower_l",
@@ -5011,13 +4651,8 @@
    ],
    [
     "torso_lower_l",
-    "pi5_fan",
-    103.1
-   ],
-   [
-    "torso_lower_l",
     "pi5_ports",
-    1729.8
+    1641.8
    ],
    [
     "torso_upper_l",
@@ -5046,23 +4681,8 @@
    ],
    [
     "torso_upper_l",
-    "pi5_fan",
-    250.3
-   ],
-   [
-    "torso_upper_l",
     "pi5_ports",
-    3583.8
-   ],
-   [
-    "torso_upper_r",
-    "usb_hub",
-    117.8
-   ],
-   [
-    "head_frame",
-    "head_shell",
-    138.1
+    3402.8
    ],
    [
     "joiner_38",
@@ -5070,34 +4690,9 @@
     650.0
    ],
    [
-    "joiner_38",
-    "pi5_cooler",
-    188.0
-   ],
-   [
     "joiner_39",
     "pi5",
     649.9
-   ],
-   [
-    "joiner_39",
-    "pi5_ports",
-    108.4
-   ],
-   [
-    "joiner_40",
-    "usb_hub",
-    75.0
-   ],
-   [
-    "joiner_41",
-    "usb_hub",
-    55.5
-   ],
-   [
-    "joiner_41",
-    "usb_hub_ports",
-    268.7
    ]
   ],
   "lift_bottom": [
@@ -5214,12 +4809,12 @@
    [
     "torso_lower_l",
     "joiner_38",
-    789.6
+    789.4
    ],
    [
     "torso_lower_l",
     "joiner_39",
-    789.6
+    789.2
    ],
    [
     "torso_lower_l",
@@ -5238,13 +4833,8 @@
    ],
    [
     "torso_lower_l",
-    "pi5_fan",
-    103.1
-   ],
-   [
-    "torso_lower_l",
     "pi5_ports",
-    1729.8
+    1641.8
    ],
    [
     "torso_upper_l",
@@ -5273,23 +4863,8 @@
    ],
    [
     "torso_upper_l",
-    "pi5_fan",
-    250.3
-   ],
-   [
-    "torso_upper_l",
     "pi5_ports",
-    3583.8
-   ],
-   [
-    "torso_upper_r",
-    "usb_hub",
-    117.8
-   ],
-   [
-    "head_frame",
-    "head_shell",
-    138.1
+    3402.8
    ],
    [
     "joiner_38",
@@ -5297,34 +4872,9 @@
     650.0
    ],
    [
-    "joiner_38",
-    "pi5_cooler",
-    188.0
-   ],
-   [
     "joiner_39",
     "pi5",
     649.9
-   ],
-   [
-    "joiner_39",
-    "pi5_ports",
-    108.4
-   ],
-   [
-    "joiner_40",
-    "usb_hub",
-    75.0
-   ],
-   [
-    "joiner_41",
-    "usb_hub",
-    55.5
-   ],
-   [
-    "joiner_41",
-    "usb_hub_ports",
-    268.7
    ]
   ],
   "lift_middle": [
@@ -5441,12 +4991,12 @@
    [
     "torso_lower_l",
     "joiner_38",
-    789.6
+    789.4
    ],
    [
     "torso_lower_l",
     "joiner_39",
-    789.6
+    789.2
    ],
    [
     "torso_lower_l",
@@ -5465,13 +5015,8 @@
    ],
    [
     "torso_lower_l",
-    "pi5_fan",
-    103.1
-   ],
-   [
-    "torso_lower_l",
     "pi5_ports",
-    1729.8
+    1641.8
    ],
    [
     "torso_upper_l",
@@ -5500,23 +5045,8 @@
    ],
    [
     "torso_upper_l",
-    "pi5_fan",
-    250.3
-   ],
-   [
-    "torso_upper_l",
     "pi5_ports",
-    3583.8
-   ],
-   [
-    "torso_upper_r",
-    "usb_hub",
-    117.8
-   ],
-   [
-    "head_frame",
-    "head_shell",
-    138.1
+    3402.8
    ],
    [
     "joiner_38",
@@ -5524,34 +5054,9 @@
     650.0
    ],
    [
-    "joiner_38",
-    "pi5_cooler",
-    188.0
-   ],
-   [
     "joiner_39",
     "pi5",
     649.9
-   ],
-   [
-    "joiner_39",
-    "pi5_ports",
-    108.4
-   ],
-   [
-    "joiner_40",
-    "usb_hub",
-    75.0
-   ],
-   [
-    "joiner_41",
-    "usb_hub",
-    55.5
-   ],
-   [
-    "joiner_41",
-    "usb_hub_ports",
-    268.7
    ]
   ],
   "lift_top": [
@@ -5668,12 +5173,12 @@
    [
     "torso_lower_l",
     "joiner_38",
-    789.6
+    789.4
    ],
    [
     "torso_lower_l",
     "joiner_39",
-    789.6
+    789.2
    ],
    [
     "torso_lower_l",
@@ -5692,13 +5197,8 @@
    ],
    [
     "torso_lower_l",
-    "pi5_fan",
-    103.1
-   ],
-   [
-    "torso_lower_l",
     "pi5_ports",
-    1729.8
+    1641.8
    ],
    [
     "torso_upper_l",
@@ -5727,23 +5227,8 @@
    ],
    [
     "torso_upper_l",
-    "pi5_fan",
-    250.3
-   ],
-   [
-    "torso_upper_l",
     "pi5_ports",
-    3583.8
-   ],
-   [
-    "torso_upper_r",
-    "usb_hub",
-    117.8
-   ],
-   [
-    "head_frame",
-    "head_shell",
-    138.1
+    3402.8
    ],
    [
     "joiner_38",
@@ -5751,46 +5236,13 @@
     650.0
    ],
    [
-    "joiner_38",
-    "pi5_cooler",
-    188.0
-   ],
-   [
     "joiner_39",
     "pi5",
     649.9
-   ],
-   [
-    "joiner_39",
-    "pi5_ports",
-    108.4
-   ],
-   [
-    "joiner_40",
-    "usb_hub",
-    75.0
-   ],
-   [
-    "joiner_41",
-    "usb_hub",
-    55.5
-   ],
-   [
-    "joiner_41",
-    "usb_hub_ports",
-    268.7
    ]
   ]
  },
  "errors": [
-  "shoulder_shell_a_l is 2 solids",
-  "shoulder_shell_b_l is 2 solids",
-  "yaw_shell_a_l is 3 solids",
-  "yaw_shell_b_l is 3 solids",
-  "shoulder_shell_a_r is 2 solids",
-  "shoulder_shell_b_r is 2 solids",
-  "yaw_shell_a_r is 3 solids",
-  "yaw_shell_b_r is 3 solids",
   "home: base_shell_rear_c intersects base_hatch_r by 502.3 mm3",
   "home: base_shell_rear_c intersects main_switch by 4161.0 mm3",
   "home: base_shell_rear_l intersects base_hatch_r by 511.9 mm3",
@@ -5813,29 +5265,20 @@
   "home: base_light_front_l intersects light_base by 165.8 mm3",
   "home: torso_back_plate intersects torso_lower_l by 84.4 mm3",
   "home: yoke_l intersects torso_upper_l by 396.5 mm3",
-  "home: torso_lower_l intersects joiner_38 by 789.6 mm3",
-  "home: torso_lower_l intersects joiner_39 by 789.6 mm3",
+  "home: torso_lower_l intersects joiner_38 by 789.4 mm3",
+  "home: torso_lower_l intersects joiner_39 by 789.2 mm3",
   "home: torso_lower_l intersects pi5 by 2470.3 mm3",
   "home: torso_lower_l intersects pi5_feet by 92.7 mm3",
   "home: torso_lower_l intersects pi5_cooler by 3628.8 mm3",
-  "home: torso_lower_l intersects pi5_fan by 103.1 mm3",
-  "home: torso_lower_l intersects pi5_ports by 1729.8 mm3",
+  "home: torso_lower_l intersects pi5_ports by 1641.8 mm3",
   "home: torso_upper_l intersects joiner_38 by 789.6 mm3",
   "home: torso_upper_l intersects joiner_39 by 789.6 mm3",
   "home: torso_upper_l intersects pi5 by 4467.1 mm3",
   "home: torso_upper_l intersects pi5_feet by 92.7 mm3",
   "home: torso_upper_l intersects pi5_cooler by 5896.8 mm3",
-  "home: torso_upper_l intersects pi5_fan by 250.3 mm3",
-  "home: torso_upper_l intersects pi5_ports by 3583.8 mm3",
-  "home: torso_upper_r intersects usb_hub by 117.8 mm3",
-  "home: head_frame intersects head_shell by 138.1 mm3",
+  "home: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "home: joiner_38 intersects pi5 by 650.0 mm3",
-  "home: joiner_38 intersects pi5_cooler by 188.0 mm3",
   "home: joiner_39 intersects pi5 by 649.9 mm3",
-  "home: joiner_39 intersects pi5_ports by 108.4 mm3",
-  "home: joiner_40 intersects usb_hub by 75.0 mm3",
-  "home: joiner_41 intersects usb_hub by 55.5 mm3",
-  "home: joiner_41 intersects usb_hub_ports by 268.7 mm3",
   "zero: base_shell_rear_c intersects base_hatch_r by 502.3 mm3",
   "zero: base_shell_rear_c intersects main_switch by 4161.0 mm3",
   "zero: base_shell_rear_l intersects base_hatch_r by 511.9 mm3",
@@ -5858,29 +5301,20 @@
   "zero: base_light_front_l intersects light_base by 165.8 mm3",
   "zero: torso_back_plate intersects torso_lower_l by 84.4 mm3",
   "zero: yoke_l intersects torso_upper_l by 396.5 mm3",
-  "zero: torso_lower_l intersects joiner_38 by 789.6 mm3",
-  "zero: torso_lower_l intersects joiner_39 by 789.6 mm3",
+  "zero: torso_lower_l intersects joiner_38 by 789.4 mm3",
+  "zero: torso_lower_l intersects joiner_39 by 789.2 mm3",
   "zero: torso_lower_l intersects pi5 by 2470.3 mm3",
   "zero: torso_lower_l intersects pi5_feet by 92.7 mm3",
   "zero: torso_lower_l intersects pi5_cooler by 3628.8 mm3",
-  "zero: torso_lower_l intersects pi5_fan by 103.1 mm3",
-  "zero: torso_lower_l intersects pi5_ports by 1729.8 mm3",
+  "zero: torso_lower_l intersects pi5_ports by 1641.8 mm3",
   "zero: torso_upper_l intersects joiner_38 by 789.6 mm3",
   "zero: torso_upper_l intersects joiner_39 by 789.6 mm3",
   "zero: torso_upper_l intersects pi5 by 4467.1 mm3",
   "zero: torso_upper_l intersects pi5_feet by 92.7 mm3",
   "zero: torso_upper_l intersects pi5_cooler by 5896.8 mm3",
-  "zero: torso_upper_l intersects pi5_fan by 250.3 mm3",
-  "zero: torso_upper_l intersects pi5_ports by 3583.8 mm3",
-  "zero: torso_upper_r intersects usb_hub by 117.8 mm3",
-  "zero: head_frame intersects head_shell by 138.1 mm3",
+  "zero: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "zero: joiner_38 intersects pi5 by 650.0 mm3",
-  "zero: joiner_38 intersects pi5_cooler by 188.0 mm3",
   "zero: joiner_39 intersects pi5 by 649.9 mm3",
-  "zero: joiner_39 intersects pi5_ports by 108.4 mm3",
-  "zero: joiner_40 intersects usb_hub by 75.0 mm3",
-  "zero: joiner_41 intersects usb_hub by 55.5 mm3",
-  "zero: joiner_41 intersects usb_hub_ports by 268.7 mm3",
   "floor: base_shell_rear_c intersects base_hatch_r by 502.3 mm3",
   "floor: base_shell_rear_c intersects main_switch by 4161.0 mm3",
   "floor: base_shell_rear_l intersects base_hatch_r by 511.9 mm3",
@@ -5903,29 +5337,20 @@
   "floor: base_light_front_l intersects light_base by 165.8 mm3",
   "floor: torso_back_plate intersects torso_lower_l by 84.4 mm3",
   "floor: yoke_l intersects torso_upper_l by 396.5 mm3",
-  "floor: torso_lower_l intersects joiner_38 by 789.6 mm3",
-  "floor: torso_lower_l intersects joiner_39 by 789.6 mm3",
+  "floor: torso_lower_l intersects joiner_38 by 789.4 mm3",
+  "floor: torso_lower_l intersects joiner_39 by 789.2 mm3",
   "floor: torso_lower_l intersects pi5 by 2470.3 mm3",
   "floor: torso_lower_l intersects pi5_feet by 92.7 mm3",
   "floor: torso_lower_l intersects pi5_cooler by 3628.8 mm3",
-  "floor: torso_lower_l intersects pi5_fan by 103.1 mm3",
-  "floor: torso_lower_l intersects pi5_ports by 1729.8 mm3",
+  "floor: torso_lower_l intersects pi5_ports by 1641.8 mm3",
   "floor: torso_upper_l intersects joiner_38 by 789.6 mm3",
   "floor: torso_upper_l intersects joiner_39 by 789.6 mm3",
   "floor: torso_upper_l intersects pi5 by 4467.1 mm3",
   "floor: torso_upper_l intersects pi5_feet by 92.7 mm3",
   "floor: torso_upper_l intersects pi5_cooler by 5896.8 mm3",
-  "floor: torso_upper_l intersects pi5_fan by 250.3 mm3",
-  "floor: torso_upper_l intersects pi5_ports by 3583.8 mm3",
-  "floor: torso_upper_r intersects usb_hub by 117.8 mm3",
-  "floor: head_frame intersects head_shell by 138.1 mm3",
+  "floor: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "floor: joiner_38 intersects pi5 by 650.0 mm3",
-  "floor: joiner_38 intersects pi5_cooler by 188.0 mm3",
   "floor: joiner_39 intersects pi5 by 649.9 mm3",
-  "floor: joiner_39 intersects pi5_ports by 108.4 mm3",
-  "floor: joiner_40 intersects usb_hub by 75.0 mm3",
-  "floor: joiner_41 intersects usb_hub by 55.5 mm3",
-  "floor: joiner_41 intersects usb_hub_ports by 268.7 mm3",
   "shelf: base_shell_rear_c intersects base_hatch_r by 502.3 mm3",
   "shelf: base_shell_rear_c intersects main_switch by 4161.0 mm3",
   "shelf: base_shell_rear_l intersects base_hatch_r by 511.9 mm3",
@@ -5948,29 +5373,20 @@
   "shelf: base_light_front_l intersects light_base by 165.8 mm3",
   "shelf: torso_back_plate intersects torso_lower_l by 84.4 mm3",
   "shelf: yoke_l intersects torso_upper_l by 396.5 mm3",
-  "shelf: torso_lower_l intersects joiner_38 by 789.6 mm3",
-  "shelf: torso_lower_l intersects joiner_39 by 789.6 mm3",
+  "shelf: torso_lower_l intersects joiner_38 by 789.4 mm3",
+  "shelf: torso_lower_l intersects joiner_39 by 789.2 mm3",
   "shelf: torso_lower_l intersects pi5 by 2470.3 mm3",
   "shelf: torso_lower_l intersects pi5_feet by 92.7 mm3",
   "shelf: torso_lower_l intersects pi5_cooler by 3628.8 mm3",
-  "shelf: torso_lower_l intersects pi5_fan by 103.1 mm3",
-  "shelf: torso_lower_l intersects pi5_ports by 1729.8 mm3",
+  "shelf: torso_lower_l intersects pi5_ports by 1641.8 mm3",
   "shelf: torso_upper_l intersects joiner_38 by 789.6 mm3",
   "shelf: torso_upper_l intersects joiner_39 by 789.6 mm3",
   "shelf: torso_upper_l intersects pi5 by 4467.1 mm3",
   "shelf: torso_upper_l intersects pi5_feet by 92.7 mm3",
   "shelf: torso_upper_l intersects pi5_cooler by 5896.8 mm3",
-  "shelf: torso_upper_l intersects pi5_fan by 250.3 mm3",
-  "shelf: torso_upper_l intersects pi5_ports by 3583.8 mm3",
-  "shelf: torso_upper_r intersects usb_hub by 117.8 mm3",
-  "shelf: head_frame intersects head_shell by 138.1 mm3",
+  "shelf: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "shelf: joiner_38 intersects pi5 by 650.0 mm3",
-  "shelf: joiner_38 intersects pi5_cooler by 188.0 mm3",
   "shelf: joiner_39 intersects pi5 by 649.9 mm3",
-  "shelf: joiner_39 intersects pi5_ports by 108.4 mm3",
-  "shelf: joiner_40 intersects usb_hub by 75.0 mm3",
-  "shelf: joiner_41 intersects usb_hub by 55.5 mm3",
-  "shelf: joiner_41 intersects usb_hub_ports by 268.7 mm3",
   "look_down: base_shell_rear_c intersects base_hatch_r by 502.3 mm3",
   "look_down: base_shell_rear_c intersects main_switch by 4161.0 mm3",
   "look_down: base_shell_rear_l intersects base_hatch_r by 511.9 mm3",
@@ -5993,29 +5409,20 @@
   "look_down: base_light_front_l intersects light_base by 165.8 mm3",
   "look_down: torso_back_plate intersects torso_lower_l by 84.4 mm3",
   "look_down: yoke_l intersects torso_upper_l by 396.5 mm3",
-  "look_down: torso_lower_l intersects joiner_38 by 789.6 mm3",
-  "look_down: torso_lower_l intersects joiner_39 by 789.6 mm3",
+  "look_down: torso_lower_l intersects joiner_38 by 789.4 mm3",
+  "look_down: torso_lower_l intersects joiner_39 by 789.2 mm3",
   "look_down: torso_lower_l intersects pi5 by 2470.3 mm3",
   "look_down: torso_lower_l intersects pi5_feet by 92.7 mm3",
   "look_down: torso_lower_l intersects pi5_cooler by 3628.8 mm3",
-  "look_down: torso_lower_l intersects pi5_fan by 103.1 mm3",
-  "look_down: torso_lower_l intersects pi5_ports by 1729.8 mm3",
+  "look_down: torso_lower_l intersects pi5_ports by 1641.8 mm3",
   "look_down: torso_upper_l intersects joiner_38 by 789.6 mm3",
   "look_down: torso_upper_l intersects joiner_39 by 789.6 mm3",
   "look_down: torso_upper_l intersects pi5 by 4467.1 mm3",
   "look_down: torso_upper_l intersects pi5_feet by 92.7 mm3",
   "look_down: torso_upper_l intersects pi5_cooler by 5896.8 mm3",
-  "look_down: torso_upper_l intersects pi5_fan by 250.3 mm3",
-  "look_down: torso_upper_l intersects pi5_ports by 3583.8 mm3",
-  "look_down: torso_upper_r intersects usb_hub by 117.8 mm3",
-  "look_down: head_frame intersects head_shell by 138.1 mm3",
+  "look_down: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "look_down: joiner_38 intersects pi5 by 650.0 mm3",
-  "look_down: joiner_38 intersects pi5_cooler by 188.0 mm3",
   "look_down: joiner_39 intersects pi5 by 649.9 mm3",
-  "look_down: joiner_39 intersects pi5_ports by 108.4 mm3",
-  "look_down: joiner_40 intersects usb_hub by 75.0 mm3",
-  "look_down: joiner_41 intersects usb_hub by 55.5 mm3",
-  "look_down: joiner_41 intersects usb_hub_ports by 268.7 mm3",
   "look_up: base_shell_rear_c intersects base_hatch_r by 502.3 mm3",
   "look_up: base_shell_rear_c intersects main_switch by 4161.0 mm3",
   "look_up: base_shell_rear_l intersects base_hatch_r by 511.9 mm3",
@@ -6038,29 +5445,20 @@
   "look_up: base_light_front_l intersects light_base by 165.8 mm3",
   "look_up: torso_back_plate intersects torso_lower_l by 84.4 mm3",
   "look_up: yoke_l intersects torso_upper_l by 396.5 mm3",
-  "look_up: torso_lower_l intersects joiner_38 by 789.6 mm3",
-  "look_up: torso_lower_l intersects joiner_39 by 789.6 mm3",
+  "look_up: torso_lower_l intersects joiner_38 by 789.4 mm3",
+  "look_up: torso_lower_l intersects joiner_39 by 789.2 mm3",
   "look_up: torso_lower_l intersects pi5 by 2470.3 mm3",
   "look_up: torso_lower_l intersects pi5_feet by 92.7 mm3",
   "look_up: torso_lower_l intersects pi5_cooler by 3628.8 mm3",
-  "look_up: torso_lower_l intersects pi5_fan by 103.1 mm3",
-  "look_up: torso_lower_l intersects pi5_ports by 1729.8 mm3",
+  "look_up: torso_lower_l intersects pi5_ports by 1641.8 mm3",
   "look_up: torso_upper_l intersects joiner_38 by 789.6 mm3",
   "look_up: torso_upper_l intersects joiner_39 by 789.6 mm3",
   "look_up: torso_upper_l intersects pi5 by 4467.1 mm3",
   "look_up: torso_upper_l intersects pi5_feet by 92.7 mm3",
   "look_up: torso_upper_l intersects pi5_cooler by 5896.8 mm3",
-  "look_up: torso_upper_l intersects pi5_fan by 250.3 mm3",
-  "look_up: torso_upper_l intersects pi5_ports by 3583.8 mm3",
-  "look_up: torso_upper_r intersects usb_hub by 117.8 mm3",
-  "look_up: head_frame intersects head_shell by 138.1 mm3",
+  "look_up: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "look_up: joiner_38 intersects pi5 by 650.0 mm3",
-  "look_up: joiner_38 intersects pi5_cooler by 188.0 mm3",
   "look_up: joiner_39 intersects pi5 by 649.9 mm3",
-  "look_up: joiner_39 intersects pi5_ports by 108.4 mm3",
-  "look_up: joiner_40 intersects usb_hub by 75.0 mm3",
-  "look_up: joiner_41 intersects usb_hub by 55.5 mm3",
-  "look_up: joiner_41 intersects usb_hub_ports by 268.7 mm3",
   "pan_left: base_shell_rear_c intersects base_hatch_r by 502.3 mm3",
   "pan_left: base_shell_rear_c intersects main_switch by 4161.0 mm3",
   "pan_left: base_shell_rear_l intersects base_hatch_r by 511.9 mm3",
@@ -6083,29 +5481,20 @@
   "pan_left: base_light_front_l intersects light_base by 165.8 mm3",
   "pan_left: torso_back_plate intersects torso_lower_l by 84.4 mm3",
   "pan_left: yoke_l intersects torso_upper_l by 396.5 mm3",
-  "pan_left: torso_lower_l intersects joiner_38 by 789.6 mm3",
-  "pan_left: torso_lower_l intersects joiner_39 by 789.6 mm3",
+  "pan_left: torso_lower_l intersects joiner_38 by 789.4 mm3",
+  "pan_left: torso_lower_l intersects joiner_39 by 789.2 mm3",
   "pan_left: torso_lower_l intersects pi5 by 2470.3 mm3",
   "pan_left: torso_lower_l intersects pi5_feet by 92.7 mm3",
   "pan_left: torso_lower_l intersects pi5_cooler by 3628.8 mm3",
-  "pan_left: torso_lower_l intersects pi5_fan by 103.1 mm3",
-  "pan_left: torso_lower_l intersects pi5_ports by 1729.8 mm3",
+  "pan_left: torso_lower_l intersects pi5_ports by 1641.8 mm3",
   "pan_left: torso_upper_l intersects joiner_38 by 789.6 mm3",
   "pan_left: torso_upper_l intersects joiner_39 by 789.6 mm3",
   "pan_left: torso_upper_l intersects pi5 by 4467.1 mm3",
   "pan_left: torso_upper_l intersects pi5_feet by 92.7 mm3",
   "pan_left: torso_upper_l intersects pi5_cooler by 5896.8 mm3",
-  "pan_left: torso_upper_l intersects pi5_fan by 250.3 mm3",
-  "pan_left: torso_upper_l intersects pi5_ports by 3583.8 mm3",
-  "pan_left: torso_upper_r intersects usb_hub by 117.8 mm3",
-  "pan_left: head_frame intersects head_shell by 138.1 mm3",
+  "pan_left: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "pan_left: joiner_38 intersects pi5 by 650.0 mm3",
-  "pan_left: joiner_38 intersects pi5_cooler by 188.0 mm3",
   "pan_left: joiner_39 intersects pi5 by 649.9 mm3",
-  "pan_left: joiner_39 intersects pi5_ports by 108.4 mm3",
-  "pan_left: joiner_40 intersects usb_hub by 75.0 mm3",
-  "pan_left: joiner_41 intersects usb_hub by 55.5 mm3",
-  "pan_left: joiner_41 intersects usb_hub_ports by 268.7 mm3",
   "pan_right: base_shell_rear_c intersects base_hatch_r by 502.3 mm3",
   "pan_right: base_shell_rear_c intersects main_switch by 4161.0 mm3",
   "pan_right: base_shell_rear_l intersects base_hatch_r by 511.9 mm3",
@@ -6128,29 +5517,20 @@
   "pan_right: base_light_front_l intersects light_base by 165.8 mm3",
   "pan_right: torso_back_plate intersects torso_lower_l by 84.4 mm3",
   "pan_right: yoke_l intersects torso_upper_l by 396.5 mm3",
-  "pan_right: torso_lower_l intersects joiner_38 by 789.6 mm3",
-  "pan_right: torso_lower_l intersects joiner_39 by 789.6 mm3",
+  "pan_right: torso_lower_l intersects joiner_38 by 789.4 mm3",
+  "pan_right: torso_lower_l intersects joiner_39 by 789.2 mm3",
   "pan_right: torso_lower_l intersects pi5 by 2470.3 mm3",
   "pan_right: torso_lower_l intersects pi5_feet by 92.7 mm3",
   "pan_right: torso_lower_l intersects pi5_cooler by 3628.8 mm3",
-  "pan_right: torso_lower_l intersects pi5_fan by 103.1 mm3",
-  "pan_right: torso_lower_l intersects pi5_ports by 1729.8 mm3",
+  "pan_right: torso_lower_l intersects pi5_ports by 1641.8 mm3",
   "pan_right: torso_upper_l intersects joiner_38 by 789.6 mm3",
   "pan_right: torso_upper_l intersects joiner_39 by 789.6 mm3",
   "pan_right: torso_upper_l intersects pi5 by 4467.1 mm3",
   "pan_right: torso_upper_l intersects pi5_feet by 92.7 mm3",
   "pan_right: torso_upper_l intersects pi5_cooler by 5896.8 mm3",
-  "pan_right: torso_upper_l intersects pi5_fan by 250.3 mm3",
-  "pan_right: torso_upper_l intersects pi5_ports by 3583.8 mm3",
-  "pan_right: torso_upper_r intersects usb_hub by 117.8 mm3",
-  "pan_right: head_frame intersects head_shell by 138.1 mm3",
+  "pan_right: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "pan_right: joiner_38 intersects pi5 by 650.0 mm3",
-  "pan_right: joiner_38 intersects pi5_cooler by 188.0 mm3",
   "pan_right: joiner_39 intersects pi5 by 649.9 mm3",
-  "pan_right: joiner_39 intersects pi5_ports by 108.4 mm3",
-  "pan_right: joiner_40 intersects usb_hub by 75.0 mm3",
-  "pan_right: joiner_41 intersects usb_hub by 55.5 mm3",
-  "pan_right: joiner_41 intersects usb_hub_ports by 268.7 mm3",
   "pan_down: base_shell_rear_c intersects base_hatch_r by 502.3 mm3",
   "pan_down: base_shell_rear_c intersects main_switch by 4161.0 mm3",
   "pan_down: base_shell_rear_l intersects base_hatch_r by 511.9 mm3",
@@ -6173,29 +5553,20 @@
   "pan_down: base_light_front_l intersects light_base by 165.8 mm3",
   "pan_down: torso_back_plate intersects torso_lower_l by 84.4 mm3",
   "pan_down: yoke_l intersects torso_upper_l by 396.5 mm3",
-  "pan_down: torso_lower_l intersects joiner_38 by 789.6 mm3",
-  "pan_down: torso_lower_l intersects joiner_39 by 789.6 mm3",
+  "pan_down: torso_lower_l intersects joiner_38 by 789.4 mm3",
+  "pan_down: torso_lower_l intersects joiner_39 by 789.2 mm3",
   "pan_down: torso_lower_l intersects pi5 by 2470.3 mm3",
   "pan_down: torso_lower_l intersects pi5_feet by 92.7 mm3",
   "pan_down: torso_lower_l intersects pi5_cooler by 3628.8 mm3",
-  "pan_down: torso_lower_l intersects pi5_fan by 103.1 mm3",
-  "pan_down: torso_lower_l intersects pi5_ports by 1729.8 mm3",
+  "pan_down: torso_lower_l intersects pi5_ports by 1641.8 mm3",
   "pan_down: torso_upper_l intersects joiner_38 by 789.6 mm3",
   "pan_down: torso_upper_l intersects joiner_39 by 789.6 mm3",
   "pan_down: torso_upper_l intersects pi5 by 4467.1 mm3",
   "pan_down: torso_upper_l intersects pi5_feet by 92.7 mm3",
   "pan_down: torso_upper_l intersects pi5_cooler by 5896.8 mm3",
-  "pan_down: torso_upper_l intersects pi5_fan by 250.3 mm3",
-  "pan_down: torso_upper_l intersects pi5_ports by 3583.8 mm3",
-  "pan_down: torso_upper_r intersects usb_hub by 117.8 mm3",
-  "pan_down: head_frame intersects head_shell by 138.1 mm3",
+  "pan_down: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "pan_down: joiner_38 intersects pi5 by 650.0 mm3",
-  "pan_down: joiner_38 intersects pi5_cooler by 188.0 mm3",
   "pan_down: joiner_39 intersects pi5 by 649.9 mm3",
-  "pan_down: joiner_39 intersects pi5_ports by 108.4 mm3",
-  "pan_down: joiner_40 intersects usb_hub by 75.0 mm3",
-  "pan_down: joiner_41 intersects usb_hub by 55.5 mm3",
-  "pan_down: joiner_41 intersects usb_hub_ports by 268.7 mm3",
   "lift_bottom: base_shell_rear_c intersects base_hatch_r by 502.3 mm3",
   "lift_bottom: base_shell_rear_c intersects main_switch by 4161.0 mm3",
   "lift_bottom: base_shell_rear_l intersects base_hatch_r by 511.9 mm3",
@@ -6218,29 +5589,20 @@
   "lift_bottom: base_light_front_l intersects light_base by 165.8 mm3",
   "lift_bottom: torso_back_plate intersects torso_lower_l by 84.4 mm3",
   "lift_bottom: yoke_l intersects torso_upper_l by 396.5 mm3",
-  "lift_bottom: torso_lower_l intersects joiner_38 by 789.6 mm3",
-  "lift_bottom: torso_lower_l intersects joiner_39 by 789.6 mm3",
+  "lift_bottom: torso_lower_l intersects joiner_38 by 789.4 mm3",
+  "lift_bottom: torso_lower_l intersects joiner_39 by 789.2 mm3",
   "lift_bottom: torso_lower_l intersects pi5 by 2470.3 mm3",
   "lift_bottom: torso_lower_l intersects pi5_feet by 92.7 mm3",
   "lift_bottom: torso_lower_l intersects pi5_cooler by 3628.8 mm3",
-  "lift_bottom: torso_lower_l intersects pi5_fan by 103.1 mm3",
-  "lift_bottom: torso_lower_l intersects pi5_ports by 1729.8 mm3",
+  "lift_bottom: torso_lower_l intersects pi5_ports by 1641.8 mm3",
   "lift_bottom: torso_upper_l intersects joiner_38 by 789.6 mm3",
   "lift_bottom: torso_upper_l intersects joiner_39 by 789.6 mm3",
   "lift_bottom: torso_upper_l intersects pi5 by 4467.1 mm3",
   "lift_bottom: torso_upper_l intersects pi5_feet by 92.7 mm3",
   "lift_bottom: torso_upper_l intersects pi5_cooler by 5896.8 mm3",
-  "lift_bottom: torso_upper_l intersects pi5_fan by 250.3 mm3",
-  "lift_bottom: torso_upper_l intersects pi5_ports by 3583.8 mm3",
-  "lift_bottom: torso_upper_r intersects usb_hub by 117.8 mm3",
-  "lift_bottom: head_frame intersects head_shell by 138.1 mm3",
+  "lift_bottom: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "lift_bottom: joiner_38 intersects pi5 by 650.0 mm3",
-  "lift_bottom: joiner_38 intersects pi5_cooler by 188.0 mm3",
   "lift_bottom: joiner_39 intersects pi5 by 649.9 mm3",
-  "lift_bottom: joiner_39 intersects pi5_ports by 108.4 mm3",
-  "lift_bottom: joiner_40 intersects usb_hub by 75.0 mm3",
-  "lift_bottom: joiner_41 intersects usb_hub by 55.5 mm3",
-  "lift_bottom: joiner_41 intersects usb_hub_ports by 268.7 mm3",
   "lift_middle: base_shell_rear_c intersects base_hatch_r by 502.3 mm3",
   "lift_middle: base_shell_rear_c intersects main_switch by 4161.0 mm3",
   "lift_middle: base_shell_rear_l intersects base_hatch_r by 511.9 mm3",
@@ -6263,29 +5625,20 @@
   "lift_middle: base_light_front_l intersects light_base by 165.8 mm3",
   "lift_middle: torso_back_plate intersects torso_lower_l by 84.4 mm3",
   "lift_middle: yoke_l intersects torso_upper_l by 396.5 mm3",
-  "lift_middle: torso_lower_l intersects joiner_38 by 789.6 mm3",
-  "lift_middle: torso_lower_l intersects joiner_39 by 789.6 mm3",
+  "lift_middle: torso_lower_l intersects joiner_38 by 789.4 mm3",
+  "lift_middle: torso_lower_l intersects joiner_39 by 789.2 mm3",
   "lift_middle: torso_lower_l intersects pi5 by 2470.3 mm3",
   "lift_middle: torso_lower_l intersects pi5_feet by 92.7 mm3",
   "lift_middle: torso_lower_l intersects pi5_cooler by 3628.8 mm3",
-  "lift_middle: torso_lower_l intersects pi5_fan by 103.1 mm3",
-  "lift_middle: torso_lower_l intersects pi5_ports by 1729.8 mm3",
+  "lift_middle: torso_lower_l intersects pi5_ports by 1641.8 mm3",
   "lift_middle: torso_upper_l intersects joiner_38 by 789.6 mm3",
   "lift_middle: torso_upper_l intersects joiner_39 by 789.6 mm3",
   "lift_middle: torso_upper_l intersects pi5 by 4467.1 mm3",
   "lift_middle: torso_upper_l intersects pi5_feet by 92.7 mm3",
   "lift_middle: torso_upper_l intersects pi5_cooler by 5896.8 mm3",
-  "lift_middle: torso_upper_l intersects pi5_fan by 250.3 mm3",
-  "lift_middle: torso_upper_l intersects pi5_ports by 3583.8 mm3",
-  "lift_middle: torso_upper_r intersects usb_hub by 117.8 mm3",
-  "lift_middle: head_frame intersects head_shell by 138.1 mm3",
+  "lift_middle: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "lift_middle: joiner_38 intersects pi5 by 650.0 mm3",
-  "lift_middle: joiner_38 intersects pi5_cooler by 188.0 mm3",
   "lift_middle: joiner_39 intersects pi5 by 649.9 mm3",
-  "lift_middle: joiner_39 intersects pi5_ports by 108.4 mm3",
-  "lift_middle: joiner_40 intersects usb_hub by 75.0 mm3",
-  "lift_middle: joiner_41 intersects usb_hub by 55.5 mm3",
-  "lift_middle: joiner_41 intersects usb_hub_ports by 268.7 mm3",
   "lift_top: base_shell_rear_c intersects base_hatch_r by 502.3 mm3",
   "lift_top: base_shell_rear_c intersects main_switch by 4161.0 mm3",
   "lift_top: base_shell_rear_l intersects base_hatch_r by 511.9 mm3",
@@ -6308,30 +5661,21 @@
   "lift_top: base_light_front_l intersects light_base by 165.8 mm3",
   "lift_top: torso_back_plate intersects torso_lower_l by 84.4 mm3",
   "lift_top: yoke_l intersects torso_upper_l by 396.5 mm3",
-  "lift_top: torso_lower_l intersects joiner_38 by 789.6 mm3",
-  "lift_top: torso_lower_l intersects joiner_39 by 789.6 mm3",
+  "lift_top: torso_lower_l intersects joiner_38 by 789.4 mm3",
+  "lift_top: torso_lower_l intersects joiner_39 by 789.2 mm3",
   "lift_top: torso_lower_l intersects pi5 by 2470.3 mm3",
   "lift_top: torso_lower_l intersects pi5_feet by 92.7 mm3",
   "lift_top: torso_lower_l intersects pi5_cooler by 3628.8 mm3",
-  "lift_top: torso_lower_l intersects pi5_fan by 103.1 mm3",
-  "lift_top: torso_lower_l intersects pi5_ports by 1729.8 mm3",
+  "lift_top: torso_lower_l intersects pi5_ports by 1641.8 mm3",
   "lift_top: torso_upper_l intersects joiner_38 by 789.6 mm3",
   "lift_top: torso_upper_l intersects joiner_39 by 789.6 mm3",
   "lift_top: torso_upper_l intersects pi5 by 4467.1 mm3",
   "lift_top: torso_upper_l intersects pi5_feet by 92.7 mm3",
   "lift_top: torso_upper_l intersects pi5_cooler by 5896.8 mm3",
-  "lift_top: torso_upper_l intersects pi5_fan by 250.3 mm3",
-  "lift_top: torso_upper_l intersects pi5_ports by 3583.8 mm3",
-  "lift_top: torso_upper_r intersects usb_hub by 117.8 mm3",
-  "lift_top: head_frame intersects head_shell by 138.1 mm3",
+  "lift_top: torso_upper_l intersects pi5_ports by 3402.8 mm3",
   "lift_top: joiner_38 intersects pi5 by 650.0 mm3",
-  "lift_top: joiner_38 intersects pi5_cooler by 188.0 mm3",
-  "lift_top: joiner_39 intersects pi5 by 649.9 mm3",
-  "lift_top: joiner_39 intersects pi5_ports by 108.4 mm3",
-  "lift_top: joiner_40 intersects usb_hub by 75.0 mm3",
-  "lift_top: joiner_41 intersects usb_hub by 55.5 mm3",
-  "lift_top: joiner_41 intersects usb_hub_ports by 268.7 mm3"
+  "lift_top: joiner_39 intersects pi5 by 649.9 mm3"
  ],
  "warnings": [],
- "seconds": 1434.0
+ "seconds": 1207.7
 }

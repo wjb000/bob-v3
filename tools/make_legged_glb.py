@@ -166,7 +166,7 @@ def main():
     from bom_legged import rows as bom_rows
     brow, total, have = bom_rows()
     data["bom"] = dict(rows=brow, total=total, have=have, energy_wh=360,
-                       runtime="About 70–85 minutes of walking at a rough 250–300 W, or around two hours of mixed duty, from one 360 Wh 21700 pack inside the chest.")
+                       runtime="About 58 minutes of walking at about 330 W (sim/check_dynamics.py), around 7 hours standing, from one 360 Wh 21700 pack inside the chest.")
     # Parts list follows the variant: drop wheeled-base prints, add the new lower-body shells.
     drop = {"base", "mast"}  # group names on the wheeled prints
     name_drop = ("base_", "col_", "wheel_", "caster", "hub_", "battery_cradle", "joiner_")

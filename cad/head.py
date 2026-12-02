@@ -15,10 +15,12 @@ from arm import _horn_holes
 S = P.SHOULDER_Z0
 NX = P.NECK_X  # pan axis x
 PAN_HORN_Z = S + 51.0  # top of the pan horn (servo face at S+47, torso top at S+50)
-TILT_Z = S + P.TILT_Z
+HEAD_DROP = 8.0  # head sits 8 mm lower than v3.0 (shorter neck, human proportions)
+SH = S - HEAD_DROP
+TILT_Z = SH + P.TILT_Z
 HX0, HX1 = P.HEAD_CX - P.HEAD_D / 2 + 4, P.HEAD_CX + P.HEAD_D / 2 + 4
 HCX = (HX0 + HX1) / 2
-HZ0, HZ1 = S + 104.0, S + 104.0 + P.HEAD_H
+HZ0, HZ1 = SH + 104.0, SH + 104.0 + P.HEAD_H
 HR = 34.0  # big corner radius: the floor plate follows the rounded head
 HWALL = 2.5
 # The shell is one open-bottom print that drops over the frame, eye plate and camera from
@@ -27,23 +29,23 @@ HWALL = 2.5
 # inside the shell skirt, and 4 screws go up through it into the shell.
 HCHAMF_TOP, HCHAMF_BOT = 20.0, 1.5
 SHELL_Z0 = HZ0 + 1.0  # skirt 1 mm shorter than the old floor, so the square bottom edge keeps the old chin clearance
-FRAME_Z = (S + 112.0, S + 116.0)
+FRAME_Z = (SH + 112.0, SH + 116.0)
 FLOOR = dict(lx=P.HEAD_D - 2 * HWALL - 1.0, ly=P.HEAD_W - 2 * HWALL - 1.0, r=HR - HWALL - 0.5)  # 0.5 mm inside the wall
 FLOOR_BOSS_H = 12.0  # shell corbel height above the frame plate
-VISOR = dict(w=128.0, h=80.0, zc=S + 176.0, r=24.0)
-EYE_Z = S + 158.0
+VISOR = dict(w=128.0, h=80.0, zc=SH + 176.0, r=24.0)
+EYE_Z = SH + 158.0
 EYE_Y = 31.0
 EYE_ARM_Y = 13.0  # eye plate arms, inboard of the eye pin holes
-CAM_Z = S + 196.0
+CAM_Z = SH + 196.0
 # tilt servo: shaft along +Y at (NX, TILT_Z), body forward of the shaft
 TILT_BODY = dict(x=(NX - P.STS_SHAFT_FROM_END, NX - P.STS_SHAFT_FROM_END + P.STS_L), y=(-22.0, 13.0),
                  z=(TILT_Z - P.STS_W / 2, TILT_Z + P.STS_W / 2))
 TILT_HORN_Y = 13.0 + 4.0
 POST_X = (HX1 - 38.0, HX1 - 30.0)
-EAR_X, EAR_Z, EAR_D, EAR_T, EAR_SPIGOT = HCX, S + 176.0, 50.0, 6.0, 20.0
+EAR_X, EAR_Z, EAR_D, EAR_T, EAR_SPIGOT = HCX, SH + 176.0, 50.0, 6.0, 20.0
 # The collar is printed on the yoke (ribs to the column), so it sits flat on the bed with the disc.
 # Its back is 13 mm deeper than the old clip-on collar to give the neck harness a channel behind the column.
-COLLAR = dict(cx=NX + 3.5, cy=-4.0, lx=83.0, ly=58.0, r=24.0, z0=PAN_HORN_Z, z1=S + 74.0, wall=2.4)
+COLLAR = dict(cx=NX + 3.0, cy=-4.0, lx=72.0, ly=46.0, r=20.0, z0=PAN_HORN_Z, z1=S + 66.0, wall=2.0)  # slim neck
 HARNESS_X = NX - 24.0  # neck harness centreline behind the column (x), from the neck_mount hole up into the head
 # Head camera: 38 x 38 board on 4 short bosses in front of the post, lens through a round
 # 45 degree window in the visor (prints face down without support, clears the 120 degree lens).
@@ -127,10 +129,10 @@ def _corbel(x, sy) -> cq.Shape:
 
 # Faceless rounded head: superellipse sections (z, a = half depth, b = half width, n), round crown.
 # The crown roll-off stays at or under 45 degrees so the shell prints crown-down with no support.
-HEAD_SECS = [(SHELL_Z0, 60.0, 88.0, 5.0), (S + 150.0, 61.0, 89.0, 4.6), (S + 210.0, 60.0, 88.0, 4.2),
-             (S + 230.0, 56.0, 83.0, 3.6), (S + 242.0, 49.0, 74.0, 3.2), (S + 253.0, 38.0, 62.0, 2.8)]
+HEAD_SECS = [(SHELL_Z0, 60.0, 88.0, 5.0), (SH + 150.0, 61.0, 89.0, 4.6), (SH + 205.0, 60.0, 88.0, 4.2),
+             (SH + 223.0, 56.0, 83.0, 3.6), (SH + 234.0, 49.0, 74.0, 3.2), (SH + 245.0, 38.0, 62.0, 2.8)]
 # Face window: the visor wraps the whole front (rounded rectangle seen from the front).
-FACE = dict(w=136.0, z0=S + 124.0, z1=S + 224.0, r=34.0, x0=HCX + 30.0)
+FACE = dict(w=136.0, z0=SH + 124.0, z1=SH + 218.0, r=34.0, x0=HCX + 30.0)
 
 
 def _head_loft(inset=0.0, extend=0.0):
@@ -218,7 +220,7 @@ def parts() -> list[Part]:
         Part("neck_yoke", neck_yoke(), "head_pan", "head", color="dark",
              note="Pan horn below, tilt servo cradle above, and the neck collar printed on (hides the pan horn). "
                   "Prints on the disc and collar rim; support under the cradle."),
-        Part("head_frame", head_frame(), "head_tilt", "head", color="dark", rot=(0, -90, 0),
+        Part("head_frame", head_frame().intersect(_head_loft(HWALL + 0.3, extend=2.0)), "head_tilt", "head", color="dark", rot=(0, -90, 0),
              note="Tilt horn and idler, camera post, eye plate. Its plate is the head's floor, dark so the underside "
                   "matches the visor, ears and neck. "
                   "Prints standing on the plate's back edge; use a brim."),
@@ -240,9 +242,9 @@ def bought() -> list[Bought]:
     out += V.boughts("tilt_servo", V.place(V.sts3215(), (NX, TILT_BODY["y"][1], TILT_Z), xdir=(1, 0, 0), zdir=(0, 1, 0)),
                      "head_pan", "head", "actuator", P.STS_MASS, "sts3215")
     out += V.boughts("head_cam", V.place(V.rgb_cam(), (HX1 - HWALL - 2 - 20.5 - 0.3, 0, CAM_Z)), "head_tilt", "head", "electronics", 25, "headcam")
-    out += V.boughts("esp32s3_head", V.place(V.small_board(25, 52, (10, 10, 1.5)), (HCX - 30, 0, S + 135)), "head_tilt", "head",
+    out += V.boughts("esp32s3_head", V.place(V.small_board(25, 52, (10, 10, 1.5)), (HCX - 30, 0, SH + 135)), "head_tilt", "head",
                      "electronics", 10, "esp32s3")
-    out += V.boughts("mic_array", V.place(V.mic_array(), (HCX - 10, 0, HZ1 - 17)), "head_tilt", "head", "electronics", 20, "mic")
+    out += V.boughts("mic_array", V.place(V.mic_array(), (HCX - 10, 0, SH + 224.0)), "head_tilt", "head", "electronics", 20, "mic")
     for y in (-EYE_Y, EYE_Y):
         pcs = V.place(V.round_tft(), (EYE_PLATE_X[1] - 2.2, y, EYE_Z), xdir=(0, 1, 0), zdir=(1, 0, 0))
         out += V.boughts(f"eye_{'l' if y > 0 else 'r'}", pcs, "head_tilt", "head", "electronics", 8, "eye")

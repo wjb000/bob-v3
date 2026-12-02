@@ -93,10 +93,25 @@ def _fillet(s, r):
         return s
 
 
+def pod_x(y, z, x0, x1, d, p=3.0, k=17):
+    """Smooth egg-shaped cap of revolution about an x axis (superellipse profile), no seams or flats."""
+    xc, L, R = (x0 + x1) / 2, (x1 - x0) / 2, d / 2
+    ws = []
+    for i in range(k):
+        t = -0.96 + 1.92 * i / (k - 1)
+        r = R * (1 - abs(t) ** p) ** (1 / p)
+        ws.append(cq.Wire.makeCircle(r, cq.Vector(xc + t * L, y, z), cq.Vector(1, 0, 0)))
+    return cq.Solid.makeLoft(ws, False)
+
+
+SHOULDER_POD = (X0 - 70, X0 + 64, D_L + 3.0, 5.0)  # x0, x1, diameter, superellipse power: 2.7 mm over the J2 seat
+
+
 def shoulder_shell():
     """Compact pod around the J2 (shoulder roll) L can, flush with the torso seam."""
     # Long enough to be a real capsule (not a single ball), so both clamshells have wall.
-    body = capsule_x(Y0, S, X0 - 58, X0 + 48, D_L)
+    # Shoulder cap: a body of revolution about the roll axis, so it clears the arm at every roll angle.
+    body = pod_x(Y0, S, *SHOULDER_POD)
     body = cut(body, box(-200, 200, -200, P.TORSO_HW + SEAM, 0, 800))
     body = cut(body, cyl_between("x", (Y0, S), X0 - 8, X0 + 32, D_L - 8))
     body = cut(body, cyl_between("x", (Y0, S), X0 - 44, X0 + 8, 80.0))
@@ -112,7 +127,9 @@ def yaw_shell():
     body = capsule_z(X0, Y0, z0, z1, D_M)
     body = cut(body, _bore_z(X0, Y0, J3_FACE_Z - 16, J3_FACE_Z + 2, D_M - 10))
     body = cut(body, _bore_z(X0, Y0, z0 + 14, z1 - 14, 80.0))
-    body = cut(body, cyl_between("x", (Y0, S), X0 - 50, X0 + 50, D_L + SEAM))
+    x0, x1, dd, pw = SHOULDER_POD
+    body = cut(body, pod_x(Y0, S, x0 - SEAM, x1 + SEAM, dd + 2 * SEAM, pw))  # clears the shoulder cap
+    body = max(body.Solids(), key=lambda x: x.Volume())  # drop slivers left at the cap's waist
     body = cut(body, box(-200, 200, -200, P.TORSO_HW + SEAM, 0, 800))
     hw("M3x12 socket head (yaw shell)", 4)
     hw("M3 heat-set insert", 4)

@@ -80,7 +80,7 @@ def main():
         y = sy * hy
         # link masses (kg) and COMs (m, relative to each body frame, left side) from the rev C CAD
         M = dict(hip_yaw=(0.618, (-0.066, 0.0, -0.022)), hip_roll=(0.241, (-0.022, -0.024, -0.034)),
-                 thigh=(1.586, (0.0, 0.001, -0.061)), shank=(1.279, (-0.008, 0.003, -0.118)),
+                 thigh=(1.886, (0.0, 0.001, -0.061)), shank=(1.279, (-0.008, 0.003, -0.118)),
                  ankle=(0.026, (0.0, 0.0, 0.0)), foot=(0.214, (0.047, 0.0, -0.064)))
         def inert(k, I):
             m, c = M[k]
@@ -98,7 +98,7 @@ def main():
         w('            ' + inert("thigh", "0.009 0.009 0.0016"))
         w(f'            <geom name="{sname}_thigh" type="capsule" fromto="0 0 -0.03  0 0 {-Lth+0.03:.4f}" size="0.036" rgba="0.8 0.82 0.84 1"/>')
         w(f'            <body name="{sname}_shank" pos="0 0 {-Lth:.5f}">')
-        w(f'              <joint name="{sname}_knee" type="hinge" axis="0 1 0" range="{legs.LIMITS["knee"][0]} {legs.LIMITS["knee"][1]}" armature="0.19" damping="0.4" frictionloss="0.25"/>')
+        w(f'              <joint name="{sname}_knee" type="hinge" axis="0 1 0" range="{legs.LIMITS["knee"][0]} {legs.LIMITS["knee"][1]}" armature="0.31" damping="0.4" frictionloss="0.25"/>')
         Lsh = legs.SHANK / 1000
         w('              ' + inert("shank", "0.007 0.007 0.0012"))
         w(f'              <geom name="{sname}_shank" type="capsule" fromto="0 0 -0.03  0 0 {-Lsh+0.03:.4f}" size="0.032" rgba="0.8 0.82 0.84 1"/>')

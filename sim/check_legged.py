@@ -20,9 +20,9 @@ import legs  # noqa: E402
 XML = HERE / "bob_v3_legged.xml"
 OUT = HERE / "reports" / "check_legged.json"
 RATING = {
-    # rev C: M at hip yaw / roll / knee; ankle = two M drives in parallel (pitch adds, roll conservative)
+    # rev D: M at hip yaw / roll, L at hip pitch and knee; ankle = two M drives in parallel (pitch adds, roll conservative)
     "hip_yaw": (12.0, 25.9), "hip_roll": (12.0, 25.9), "hip_pitch": (24.4, 51.8),
-    "knee": (12.0, 25.9), "ankle_pitch": (24.0, 51.8), "ankle_roll": (12.0, 25.9),
+    "knee": (24.4, 51.8), "ankle_pitch": (24.0, 51.8), "ankle_roll": (12.0, 25.9),
 }
 RESULTS = {}
 

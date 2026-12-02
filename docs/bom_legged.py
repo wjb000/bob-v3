@@ -26,14 +26,14 @@ for row in WHEELED:
         continue
     KEEP.append(row)
 
-# Actuator counts: wheeled has 4 L, 4 M, 8 S. Legs add 2 L and 10 M.
+# Actuator counts: wheeled has 4 L, 4 M, 8 S. Legs add 4 L and 8 M.
 EXTRA = [
-    ("Actuators", "A1-B L actuator, our build: in-house BLDC + 50:1 cycloid, Ø80 x 68.5 mm, 817 g", 2, 133.00,
-     "", "Hip pitch, both legs (2), inside the thigh's hip hub. Same unit as the shoulders.", False),
-    ("Actuators", "A1-B M actuator, our build: 12 mm stack, Ø80 x 50.5 mm, 534 g", 10, 102.00,
-     "", "Hip yaw, hip roll, knee and the two ankle drives, both legs (10). The knee and ankle drives sit high in the thigh and calf and drive through rods. Same unit as the elbows.", False),
+    ("Actuators", "A1-B L actuator, our build: in-house BLDC + 50:1 cycloid, Ø80 x 68.5 mm, 817 g", 4, 133.00,
+     "", "Hip pitch (2), inside the thigh's hip hub, and knee (2), high in the thigh (an M knee overheats when walking). Same unit as the shoulders.", False),
+    ("Actuators", "A1-B M actuator, our build: 12 mm stack, Ø80 x 50.5 mm, 534 g", 8, 102.00,
+     "", "Hip yaw, hip roll and the two ankle drives, both legs (8). The ankle drives sit high in the calf and drive through rods. Same unit as the elbows.", False),
     ("Power", "36 V 10S2P pack, 20 x 21700 5 Ah cells (Molicel P50B class), 360 Wh, our build", 1, 120.00, "",
-     "Inside the chest, between the side boards, flush. 10 Ah, about 1.55 kg with holder and nickel strip. About 70–85 minutes of walking at a rough 250–300 W.", False),
+     "Inside the chest, between the side boards, flush. 10 Ah, about 1.55 kg with holder and nickel strip. About 55–60 minutes of walking at about 330 W, about 7 h standing (sim/check_dynamics.py).", False),
     ("Power", "10S 40 A smart BMS with balance leads and a 12 V enable input", 1, 25.00, "",
      "On top of the pack. Its enable line is the master on/off.", False),
     ("Power", "In-house power board: e-stop MOSFET cut-off, 25 A fuses, 12 V and 5 V buck stages, current sense", 1, 35.00, "",
