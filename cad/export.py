@@ -307,6 +307,8 @@ def main() -> int:
         extra = {"look_down": {**H, "head_tilt": P.LIMITS["head_tilt"][1]}, "look_up": {**H, "head_tilt": P.LIMITS["head_tilt"][0]},
                  "pan_left": {**H, "head_pan": P.LIMITS["head_pan"][1]}, "pan_right": {**H, "head_pan": P.LIMITS["head_pan"][0]}}
         pose_names = ("home", "carry", "look_down", "look_up", "pan_left", "pan_right")
+    if "--nocheck" in sys.argv:  # quick mesh refresh for previews; never for a release
+        pose_names = ()
     for pose_name in pose_names:
         T = robot.link_transforms(POSES.get(pose_name) or extra[pose_name], joints)
         pool = [(it["name"], it["link"], placed_at(s, T[it["link"]])) for it, s in zip(items, solids)]

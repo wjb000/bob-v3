@@ -369,12 +369,12 @@ def torso_shell(sz=S0) -> cq.Shape:
     for r, n in ((0, 1), (7, 6), (14, 12), (21, 18)):
         for i in range(n):
             a = 2 * math.pi * i / n
-            xs = surf_x(sz - 100, 0.0, sz=sz)
-            tools.append(cyl_between("x", (r * math.cos(a), sz - 100 + r * math.sin(a)), xs - 6, xs + 1, 3.2))
+            xs = surf_x(sz - 104, 0.0, sz=sz)
+            tools.append(cyl_between("x", (r * math.cos(a), sz - 104 + r * math.sin(a)), xs - 6, xs + 1, 3.2))
     # Inner retaining lip around the speaker so it seats against the grille.
-    xf = surf_x(sz - 100.0, 0.0, sz=sz) - P.TORSO_WALL + 0.8  # 0.8 mm into the sculpted front wall
-    adds.append(cyl((xf, 0, sz - 100), "-x", 44, 5).cut(
-        cyl((xf + 1, 0, sz - 100), "-x", 34, 7)))
+    xf = surf_x(sz - 104.0, 0.0, sz=sz) - P.TORSO_WALL + 0.8  # 0.8 mm into the sculpted front wall
+    adds.append(cyl((xf, 0, sz - 104), "-x", 44, 5).cut(
+        cyl((xf + 1, 0, sz - 104), "-x", 34, 7)))
     # Back vents for the Pi and the hub
     for i in range(6):
         for sy in (1, -1):
@@ -470,7 +470,7 @@ def bought(sz=S0) -> list[Bought]:
         feet = (ox, oy + side * (BUCK_H / 2.0), oz)
         out += V.boughts(name, V.place(V.finned_buck(74, 74, 32), feet, xdir=(1, 0, 0), zdir=(0.0, -side, 0.0)),
                          "lift", "torso", "electronics", 280, "buck12")
-    out += V.boughts("speaker", V.place(V.speaker(), (surf_x(sz - 100.0, 0.0, sz=sz) - 10, 0, sz - 100), xdir=(0, 1, 0), zdir=(1, 0, 0)), "lift", "torso", "electronics", 40, "speaker")
+    out += V.boughts("speaker", V.place(V.speaker(), (surf_x(sz - 104.0, 0.0, sz=sz) - 10, 0, sz - 104), xdir=(0, 1, 0), zdir=(1, 0, 0)), "lift", "torso", "electronics", 40, "speaker")
     out += V.boughts("pan_servo", V.place(V.sts3215(), (NECK_X, 0, sz + 47)), "lift", "torso", "actuator", P.STS_MASS, "sts3215")
     out.append(Bought("light_chest", rrect(surf_x(sz - 61.0, 0.0, sz=sz) - 2.2, 0, sz - 63.5, sz - 58.5, 3.0, 118, 2.5), "lift", "torso", "electronics", 5, "ledstrip", look="glow"))
     return out
