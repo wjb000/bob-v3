@@ -148,20 +148,28 @@ def _thin_ring_y(x, y, z, d):
 def waist() -> cq.Solid:
     """Smooth lofted waist from the chest down over the two hip-yaw drives. No box, no pack."""
     cx = 0.0
+    # Rev E: pelvis band is deeper at the back (rear x -100) so the hip-roll drives sit inside one rounded pelvis, no box behind
     secs = [
-        (PELVIS_BOT, cx + 4, 60, 104, None, 98),
-        (PELVIS_BOT + 6, cx + 2, 68, 120, None, 114),
-        (PELVIS_BOT + 30, cx, 70, 121),  # pelvis band: hip-yaw drives, lidar, switch, charge port
-        (PELVIS_BOT + 50, cx - 6, 62, 92, 2.5),
+        (PELVIS_BOT, cx - 11, 75, 104, None, 98),
+        (PELVIS_BOT + 6, cx - 13, 83, 120, None, 114),
+        (PELVIS_BOT + 30, cx - 15, 85, 121),  # pelvis band: hip-yaw drives, lidar, switch, charge port
+        (PELVIS_BOT + 50, cx - 15, 71, 92, 2.5),
         (PELVIS_BOT + 68, cx - 10, 58, 70, 2.4),  # Rev E: thin tummy, 140 x 116 mm
         (PELVIS_TOP - 14, cx - 9, 61, 74, 2.4),
         (PELVIS_TOP, cx - 8, 64, 78, 2.4),  # meets the chest bottom section
     ]
     outer = loft(secs, 0.0, n=2.6)
-    inner = loft([(PELVIS_BOT + WALL, cx + 4, 58, 102, None, 96), (PELVIS_BOT + 6, cx + 2, 65.6, 117.6, None, 111.6),
-                  (PELVIS_BOT + 30, cx, 67.6, 118.6), (PELVIS_BOT + 50, cx - 6, 59.6, 89.6, 2.5),
-                  (PELVIS_BOT + 68, cx - 10, 55.6, 67.6, 2.4), (PELVIS_TOP - 14, cx - 9, 58.6, 71.6, 2.4),
-                  (PELVIS_TOP + 2, cx - 8, 61.6, 75.6, 2.4)], 0.0, n=2.6)
+    inner_secs = []
+    for i, sc in enumerate(secs):
+        z, cxx, aa, bb = sc[0], sc[1], sc[2], sc[3]
+        rest = list(sc[4:])
+        if i == 0:
+            z = z + WALL
+        if len(rest) >= 2 and rest[1] is not None:
+            rest[1] = rest[1] - 2.4
+        inner_secs.append((z, cxx, aa - 2.4, bb - 2.4, *rest))
+    inner_secs[-1] = (PELVIS_TOP + 2,) + inner_secs[-1][1:]
+    inner = loft(inner_secs, 0.0, n=2.6)
     body = cut(outer, inner)
     for sy in (1, -1):  # yaw drive clearance through the floor
         body = cut(body, cyl_between("z", (HIP_X, sy * HIP_Y), PELVIS_BOT - 2, PELVIS_BOT + 30, 85.0))
@@ -175,7 +183,7 @@ def waist() -> cq.Solid:
     # wall (clipped to the outer skin) bolt the halves with M3 x 10 and nyloc nuts.
     for x0, x1, z0, z1 in ((54.0, 72.0, PELVIS_BOT + 6, PELVIS_BOT + 18),
                            (37.0, 54.0, PELVIS_TOP - 32, PELVIS_TOP - 12),
-                           (-70.0, -52.0, PELVIS_BOT + 40, PELVIS_BOT + 58)):
+                           (-99.0, -80.0, PELVIS_BOT + 30, PELVIS_BOT + 46)):
         rib = box(x0, x1, -4.0, 4.0, z0, z1).intersect(outer)
         body = body.fuse(rib).clean()
         xm = (x0 + x1) / 2 - (3.0 if x0 > 0 else -3.0)
@@ -405,12 +413,12 @@ def parts() -> list[Part]:
     n_shell = "Single lofted shell, 2.4 mm PETG wall. Slides over the drive and closes with M3 into heat-set inserts. Prints upright with tree supports."
     for side in ("l", "r"):
         m = (lambda s: s) if side == "l" else _mirr
-        out.append(Part(f"yaw_collar_{side}", m(yaw_sleeve(side)), "base", "base", color="frame", note="Collar round the hip-yaw drive."))
-        out.append(Part(f"yaw_plate_{side}", m(yaw_plate()), f"{side}_hip_yaw", "base", color="frame", note="Hip-yaw output plate, PETG-CF."))
+        out.append(Part(f"yaw_collar_{side}", m(yaw_sleeve(side)), "base", "base", color="skin", note="Collar round the hip-yaw drive."))
+        out.append(Part(f"yaw_plate_{side}", m(yaw_plate()), f"{side}_hip_yaw", "base", color="skin", note="Hip-yaw output plate, PETG-CF."))
         out.append(Part(f"glute_{side}", m(glute()), f"{side}_hip_yaw", "base", color="skin", note="Rounded skin over the hip-roll drive. " + n_shell))
-        out.append(Part(f"roll_bracket_{side}", m(roll_bracket()), f"{side}_hip_roll", "base", color="frame", note="Hip-roll output bracket to the hip-pitch drive, PETG-CF."))
-        out.append(Part(f"hip_cover_{side}", m(hip_cover()), f"{side}_hip_roll", "base", color="frame", note="Crotch skin over the roll bracket, 2.5 mm PETG, two M3."))
-        out.append(Part(f"hip_hub_{side}", m(hip_hub()), f"{side}_thigh", "base", color="frame", note="Hip hub round the hip-pitch drive."))
+        out.append(Part(f"roll_bracket_{side}", m(roll_bracket()), f"{side}_hip_roll", "base", color="skin", note="Hip-roll output bracket to the hip-pitch drive, PETG-CF."))
+        out.append(Part(f"hip_cover_{side}", m(hip_cover()), f"{side}_hip_roll", "base", color="skin", note="Crotch skin over the roll bracket, 2.5 mm PETG, two M3."))
+        out.append(Part(f"hip_hub_{side}", m(hip_hub()), f"{side}_thigh", "base", color="skin", note="Hip hub round the hip-pitch drive."))
         out.append(Part(f"thigh_shell_{side}", m(thigh_shell()), f"{side}_thigh", "base", color="skin", note="Thigh: hip-pitch and knee drives inside. " + n_shell))
         out.append(Part(f"hip_cap_{side}", m(hip_cap()), f"{side}_thigh", "base", color="skin",
                         note="Smooth dome over the hip-pitch drive, turns with the thigh. Prints dome-up; 2 M3 into the hub."))

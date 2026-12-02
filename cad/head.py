@@ -15,7 +15,7 @@ from arm import _horn_holes
 S = P.SHOULDER_Z0
 NX = P.NECK_X  # pan axis x
 PAN_HORN_Z = S + 51.0  # top of the pan horn (servo face at S+47, torso top at S+50)
-HEAD_DROP = 8.0  # head sits 8 mm lower than v3.0 (shorter neck, human proportions)
+HEAD_DROP = 20.0  # Rev E: head sits 20 mm lower than v3.0, the helmet skirt nearly meets the chest top
 SH = S - HEAD_DROP
 TILT_Z = SH + P.TILT_Z
 HX0, HX1 = P.HEAD_CX - P.HEAD_D / 2 + 4, P.HEAD_CX + P.HEAD_D / 2 + 4
