@@ -217,18 +217,20 @@ def _torso_top_pts():
 def _torso_seam_pairs(sz):
     """(a, b, inward normal) for joiner tabs. Vertical seam y=0, horizontal seam at the tier split."""
     out = []
-    zf = TX1 - P.TORSO_WALL + 0.5  # bosses bite 0.5 mm into the sculpted front wall
+    wf = P.TORSO_WALL - 0.5  # bosses bite 0.5 mm into the sculpted front wall
     for dz in (-145.0, -40.0, 15.0):
         z = sz + dz
+        zf = surf_x(z, JOIN_OFF, sz=sz) - wf
         out.append(((zf, -JOIN_OFF, z), (zf, JOIN_OFF, z), (-1, 0, 0)))
     zs = sz + P.TORSO_SPLIT
     for y in (-75.0, -30.0, 30.0, 75.0):
+        zf = max(surf_x(zs - JOIN_OFF, y, sz=sz), surf_x(zs + JOIN_OFF, y, sz=sz)) - wf
         out.append(((zf, y, zs - JOIN_OFF), (zf, y, zs + JOIN_OFF), (-1, 0, 0)))
     for sy in (1, -1):
         for x in (TX0 + 50.0, TX1 - 46.0):
             za, zb_ = zs - JOIN_OFF, zs + JOIN_OFF
-            ya = half_width(za, sz) - P.TORSO_WALL
-            yb = half_width(zb_, sz) - P.TORSO_WALL
+            ya = surf_y(za, x, sz) - P.TORSO_WALL
+            yb = surf_y(zb_, x, sz) - P.TORSO_WALL
             out.append(((x, sy * ya, za), (x, sy * yb, zb_), (0, -sy, 0)))
     zb = sz - P.TORSO_BELOW + P.TORSO_WALL
     # Rear tabs sit beside the column, forward of the back plate. At |y| = 40 the tube
@@ -245,9 +247,11 @@ WAIST_HW = 106.0  # half width at the bottom of the torso (narrow waist); the ch
 # Sculpted chest: superellipse sections (dz from the shoulder axis, half depth, half width, exponent).
 # Narrow waist at the bottom, full width through the shoulders and side boards, rolled-off shoulders.
 # Rev E: V-taper from the chest (242 mm) to a 184 mm waist, rounder sections (n 3.0-3.8, was 4.2).
-CHEST_PROFILE = [(-170.0, 74.0, 92.0, 3.0), (-145.0, 76.0, 101.0, 3.2), (-110.0, 76.0, 112.0, 3.6),
-                 (-80.0, 76.0, 119.0, 3.8), (20.0, 76.0, 121.0, 3.8), (40.0, 73.0, 115.5, 3.6),
-                 (50.0, 64.0, 104.0, 3.2)]  # top roll-off at or under ~45 degrees: prints top-down
+CHEST_PROFILE = [(-170.0, 74.0, 92.0, 2.6, 0.0), (-140.0, 78.0, 106.0, 2.8, 1.0), (-105.0, 82.0, 117.0, 2.9, 2.0),
+                 (-60.0, 84.0, 121.0, 3.0, 5.0), (0.0, 82.0, 121.0, 3.0, 6.0), (25.0, 78.0, 121.0, 3.0, 4.0),
+                 (42.0, 72.0, 114.0, 2.8, 2.0), (50.0, 62.0, 102.0, 2.6, 0.0)]
+# Rev E athletic torso: oval sections (n 2.6-3.0), the chest plate bows 15 mm forward of the old slab (dx = section
+# centre shift, so the back stays flat at the back plate), sides curve in to a 184 mm waist. Top roll-off <= ~45 deg.
 
 
 def _profile(dz):
@@ -265,17 +269,30 @@ def half_width(z, sz=S0):
     return _profile(z - sz)[1]
 
 
+def surf_x(z, y=0.0, front=True, sz=S0):
+    """Outer surface x of the sculpted torso at height z and lateral y (front or back)."""
+    a, b, n, dx = _profile(z - sz)
+    t = max(1e-6, 1.0 - min(abs(y) / b, 0.999) ** n) ** (1.0 / n)
+    return TCX + dx + (a * t if front else -a * t)
+
+
+def surf_y(z, x, sz=S0):
+    """Outer surface |y| of the torso at height z and depth x."""
+    a, b, n, dx = _profile(z - sz)
+    return b * max(1e-6, 1.0 - min(abs(x - TCX - dx) / a, 0.999) ** n) ** (1.0 / n)
+
+
 def _torso_solid(sz, inset):
     z0, z1 = sz - P.TORSO_BELOW + inset, sz + P.TORSO_ABOVE - inset
     secs = []
-    for dz, a, b, n in CHEST_PROFILE:
+    for dz, a, b, n, dx in CHEST_PROFILE:
         z = min(max(sz + dz, z0), z1)
         if secs and z <= secs[-1][0] + 0.5:
             continue
-        secs.append((z, TCX, a - inset, b - inset, n))
+        secs.append((z, TCX + dx, a - inset, b - inset, n))
     if secs[-1][0] < z1 - 0.5:
-        a, b, n = _profile(z1 - sz)
-        secs.append((z1, TCX, a - inset, b - inset, n))
+        a, b, n, dx = _profile(z1 - sz)
+        secs.append((z1, TCX + dx, a - inset, b - inset, n))
     return se_loft(secs)
 
 
@@ -323,7 +340,7 @@ def torso_shell(sz=S0) -> cq.Shape:
         tools.append(cyl((x, y, sz + 37), "z", P.M3, 30))
         tools.append(cyl((x, y, z1 - 1.2), "z", P.M3_HEAD, 3))
     for y, z in _shell_back_pts(sz):
-        tools.append(cyl_between("x", (y, z), TX0 - 1, TX0 + 5, P.M3))
+        tools.append(cyl_between("x", (y, z), surf_x(z, y, front=False, sz=sz) - 1, TX0 + 5, P.M3))
     # neck harness hole in the top skin, over the neck_mount hole; the neck collar covers it
     tools.append(cyl((NECK_X - 29.0, 0, z1 - 6), "z", 14.0, 10))
     # shoulder ports
@@ -346,20 +363,22 @@ def torso_shell(sz=S0) -> cq.Shape:
     # neck port
     tools.append(cyl((NECK_X, 0, z1 - 10), "z", 36, 20))
     # chest light slot and speaker grille on the front
-    tools.append(rrect(TX1, 0, sz - 64, sz - 58, 12, 120, 3))
+    xl = surf_x(sz - 61, 0.0, sz=sz)
+    tools.append(rrect(xl, 0, sz - 64, sz - 58, 16, 120, 3))
     for r, n in ((0, 1), (7, 6), (14, 12), (21, 18)):
         for i in range(n):
             a = 2 * math.pi * i / n
-            tools.append(cyl_between("x", (r * math.cos(a), sz - 114 + r * math.sin(a)), TX1 - 6, TX1 + 1, 3.2))
+            xs = surf_x(sz - 114, 0.0, sz=sz)
+            tools.append(cyl_between("x", (r * math.cos(a), sz - 114 + r * math.sin(a)), xs - 6, xs + 1, 3.2))
     # Inner retaining lip around the speaker so it seats against the grille.
-    xf = TCX + _profile(-114.0)[0] - P.TORSO_WALL + 0.8  # 0.8 mm into the sculpted front wall
+    xf = surf_x(sz - 114.0, 0.0, sz=sz) - P.TORSO_WALL + 0.8  # 0.8 mm into the sculpted front wall
     adds.append(cyl((xf, 0, sz - 114), "-x", 44, 5).cut(
         cyl((xf + 1, 0, sz - 114), "-x", 34, 7)))
     # Back vents for the Pi and the hub
     for i in range(6):
         for sy in (1, -1):
             y = sy * (40 + 7 * i)
-            tools.append(box(TX0 - 1, TX0 + 5, y - 1.8, y + 1.8, sz - 155, sz - 100))
+            tools.append(box(surf_x(sz - 155, y, front=False, sz=sz) - 3, TX0 + 5, y - 1.8, y + 1.8, sz - 155, sz - 100))
     # Pi (left) and USB hub (right): four insert bosses on each inner side wall.
     for side, holes in ((1, PI_HOLES), (-1, HUB_HOLES)):
         inner = side * (P.TORSO_HW - P.TORSO_WALL)
@@ -450,7 +469,7 @@ def bought(sz=S0) -> list[Bought]:
         feet = (ox, oy + side * (BUCK_H / 2.0), oz)
         out += V.boughts(name, V.place(V.finned_buck(74, 74, 32), feet, xdir=(1, 0, 0), zdir=(0.0, -side, 0.0)),
                          "lift", "torso", "electronics", 280, "buck12")
-    out += V.boughts("speaker", V.place(V.speaker(), (TX1 - 10, 0, sz - 114), xdir=(0, 1, 0), zdir=(1, 0, 0)), "lift", "torso", "electronics", 40, "speaker")
+    out += V.boughts("speaker", V.place(V.speaker(), (surf_x(sz - 114.0, 0.0, sz=sz) - 10, 0, sz - 114), xdir=(0, 1, 0), zdir=(1, 0, 0)), "lift", "torso", "electronics", 40, "speaker")
     out += V.boughts("pan_servo", V.place(V.sts3215(), (NECK_X, 0, sz + 47)), "lift", "torso", "actuator", P.STS_MASS, "sts3215")
-    out.append(Bought("light_chest", rrect(TX1 - 2.2, 0, sz - 63.5, sz - 58.5, 3.0, 118, 2.5), "lift", "torso", "electronics", 5, "ledstrip", look="glow"))
+    out.append(Bought("light_chest", rrect(surf_x(sz - 61.0, 0.0, sz=sz) - 2.2, 0, sz - 63.5, sz - 58.5, 3.0, 118, 2.5), "lift", "torso", "electronics", 5, "ledstrip", look="glow"))
     return out

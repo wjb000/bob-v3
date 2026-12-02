@@ -14,7 +14,7 @@ Layout (left leg, right is the mirror):
     chest (torso cavity), flush. The waist holds the power board, lidar, IMU,
     e-stop, main switch and charge port.
 
-Proportions: thigh 262 mm, shin 250 mm, hip at 592 mm, ankle at 80 mm.
+Proportions: thigh 236 mm, shin 236 mm, hip at 552 mm, ankle at 80 mm.
 """
 
 from __future__ import annotations
@@ -34,14 +34,15 @@ HIP_X = P.SHOULDER_X  # 9
 HIP_Y = 76.0
 
 ANKLE_Z = 80.0
-SHANK = 250.0
-THIGH = 262.0
+SHANK = 236.0  # Rev E: legs 47% of height, torso 33% (W: legs too long, torso too small)
+THIGH = 236.0
 KNEE_Z = ANKLE_Z + SHANK          # 330
 HIP_PITCH_Z = KNEE_Z + THIGH      # 592
 HIP_Z = HIP_PITCH_Z
 ROLL_Z = HIP_PITCH_Z + 55.0       # 647, roll axis (crosses the yaw axis)
-YAW_Z = 672.0                     # yaw output face (axis is vertical through the leg line)
-PELVIS_BOT = 694.0
+YAW_Z = HIP_PITCH_Z + 80.0                     # yaw output face (axis is vertical through the leg line)
+PELVIS_BOT = HIP_PITCH_Z + 102.0  # waist/abdomen grows 40 mm taller
+HZ = HIP_PITCH_Z - 592.0  # hip-region parts were drawn at a 592 mm hip
 
 FOOT_L = 182.0  # Rev E: ~15% of height (was 200)
 FOOT_BACK = 46.0
@@ -56,8 +57,8 @@ D_ANKLE = 54.0
 RING_T = 1.0
 
 # can positions (centres of the moved drives)
-KNEE_CAN_Z = 488.0
-ANK_CAN_Z = (256.0, 172.0)
+KNEE_CAN_Z = KNEE_Z + 150.0
+ANK_CAN_Z = (242.0, 158.0)
 ANK_CAN_X = HIP_X - 8.0
 ROLL_CAN_X0 = HIP_X - 58.0        # roll can output face (M drive, housing behind it)
 
@@ -151,13 +152,13 @@ def waist() -> cq.Solid:
         (PELVIS_BOT, cx + 4, 60, 104, None, 98),
         (PELVIS_BOT + 6, cx + 2, 68, 120, None, 114),
         (PELVIS_BOT + 22, cx, 70, 121),
-        (PELVIS_TOP - 14, cx, 73, 98, 2.8),
-        (PELVIS_TOP, cx, 74, 92, 3.0),  # Rev E: 184 mm waist, matches the tapered chest bottom
+        (PELVIS_TOP - 14, cx, 73, 98, 2.7),
+        (PELVIS_TOP, cx, 74, 92, 2.6),  # Rev E: 184 mm waist, matches the tapered chest bottom
     ]
     outer = loft(secs, 0.0, n=2.6)
     inner = loft([(PELVIS_BOT + WALL, cx + 4, 58, 102, None, 96), (PELVIS_BOT + 6, cx + 2, 65.6, 117.6, None, 111.6),
-                  (PELVIS_BOT + 22, cx, 67.6, 118.6), (PELVIS_TOP - 14, cx, 70.6, 95.6, 2.8),
-                  (PELVIS_TOP + 2, cx, 71.6, 89.6, 3.0)], 0.0, n=2.6)
+                  (PELVIS_BOT + 22, cx, 67.6, 118.6), (PELVIS_TOP - 14, cx, 70.6, 95.6, 2.7),
+                  (PELVIS_TOP + 2, cx, 71.6, 89.6, 2.6)], 0.0, n=2.6)
     body = cut(outer, inner)
     for sy in (1, -1):  # yaw drive clearance through the floor
         body = cut(body, cyl_between("z", (HIP_X, sy * HIP_Y), PELVIS_BOT - 2, PELVIS_BOT + 30, 85.0))
@@ -175,8 +176,8 @@ def waist() -> cq.Solid:
 def waist_mate() -> cq.Solid:
     """Perimeter lip in the top of the waist; eight M4 up into heat-set inserts in the chest floor."""
     t = PELVIS_TOP
-    m = cut(loft([(t - 6, 0.0, 71.4, 89.4), (t, 0.0, 71.4, 89.4)], 0.0, n=3.0),
-            loft([(t - 7, 0.0, 64.0, 82.0), (t + 1, 0.0, 64.0, 82.0)], 0.0, n=3.0))
+    m = cut(loft([(t - 6, 0.0, 71.4, 89.4), (t, 0.0, 71.4, 89.4)], 0.0, n=2.6),
+            loft([(t - 7, 0.0, 64.0, 82.0), (t + 1, 0.0, 64.0, 82.0)], 0.0, n=2.6))
     hw("M4x12 socket head (chest to waist)", 8)
     hw("M4 heat-set insert (chest floor)", 8)
     return m
@@ -185,8 +186,8 @@ def waist_mate() -> cq.Solid:
 def yaw_sleeve(side) -> cq.Solid:
     """Dark collar round the hip-yaw drive, under the waist (base link, static)."""
     y = HIP_Y
-    s = cut(cyl_between("z", (HIP_X, y), 669.0, PELVIS_BOT + 3, 92.0),
-            cyl_between("z", (HIP_X, y), 660.0, PELVIS_BOT + 10, 84.0))
+    s = cut(cyl_between("z", (HIP_X, y), (669.0 + HZ), PELVIS_BOT + 3, 92.0),
+            cyl_between("z", (HIP_X, y), (660.0 + HZ), PELVIS_BOT + 10, 84.0))
     return s
 
 
@@ -195,8 +196,8 @@ def yaw_sleeve(side) -> cq.Solid:
 def yaw_plate() -> cq.Solid:
     """hip_yaw link: output disc under the yaw drive, bridged outboard to the glute (PETG-CF)."""
     y = HIP_Y
-    p = cyl_between("z", (HIP_X, y), 662.0, 668.0, 86.0)
-    bridge = box(ROLL_CAN_X0 + 4, HIP_X - 30, y + 24, y + 45, 662.0, 668.0)
+    p = cyl_between("z", (HIP_X, y), (662.0 + HZ), (668.0 + HZ), 86.0)
+    bridge = box(ROLL_CAN_X0 + 4, HIP_X - 30, y + 24, y + 45, (662.0 + HZ), (668.0 + HZ))
     hw("M4x10 socket head (yaw plate)", 8)
     return fuse(p, bridge)
 
@@ -213,8 +214,8 @@ def glute() -> cq.Solid:
     st = [(xf, 44.0), (xf - 30, 45.0), (xf - 44, 42.0), (xf - 52, 34.0), (xf - 56, 22.0)]
     body = _xloft(st, y, ROLL_Z)
     body = cut(body, _xloft([(xf + 1, 41.6), (xf - 30, 42.6), (xf - 44, 39.6), (xf - 51, 31.6), (xf - 53.5, 19.6)], y, ROLL_Z))
-    body = cut(body, box(-300, 300, -300, 300, 668.0 - 0.5, 900))  # under the yaw plate line
-    body = cut(body, cyl_between("z", (HIP_X, y), 600, 700, 98.0))  # clear of the yaw collar
+    body = cut(body, box(-300, 300, -300, 300, (668.0 + HZ) - 0.5, 900))  # under the yaw plate line
+    body = cut(body, cyl_between("z", (HIP_X, y), (600 + HZ), (700 + HZ), 98.0))  # clear of the yaw collar
     return body
 
 
@@ -222,9 +223,9 @@ def roll_bracket() -> cq.Solid:
     """hip_roll link: L bracket from the roll output (behind) to the pitch output (inboard), PETG-CF."""
     y = HIP_Y
     xb = ROLL_CAN_X0 + 4.0
-    rear = rrect(xb + 2.5, y - 6, 610.0, 659.0, 5, 72, 10)
-    side = _fillet(box(xb, HIP_X + 30, 29.0, 35.0, 560.0, 640.0), 2.0)
-    web = box(xb, xb + 5, 29.0, 42.0, 610.0, 650.0)
+    rear = rrect(xb + 2.5, y - 6, (610.0 + HZ), (659.0 + HZ), 5, 72, 10)
+    side = _fillet(box(xb, HIP_X + 30, 29.0, 35.0, (560.0 + HZ), (640.0 + HZ)), 2.0)
+    web = box(xb, xb + 5, 29.0, 42.0, (610.0 + HZ), (650.0 + HZ))
     disc = cyl_between("y", (HIP_X, HIP_PITCH_Z), 34.0, 42.0, 40.0)
     hw("M4x10 socket head (roll bracket)", 12)
     return fuse(rear, side, web, disc)
@@ -233,7 +234,7 @@ def roll_bracket() -> cq.Solid:
 def hip_cover() -> cq.Solid:
     """hip_roll link: smooth skin pad over the inboard face of the roll bracket, so the crotch reads as shell.
     2.5 mm, prints flat on its back face; two M3 into heat-set inserts in the bracket side plate."""
-    x0, x1, z0, z1 = -48.0, 42.0, 556.0, 652.0
+    x0, x1, z0, z1 = -48.0, 42.0, (556.0 + HZ), (652.0 + HZ)
     pad = (cq.Workplane("XY").placeSketch(
         cq.Sketch().rect(x1 - x0, z1 - z0).vertices().fillet(30.0),
         cq.Sketch().rect(x1 - x0 - 6, z1 - z0 - 6).vertices().fillet(27.0).moved(cq.Location(cq.Vector(0, 0, 2.5))))
@@ -424,7 +425,7 @@ def bought() -> list[Bought]:
     out += V.boughts("power_board", pb, "base", "base", "electronics", 60, "powerboard")
     imu = V.place(V.small_board(25.6, 22.7), (-38.0, 0, bot + 24), xdir=(1, 0, 0), zdir=(0, 0, 1))
     out += V.boughts("imu", imu, "base", "base", "electronics", 8, "bno085")
-    es = V.place(V.estop(), (-56.0, 0, top - 22), xdir=(0, 1, 0), zdir=(-1, 0, 0))
+    es = V.place(V.estop(), (-51.0, 0, top - 22), xdir=(0, 1, 0), zdir=(-1, 0, 0))
     out += V.boughts("estop", es, "base", "base", "electronics", 40, "estop")
     rocker = fuse(box(-56, -36, 80, 103, bot + 8, bot + 24), box(-54, -38, 103, 104.5, bot + 10, bot + 22))
     out.append(Bought("main_switch", rocker, "base", "base", "electronics", 25, "rocker", "black"))

@@ -28,7 +28,7 @@ HWALL = 2.5
 # opening below the eye plate). The frame plate is the head's floor: it sits 8 mm up
 # inside the shell skirt, and 4 screws go up through it into the shell.
 HCHAMF_TOP, HCHAMF_BOT = 20.0, 1.5
-SHELL_Z0 = HZ0 + 1.0  # skirt 1 mm shorter than the old floor, so the square bottom edge keeps the old chin clearance
+SHELL_Z0 = HZ0 + 1.0 - 18.0  # Rev E: skirt 18 mm lower, hides the neck (head ~142 mm chin to crown, 12%)  # skirt 1 mm shorter than the old floor, so the square bottom edge keeps the old chin clearance
 FRAME_Z = (SH + 112.0, SH + 116.0)
 FLOOR = dict(lx=P.HEAD_D - 2 * HWALL - 1.0, ly=P.HEAD_W - 2 * HWALL - 1.0, r=HR - HWALL - 0.5)  # 0.5 mm inside the wall
 FLOOR_BOSS_H = 12.0  # shell corbel height above the frame plate
@@ -141,8 +141,9 @@ def _corbel(x, sy) -> cq.Shape:
 # Faceless rounded head: superellipse sections (z, a = half depth, b = half width, n), round crown.
 # The crown roll-off stays at or under 45 degrees so the shell prints crown-down with no support.
 # Rev E: smaller helmet, 140 wide x 114 deep x 121 tall (was 176 x 120 x 141), rounder sections.
-HEAD_SECS = [(SHELL_Z0, 64.0, 70.0, 3.0), (SH + 150.0, 65.0, 71.0, 2.8), (SH + 190.0, 64.0, 70.0, 2.6),
-             (SH + 206.0, 59.0, 64.0, 2.4), (SH + 218.0, 52.0, 57.0, 2.3), (SH + 228.0, 44.0, 50.0, 2.2)]
+HEAD_SECS = [(SHELL_Z0, 62.0, 60.0, 2.6), (SH + 112.0, 63.0, 69.0, 2.8), (SH + 150.0, 65.0, 71.0, 2.8),
+             (SH + 190.0, 64.0, 70.0, 2.6), (SH + 206.0, 59.0, 64.0, 2.4), (SH + 218.0, 52.0, 57.0, 2.3),
+             (SH + 228.0, 44.0, 50.0, 2.2)]  # egg: narrow chin, full at the eyes, round crown
 HEAD_DX = -8.0  # Rev E: helmet grows 16 mm at the back only (egg plan, 130 deep); face stays put
 # Face window: the visor wraps the whole front (rounded rectangle seen from the front).
 FACE = dict(w=110.0, z0=SH + 122.0, z1=SH + 203.0, r=28.0, x0=HCX + 28.0)
@@ -230,7 +231,6 @@ def ear(sy) -> cq.Shape:
 
 def parts() -> list[Part]:
     out = [
-        Part("neck_cover", neck_cover(), "head_pan", "head", color="skin", note="Slim neck sleeve, 2.5 mm wall. Slides up over the yoke; 2 M3."),
         Part("neck_yoke", neck_yoke(), "head_pan", "head", color="skin",
              note="Pan horn below, tilt servo cradle above, and the neck collar printed on (hides the pan horn). "
                   "Prints on the disc and collar rim; support under the cradle."),
