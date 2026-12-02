@@ -608,14 +608,14 @@ def parts(side: str) -> list[Part]:
     add("forearm_a", split_one(fa, box(-500, X0, -500, 500, -500, 2000), "forearm_a"), "link4", color="shell")
     add("forearm_b", split_one(fa, box(X0, 500, -500, 500, -500, 2000), "forearm_b"), "link4", color="shell")
     add("wrist", wrist(), "link5", color="shell", note="J5 horn and idler, holds J6. Camera cable enters the skirt at the back.")
-    add("palm", palm(), "link6", color="shell", note="J6 horn on top, J7 inside, rack channels, camera shroud (28 mm pitch) and lid inserts. Print with the horn disc down.")
+    add("palm", palm(), "link6", color="frame", note="J6 horn on top, J7 inside, rack channels, camera shroud (28 mm pitch) and lid inserts. Print with the horn disc down.")
     add("pinion", pinion(), "link6", color="frame", note="16T module-1.5 involute on the J7 horn. 100% PETG, or use a bought metal pinion of the same size.")
     add("rack_a", rack(1), "link7", color="dark", note="PETG rack and drop. Slides in from the +y end.")
     add("rack_b", rack(-1), "link8", color="dark", note="PETG rack and drop. Slides in from the -y end.")
     add("finger_a", finger(1), "link7", color="dark", material="TPU", note="TPU 95A, 34 mm curved pad, fingernail, FSR 402 pocket. Print pad-up, 100%, no supports.")
     add("finger_b", finger(-1), "link8", color="dark", material="TPU", note="TPU 95A, 34 mm curved pad, fingernail, FSR 402 pocket.")
-    add("hand_cover", hand_cover(), "link6", color="shell", note="Smooth hand shell over the palm and finger roots. Prints top-down, no supports. Four M3x8.")
-    add("palm_lid", palm_lid(), "link6", color="shell", note="Covers the pinion. Print skin-down. Four M3x8 into the palm. No glue.")
+    add("hand_cover", hand_cover(), "link6", color="frame", note="Smooth hand shell over the palm and finger roots. Prints top-down, no supports. Four M3x8.")
+    add("palm_lid", palm_lid(), "link6", color="frame", note="Covers the pinion. Print skin-down. Four M3x8 into the palm. No glue.")
     import arm_covers
 
     for name, solid, link, note in arm_covers.parts_left():
