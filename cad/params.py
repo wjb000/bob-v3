@@ -61,7 +61,7 @@ ESTOP_HOLE = 22.5  # 22 mm panel e-stop, on the back
 
 # ---------------------------------------------------------------- actuators per joint (cad/cycloid.py)
 ACT = {
-    "hip_roll": "c80", "hip_yaw": "c65", "hip_pitch": "c80", "knee": "c80", "ankle_pitch": "c65", "ankle_roll": "c50",
+    "hip_roll": "c80", "hip_yaw": "c50", "hip_pitch": "c80", "knee": "c80", "ankle_pitch": "c65", "ankle_roll": "c50",
     "waist_yaw": "c65", "shoulder_pitch": "c65", "shoulder_roll": "c65", "upper_arm_yaw": "c50", "elbow": "c50",
 }
 
@@ -84,20 +84,33 @@ PLATE = 5.0  # every actuator mount plate and output plate
 GAP = 2.0  # running clearance between parts that move against each other
 
 # ---------------------------------------------------------------- legs (left; the right mirrors y)
-HIP_Y = 85.0  # leg plane: hip yaw axis, knee, ankle, foot centre
-SHANK = 300.0  # knee axis to ankle axis
-THIGH = 300.0  # hip pitch axis to knee axis
+#
+# BHL's actuators and direct-drive layout, with the hip order of the Unitree G1 / H1 and Booster T1:
+# hip pitch first (its drum sits in the side of the pelvis), then hip roll (a horizontal drum under the hip),
+# then hip yaw (a vertical drum inside the thigh). Nothing sticks out behind the hips, and the roll and yaw
+# drums fill the upper thigh, the Optimus / Figure / R1 silhouette.
+HIP_Y = 72.0  # leg plane: hip roll and yaw axes, foot centre
+THIGH = 320.0  # hip pitch axis to knee axis
+SHANK = 280.0  # knee axis to ankle axis
 ANKLE_Z = 72.0
 KNEE_Z = ANKLE_Z + SHANK
 HIP_Z = KNEE_Z + THIGH  # hip pitch axis
 
-# Hip pitch: rear inboard on the yaw link, output outboard to the thigh.
-HP_FACE_Y = HIP_Y + 40.0
+# Hip pitch: rear inboard on the pelvis, output outboard to the roll bracket.
+HP_FACE_Y = HIP_Y + 57.0
 HP_REAR_Y = HP_FACE_Y - L("hip_pitch")
-THIGH_PLATE_Y = (HP_FACE_Y + FL("hip_pitch"), HP_FACE_Y + FL("hip_pitch") + PLATE)
-# Knee: rear outboard on the thigh (same plate plane as the hip), output inboard to the shank.
-KN_REAR_Y = THIGH_PLATE_Y[0]
+ROLL_PLATE_Y = (HP_FACE_Y + FL("hip_pitch"), HP_FACE_Y + FL("hip_pitch") + PLATE)
+# Hip roll: axis x under the hip pitch drum, output forward to the yaw bracket, rear cap on the roll bracket.
+HR_Z = HIP_Z - RH("hip_pitch") - 4.0 - RH("hip_roll")
+HR_FACE_X = 40.0
+HR_REAR_X = HR_FACE_X - L("hip_roll")
+# Hip yaw: axis z on the leg plane under the roll drum, rear up on the yaw bracket's shelf, output down to the thigh.
+HY_REAR_Z = HR_Z - RH("hip_roll") - 3.0 - PLATE
+HY_FACE_Z = HY_REAR_Z - L("hip_yaw")
+# Knee: rear outboard on the thigh bracket, output inboard to the shank.
+KN_REAR_Y = HIP_Y + 46.0
 KN_FACE_Y = KN_REAR_Y - L("knee")
+THIGH_PLATE_Y = (KN_REAR_Y, KN_REAR_Y + PLATE)
 SHANK_PLATE_Y = (KN_FACE_Y - FL("knee") - PLATE, KN_FACE_Y - FL("knee"))
 # Ankle pitch: rear inboard on the shank (same plate plane as the knee), output outboard to the ankle link.
 AP_REAR_Y = SHANK_PLATE_Y[1]
@@ -107,21 +120,13 @@ ANKLE_PLATE_Y = (AP_FACE_Y + FL("ankle_pitch"), AP_FACE_Y + FL("ankle_pitch") + 
 AR_FACE_X = RH("ankle_pitch") + GAP + PLATE + FL("ankle_roll") + 1.0
 AR_REAR_X = AR_FACE_X + L("ankle_roll")
 FOOT_PLATE_X = (AR_FACE_X - FL("ankle_roll") - PLATE, AR_FACE_X - FL("ankle_roll"))
-# Hip yaw: axis z on the leg plane, output down to the yaw link, rear up to the roll link.
-HY_FACE_Z = HIP_Z + RH("hip_pitch") + PLATE + FL("hip_yaw") + 0.5
-HY_REAR_Z = HY_FACE_Z + L("hip_yaw")
-# Hip roll: axis x behind the hip, output forward, level with the middle of the yaw drum.
-HR_Z = (HY_FACE_Z + HY_REAR_Z) / 2.0 + 8.0  # 8 mm up: a fully yawed hip pitch drum passes under the roll drum
-HR_FACE_X = -(RH("hip_yaw") + GAP + PLATE + FL("hip_roll"))
-HR_REAR_X = HR_FACE_X - L("hip_roll")
-# Waist: axis z on the centre line, rear on the pelvis deck, output up to the torso.
-WAIST_REAR_Z = HR_Z + 65.0  # above every reach of the roll links (export.py checks the hip roll limits)
+# Waist: axis z on the centre line, on a column that rises from the pelvis block; output up to the torso.
+WAIST_REAR_Z = HIP_Z + 173.5
 WAIST_FACE_Z = WAIST_REAR_Z + L("waist_yaw")
 TORSO_Z0 = WAIST_FACE_Z + FL("waist_yaw")  # bottom of the torso frame
 
 FOOT = dict(x0=-95.0, x1=160.0, hw=50.0, sole=(6.0, 20.0), pad=(0.0, 6.0), split_x=78.0)
-THIGH_TUBE = dict(x=0.0, y=HIP_Y + 27.0)  # square tube centre
-SHANK_TUBE = dict(x=0.0, y=HIP_Y - 27.0)
+SHANK_TUBE = dict(x=0.0, y=SHANK_PLATE_Y[1] + 15.0)  # square tube centre
 
 # ---------------------------------------------------------------- torso and arms (left)
 SHOULDER_X = 0.0
@@ -161,7 +166,7 @@ LIMITS = {
     "hip_roll": (-0.30, 0.55),  # positive swings the leg out
     "hip_yaw": (-0.6, 0.6),
     "hip_pitch": (-1.75, 0.7),  # negative lifts the knee forward; the thigh cover meets the yaw drum past -1.8
-    "knee": (0.0, 2.1),  # positive folds the shank back; the covers meet past 2.1
+    "knee": (0.0, 2.0),  # positive folds the shank back; the calf meets the thigh shell past 2.0
     "ankle_pitch": (-0.8, 0.7),  # negative lifts the toe
     "ankle_roll": (-0.30, 0.30),
     "head_pan": (-0.9, 0.9),
@@ -183,14 +188,12 @@ def shoulder_z(lift_mm: float = 0.0) -> float:
 
 def check() -> None:
     errs = []
-    if HY_REAR_Z + PLATE > WAIST_REAR_Z - PLATE - 10:
-        errs.append("hip roll links reach the pelvis deck")
-    if THIGH_TUBE["y"] + TUBE / 2 > THIGH_PLATE_Y[0]:
-        errs.append("thigh tube outside the thigh plate")
+    if HR_Z + RH("hip_roll") > HIP_Z - RH("hip_pitch") - 3:
+        errs.append("hip roll drum under the pitch drum: no gap")
+    if HY_FACE_Z - FL("hip_yaw") - PLATE < KNEE_Z + RH("knee") + 10:
+        errs.append("knee drum reaches the thigh bracket's top disc")
     if SHANK_TUBE["y"] - TUBE / 2 < SHANK_PLATE_Y[1]:
         errs.append("shank tube inside the shank plate")
-    if KNEE_Z + RH("knee") + 30 > HIP_Z - RH("hip_pitch"):
-        errs.append("no room for the thigh tube clamps")
     if ANKLE_Z + RH("ankle_pitch") + 30 > KNEE_Z - RH("knee"):
         errs.append("no room for the shank tube clamps")
     if ANKLE_Z - RH("ankle_pitch") < FOOT["sole"][1] + 3:

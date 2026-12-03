@@ -1,17 +1,17 @@
-"""Six-axis leg, after the Berkeley Humanoid Lite. Built as the left leg; the right is a mirror.
+"""Six-axis leg: Berkeley Humanoid Lite actuators, Unitree G1 / H1 hip order. Built as the left leg; the right mirrors.
 
-    hip_roll     c80  axis X  pelvis -> hip_roll link   drum behind the hip, output forward
-    hip_yaw      c65  axis Z  hip_roll -> hip_yaw       drum above the hip, output down
-    hip_pitch    c80  axis Y  hip_yaw -> thigh          rear inboard, output outboard
-    knee         c80  axis Y  thigh -> shank            rear outboard, output inboard
-    ankle_pitch  c65  axis Y  shank -> ankle            rear inboard, output outboard
-    ankle_roll   c50  axis X  ankle -> foot             drum on the instep, output back to the foot plate
+    hip_pitch    c80  axis Y  pelvis -> roll bracket   drum in the side of the pelvis, output outboard
+    hip_roll     c80  axis X  roll bracket -> yaw bracket   horizontal drum under the hip, output forward
+    hip_yaw      c50  axis Z  yaw bracket -> thigh     vertical drum inside the upper thigh, output down
+    knee         c80  axis Y  thigh -> shank           rear outboard, output inboard
+    ankle_pitch  c65  axis Y  shank -> ankle           rear inboard, output outboard
+    ankle_roll   c50  axis X  ankle -> foot            drum on the instep, output back to the foot plate
 
-The parent of every joint holds the actuator by its rear cap, the child bolts to the output flange
-(cycloid.rear_mount / cycloid.out_plate). The sides alternate down the leg, so the thigh lives on the
-outboard plane and the shank on the inboard plane and they pass each other when the knee folds.
-The long spans are a 20 x 20 aluminium square tube in two printed clamps; a smooth two-piece cover
-hides each tube. The drums stay exposed, dark, the way BHL, Optimus and the R1 show their joints.
+Every joint is driven directly by a printed cycloid (cad/cycloid.py), as on BHL. The parent of every joint
+holds the actuator by its rear cap, the child bolts to the output flange. Putting hip pitch first and yaw
+last (the order of the G1, H1 and Booster T1) keeps the pelvis compact: no drum sits behind the hips, and the
+roll and yaw drums live inside a full white upper-thigh shell. The shank is a 20 x 20 aluminium tube in two
+printed clamps under a calf shell; the feet get white shoe uppers.
 """
 
 from __future__ import annotations
@@ -43,14 +43,14 @@ def up_frame(zdir):
 
 # Actuator frames, left leg: (joint, origin of the output face, output direction)
 FRAMES = {
+    "hip_pitch": ((0.0, P.HP_FACE_Y, P.HIP_Z), (0, 1, 0)),
     "hip_roll": ((P.HR_FACE_X, Y, P.HR_Z), (1, 0, 0)),
     "hip_yaw": ((0.0, Y, P.HY_FACE_Z), (0, 0, -1)),
-    "hip_pitch": ((0.0, P.HP_FACE_Y, P.HIP_Z), (0, 1, 0)),
     "knee": ((0.0, P.KN_FACE_Y, P.KNEE_Z), (0, -1, 0)),
     "ankle_pitch": ((0.0, P.AP_FACE_Y, P.ANKLE_Z), (0, 1, 0)),
     "ankle_roll": ((P.AR_FACE_X, Y, P.ANKLE_Z), (-1, 0, 0)),
 }
-CHAIN = [("hip_roll", "pelvis", "hip_roll"), ("hip_yaw", "hip_roll", "hip_yaw"), ("hip_pitch", "hip_yaw", "thigh"),
+CHAIN = [("hip_pitch", "pelvis", "hip_pitch"), ("hip_roll", "hip_pitch", "hip_roll"), ("hip_yaw", "hip_roll", "thigh"),
          ("knee", "thigh", "shank"), ("ankle_pitch", "shank", "ankle"), ("ankle_roll", "ankle", "foot")]
 
 
@@ -91,59 +91,94 @@ def _cover_inserts(cx, cy, z, sign):
 
 # ---------------------------------------------------------------- links
 
-def hip_roll_link() -> cq.Shape:
-    """Output of the roll drum (a plate at x -52..-47) to the top of the yaw drum."""
-    plate, holes = _out("hip_roll")
-    top, top_holes, _ = _rear("hip_yaw")
+ROLL_BAR_Z = (P.HR_Z + 44.0, P.HR_Z + 58.0)  # over the thigh shell's top rim, clear of every angle it sweeps
+
+
+def roll_bracket() -> cq.Shape:
+    """Hip pitch output (outboard disc) down a strap, then back along a bar over the thigh shell and in to the
+    roll drum's rear cap. The bar stays more than 61 mm from both the pitch and the roll axis wherever the
+    shorts and the thigh shell can reach it."""
+    disc, holes = _out("hip_pitch", d=70.0)
+    back, back_holes, _ = _rear("hip_roll")
+    y0, y1 = P.ROLL_PLATE_Y
+    z0, z1 = ROLL_BAR_Z
+    xb = P.HR_REAR_X - P.PLATE - 8.0
+    strap = box(-26, 26, y0, y1, z0, P.HIP_Z)
+    run = box(xb, 26, y0, y1, z0, z1)
+    cross = box(xb, P.HR_REAR_X, Y - 20.0, y1, z0, z1)
+    s = fuse(disc, back, strap, run, cross)
+    return cut(s, holes, back_holes, _keep("hip_roll"))
+
+
+def yaw_bracket() -> cq.Shape:
+    """Hip roll output (a plate in front of the roll drum) down to a shelf over the yaw drum's rear cap."""
+    plate, holes = _out("hip_roll", d=76.0)
+    shelf, shelf_holes, _ = _rear("hip_yaw")
     x0 = P.HR_FACE_X + P.FL("hip_roll")
     x1 = x0 + P.PLATE
     z_top = P.HY_REAR_Z + P.PLATE
-    web = box(x0, x1, Y - 30, Y + 30, P.HR_Z, z_top)
-    bridge = box(x0, 0.0, Y - 30, Y + 30, P.HY_REAR_Z, z_top)
-    gusset = box(x0, -P.RH("hip_yaw") - P.GAP, Y - 6, Y + 6, P.HR_Z + 20, z_top)
-    s = fuse(plate, top, web, bridge, gusset)
-    pilots = [cyl((x, y, P.HY_REAR_Z - 1), "z", 2.6, P.PLATE + 2) for x, y in HIP_SCREWS]
-    return cut(s, holes, top_holes, _keep("hip_yaw"), *pilots)
+    web = box(x0, x1, Y - 28, Y + 28, P.HY_REAR_Z, P.HR_Z)
+    tie = box(P.RH("hip_yaw") - 8, x1, Y - 28, Y + 28, P.HY_REAR_Z, z_top)
+    s = fuse(plate, shelf, web, tie)
+    tools = [holes, shelf_holes, _keep("hip_yaw")]
+    tools += [cyl_between("x", (y, z), x0 - 1, x1 + 1, 2.6) for y, z in THIGH_COVER_SCREWS]
+    return cut(s, *tools)
 
 
-def hip_yaw_link() -> cq.Shape:
-    """Yaw output (a disc under the yaw drum) down the inboard side to the hip pitch drum's rear cap."""
-    top, top_holes = _out("hip_yaw", d=P.RH("hip_yaw") * 2)
-    side, side_holes, _ = _rear("hip_pitch")
+def thigh_bracket() -> cq.Shape:
+    """Hip yaw output (a disc under the yaw drum) out to the outboard plate that holds the knee drum's rear cap."""
+    disc, holes = _out("hip_yaw", d=74.0)
+    plate, plate_holes, _ = _rear("knee")
+    y0, y1 = P.THIGH_PLATE_Y
     z_top = P.HY_FACE_Z - P.FL("hip_yaw")
-    y0, y1 = P.HP_REAR_Y - P.PLATE, P.HP_REAR_Y
-    web = box(-22, 22, y0, y1, P.HIP_Z, z_top)
-    corner = box(-22, 22, y0, Y - 20, z_top - P.PLATE, z_top)
-    s = fuse(top, side, web, corner)
-    return cut(s, top_holes, side_holes, _keep("hip_pitch"))
+    bridge = box(-22, 22, Y, y1, z_top - P.PLATE, z_top)
+    strap = box(-24, 24, y0, y1, P.KNEE_Z, z_top)
+    s = fuse(disc, plate, bridge, strap)
+    return cut(s, holes, plate_holes, _keep("knee"), cyl((0, Y, z_top - 10), "z", 14, 20))
 
 
-THIGH_UP = (P.HIP_Z - P.RH("hip_pitch") - P.GAP - CLAMP_H, P.HIP_Z - P.RH("hip_pitch") - P.GAP)
-THIGH_LO = (P.KNEE_Z + P.RH("knee") + P.GAP, P.KNEE_Z + P.RH("knee") + P.GAP + CLAMP_H)
+# Upper-thigh shell, on the yaw bracket: round the roll drum's lower half and the yaw drum. Its walls stay
+# 56 mm or more from the roll axis, so the roll drum and the roll bracket's rear plate turn inside it.
+THIGH_TOP = P.HR_Z + 14.0
+THIGH_BOT = P.HY_FACE_Z + 3.0
+THIGH_COVER_SCREWS = [(Y + dy, P.HR_Z - 30.0) for dy in (-18.0, 18.0)]
+
+
+def thigh_sections():
+    # bottom to top (loft_shell opens the first and last sections). Tight corners near the roll drum: the drum
+    # lies along x at full radius for its whole length, so round corners would clip its ends.
+    return [(THIGH_BOT, 0.0, Y, 46.0, 45.0, 26.0),
+            (P.HY_REAR_Z - 20.0, 1.0, Y, 55.0, 54.0, 24.0),
+            (P.HR_Z - 4.0, 2.0, Y, 60.0, 60.0, 18.0),
+            (THIGH_TOP, 2.0, Y, 59.0, 58.5, 18.0)]
+
+
+def thigh_cover(sign: int) -> cq.Shape:
+    secs = thigh_sections()
+    full = loft_shell(secs, COVER_WALL)
+    outer = loft(secs)
+    half = split_one(full, box(0 if sign > 0 else -200, 200 if sign > 0 else 0, -500, 500, 0, 2000), "thigh_cover")
+    adds, tools = [], []
+    # side seams: two bolts across x = 0 near the bottom, in bosses on the inner wall
+    from lib import clam_bolt
+    for dy in (-44.0, 44.0):
+        b, t = clam_bolt("x", (0.0, Y + dy, THIGH_BOT + 22.0), 8.0)
+        y0, y1 = (Y + dy - 5, Y + dy + 65) if dy > 0 else (Y + dy - 65, Y + dy + 5)  # boss out to the wall
+        bx = box(-8, 8, y0, y1, THIGH_BOT + 17, THIGH_BOT + 27)
+        adds.append(fuse(b, bx).intersect(outer).intersect(box(0 if sign > 0 else -9, 9 if sign > 0 else 0, -500, 500, 0, 2000)))
+        tools += t
+    if sign > 0:  # the front half screws to the yaw bracket's front plate
+        x_in = P.HR_FACE_X + P.FL("hip_roll") + P.PLATE
+        for y, z in THIGH_COVER_SCREWS:
+            adds.append(cyl_between("x", (y, z), x_in, 90.0, 10.0).intersect(outer))
+            tools.append(cyl_between("x", (y, z), x_in - 1, 120.0, P.M3))
+            tools.append(cyl_between("x", (y, z), x_in + 6.0, 120.0, 6.4))
+        hw("M3x12 thread-forming (thigh shell)", len(THIGH_COVER_SCREWS))
+    return cut(fuse(half, *adds), *tools)
+
+
 SHANK_UP = (P.KNEE_Z - P.RH("knee") - P.GAP - CLAMP_H, P.KNEE_Z - P.RH("knee") - P.GAP)
 SHANK_LO = (P.ANKLE_Z + 78.0, P.ANKLE_Z + 78.0 + CLAMP_H)  # high enough for the toe-up limit (the roll drum swings up)
-
-
-def thigh_upper() -> cq.Shape:
-    disc, holes = _out("hip_pitch", d=P.RH("hip_pitch") * 2)
-    tx, ty = P.THIGH_TUBE["x"], P.THIGH_TUBE["y"]
-    y1 = P.THIGH_PLATE_Y[1]
-    clamp, tools = _clamp(tx, ty, *THIGH_UP, ty - T / 2 - 4, y1, (THIGH_UP[0] + THIGH_UP[1]) / 2)
-    tie = box(-T + 2, T - 2, P.THIGH_PLATE_Y[0], y1, THIGH_UP[0], P.HIP_Z - 20)
-    s = fuse(disc, clamp, tie)
-    tools += [holes, _cover_inserts(tx, ty, THIGH_UP[0] + 6, 1), _cover_inserts(tx, ty, THIGH_UP[0] + 6, -1)]
-    return cut(s, *tools)
-
-
-def thigh_lower() -> cq.Shape:
-    plate, holes, _ = _rear("knee")
-    tx, ty = P.THIGH_TUBE["x"], P.THIGH_TUBE["y"]
-    y1 = P.THIGH_PLATE_Y[1]
-    clamp, tools = _clamp(tx, ty, *THIGH_LO, ty - T / 2 - 4, y1, (THIGH_LO[0] + THIGH_LO[1]) / 2)
-    tie = box(-T + 2, T - 2, P.THIGH_PLATE_Y[0], y1, P.KNEE_Z + 20, THIGH_LO[1])
-    s = fuse(plate, clamp, tie)
-    tools += [holes, _keep("knee"), _cover_inserts(tx, ty, THIGH_LO[1] - 6, 1), _cover_inserts(tx, ty, THIGH_LO[1] - 6, -1)]
-    return cut(s, *tools)
 
 
 def shank_upper() -> cq.Shape:
@@ -247,20 +282,12 @@ def pad(part: str) -> cq.Shape:
 
 # ---------------------------------------------------------------- covers (cosmetic, the "white" parts)
 
-def thigh_sections():
-    z0, z1 = THIGH_LO[0] + 9.0, THIGH_UP[1] - 3.0
-    cy = Y + 12.0
-    return [(z0, 2.0, cy, 34.0, 42.0, 22.0),
-            ((z0 + z1) / 2, -1.0, cy, 45.0, 45.0, 26.0),
-            (z1, 0.0, cy, 48.0, 46.0, 28.0)]
-
-
 def shank_sections():
     z0, z1 = SHANK_LO[0] + 4.0, SHANK_UP[1] - 3.0
-    cy = Y - 12.0
+    cy = P.SHANK_TUBE["y"] + 14.0
     return [(z0, -4.0, cy, 32.0, 40.0, 18.0),
-            (z0 + 0.62 * (z1 - z0), -9.0, cy, 43.0, 44.0, 24.0),
-            (z1, 0.0, cy, 37.0, 42.0, 24.0)]
+            (z0 + 0.60 * (z1 - z0), -9.0, cy, 45.0, 46.0, 26.0),
+            (z1, -1.0, cy, 37.0, 44.0, 24.0)]
 
 
 def _cover_half(secs, sign, clamps, tube):
@@ -282,16 +309,33 @@ def _cover_half(secs, sign, clamps, tube):
 
 
 def covers():
-    tt = (P.THIGH_TUBE["x"], P.THIGH_TUBE["y"])
     st = (P.SHANK_TUBE["x"], P.SHANK_TUBE["y"])
-    th_boss = (THIGH_UP[0] + 6, THIGH_LO[1] - 6)
     sh_boss = (SHANK_UP[0] + 6, SHANK_LO[1] - 6)
     return {
-        "thigh_cover_f": (_cover_half(thigh_sections(), 1, th_boss, tt), "thigh"),
-        "thigh_cover_b": (_cover_half(thigh_sections(), -1, th_boss, tt), "thigh"),
         "shank_cover_f": (_cover_half(shank_sections(), 1, sh_boss, st), "shank"),
         "shank_cover_b": (_cover_half(shank_sections(), -1, sh_boss, st), "shank"),
     }
+
+
+SHOE = dict(z0=P.FOOT["sole"][1], z1=P.FOOT["sole"][1] + 18.0, wall=3.0)
+
+
+def shoe(part: str) -> cq.Shape:
+    """White shoe upper: a rim round the sole's edge, glued on, the Figure 03 sneaker."""
+    sh = SHOE
+    outer = _sole_outline(sh["z0"], sh["z1"])
+    inner = _sole_outline(sh["z0"] - 1, sh["z1"] + 1, inset=sh["wall"])
+    rim = outer.cut(inner)
+    top = _sole_outline(sh["z1"] - 4, sh["z1"], inset=0.0).cut(_sole_outline(sh["z1"] - 5, sh["z1"] + 1, inset=sh["wall"] + 7))
+    s = fuse(rim, top)
+    sx = P.FOOT["split_x"]
+    region = box(-500, sx - 0.3, -500, 500, -10, 200) if part == "heel" else box(sx + 0.3, 500, -500, 500, -10, 200)
+    # leave the instep open over the foot frame's flange and plate
+    f = FOOT_FLANGE
+    s = s.cut(box(f["x0"] - 2, f["x1"] + 2, Y - f["hw"] - 2, Y + f["hw"] + 2, sh["z0"] - 1, sh["z1"] + 1))
+    # ankle opening: no rim within 50 mm of the pitch axis, so the drum and its discs clear it at every foot angle
+    s = s.cut(cyl_between("y", (0.0, P.ANKLE_Z), -300, 300, 100.0))
+    return split_one(s, region, f"shoe_{part}")
 
 
 # ---------------------------------------------------------------- caps (white, the Optimus / R1 joint covers)
@@ -313,24 +357,6 @@ def knee_cap() -> cq.Shape:
     return cut(s, *tools)
 
 
-# Hip cap: rides on the roll link, round the yaw drum's front and outboard side, below the roll link's top plate.
-HIP_CAP = dict(r_in=P.RH("hip_yaw") + 4.0, r_out=P.RH("hip_yaw") + 7.5, a0=-120.0, a1=130.0,
-               z0=P.HY_FACE_Z + 2.0, z1=P.HY_REAR_Z + P.PLATE + 3.0)
-HIP_SCREWS = [(36 * math.cos(math.radians(b)), Y + 36 * math.sin(math.radians(b))) for b in (30.0, 90.0)]  # between the cap screws
-
-
-def hip_cap() -> cq.Shape:
-    c = HIP_CAP
-    ax = dict(ref=(1, 0, 0), side=(0, 1, 0))
-    shell = arc_shell("z", (0, Y, 0), c["r_in"], c["r_out"], c["a0"], c["a1"], c["z0"], P.HY_REAR_Z, **ax)
-    ring = arc_shell("z", (0, Y, 0), 30.0, c["r_out"], c["a0"], c["a1"], P.HY_REAR_Z + P.PLATE + 0.01, c["z1"], **ax)
-    skirt = arc_shell("z", (0, Y, 0), c["r_in"], c["r_out"], c["a0"], c["a1"], P.HY_REAR_Z - 0.01, c["z1"], **ax)
-    s = fuse(shell, ring, skirt)
-    tools = [cyl((x, y, P.HY_REAR_Z), "z", P.M3, 20) for x, y in HIP_SCREWS]
-    hw("M3x10 thread-forming (hip cap)", len(HIP_SCREWS))
-    return cut(s, *tools)
-
-
 # ---------------------------------------------------------------- assembly
 
 def _m(side):
@@ -344,10 +370,12 @@ def parts(side: str) -> list[Part]:
     def add(name, solid, link, **kw):
         out.append(Part(f"{name}_{side}", m(solid), f"{side}_{link}", "leg", **kw))
 
-    add("hip_roll_link", hip_roll_link(), "hip_roll", color="frame", note="Roll output to the top of the yaw drum. 5 walls, 40%.")
-    add("hip_yaw_link", hip_yaw_link(), "hip_yaw", color="frame", note="Yaw output down the inboard side to the hip pitch drum.")
-    add("thigh_upper", thigh_upper(), "thigh", color="frame", note="Hip pitch output and the top tube clamp.")
-    add("thigh_lower", thigh_lower(), "thigh", color="frame", note="Knee rear cap and the bottom tube clamp.")
+    add("roll_bracket", roll_bracket(), "hip_pitch", color="frame", note="Hip pitch output, down the outside and round the back to the roll drum's cap. 5 walls, 40%.")
+    add("yaw_bracket", yaw_bracket(), "hip_roll", color="frame", note="Roll output plate and the shelf over the yaw drum.")
+    add("thigh_bracket", thigh_bracket(), "thigh", color="frame", note="Yaw output to the knee drum's rear cap.")
+    add("thigh_shell_f", thigh_cover(1), "hip_roll", color="shell", walls=3, infill=15,
+        note="Front half of the upper-thigh shell. Two screws into the yaw bracket, two seam bolts to the back half.")
+    add("thigh_shell_b", thigh_cover(-1), "hip_roll", color="shell", walls=3, infill=15, note="Back half of the upper-thigh shell.")
     add("shank_upper", shank_upper(), "shank", color="frame", note="Knee output and the top tube clamp.")
     add("shank_lower", shank_lower(), "shank", color="frame", note="Ankle pitch rear cap and the bottom tube clamp.")
     add("ankle_link", ankle_link(), "ankle", color="frame", note="Ankle pitch output forward to the roll drum on the instep.")
@@ -356,10 +384,11 @@ def parts(side: str) -> list[Part]:
     add("sole_toe", sole("toe"), "foot", color="dark", note="5 walls, 30%.")
     add("tread_heel", pad("heel"), "foot", color="rubber", material="TPU", note="TPU 95A, glued under the sole.")
     add("tread_toe", pad("toe"), "foot", color="rubber", material="TPU", note="TPU 95A.")
+    add("shoe_heel", shoe("heel"), "foot", color="shell", walls=3, infill=20, note="White shoe upper, glued round the heel.")
+    add("shoe_toe", shoe("toe"), "foot", color="shell", walls=3, infill=20, note="White shoe upper, glued round the toe.")
     add("knee_cap", knee_cap(), "shank", color="shell", walls=3, infill=15, note="White cover in front of the knee drum. Two screws into the shank's output disc.")
-    add("hip_cap", hip_cap(), "hip_roll", color="shell", walls=3, infill=15, note="White cover round the hip yaw drum. Two screws into the roll link's top plate.")
     for name, (solid, link) in covers().items():
-        add(name, solid, link, color="shell", walls=3, infill=15, note="Cover. Two screws into the tube clamps.")
+        add(name, solid, link, color="shell", walls=3, infill=15, note="Calf shell. Two screws into the tube clamps.")
     out += actuators(side)[0]
     return out
 
@@ -381,8 +410,7 @@ def actuators(side: str):
 def bought(side: str) -> list[Bought]:
     m = _m(side)
     out = list(actuators(side)[1])
-    for name, link, (z0, z1), (tx, ty) in (("thigh_tube", "thigh", (THIGH_LO[0], THIGH_UP[1]), (P.THIGH_TUBE["x"], P.THIGH_TUBE["y"])),
-                                           ("shank_tube", "shank", (SHANK_LO[0], SHANK_UP[1]), (P.SHANK_TUBE["x"], P.SHANK_TUBE["y"]))):
+    for name, link, (z0, z1), (tx, ty) in (("shank_tube", "shank", (SHANK_LO[0], SHANK_UP[1]), (P.SHANK_TUBE["x"], P.SHANK_TUBE["y"])),):
         t = box(tx - T / 2, tx + T / 2, ty - T / 2, ty + T / 2, z0 + 0.5, z1 - 0.5).cut(
             box(tx - T / 2 + 1.5, tx + T / 2 - 1.5, ty - T / 2 + 1.5, ty + T / 2 - 1.5, z0, z1))
         out.append(Bought(f"{name}_{side}", m(t), f"{side}_{link}", "leg", "metal", P.TUBE_KG_M * (z1 - z0 - 1), "tube", look="alu"))
@@ -395,7 +423,7 @@ def _mir_axis(a):
 
 AXES = {"hip_roll": (1, 0, 0), "hip_yaw": (0, 0, 1), "hip_pitch": (0, 1, 0), "knee": (0, 1, 0), "ankle_pitch": (0, 1, 0), "ankle_roll": (1, 0, 0)}
 ANCHORS = {
-    "hip_roll": (P.HR_FACE_X, Y, P.HR_Z), "hip_yaw": (0.0, Y, P.HY_FACE_Z), "hip_pitch": (0.0, Y, P.HIP_Z),
+    "hip_pitch": (0.0, Y, P.HIP_Z), "hip_roll": (P.HR_FACE_X, Y, P.HR_Z), "hip_yaw": (0.0, Y, P.HY_FACE_Z),
     "knee": (0.0, Y, P.KNEE_Z), "ankle_pitch": (0.0, Y, P.ANKLE_Z), "ankle_roll": (P.AR_FACE_X, Y, P.ANKLE_Z),
 }
 

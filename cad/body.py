@@ -18,7 +18,7 @@ import cadquery as cq
 
 import cycloid as C
 import params as P
-from lib import (Bought, Joint, Part, box, clam_bolt, cut, cyl, cyl_between, fuse, hw, loft, loft_shell, rrect,
+from lib import (Bought, Joint, Part, arc_shell, box, clam_bolt, cut, cyl, cyl_between, fuse, hw, loft, loft_shell, rrect,
                  rrect_shell, split_one)
 from leg import FRAMES as LEG_FRAMES, up_frame
 
@@ -42,8 +42,8 @@ def _mx(z):
     return x
 
 
-def roll_frames():
-    f = LEG_FRAMES["hip_roll"]
+def pitch_frames():
+    f = LEG_FRAMES["hip_pitch"]
     return {"l": f, "r": _mir(f)}
 
 
@@ -67,75 +67,88 @@ def _out(k, f, side="l", **kw):
 
 
 # ---------------------------------------------------------------- pelvis
+#
+# A compact block between the two hip pitch drums' rear caps, and a hollow column up to the waist drum's
+# deck (the IMU sits inside it, on the hip centre). Nothing behind the hips: the roll and yaw drums are in
+# the thighs. A black "shorts" shell wraps the pitch drums and the column, the Optimus / Figure pelvis.
 
-SPINE = dict(x0=P.HR_REAR_X - P.PLATE, x1=-40.0, hy=32.0, z0=808.0)
-PELVIS_BOLTS = [("y", (P.HR_REAR_X + 12.0, 0.0, P.HR_Z - 28.0)), ("y", (P.HR_REAR_X + 12.0, 0.0, P.HR_Z + 18.0)),
-                ("y", (-100.0, 0.0, 824.0)), ("y", (-62.0, 0.0, 824.0))]
-SHELL_PADS = [(sy * Y, P.HR_Z) for sy in (1, -1)]  # pelvis cover screws, centre of each roll cap
+BLOCK = dict(hx=34.0, z0=P.HIP_Z - 34.0, z1=P.HIP_Z + 62.0)
+COLUMN = dict(h=30.0, wall=4.0, flange=6.0)
+COLUMN_BOLTS = [(sx * 24.0, sy * 24.0) for sx in (1, -1) for sy in (1, -1)]
+IMU_Z = BLOCK["z1"] + COLUMN["flange"]
 
 
-def pelvis_full() -> cq.Shape:
-    k = P.ACT["hip_roll"]
-    x0, x1 = P.HR_REAR_X - P.PLATE, P.HR_REAR_X
-    rr = P.RH("hip_roll")
+def pelvis_block() -> cq.Shape:
+    k = P.ACT["hip_pitch"]
     adds, tools = [], []
-    for side, f in roll_frames().items():
+    for side, f in pitch_frames().items():
         plate, holes, keep = _rear(k, f, side)
         adds.append(plate)
         tools += [holes, keep]
-    span = Y + rr
-    rear = cq.Workplane("YZ").workplane(offset=x0).center(0, P.HR_Z).sketch().rect(2 * span, 2 * rr).vertices().fillet(rr - 1) \
-        .finalize().extrude(x1 - x0).val()
-    centre = box(x0, x1 + 25.0, -12, 12, P.HR_Z - 38, P.HR_Z + 30)  # boss for the split bolts, between the drums
-    sp = SPINE
-    spine = box(sp["x0"], sp["x1"], -sp["hy"], sp["hy"], sp["z0"], P.WAIST_REAR_Z)
-    spine_web = box(sp["x0"], sp["x0"] + 30, -sp["hy"], sp["hy"], P.HR_Z, sp["z0"] + 1)
-    deck, deck_holes, waist_keep = _rear(P.ACT["waist_yaw"], WAIST)
-    deck_tie = box(-P.RH("waist_yaw") + 2, sp["x1"] + 0.01, -sp["hy"], sp["hy"], P.WAIST_REAR_Z - P.PLATE, P.WAIST_REAR_Z)
-    pads = [cyl((x0 - 8.0, y, z), "x", 14.0, 8.01) for y, z in SHELL_PADS]
-    s = fuse(rear, centre, spine, spine_web, deck, deck_tie, *adds, *pads)
-    tools += [deck_holes, waist_keep]
-    for y, z in SHELL_PADS:
-        tools.append(cyl((x0 - 8.5, y, z), "x", P.M3_INSERT, P.M3_INSERT_DEPTH + 0.5))
-    hw("M3 heat-set insert", len(SHELL_PADS))
-    # IMU pocket on the spine top, behind the waist drum
-    tools.append(box(-120, -92, -14, 14, P.WAIST_REAR_Z - 2.0, P.WAIST_REAR_Z + 1))
+    yi = P.HP_REAR_Y - P.PLATE
+    blk = box(-BLOCK["hx"], BLOCK["hx"], -yi - 0.01, yi + 0.01, BLOCK["z0"], BLOCK["z1"])
+    s = fuse(blk, *adds)
+    tools.append(cyl((0, 0, BLOCK["z0"] - 1), "z", 18, BLOCK["z1"] - BLOCK["z0"] + 2))  # cables to the column
+    for x, y in COLUMN_BOLTS:
+        tools.append(cyl((x, y, BLOCK["z1"] - P.M3_INSERT_DEPTH), "z", P.M3_INSERT, P.M3_INSERT_DEPTH + 0.5))
+    # lighten: front and back pockets
+    for sx in (1, -1):
+        tools.append(box(sx * 14, sx * (BLOCK["hx"] + 1), -yi + 6, yi - 6, BLOCK["z0"] + 8, BLOCK["z1"] - 10))
+    hw("M3 heat-set insert", len(COLUMN_BOLTS))
     return cut(s, *tools)
 
 
-def pelvis_halves():
-    full = pelvis_full()
+def pelvis_column() -> cq.Shape:
+    c = COLUMN
+    z0 = BLOCK["z1"]
+    tube = rrect_shell(0, 0, z0, P.WAIST_REAR_Z - P.PLATE + 0.01, 2 * c["h"], 2 * c["h"], 10, c["wall"], open_top=True, open_bot=True)
+    flange = rrect(0, 0, z0, z0 + c["flange"], 2 * (c["h"] + 4), 2 * (c["h"] + 4), 12)
+    deck, deck_holes, waist_keep = _rear(P.ACT["waist_yaw"], WAIST)
+    s = fuse(tube, flange, deck)
+    tools = [deck_holes, waist_keep, cyl((14, 0, z0 - 1), "z", 14, 10)]  # cable hole beside the IMU
+    for x, y in COLUMN_BOLTS:
+        tools.append(cyl((x, y, z0 - 1), "z", P.M3, 10))
+        tools.append(cyl((x, y, z0 + 3), "z", P.M3_HEAD, 10))
+    tools.append(cyl((0, 0, P.WAIST_REAR_Z - P.PLATE - 1), "z", 18, 10))  # cables up to the waist drum
+    for sx in (1, -1):
+        tools.append(cyl_between("x", (12.0, SHORTS_SCREW_Z), sx * (c["h"] - c["wall"] - 1), sx * (c["h"] + 1), 2.6))
+        tools.append(cyl_between("x", (-12.0, SHORTS_SCREW_Z), sx * (c["h"] - c["wall"] - 1), sx * (c["h"] + 1), 2.6))
+    hw("M3x10 socket head (pelvis column)", len(COLUMN_BOLTS))
+    return cut(s, *tools)
+
+
+SHORTS = dict(r_in=P.RH("hip_pitch") + 4.5, r_out=P.RH("hip_pitch") + 7.0, a0=45.0, a1=198.0, hx=50.0, hy=48.0,
+              z0=P.HIP_Z + P.RH("hip_pitch") + 6.0, z1=P.WAIST_REAR_Z, wall=2.4)  # band: above the drums' mounting plates
+SHORTS_SCREW_Z = P.HIP_Z + 120.0
+
+
+def shorts_half(sign: int) -> cq.Shape:
+    """One side of the black pelvis shell: a band round the column and an arc over the hip pitch drum. The arc
+    stops where the roll drum swings, so the thigh can go from full flexion to full extension."""
+    sh = SHORTS
+    y_arc = (P.HP_REAR_Y - 2.0, P.HP_FACE_Y)
+    # the band flares from the abdomen's outline at the waist out to the hips, over the pitch drums' tops
+    secs = [(sh["z0"], -1.0, 0.0, 58.0, P.HP_FACE_Y - 1.0, 40.0),
+            (sh["z0"] + 0.45 * (sh["z1"] - sh["z0"]), -1.0, 0.0, 56.0, 88.0, 40.0),
+            (sh["z1"], -2.0, 0.0, 58.0, 64.0, 40.0)]
+    band = loft_shell(secs, sh["wall"], open_top=True, open_bot=True)
+    band_outer = loft(secs)
+    arc = arc_shell("y", (0, 0, P.HIP_Z), sh["r_in"], sh["r_out"], sh["a0"], sh["a1"], y_arc[0] - 0.01, y_arc[1],
+                    ref=(1, 0, 0), side=(0, 0, 1))
+    end = arc_shell("y", (0, 0, P.HIP_Z), P.RH("hip_pitch") + 1.0, sh["r_out"], sh["a0"], sh["a1"], y_arc[1] - 2.0, y_arc[1],
+                    ref=(1, 0, 0), side=(0, 0, 1))  # a lip over the drum's outer rim
+    s = fuse(band, arc, end)
     adds, tools = [], []
-    for axis, p in PELVIS_BOLTS:
-        b, t = clam_bolt(axis, p, 9.0)
-        adds.append(b.intersect(box(-500, 500, -500, 500, 0, 2000)))
-        tools += t
-    full = cut(fuse(full, *adds), *tools)
-    left = split_one(full, box(-500, 500, 0, 500, 0, 2000), "pelvis_l")
-    right = split_one(full, box(-500, 500, -500, 0, 0, 2000), "pelvis_r")
-    return left, right
-
-
-PELVIS_COVER = dict(x0=P.HR_REAR_X - P.PLATE - 18.0, x1=-58.0, hy=P.HIP_Y + P.RH("hip_roll") + 11.0, z0=P.HR_Z - P.RH("hip_roll") - 1.0,
-                    z1=P.WAIST_REAR_Z + 10.0, r=30.0)
-
-
-def pelvis_cover_full() -> cq.Shape:
-    c = PELVIS_COVER
-    lx = (c["x1"] - c["x0"]) * 2  # a shell twice as deep, cut at the front: the front edge stays square
-    s = rrect_shell(c["x1"], 0, c["z0"], c["z1"], lx, 2 * c["hy"], c["r"], 2.4, chamfer_top=14, open_bot=True)
-    s = s.intersect(box(c["x0"] - 1, c["x1"], -500, 500, 0, 2000))
-    adds, tools = [], []
-    x_wall = c["x0"]
-    for y, z in SHELL_PADS:
-        x_pad = P.HR_REAR_X - P.PLATE - 8.0
-        adds.append(cyl_between("x", (y, z), x_wall + 1.0, x_pad, 10.0))
-        tools.append(cyl_between("x", (y, z), x_wall - 5, x_pad + 1, P.M3))
-        tools.append(cyl_between("x", (y, z), x_wall - 5, x_wall + 3.0, 6.4))
-    hw("M3x12 button head (pelvis cover)", len(SHELL_PADS))
-    # a slot over the back of the deck for the waist drum's cable loop
-    tools.append(box(c["x1"] - 30, c["x1"] + 1, -30, 30, c["z1"] - 20, c["z1"] + 5))
-    return cut(fuse(s, *adds), *tools)
+    for x in (sh["hx"] - 2.0, -(sh["hx"] - 2.0)):
+        sx = 1 if x > 0 else -1
+        for yb in (12.0, -12.0):
+            adds.append(cyl_between("x", (yb, SHORTS_SCREW_Z), sx * COLUMN["h"], sx * 80.0, 9.0).intersect(band_outer))
+            tools.append(cyl_between("x", (yb, SHORTS_SCREW_Z), sx * (COLUMN["h"] - 1), sx * 80.0, P.M3))
+            tools.append(cyl_between("x", (yb, SHORTS_SCREW_Z), sx * 48.0, sx * 80.0, 6.4))
+    s = cut(fuse(s, *adds), *tools)
+    half = split_one(s, box(-500, 500, 0, 500, 0, 2000), "shorts")
+    hw("M3x12 thread-forming (shorts to column)", 2)
+    return half if sign > 0 else half.mirror("XZ", (0, 0, 0))
 
 
 # ---------------------------------------------------------------- torso frame
@@ -368,8 +381,8 @@ ABDOMEN_SCREWS = [(52.0 * math.cos(math.radians(a)), 52.0 * math.sin(math.radian
 
 def abdomen() -> cq.Shape:
     a = ABDOMEN
-    secs = [(a["z0"], -2.0, 0.0, 54.0, 56.0, 50.0),
-            (a["z0"] + 0.55 * (a["z1"] - a["z0"]), -3.0, 0.0, 60.0, 68.0, 44.0),
+    secs = [(a["z0"], -2.0, 0.0, 58.0, 64.0, 40.0),
+            (a["z0"] + 0.55 * (a["z1"] - a["z0"]), -3.0, 0.0, 62.0, 72.0, 40.0),
             (a["z1"], -4.0, 0.0, 68.0, 84.0, 36.0)]
     shell = loft_shell(secs, a["wall"], open_top=True, open_bot=True)
     r0, r1 = a["ring"]
@@ -385,17 +398,15 @@ def abdomen() -> cq.Shape:
 
 def parts() -> list[Part]:
     out = []
-    pl, pr = pelvis_halves()
-    out.append(Part("pelvis_l", pl, "pelvis", "pelvis", color="frame", walls=5, infill=40,
-                    note="Holds the left hip roll drum and half the waist deck. Bolts to pelvis_r across y = 0."))
-    out.append(Part("pelvis_r", pr, "pelvis", "pelvis", color="frame", walls=5, infill=40))
-    cov = pelvis_cover_full()
-    out.append(Part("pelvis_cover_l", split_one(cov, box(-500, 500, 0, 500, 0, 2000), "pelvis_cover_l"), "pelvis", "pelvis",
-                    color="dark", walls=3, infill=15, note="Wraps the hip roll drums. One screw into the roll cap's pad."))
-    out.append(Part("pelvis_cover_r", split_one(cov, box(-500, 500, -500, 0, 0, 2000), "pelvis_cover_r"), "pelvis", "pelvis",
-                    color="dark", walls=3, infill=15))
-    out.append(Part("abdomen", abdomen(), "torso", "torso", color="dark", walls=3, infill=15,
-                    note="Dark shell over the waist drum. Three screws up into the torso base plate."))
+    out.append(Part("pelvis_block", pelvis_block(), "pelvis", "pelvis", color="dark", walls=5, infill=40,
+                    note="Holds both hip pitch drums by their rear caps. The column bolts on top."))
+    out.append(Part("pelvis_column", pelvis_column(), "pelvis", "pelvis", color="frame", walls=5, infill=40,
+                    note="Hollow column up to the waist drum's deck. The IMU sits inside, on the hip centre."))
+    out.append(Part("shorts_l", shorts_half(1), "pelvis", "pelvis", color="dark", walls=3, infill=15,
+                    note="Black pelvis shell, left half. Two screws into the column."))
+    out.append(Part("shorts_r", shorts_half(-1), "pelvis", "pelvis", color="dark", walls=3, infill=15))
+    out.append(Part("abdomen", abdomen(), "torso", "torso", color="shell", walls=3, infill=15,
+                    note="White abdomen shell over the waist drum, continuing the chest down to the black shorts. Three screws up into the torso base plate."))
     out.append(Part("torso_base", torso_base(), "torso", "torso", color="frame", walls=5, infill=40,
                     note="Waist output plate and the chest floor."))
     out.append(Part("side_frame_l", side_frame("l"), "torso", "torso", color="frame", walls=5, infill=40,
@@ -415,8 +426,6 @@ def parts() -> list[Part]:
 
 def actuators():
     parts, buys = [], []
-    for side, f in roll_frames().items():
-        pass  # the hip roll drums belong to the legs (leg.actuators)
     o, z = WAIST
     p, b = C.instance("act_waist", P.ACT["waist_yaw"], o, z, _frame_x("l", z), "pelvis", "torso", "pelvis")
     parts += p
@@ -453,7 +462,7 @@ def bought() -> list[Bought]:
     out += V.boughts("estop", V.place(V.estop(), (P.CHEST["x0"] - 0.5, ESTOP_YZ[0], ESTOP_YZ[1]), xdir=(0, 1, 0), zdir=(-1, 0, 0)),
                      "torso", "torso", "electronics", 80, "estop")
     out += V.boughts("pan_servo", V.place(V.sts3215(), (NX, 0, S + 47)), "torso", "torso", "actuator", P.STS_MASS, "sts3215")
-    out += V.boughts("imu", V.place(V.small_board(25, 20, (5, 5, 1)), (-106.0, 0.0, P.WAIST_REAR_Z - 2.0)), "pelvis", "pelvis",
+    out += V.boughts("imu", V.place(V.small_board(25, 20, (5, 5, 1)), (-6.0, 0.0, IMU_Z)), "pelvis", "pelvis",
                      "electronics", 5, "imu")
     out += V.boughts("speaker", V.place(V.speaker(), (P.CHEST["x1"] - 12.0, 0.0, 1005.0), xdir=(0, 1, 0), zdir=(1, 0, 0)), "torso", "torso",
                      "electronics", 40, "speaker")

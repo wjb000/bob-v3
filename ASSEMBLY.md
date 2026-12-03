@@ -29,7 +29,7 @@ Tools you need:
 1. Measure everything in [VERIFY.md](VERIFY.md) (motors, bearings, the pack), update `cad/cycloid.py` and `cad/params.py`, and run `cad/export.py`.
 2. Print one drive of each size first (`c50_*`, `c65_*`, `c80_*`). Check the ring pin press fit, the bearing seats and the disc mesh, and run the bench test in VERIFY.md before you print the other 18.
 
-## 1. Cycloid drives (21: c50 × 6, c65 × 9, c80 × 6)
+## 1. Cycloid drives (21: c50 × 8, c65 × 7, c80 × 6)
 
 Every size goes together the same way. The layout follows the Berkeley Humanoid Lite actuator; their build guide (berkeley-humanoid-lite.gitbook.io) has photos of the same steps.
 
@@ -52,18 +52,20 @@ Every size goes together the same way. The layout follows the Berkeley Humanoid 
 ## 3. Shanks and knees
 
 1. `shank_lower` onto the ankle-pitch rear cap. `shank_upper` onto the knee output flange.
-2. Slide the 167 mm square tube into both clamps and pin it with the M3×30 cross screws.
-3. Screw the two `shank_cover` halves to the clamps from the front and back.
-4. `thigh_lower` onto the knee rear cap. Then `thigh_upper` onto the hip-pitch output flange, the 190 mm tube into both clamps, and the thigh covers.
+2. Slide the 145 mm square tube into both clamps and pin it with the M3×30 cross screws.
+3. Screw the two `shank_cover` halves (the calf) to the clamps from the front and back, and the `knee_cap` to the shank's output disc.
+4. `thigh_bracket` onto the knee rear cap (outboard).
 
-## 4. Hips and pelvis
+## 4. Hips and pelvis (hip pitch, then roll, then yaw)
 
-1. `hip_yaw_link` onto the hip-pitch rear cap (inboard), then onto the hip-yaw output flange.
-2. `hip_roll_link` onto the hip-yaw rear cap (top), then onto the hip-roll output flange.
-3. `pelvis_l` and `pelvis_r`: screw each to its hip-roll rear cap, then bolt the halves together across y = 0 (4 × M3×16 with nuts).
-4. Waist drive onto the pelvis deck, output up. The BNO085 goes in the pocket on the spine, behind it.
-5. Run each leg's CAN pair and XT30 chain up the inboard side of the leg and into the pelvis. Leave a loop at every joint for its full range.
-6. Screw the `pelvis_cover` halves to the pads on the roll caps.
+1. `thigh_bracket` onto the hip-yaw output flange. The yaw drive's rear cap goes on the `yaw_bracket` shelf.
+2. `yaw_bracket` onto the hip-roll output flange (in front of the roll drive). The roll drive's rear cap goes on the `roll_bracket`'s back plate.
+3. Close the two `thigh_shell` halves round the roll and yaw drives: two seam bolts, and two screws into the yaw bracket's front plate.
+4. `roll_bracket` onto the hip-pitch output flange (outboard).
+5. Both hip-pitch rear caps onto the `pelvis_block`. Bolt the `pelvis_column` on top (4 × M3×10); the BNO085 sits on the block inside the column.
+6. Waist drive onto the column's deck, output up.
+7. Run each leg's CAN pair and XT30 chain up the inboard side of the leg, through the block and up the column. Leave a loop at every joint for its full range.
+8. Screw the two `shorts` halves to the column.
 
 ## 5. Torso
 

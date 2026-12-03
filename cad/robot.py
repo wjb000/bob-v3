@@ -91,7 +91,7 @@ POSES = {
 # Extra poses the CAD interference check runs: every joint's limits, a few at a time.
 LIM = P.LIMITS
 CHECK_POSES = {
-    "squat_deep": {**legs(-1.3, 2.1), **ARMS_REST},
+    "squat_deep": {**legs(-1.3, LIM["knee"][1]), **ARMS_REST},
     "knee_up": {**both(hip_pitch=LIM["hip_pitch"][0], knee=1.5), **ARMS_REST},
     # One leg at a time: a leg swung in, or toed in, while the other stands straight meets it (see README, interlocks).
     "kick_back": {"l_hip_pitch": LIM["hip_pitch"][1], "l_hip_yaw": LIM["hip_yaw"][1], "l_hip_roll": 0.1},

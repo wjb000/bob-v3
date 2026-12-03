@@ -3,19 +3,19 @@
  "frame": "x forward, y left, z up, origin on the floor between the ankles (zero pose); root link: pelvis",
  "links": {
   "pelvis": {
-   "mass_g": 2777.5,
+   "mass_g": 2820.1,
    "com": [
-    -77.9,
-    -0.0,
-    806.9
+    -0.4,
+    0.0,
+    723.9
    ]
   },
   "torso": {
-   "mass_g": 2959.2,
+   "mass_g": 2963.0,
    "com": [
     -11.1,
     -1.1,
-    1023.2
+    1023.0
    ]
   },
   "l_link1": {
@@ -34,100 +34,100 @@
     1061.4
    ]
   },
-  "l_hip_roll": {
-   "mass_g": 718.4,
+  "l_hip_pitch": {
+   "mass_g": 1006.0,
    "com": [
-    -8.7,
-    85.1,
-    771.9
+    2.8,
+    78.1,
+    574.9
    ]
   },
-  "l_hip_yaw": {
-   "mass_g": 966.2,
+  "l_hip_roll": {
+   "mass_g": 539.8,
    "com": [
-    -0.0,
-    88.4,
-    678.0
+    7.9,
+    72.0,
+    492.0
    ]
   },
   "l_thigh": {
-   "mass_g": 1187.7,
+   "mass_g": 936.2,
    "com": [
-    -0.0,
-    90.5,
-    427.3
+    0.0,
+    71.5,
+    356.8
    ]
   },
   "l_shank": {
-   "mass_g": 871.8,
+   "mass_g": 856.8,
    "com": [
-    1.1,
-    74.8,
-    156.2
+    1.2,
+    62.8,
+    149.5
    ]
   },
   "l_ankle": {
-   "mass_g": 422.9,
+   "mass_g": 423.4,
    "com": [
     72.4,
-    92.2,
+    79.5,
     72.3
    ]
   },
   "l_foot": {
-   "mass_g": 247.9,
+   "mass_g": 275.6,
    "com": [
-    42.5,
-    85.0,
-    20.3
+    42.1,
+    72.0,
+    21.4
+   ]
+  },
+  "r_hip_pitch": {
+   "mass_g": 1006.0,
+   "com": [
+    2.8,
+    -78.1,
+    574.9
    ]
   },
   "r_hip_roll": {
-   "mass_g": 718.4,
+   "mass_g": 539.8,
    "com": [
-    -8.7,
-    -85.1,
-    771.9
-   ]
-  },
-  "r_hip_yaw": {
-   "mass_g": 966.2,
-   "com": [
-    -0.0,
-    -88.4,
-    678.0
+    7.9,
+    -72.0,
+    492.0
    ]
   },
   "r_thigh": {
-   "mass_g": 1187.7,
+   "mass_g": 936.2,
    "com": [
     -0.0,
-    -90.5,
-    427.3
+    -71.5,
+    356.8
    ]
   },
   "r_shank": {
-   "mass_g": 871.8,
+   "mass_g": 856.8,
    "com": [
-    1.1,
-    -74.8,
-    156.2
+    1.2,
+    -62.8,
+    149.5
    ]
   },
   "r_ankle": {
-   "mass_g": 422.9,
+   "mass_g": 423.4,
    "com": [
     72.4,
-    -92.2,
+    -79.5,
     72.3
    ]
   },
   "r_foot": {
-   "mass_g": 247.9,
+   "mass_g": 275.6,
    "com": [
-    42.5,
-    -85.0,
-    20.3
+    42.1,
+    -72.0,
+    21.4
    ]
   },
   "head_tilt": {
@@ -259,17 +259,39 @@
    ]
   }
  },
- "total_mass_g": 18943.8,
+ "total_mass_g": 18236.0,
  "joints": [
+  {
+   "name": "l_hip_pitch",
+   "kind": "hinge",
+   "parent": "pelvis",
+   "child": "l_hip_pitch",
+   "anchor": [
+    0.0,
+    72.0,
+    672.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "range": [
+    -1.75,
+    0.7
+   ],
+   "actuator": "c80",
+   "mimic": ""
+  },
   {
    "name": "l_hip_roll",
    "kind": "hinge",
-   "parent": "pelvis",
+   "parent": "l_hip_pitch",
    "child": "l_hip_roll",
    "anchor": [
-    -57.0,
-    85.0,
-    780.5
+    40.0,
+    72.0,
+    562.0
    ],
    "axis": [
     1,
@@ -287,11 +309,11 @@
    "name": "l_hip_yaw",
    "kind": "hinge",
    "parent": "l_hip_roll",
-   "child": "l_hip_yaw",
+   "child": "l_thigh",
    "anchor": [
     0.0,
-    85.0,
-    734.5
+    72.0,
+    428.5
    ],
    "axis": [
     0,
@@ -302,29 +324,7 @@
     -0.6,
     0.6
    ],
-   "actuator": "c65",
-   "mimic": ""
-  },
-  {
-   "name": "l_hip_pitch",
-   "kind": "hinge",
-   "parent": "l_hip_yaw",
-   "child": "l_thigh",
-   "anchor": [
-    0.0,
-    85.0,
-    672.0
-   ],
-   "axis": [
-    0,
-    1,
-    0
-   ],
-   "range": [
-    -1.75,
-    0.7
-   ],
-   "actuator": "c80",
+   "actuator": "c50",
    "mimic": ""
   },
   {
@@ -334,8 +334,8 @@
    "child": "l_shank",
    "anchor": [
     0.0,
-    85.0,
-    372.0
+    72.0,
+    352.0
    ],
    "axis": [
     0,
@@ -344,7 +344,7 @@
    ],
    "range": [
     0.0,
-    2.1
+    2.0
    ],
    "actuator": "c80",
    "mimic": ""
@@ -356,7 +356,7 @@
    "child": "l_ankle",
    "anchor": [
     0.0,
-    85.0,
+    72.0,
     72.0
    ],
    "axis": [
@@ -378,7 +378,7 @@
    "child": "l_foot",
    "anchor": [
     56.5,
-    85.0,
+    72.0,
     72.0
    ],
    "axis": [
@@ -394,14 +394,36 @@
    "mimic": ""
   },
   {
-   "name": "r_hip_roll",
+   "name": "r_hip_pitch",
    "kind": "hinge",
    "parent": "pelvis",
+   "child": "r_hip_pitch",
+   "anchor": [
+    0.0,
+    -72.0,
+    672.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "range": [
+    -1.75,
+    0.7
+   ],
+   "actuator": "c80",
+   "mimic": ""
+  },
+  {
+   "name": "r_hip_roll",
+   "kind": "hinge",
+   "parent": "r_hip_pitch",
    "child": "r_hip_roll",
    "anchor": [
-    -57.0,
-    -85.0,
-    780.5
+    40.0,
+    -72.0,
+    562.0
    ],
    "axis": [
     -1,
@@ -419,11 +441,11 @@
    "name": "r_hip_yaw",
    "kind": "hinge",
    "parent": "r_hip_roll",
-   "child": "r_hip_yaw",
+   "child": "r_thigh",
    "anchor": [
     0.0,
-    -85.0,
-    734.5
+    -72.0,
+    428.5
    ],
    "axis": [
     0,
@@ -434,29 +456,7 @@
     -0.6,
     0.6
    ],
-   "actuator": "c65",
-   "mimic": ""
-  },
-  {
-   "name": "r_hip_pitch",
-   "kind": "hinge",
-   "parent": "r_hip_yaw",
-   "child": "r_thigh",
-   "anchor": [
-    0.0,
-    -85.0,
-    672.0
-   ],
-   "axis": [
-    0,
-    1,
-    0
-   ],
-   "range": [
-    -1.75,
-    0.7
-   ],
-   "actuator": "c80",
+   "actuator": "c50",
    "mimic": ""
   },
   {
@@ -466,8 +466,8 @@
    "child": "r_shank",
    "anchor": [
     0.0,
-    -85.0,
-    372.0
+    -72.0,
+    352.0
    ],
    "axis": [
     0,
@@ -476,7 +476,7 @@
    ],
    "range": [
     0.0,
-    2.1
+    2.0
    ],
    "actuator": "c80",
    "mimic": ""
@@ -488,7 +488,7 @@
    "child": "r_ankle",
    "anchor": [
     0.0,
-    -85.0,
+    -72.0,
     72.0
    ],
    "axis": [
@@ -510,7 +510,7 @@
    "child": "r_foot",
    "anchor": [
     56.5,
-    -85.0,
+    -72.0,
     72.0
    ],
    "axis": [
@@ -1077,13 +1077,13 @@
    "r_hip_pitch": -0.25,
    "r_knee": 0.5,
    "r_ankle_pitch": -0.25,
-   "r_hip_roll": -0.1202614483235333,
-   "r_ankle_roll": 0.1202614483235333,
+   "r_hip_roll": -0.14747273919586756,
+   "r_ankle_roll": 0.14747273919586756,
    "l_hip_pitch": -0.75,
    "l_knee": 1.3,
    "l_ankle_pitch": -0.55,
-   "l_hip_roll": 0.1202614483235333,
-   "l_ankle_roll": -0.1202614483235333,
+   "l_hip_roll": 0.14747273919586756,
+   "l_ankle_roll": -0.14747273919586756,
    "l_shoulder_pitch": 0.25,
    "l_shoulder_roll": 0.08,
    "l_elbow": -0.55,
@@ -1101,51 +1101,51 @@
  },
  "items": [
   {
-   "name": "pelvis_l",
-   "file": "pelvis_l.stl",
-   "link": "pelvis",
-   "group": "pelvis",
-   "kind": "print",
-   "color": "frame",
-   "material": "PETG",
-   "mass_g": 191.9,
-   "print": "pelvis_l",
-   "note": "Holds the left hip roll drum and half the waist deck. Bolts to pelvis_r across y = 0."
-  },
-  {
-   "name": "pelvis_r",
-   "file": "pelvis_r.stl",
-   "link": "pelvis",
-   "group": "pelvis",
-   "kind": "print",
-   "color": "frame",
-   "material": "PETG",
-   "mass_g": 191.9,
-   "print": "pelvis_r",
-   "note": ""
-  },
-  {
-   "name": "pelvis_cover_l",
-   "file": "pelvis_cover_l.stl",
+   "name": "pelvis_block",
+   "file": "pelvis_block.stl",
    "link": "pelvis",
    "group": "pelvis",
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 73.1,
-   "print": "pelvis_cover_l",
-   "note": "Wraps the hip roll drums. One screw into the roll cap's pad."
+   "mass_g": 308.7,
+   "print": "pelvis_block",
+   "note": "Holds both hip pitch drums by their rear caps. The column bolts on top."
   },
   {
-   "name": "pelvis_cover_r",
-   "file": "pelvis_cover_r.stl",
+   "name": "pelvis_column",
+   "file": "pelvis_column.stl",
+   "link": "pelvis",
+   "group": "pelvis",
+   "kind": "print",
+   "color": "frame",
+   "material": "PETG",
+   "mass_g": 113.9,
+   "print": "pelvis_column",
+   "note": "Hollow column up to the waist drum's deck. The IMU sits inside, on the hip centre."
+  },
+  {
+   "name": "shorts_l",
+   "file": "shorts_l.stl",
    "link": "pelvis",
    "group": "pelvis",
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 73.1,
-   "print": "pelvis_cover_r",
+   "mass_g": 75.0,
+   "print": "shorts_l",
+   "note": "Black pelvis shell, left half. Two screws into the column."
+  },
+  {
+   "name": "shorts_r",
+   "file": "shorts_r.stl",
+   "link": "pelvis",
+   "group": "pelvis",
+   "kind": "print",
+   "color": "dark",
+   "material": "PETG",
+   "mass_g": 75.0,
+   "print": "shorts_r",
    "note": ""
   },
   {
@@ -1154,11 +1154,11 @@
    "link": "torso",
    "group": "torso",
    "kind": "print",
-   "color": "dark",
+   "color": "shell",
    "material": "PETG",
-   "mass_g": 64.8,
+   "mass_g": 68.6,
    "print": "abdomen",
-   "note": "Dark shell over the waist drum. Three screws up into the torso base plate."
+   "note": "White abdomen shell over the waist drum, continuing the chest down to the black shorts. Three screws up into the torso base plate."
   },
   {
    "name": "torso_base",
@@ -1569,52 +1569,64 @@
    "note": "Stator screws, magnet window, AS5600 and ESC bay. The parent link bolts through it."
   },
   {
-   "name": "hip_roll_link_l",
-   "file": "hip_roll_link_l.stl",
+   "name": "roll_bracket_l",
+   "file": "roll_bracket_l.stl",
+   "link": "l_hip_pitch",
+   "group": "leg",
+   "kind": "print",
+   "color": "frame",
+   "material": "PETG",
+   "mass_g": 55.8,
+   "print": "roll_bracket_l",
+   "note": "Hip pitch output, down the outside and round the back to the roll drum's cap. 5 walls, 40%."
+  },
+  {
+   "name": "yaw_bracket_l",
+   "file": "yaw_bracket_l.stl",
    "link": "l_hip_roll",
    "group": "leg",
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 37.5,
-   "print": "hip_roll_link_l",
-   "note": "Roll output to the top of the yaw drum. 5 walls, 40%."
+   "mass_g": 34.9,
+   "print": "yaw_bracket_l",
+   "note": "Roll output plate and the shelf over the yaw drum."
   },
   {
-   "name": "hip_yaw_link_l",
-   "file": "hip_yaw_link_l.stl",
-   "link": "l_hip_yaw",
-   "group": "leg",
-   "kind": "print",
-   "color": "frame",
-   "material": "PETG",
-   "mass_g": 48.8,
-   "print": "hip_yaw_link_l",
-   "note": "Yaw output down the inboard side to the hip pitch drum."
-  },
-  {
-   "name": "thigh_upper_l",
-   "file": "thigh_upper_l.stl",
+   "name": "thigh_bracket_l",
+   "file": "thigh_bracket_l.stl",
    "link": "l_thigh",
    "group": "leg",
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 46.6,
-   "print": "thigh_upper_l",
-   "note": "Hip pitch output and the top tube clamp."
+   "mass_g": 45.6,
+   "print": "thigh_bracket_l",
+   "note": "Yaw output to the knee drum's rear cap."
   },
   {
-   "name": "thigh_lower_l",
-   "file": "thigh_lower_l.stl",
-   "link": "l_thigh",
+   "name": "thigh_shell_f_l",
+   "file": "thigh_shell_f_l.stl",
+   "link": "l_hip_roll",
    "group": "leg",
    "kind": "print",
-   "color": "frame",
+   "color": "shell",
    "material": "PETG",
-   "mass_g": 42.7,
-   "print": "thigh_lower_l",
-   "note": "Knee rear cap and the bottom tube clamp."
+   "mass_g": 50.3,
+   "print": "thigh_shell_f_l",
+   "note": "Front half of the upper-thigh shell. Two screws into the yaw bracket, two seam bolts to the back half."
+  },
+  {
+   "name": "thigh_shell_b_l",
+   "file": "thigh_shell_b_l.stl",
+   "link": "l_hip_roll",
+   "group": "leg",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 48.4,
+   "print": "thigh_shell_b_l",
+   "note": "Back half of the upper-thigh shell."
   },
   {
    "name": "shank_upper_l",
@@ -1624,7 +1636,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 45.3,
+   "mass_g": 44.6,
    "print": "shank_upper_l",
    "note": "Knee output and the top tube clamp."
   },
@@ -1636,7 +1648,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 37.9,
+   "mass_g": 37.3,
    "print": "shank_lower_l",
    "note": "Ankle pitch rear cap and the bottom tube clamp."
   },
@@ -1648,7 +1660,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 49.5,
+   "mass_g": 50.0,
    "print": "ankle_link_l",
    "note": "Ankle pitch output forward to the roll drum on the instep."
   },
@@ -1713,6 +1725,30 @@
    "note": "TPU 95A."
   },
   {
+   "name": "shoe_heel_l",
+   "file": "shoe_heel_l.stl",
+   "link": "l_foot",
+   "group": "leg",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 16.0,
+   "print": "shoe_heel_l",
+   "note": "White shoe upper, glued round the heel."
+  },
+  {
+   "name": "shoe_toe_l",
+   "file": "shoe_toe_l.stl",
+   "link": "l_foot",
+   "group": "leg",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 11.7,
+   "print": "shoe_toe_l",
+   "note": "White shoe upper, glued round the toe."
+  },
+  {
    "name": "knee_cap_l",
    "file": "knee_cap_l.stl",
    "link": "l_shank",
@@ -1725,42 +1761,6 @@
    "note": "White cover in front of the knee drum. Two screws into the shank's output disc."
   },
   {
-   "name": "hip_cap_l",
-   "file": "hip_cap_l.stl",
-   "link": "l_hip_roll",
-   "group": "leg",
-   "kind": "print",
-   "color": "shell",
-   "material": "PETG",
-   "mass_g": 51.1,
-   "print": "hip_cap_l",
-   "note": "White cover round the hip yaw drum. Two screws into the roll link's top plate."
-  },
-  {
-   "name": "thigh_cover_f_l",
-   "file": "thigh_cover_f_l.stl",
-   "link": "l_thigh",
-   "group": "leg",
-   "kind": "print",
-   "color": "shell",
-   "material": "PETG",
-   "mass_g": 45.7,
-   "print": "thigh_cover_f_l",
-   "note": "Cover. Two screws into the tube clamps."
-  },
-  {
-   "name": "thigh_cover_b_l",
-   "file": "thigh_cover_b_l.stl",
-   "link": "l_thigh",
-   "group": "leg",
-   "kind": "print",
-   "color": "shell",
-   "material": "PETG",
-   "mass_g": 45.8,
-   "print": "thigh_cover_b_l",
-   "note": "Cover. Two screws into the tube clamps."
-  },
-  {
    "name": "shank_cover_f_l",
    "file": "shank_cover_f_l.stl",
    "link": "l_shank",
@@ -1768,9 +1768,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 34.8,
+   "mass_g": 31.5,
    "print": "shank_cover_f_l",
-   "note": "Cover. Two screws into the tube clamps."
+   "note": "Calf shell. Two screws into the tube clamps."
   },
   {
    "name": "shank_cover_b_l",
@@ -1780,14 +1780,110 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 42.1,
+   "mass_g": 37.7,
    "print": "shank_cover_b_l",
-   "note": "Cover. Two screws into the tube clamps."
+   "note": "Calf shell. Two screws into the tube clamps."
+  },
+  {
+   "name": "act_l_hip_pitch_housing",
+   "file": "act_l_hip_pitch_housing.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "print",
+   "color": "frame",
+   "material": "PETG",
+   "mass_g": 167.7,
+   "print": "c80_housing",
+   "note": "Ring pins press in from the front, then the output bearing from behind. PETG-CF or PLA; BHL prints PLA."
+  },
+  {
+   "name": "act_l_hip_pitch_carrier",
+   "file": "act_l_hip_pitch_carrier.stl",
+   "link": "l_hip_pitch",
+   "group": "leg",
+   "kind": "print",
+   "color": "dark",
+   "material": "PETG",
+   "mass_g": 56.0,
+   "print": "c80_carrier",
+   "note": "Output flange. Inserts take the child link. Screw heads sit below the face."
+  },
+  {
+   "name": "act_l_hip_pitch_spacer",
+   "file": "act_l_hip_pitch_spacer.stl",
+   "link": "l_hip_pitch",
+   "group": "leg",
+   "kind": "print",
+   "color": "dark",
+   "material": "PETG",
+   "mass_g": 5.0,
+   "print": "c80_spacer",
+   "note": "Clamps the bearing's inner race. Output screws pass through."
+  },
+  {
+   "name": "act_l_hip_pitch_carrier_back",
+   "file": "act_l_hip_pitch_carrier_back.stl",
+   "link": "l_hip_pitch",
+   "group": "leg",
+   "kind": "print",
+   "color": "dark",
+   "material": "PETG",
+   "mass_g": 10.9,
+   "print": "c80_carrier_back",
+   "note": "Nuts for the output screws, behind disc 2."
+  },
+  {
+   "name": "act_l_hip_pitch_disc1",
+   "file": "act_l_hip_pitch_disc1.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "print",
+   "color": "accent",
+   "material": "PETG",
+   "mass_g": 22.6,
+   "print": "c80_disc",
+   "note": "Cycloid disc, 15 lobes. Print 2 per actuator, 100% infill, 0.12 mm layers."
+  },
+  {
+   "name": "act_l_hip_pitch_disc2",
+   "file": "act_l_hip_pitch_disc2.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "print",
+   "color": "accent",
+   "material": "PETG",
+   "mass_g": 22.6,
+   "print": "c80_disc",
+   "note": ""
+  },
+  {
+   "name": "act_l_hip_pitch_ecc_hub",
+   "file": "act_l_hip_pitch_ecc_hub.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "print",
+   "color": "accent",
+   "material": "PETG",
+   "mass_g": 14.5,
+   "print": "c80_ecc_hub",
+   "note": "Eccentric input. Screws to the rotor bell. 100% infill."
+  },
+  {
+   "name": "act_l_hip_pitch_rear_cap",
+   "file": "act_l_hip_pitch_rear_cap.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "print",
+   "color": "frame",
+   "material": "PETG",
+   "mass_g": 46.1,
+   "print": "c80_rear_cap",
+   "note": "Stator screws, magnet window, AS5600 and ESC bay. The parent link bolts through it."
   },
   {
    "name": "act_l_hip_roll_housing",
    "file": "act_l_hip_roll_housing.stl",
-   "link": "pelvis",
+   "link": "l_hip_pitch",
    "group": "leg",
    "kind": "print",
    "color": "frame",
@@ -1835,7 +1931,7 @@
   {
    "name": "act_l_hip_roll_disc1",
    "file": "act_l_hip_roll_disc1.stl",
-   "link": "pelvis",
+   "link": "l_hip_pitch",
    "group": "leg",
    "kind": "print",
    "color": "accent",
@@ -1847,7 +1943,7 @@
   {
    "name": "act_l_hip_roll_disc2",
    "file": "act_l_hip_roll_disc2.stl",
-   "link": "pelvis",
+   "link": "l_hip_pitch",
    "group": "leg",
    "kind": "print",
    "color": "accent",
@@ -1859,7 +1955,7 @@
   {
    "name": "act_l_hip_roll_ecc_hub",
    "file": "act_l_hip_roll_ecc_hub.stl",
-   "link": "pelvis",
+   "link": "l_hip_pitch",
    "group": "leg",
    "kind": "print",
    "color": "accent",
@@ -1871,7 +1967,7 @@
   {
    "name": "act_l_hip_roll_rear_cap",
    "file": "act_l_hip_roll_rear_cap.stl",
-   "link": "pelvis",
+   "link": "l_hip_pitch",
    "group": "leg",
    "kind": "print",
    "color": "frame",
@@ -1888,44 +1984,44 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 126.8,
-   "print": "c65_housing",
+   "mass_g": 95.7,
+   "print": "c50_housing",
    "note": "Ring pins press in from the front, then the output bearing from behind. PETG-CF or PLA; BHL prints PLA."
   },
   {
    "name": "act_l_hip_yaw_carrier",
    "file": "act_l_hip_yaw_carrier.stl",
-   "link": "l_hip_yaw",
+   "link": "l_thigh",
    "group": "leg",
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 30.5,
-   "print": "c65_carrier",
+   "mass_g": 13.9,
+   "print": "c50_carrier",
    "note": "Output flange. Inserts take the child link. Screw heads sit below the face."
   },
   {
    "name": "act_l_hip_yaw_spacer",
    "file": "act_l_hip_yaw_spacer.stl",
-   "link": "l_hip_yaw",
+   "link": "l_thigh",
    "group": "leg",
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 3.2,
-   "print": "c65_spacer",
+   "mass_g": 1.8,
+   "print": "c50_spacer",
    "note": "Clamps the bearing's inner race. Output screws pass through."
   },
   {
    "name": "act_l_hip_yaw_carrier_back",
    "file": "act_l_hip_yaw_carrier_back.stl",
-   "link": "l_hip_yaw",
+   "link": "l_thigh",
    "group": "leg",
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 5.4,
-   "print": "c65_carrier_back",
+   "mass_g": 2.6,
+   "print": "c50_carrier_back",
    "note": "Nuts for the output screws, behind disc 2."
   },
   {
@@ -1936,8 +2032,8 @@
    "kind": "print",
    "color": "accent",
    "material": "PETG",
-   "mass_g": 10.9,
-   "print": "c65_disc",
+   "mass_g": 6.0,
+   "print": "c50_disc",
    "note": "Cycloid disc, 15 lobes. Print 2 per actuator, 100% infill, 0.12 mm layers."
   },
   {
@@ -1948,8 +2044,8 @@
    "kind": "print",
    "color": "accent",
    "material": "PETG",
-   "mass_g": 10.9,
-   "print": "c65_disc",
+   "mass_g": 6.0,
+   "print": "c50_disc",
    "note": ""
   },
   {
@@ -1960,8 +2056,8 @@
    "kind": "print",
    "color": "accent",
    "material": "PETG",
-   "mass_g": 6.2,
-   "print": "c65_ecc_hub",
+   "mass_g": 2.8,
+   "print": "c50_ecc_hub",
    "note": "Eccentric input. Screws to the rotor bell. 100% infill."
   },
   {
@@ -1972,104 +2068,8 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 36.1,
-   "print": "c65_rear_cap",
-   "note": "Stator screws, magnet window, AS5600 and ESC bay. The parent link bolts through it."
-  },
-  {
-   "name": "act_l_hip_pitch_housing",
-   "file": "act_l_hip_pitch_housing.stl",
-   "link": "l_hip_yaw",
-   "group": "leg",
-   "kind": "print",
-   "color": "frame",
-   "material": "PETG",
-   "mass_g": 167.7,
-   "print": "c80_housing",
-   "note": "Ring pins press in from the front, then the output bearing from behind. PETG-CF or PLA; BHL prints PLA."
-  },
-  {
-   "name": "act_l_hip_pitch_carrier",
-   "file": "act_l_hip_pitch_carrier.stl",
-   "link": "l_thigh",
-   "group": "leg",
-   "kind": "print",
-   "color": "dark",
-   "material": "PETG",
-   "mass_g": 56.0,
-   "print": "c80_carrier",
-   "note": "Output flange. Inserts take the child link. Screw heads sit below the face."
-  },
-  {
-   "name": "act_l_hip_pitch_spacer",
-   "file": "act_l_hip_pitch_spacer.stl",
-   "link": "l_thigh",
-   "group": "leg",
-   "kind": "print",
-   "color": "dark",
-   "material": "PETG",
-   "mass_g": 5.0,
-   "print": "c80_spacer",
-   "note": "Clamps the bearing's inner race. Output screws pass through."
-  },
-  {
-   "name": "act_l_hip_pitch_carrier_back",
-   "file": "act_l_hip_pitch_carrier_back.stl",
-   "link": "l_thigh",
-   "group": "leg",
-   "kind": "print",
-   "color": "dark",
-   "material": "PETG",
-   "mass_g": 10.9,
-   "print": "c80_carrier_back",
-   "note": "Nuts for the output screws, behind disc 2."
-  },
-  {
-   "name": "act_l_hip_pitch_disc1",
-   "file": "act_l_hip_pitch_disc1.stl",
-   "link": "l_hip_yaw",
-   "group": "leg",
-   "kind": "print",
-   "color": "accent",
-   "material": "PETG",
-   "mass_g": 22.6,
-   "print": "c80_disc",
-   "note": "Cycloid disc, 15 lobes. Print 2 per actuator, 100% infill, 0.12 mm layers."
-  },
-  {
-   "name": "act_l_hip_pitch_disc2",
-   "file": "act_l_hip_pitch_disc2.stl",
-   "link": "l_hip_yaw",
-   "group": "leg",
-   "kind": "print",
-   "color": "accent",
-   "material": "PETG",
-   "mass_g": 22.6,
-   "print": "c80_disc",
-   "note": ""
-  },
-  {
-   "name": "act_l_hip_pitch_ecc_hub",
-   "file": "act_l_hip_pitch_ecc_hub.stl",
-   "link": "l_hip_yaw",
-   "group": "leg",
-   "kind": "print",
-   "color": "accent",
-   "material": "PETG",
-   "mass_g": 14.5,
-   "print": "c80_ecc_hub",
-   "note": "Eccentric input. Screws to the rotor bell. 100% infill."
-  },
-  {
-   "name": "act_l_hip_pitch_rear_cap",
-   "file": "act_l_hip_pitch_rear_cap.stl",
-   "link": "l_hip_yaw",
-   "group": "leg",
-   "kind": "print",
-   "color": "frame",
-   "material": "PETG",
-   "mass_g": 46.1,
-   "print": "c80_rear_cap",
+   "mass_g": 26.7,
+   "print": "c50_rear_cap",
    "note": "Stator screws, magnet window, AS5600 and ESC bay. The parent link bolts through it."
   },
   {
@@ -2361,52 +2361,64 @@
    "note": "Stator screws, magnet window, AS5600 and ESC bay. The parent link bolts through it."
   },
   {
-   "name": "hip_roll_link_r",
-   "file": "hip_roll_link_r.stl",
+   "name": "roll_bracket_r",
+   "file": "roll_bracket_r.stl",
+   "link": "r_hip_pitch",
+   "group": "leg",
+   "kind": "print",
+   "color": "frame",
+   "material": "PETG",
+   "mass_g": 55.8,
+   "print": "roll_bracket_r",
+   "note": "Hip pitch output, down the outside and round the back to the roll drum's cap. 5 walls, 40%."
+  },
+  {
+   "name": "yaw_bracket_r",
+   "file": "yaw_bracket_r.stl",
    "link": "r_hip_roll",
    "group": "leg",
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 37.5,
-   "print": "hip_roll_link_r",
-   "note": "Roll output to the top of the yaw drum. 5 walls, 40%."
+   "mass_g": 34.9,
+   "print": "yaw_bracket_r",
+   "note": "Roll output plate and the shelf over the yaw drum."
   },
   {
-   "name": "hip_yaw_link_r",
-   "file": "hip_yaw_link_r.stl",
-   "link": "r_hip_yaw",
-   "group": "leg",
-   "kind": "print",
-   "color": "frame",
-   "material": "PETG",
-   "mass_g": 48.8,
-   "print": "hip_yaw_link_r",
-   "note": "Yaw output down the inboard side to the hip pitch drum."
-  },
-  {
-   "name": "thigh_upper_r",
-   "file": "thigh_upper_r.stl",
+   "name": "thigh_bracket_r",
+   "file": "thigh_bracket_r.stl",
    "link": "r_thigh",
    "group": "leg",
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 46.6,
-   "print": "thigh_upper_r",
-   "note": "Hip pitch output and the top tube clamp."
+   "mass_g": 45.6,
+   "print": "thigh_bracket_r",
+   "note": "Yaw output to the knee drum's rear cap."
   },
   {
-   "name": "thigh_lower_r",
-   "file": "thigh_lower_r.stl",
-   "link": "r_thigh",
+   "name": "thigh_shell_f_r",
+   "file": "thigh_shell_f_r.stl",
+   "link": "r_hip_roll",
    "group": "leg",
    "kind": "print",
-   "color": "frame",
+   "color": "shell",
    "material": "PETG",
-   "mass_g": 42.7,
-   "print": "thigh_lower_r",
-   "note": "Knee rear cap and the bottom tube clamp."
+   "mass_g": 50.3,
+   "print": "thigh_shell_f_r",
+   "note": "Front half of the upper-thigh shell. Two screws into the yaw bracket, two seam bolts to the back half."
+  },
+  {
+   "name": "thigh_shell_b_r",
+   "file": "thigh_shell_b_r.stl",
+   "link": "r_hip_roll",
+   "group": "leg",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 48.4,
+   "print": "thigh_shell_b_r",
+   "note": "Back half of the upper-thigh shell."
   },
   {
    "name": "shank_upper_r",
@@ -2416,7 +2428,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 45.3,
+   "mass_g": 44.6,
    "print": "shank_upper_r",
    "note": "Knee output and the top tube clamp."
   },
@@ -2428,7 +2440,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 37.9,
+   "mass_g": 37.3,
    "print": "shank_lower_r",
    "note": "Ankle pitch rear cap and the bottom tube clamp."
   },
@@ -2440,7 +2452,7 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 49.5,
+   "mass_g": 50.0,
    "print": "ankle_link_r",
    "note": "Ankle pitch output forward to the roll drum on the instep."
   },
@@ -2505,6 +2517,30 @@
    "note": "TPU 95A."
   },
   {
+   "name": "shoe_heel_r",
+   "file": "shoe_heel_r.stl",
+   "link": "r_foot",
+   "group": "leg",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 16.0,
+   "print": "shoe_heel_r",
+   "note": "White shoe upper, glued round the heel."
+  },
+  {
+   "name": "shoe_toe_r",
+   "file": "shoe_toe_r.stl",
+   "link": "r_foot",
+   "group": "leg",
+   "kind": "print",
+   "color": "shell",
+   "material": "PETG",
+   "mass_g": 11.7,
+   "print": "shoe_toe_r",
+   "note": "White shoe upper, glued round the toe."
+  },
+  {
    "name": "knee_cap_r",
    "file": "knee_cap_r.stl",
    "link": "r_shank",
@@ -2517,42 +2553,6 @@
    "note": "White cover in front of the knee drum. Two screws into the shank's output disc."
   },
   {
-   "name": "hip_cap_r",
-   "file": "hip_cap_r.stl",
-   "link": "r_hip_roll",
-   "group": "leg",
-   "kind": "print",
-   "color": "shell",
-   "material": "PETG",
-   "mass_g": 51.1,
-   "print": "hip_cap_r",
-   "note": "White cover round the hip yaw drum. Two screws into the roll link's top plate."
-  },
-  {
-   "name": "thigh_cover_f_r",
-   "file": "thigh_cover_f_r.stl",
-   "link": "r_thigh",
-   "group": "leg",
-   "kind": "print",
-   "color": "shell",
-   "material": "PETG",
-   "mass_g": 45.7,
-   "print": "thigh_cover_f_r",
-   "note": "Cover. Two screws into the tube clamps."
-  },
-  {
-   "name": "thigh_cover_b_r",
-   "file": "thigh_cover_b_r.stl",
-   "link": "r_thigh",
-   "group": "leg",
-   "kind": "print",
-   "color": "shell",
-   "material": "PETG",
-   "mass_g": 45.8,
-   "print": "thigh_cover_b_r",
-   "note": "Cover. Two screws into the tube clamps."
-  },
-  {
    "name": "shank_cover_f_r",
    "file": "shank_cover_f_r.stl",
    "link": "r_shank",
@@ -2560,9 +2560,9 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 34.8,
+   "mass_g": 31.5,
    "print": "shank_cover_f_r",
-   "note": "Cover. Two screws into the tube clamps."
+   "note": "Calf shell. Two screws into the tube clamps."
   },
   {
    "name": "shank_cover_b_r",
@@ -2572,14 +2572,110 @@
    "kind": "print",
    "color": "shell",
    "material": "PETG",
-   "mass_g": 42.1,
+   "mass_g": 37.7,
    "print": "shank_cover_b_r",
-   "note": "Cover. Two screws into the tube clamps."
+   "note": "Calf shell. Two screws into the tube clamps."
+  },
+  {
+   "name": "act_r_hip_pitch_housing",
+   "file": "act_r_hip_pitch_housing.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "print",
+   "color": "frame",
+   "material": "PETG",
+   "mass_g": 167.7,
+   "print": "c80_housing",
+   "note": "Ring pins press in from the front, then the output bearing from behind. PETG-CF or PLA; BHL prints PLA."
+  },
+  {
+   "name": "act_r_hip_pitch_carrier",
+   "file": "act_r_hip_pitch_carrier.stl",
+   "link": "r_hip_pitch",
+   "group": "leg",
+   "kind": "print",
+   "color": "dark",
+   "material": "PETG",
+   "mass_g": 56.0,
+   "print": "c80_carrier",
+   "note": "Output flange. Inserts take the child link. Screw heads sit below the face."
+  },
+  {
+   "name": "act_r_hip_pitch_spacer",
+   "file": "act_r_hip_pitch_spacer.stl",
+   "link": "r_hip_pitch",
+   "group": "leg",
+   "kind": "print",
+   "color": "dark",
+   "material": "PETG",
+   "mass_g": 5.0,
+   "print": "c80_spacer",
+   "note": "Clamps the bearing's inner race. Output screws pass through."
+  },
+  {
+   "name": "act_r_hip_pitch_carrier_back",
+   "file": "act_r_hip_pitch_carrier_back.stl",
+   "link": "r_hip_pitch",
+   "group": "leg",
+   "kind": "print",
+   "color": "dark",
+   "material": "PETG",
+   "mass_g": 10.9,
+   "print": "c80_carrier_back",
+   "note": "Nuts for the output screws, behind disc 2."
+  },
+  {
+   "name": "act_r_hip_pitch_disc1",
+   "file": "act_r_hip_pitch_disc1.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "print",
+   "color": "accent",
+   "material": "PETG",
+   "mass_g": 22.6,
+   "print": "c80_disc",
+   "note": "Cycloid disc, 15 lobes. Print 2 per actuator, 100% infill, 0.12 mm layers."
+  },
+  {
+   "name": "act_r_hip_pitch_disc2",
+   "file": "act_r_hip_pitch_disc2.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "print",
+   "color": "accent",
+   "material": "PETG",
+   "mass_g": 22.6,
+   "print": "c80_disc",
+   "note": ""
+  },
+  {
+   "name": "act_r_hip_pitch_ecc_hub",
+   "file": "act_r_hip_pitch_ecc_hub.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "print",
+   "color": "accent",
+   "material": "PETG",
+   "mass_g": 14.5,
+   "print": "c80_ecc_hub",
+   "note": "Eccentric input. Screws to the rotor bell. 100% infill."
+  },
+  {
+   "name": "act_r_hip_pitch_rear_cap",
+   "file": "act_r_hip_pitch_rear_cap.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "print",
+   "color": "frame",
+   "material": "PETG",
+   "mass_g": 46.1,
+   "print": "c80_rear_cap",
+   "note": "Stator screws, magnet window, AS5600 and ESC bay. The parent link bolts through it."
   },
   {
    "name": "act_r_hip_roll_housing",
    "file": "act_r_hip_roll_housing.stl",
-   "link": "pelvis",
+   "link": "r_hip_pitch",
    "group": "leg",
    "kind": "print",
    "color": "frame",
@@ -2627,7 +2723,7 @@
   {
    "name": "act_r_hip_roll_disc1",
    "file": "act_r_hip_roll_disc1.stl",
-   "link": "pelvis",
+   "link": "r_hip_pitch",
    "group": "leg",
    "kind": "print",
    "color": "accent",
@@ -2639,7 +2735,7 @@
   {
    "name": "act_r_hip_roll_disc2",
    "file": "act_r_hip_roll_disc2.stl",
-   "link": "pelvis",
+   "link": "r_hip_pitch",
    "group": "leg",
    "kind": "print",
    "color": "accent",
@@ -2651,7 +2747,7 @@
   {
    "name": "act_r_hip_roll_ecc_hub",
    "file": "act_r_hip_roll_ecc_hub.stl",
-   "link": "pelvis",
+   "link": "r_hip_pitch",
    "group": "leg",
    "kind": "print",
    "color": "accent",
@@ -2663,7 +2759,7 @@
   {
    "name": "act_r_hip_roll_rear_cap",
    "file": "act_r_hip_roll_rear_cap.stl",
-   "link": "pelvis",
+   "link": "r_hip_pitch",
    "group": "leg",
    "kind": "print",
    "color": "frame",
@@ -2680,44 +2776,44 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 126.8,
-   "print": "c65_housing",
+   "mass_g": 95.7,
+   "print": "c50_housing",
    "note": "Ring pins press in from the front, then the output bearing from behind. PETG-CF or PLA; BHL prints PLA."
   },
   {
    "name": "act_r_hip_yaw_carrier",
    "file": "act_r_hip_yaw_carrier.stl",
-   "link": "r_hip_yaw",
+   "link": "r_thigh",
    "group": "leg",
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 30.5,
-   "print": "c65_carrier",
+   "mass_g": 13.9,
+   "print": "c50_carrier",
    "note": "Output flange. Inserts take the child link. Screw heads sit below the face."
   },
   {
    "name": "act_r_hip_yaw_spacer",
    "file": "act_r_hip_yaw_spacer.stl",
-   "link": "r_hip_yaw",
+   "link": "r_thigh",
    "group": "leg",
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 3.2,
-   "print": "c65_spacer",
+   "mass_g": 1.8,
+   "print": "c50_spacer",
    "note": "Clamps the bearing's inner race. Output screws pass through."
   },
   {
    "name": "act_r_hip_yaw_carrier_back",
    "file": "act_r_hip_yaw_carrier_back.stl",
-   "link": "r_hip_yaw",
+   "link": "r_thigh",
    "group": "leg",
    "kind": "print",
    "color": "dark",
    "material": "PETG",
-   "mass_g": 5.4,
-   "print": "c65_carrier_back",
+   "mass_g": 2.6,
+   "print": "c50_carrier_back",
    "note": "Nuts for the output screws, behind disc 2."
   },
   {
@@ -2728,8 +2824,8 @@
    "kind": "print",
    "color": "accent",
    "material": "PETG",
-   "mass_g": 10.9,
-   "print": "c65_disc",
+   "mass_g": 6.0,
+   "print": "c50_disc",
    "note": "Cycloid disc, 15 lobes. Print 2 per actuator, 100% infill, 0.12 mm layers."
   },
   {
@@ -2740,8 +2836,8 @@
    "kind": "print",
    "color": "accent",
    "material": "PETG",
-   "mass_g": 10.9,
-   "print": "c65_disc",
+   "mass_g": 6.0,
+   "print": "c50_disc",
    "note": ""
   },
   {
@@ -2752,8 +2848,8 @@
    "kind": "print",
    "color": "accent",
    "material": "PETG",
-   "mass_g": 6.2,
-   "print": "c65_ecc_hub",
+   "mass_g": 2.8,
+   "print": "c50_ecc_hub",
    "note": "Eccentric input. Screws to the rotor bell. 100% infill."
   },
   {
@@ -2764,104 +2860,8 @@
    "kind": "print",
    "color": "frame",
    "material": "PETG",
-   "mass_g": 36.1,
-   "print": "c65_rear_cap",
-   "note": "Stator screws, magnet window, AS5600 and ESC bay. The parent link bolts through it."
-  },
-  {
-   "name": "act_r_hip_pitch_housing",
-   "file": "act_r_hip_pitch_housing.stl",
-   "link": "r_hip_yaw",
-   "group": "leg",
-   "kind": "print",
-   "color": "frame",
-   "material": "PETG",
-   "mass_g": 167.7,
-   "print": "c80_housing",
-   "note": "Ring pins press in from the front, then the output bearing from behind. PETG-CF or PLA; BHL prints PLA."
-  },
-  {
-   "name": "act_r_hip_pitch_carrier",
-   "file": "act_r_hip_pitch_carrier.stl",
-   "link": "r_thigh",
-   "group": "leg",
-   "kind": "print",
-   "color": "dark",
-   "material": "PETG",
-   "mass_g": 56.0,
-   "print": "c80_carrier",
-   "note": "Output flange. Inserts take the child link. Screw heads sit below the face."
-  },
-  {
-   "name": "act_r_hip_pitch_spacer",
-   "file": "act_r_hip_pitch_spacer.stl",
-   "link": "r_thigh",
-   "group": "leg",
-   "kind": "print",
-   "color": "dark",
-   "material": "PETG",
-   "mass_g": 5.0,
-   "print": "c80_spacer",
-   "note": "Clamps the bearing's inner race. Output screws pass through."
-  },
-  {
-   "name": "act_r_hip_pitch_carrier_back",
-   "file": "act_r_hip_pitch_carrier_back.stl",
-   "link": "r_thigh",
-   "group": "leg",
-   "kind": "print",
-   "color": "dark",
-   "material": "PETG",
-   "mass_g": 10.9,
-   "print": "c80_carrier_back",
-   "note": "Nuts for the output screws, behind disc 2."
-  },
-  {
-   "name": "act_r_hip_pitch_disc1",
-   "file": "act_r_hip_pitch_disc1.stl",
-   "link": "r_hip_yaw",
-   "group": "leg",
-   "kind": "print",
-   "color": "accent",
-   "material": "PETG",
-   "mass_g": 22.6,
-   "print": "c80_disc",
-   "note": "Cycloid disc, 15 lobes. Print 2 per actuator, 100% infill, 0.12 mm layers."
-  },
-  {
-   "name": "act_r_hip_pitch_disc2",
-   "file": "act_r_hip_pitch_disc2.stl",
-   "link": "r_hip_yaw",
-   "group": "leg",
-   "kind": "print",
-   "color": "accent",
-   "material": "PETG",
-   "mass_g": 22.6,
-   "print": "c80_disc",
-   "note": ""
-  },
-  {
-   "name": "act_r_hip_pitch_ecc_hub",
-   "file": "act_r_hip_pitch_ecc_hub.stl",
-   "link": "r_hip_yaw",
-   "group": "leg",
-   "kind": "print",
-   "color": "accent",
-   "material": "PETG",
-   "mass_g": 14.5,
-   "print": "c80_ecc_hub",
-   "note": "Eccentric input. Screws to the rotor bell. 100% infill."
-  },
-  {
-   "name": "act_r_hip_pitch_rear_cap",
-   "file": "act_r_hip_pitch_rear_cap.stl",
-   "link": "r_hip_yaw",
-   "group": "leg",
-   "kind": "print",
-   "color": "frame",
-   "material": "PETG",
-   "mass_g": 46.1,
-   "print": "c80_rear_cap",
+   "mass_g": 26.7,
+   "print": "c50_rear_cap",
    "note": "Stator screws, magnet window, AS5600 and ESC bay. The parent link bolts through it."
   },
   {
@@ -4953,9 +4953,119 @@
    "bom": "speaker"
   },
   {
+   "name": "act_l_hip_pitch_rotor",
+   "file": "act_l_hip_pitch_rotor.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "actuator",
+   "color": "anodised",
+   "material": "bought",
+   "mass_g": 165.0,
+   "bom": "motor_c80"
+  },
+  {
+   "name": "act_l_hip_pitch_stator",
+   "file": "act_l_hip_pitch_stator.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "actuator",
+   "color": "copper",
+   "material": "bought",
+   "mass_g": 135.0,
+   "bom": ""
+  },
+  {
+   "name": "act_l_hip_pitch_brg",
+   "file": "act_l_hip_pitch_brg.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "metal",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 160.0,
+   "bom": "b6814"
+  },
+  {
+   "name": "act_l_hip_pitch_ecc_brgs",
+   "file": "act_l_hip_pitch_ecc_brgs.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "metal",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 46.0,
+   "bom": "b6805"
+  },
+  {
+   "name": "act_l_hip_pitch_front_brg",
+   "file": "act_l_hip_pitch_front_brg.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "metal",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 6.0,
+   "bom": "b6800"
+  },
+  {
+   "name": "act_l_hip_pitch_pins",
+   "file": "act_l_hip_pitch_pins.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "metal",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 49.816234707973344,
+   "bom": "dowel_c80"
+  },
+  {
+   "name": "act_l_hip_pitch_screws",
+   "file": "act_l_hip_pitch_screws.stl",
+   "link": "l_hip_pitch",
+   "group": "leg",
+   "kind": "metal",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 24.0,
+   "bom": ""
+  },
+  {
+   "name": "act_l_hip_pitch_magnet",
+   "file": "act_l_hip_pitch_magnet.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "electronics",
+   "color": "chrome",
+   "material": "bought",
+   "mass_g": 1.0,
+   "bom": ""
+  },
+  {
+   "name": "act_l_hip_pitch_encoder",
+   "file": "act_l_hip_pitch_encoder.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "electronics",
+   "color": "pcb",
+   "material": "bought",
+   "mass_g": 3.0,
+   "bom": "as5600"
+  },
+  {
+   "name": "act_l_hip_pitch_esc",
+   "file": "act_l_hip_pitch_esc.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "electronics",
+   "color": "pcb_black",
+   "material": "bought",
+   "mass_g": 15.0,
+   "bom": "esc"
+  },
+  {
    "name": "act_l_hip_roll_rotor",
    "file": "act_l_hip_roll_rotor.stl",
-   "link": "pelvis",
+   "link": "l_hip_pitch",
    "group": "leg",
    "kind": "actuator",
    "color": "anodised",
@@ -4966,7 +5076,7 @@
   {
    "name": "act_l_hip_roll_stator",
    "file": "act_l_hip_roll_stator.stl",
-   "link": "pelvis",
+   "link": "l_hip_pitch",
    "group": "leg",
    "kind": "actuator",
    "color": "copper",
@@ -4977,7 +5087,7 @@
   {
    "name": "act_l_hip_roll_brg",
    "file": "act_l_hip_roll_brg.stl",
-   "link": "pelvis",
+   "link": "l_hip_pitch",
    "group": "leg",
    "kind": "metal",
    "color": "steel",
@@ -4988,7 +5098,7 @@
   {
    "name": "act_l_hip_roll_ecc_brgs",
    "file": "act_l_hip_roll_ecc_brgs.stl",
-   "link": "pelvis",
+   "link": "l_hip_pitch",
    "group": "leg",
    "kind": "metal",
    "color": "steel",
@@ -4999,7 +5109,7 @@
   {
    "name": "act_l_hip_roll_front_brg",
    "file": "act_l_hip_roll_front_brg.stl",
-   "link": "pelvis",
+   "link": "l_hip_pitch",
    "group": "leg",
    "kind": "metal",
    "color": "steel",
@@ -5010,7 +5120,7 @@
   {
    "name": "act_l_hip_roll_pins",
    "file": "act_l_hip_roll_pins.stl",
-   "link": "pelvis",
+   "link": "l_hip_pitch",
    "group": "leg",
    "kind": "metal",
    "color": "steel",
@@ -5032,7 +5142,7 @@
   {
    "name": "act_l_hip_roll_magnet",
    "file": "act_l_hip_roll_magnet.stl",
-   "link": "pelvis",
+   "link": "l_hip_pitch",
    "group": "leg",
    "kind": "electronics",
    "color": "chrome",
@@ -5043,7 +5153,7 @@
   {
    "name": "act_l_hip_roll_encoder",
    "file": "act_l_hip_roll_encoder.stl",
-   "link": "pelvis",
+   "link": "l_hip_pitch",
    "group": "leg",
    "kind": "electronics",
    "color": "pcb",
@@ -5054,7 +5164,7 @@
   {
    "name": "act_l_hip_roll_esc",
    "file": "act_l_hip_roll_esc.stl",
-   "link": "pelvis",
+   "link": "l_hip_pitch",
    "group": "leg",
    "kind": "electronics",
    "color": "pcb_black",
@@ -5070,8 +5180,8 @@
    "kind": "actuator",
    "color": "anodised",
    "material": "bought",
-   "mass_g": 107.25000000000001,
-   "bom": "motor_c65"
+   "mass_g": 52.25000000000001,
+   "bom": "motor_c50"
   },
   {
    "name": "act_l_hip_yaw_stator",
@@ -5081,7 +5191,7 @@
    "kind": "actuator",
    "color": "copper",
    "material": "bought",
-   "mass_g": 87.75,
+   "mass_g": 42.75,
    "bom": ""
   },
   {
@@ -5092,8 +5202,8 @@
    "kind": "metal",
    "color": "steel",
    "material": "bought",
-   "mass_g": 85.0,
-   "bom": "b6811"
+   "mass_g": 32.0,
+   "bom": "b6808"
   },
   {
    "name": "act_l_hip_yaw_ecc_brgs",
@@ -5103,8 +5213,8 @@
    "kind": "metal",
    "color": "steel",
    "material": "bought",
-   "mass_g": 16.0,
-   "bom": "b6803"
+   "mass_g": 12.0,
+   "bom": "b6800"
   },
   {
    "name": "act_l_hip_yaw_front_brg",
@@ -5114,8 +5224,8 @@
    "kind": "metal",
    "color": "steel",
    "material": "bought",
-   "mass_g": 4.0,
-   "bom": "b688"
+   "mass_g": 2.0,
+   "bom": "b685"
   },
   {
    "name": "act_l_hip_yaw_pins",
@@ -5125,18 +5235,18 @@
    "kind": "metal",
    "color": "steel",
    "material": "bought",
-   "mass_g": 23.99070946728538,
-   "bom": "dowel_c65"
+   "mass_g": 13.05086703339579,
+   "bom": "dowel_c50"
   },
   {
    "name": "act_l_hip_yaw_screws",
    "file": "act_l_hip_yaw_screws.stl",
-   "link": "l_hip_yaw",
+   "link": "l_thigh",
    "group": "leg",
    "kind": "metal",
    "color": "steel",
    "material": "bought",
-   "mass_g": 24.0,
+   "mass_g": 18.0,
    "bom": ""
   },
   {
@@ -5165,116 +5275,6 @@
    "name": "act_l_hip_yaw_esc",
    "file": "act_l_hip_yaw_esc.stl",
    "link": "l_hip_roll",
-   "group": "leg",
-   "kind": "electronics",
-   "color": "pcb_black",
-   "material": "bought",
-   "mass_g": 15.0,
-   "bom": "esc"
-  },
-  {
-   "name": "act_l_hip_pitch_rotor",
-   "file": "act_l_hip_pitch_rotor.stl",
-   "link": "l_hip_yaw",
-   "group": "leg",
-   "kind": "actuator",
-   "color": "anodised",
-   "material": "bought",
-   "mass_g": 165.0,
-   "bom": "motor_c80"
-  },
-  {
-   "name": "act_l_hip_pitch_stator",
-   "file": "act_l_hip_pitch_stator.stl",
-   "link": "l_hip_yaw",
-   "group": "leg",
-   "kind": "actuator",
-   "color": "copper",
-   "material": "bought",
-   "mass_g": 135.0,
-   "bom": ""
-  },
-  {
-   "name": "act_l_hip_pitch_brg",
-   "file": "act_l_hip_pitch_brg.stl",
-   "link": "l_hip_yaw",
-   "group": "leg",
-   "kind": "metal",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 160.0,
-   "bom": "b6814"
-  },
-  {
-   "name": "act_l_hip_pitch_ecc_brgs",
-   "file": "act_l_hip_pitch_ecc_brgs.stl",
-   "link": "l_hip_yaw",
-   "group": "leg",
-   "kind": "metal",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 46.0,
-   "bom": "b6805"
-  },
-  {
-   "name": "act_l_hip_pitch_front_brg",
-   "file": "act_l_hip_pitch_front_brg.stl",
-   "link": "l_hip_yaw",
-   "group": "leg",
-   "kind": "metal",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 6.0,
-   "bom": "b6800"
-  },
-  {
-   "name": "act_l_hip_pitch_pins",
-   "file": "act_l_hip_pitch_pins.stl",
-   "link": "l_hip_yaw",
-   "group": "leg",
-   "kind": "metal",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 49.816234707973344,
-   "bom": "dowel_c80"
-  },
-  {
-   "name": "act_l_hip_pitch_screws",
-   "file": "act_l_hip_pitch_screws.stl",
-   "link": "l_thigh",
-   "group": "leg",
-   "kind": "metal",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 24.0,
-   "bom": ""
-  },
-  {
-   "name": "act_l_hip_pitch_magnet",
-   "file": "act_l_hip_pitch_magnet.stl",
-   "link": "l_hip_yaw",
-   "group": "leg",
-   "kind": "electronics",
-   "color": "chrome",
-   "material": "bought",
-   "mass_g": 1.0,
-   "bom": ""
-  },
-  {
-   "name": "act_l_hip_pitch_encoder",
-   "file": "act_l_hip_pitch_encoder.stl",
-   "link": "l_hip_yaw",
-   "group": "leg",
-   "kind": "electronics",
-   "color": "pcb",
-   "material": "bought",
-   "mass_g": 3.0,
-   "bom": "as5600"
-  },
-  {
-   "name": "act_l_hip_pitch_esc",
-   "file": "act_l_hip_pitch_esc.stl",
-   "link": "l_hip_yaw",
    "group": "leg",
    "kind": "electronics",
    "color": "pcb_black",
@@ -5613,17 +5613,6 @@
    "bom": "esc"
   },
   {
-   "name": "thigh_tube_l",
-   "file": "thigh_tube_l.stl",
-   "link": "l_thigh",
-   "group": "leg",
-   "kind": "metal",
-   "color": "alu",
-   "material": "bought",
-   "mass_g": 56.699999999999996,
-   "bom": "tube"
-  },
-  {
    "name": "shank_tube_l",
    "file": "shank_tube_l.stl",
    "link": "l_shank",
@@ -5631,13 +5620,123 @@
    "kind": "metal",
    "color": "alu",
    "material": "bought",
-   "mass_g": 49.8,
+   "mass_g": 43.8,
    "bom": "tube"
+  },
+  {
+   "name": "act_r_hip_pitch_rotor",
+   "file": "act_r_hip_pitch_rotor.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "actuator",
+   "color": "anodised",
+   "material": "bought",
+   "mass_g": 165.0,
+   "bom": "motor_c80"
+  },
+  {
+   "name": "act_r_hip_pitch_stator",
+   "file": "act_r_hip_pitch_stator.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "actuator",
+   "color": "copper",
+   "material": "bought",
+   "mass_g": 135.0,
+   "bom": ""
+  },
+  {
+   "name": "act_r_hip_pitch_brg",
+   "file": "act_r_hip_pitch_brg.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "metal",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 160.0,
+   "bom": "b6814"
+  },
+  {
+   "name": "act_r_hip_pitch_ecc_brgs",
+   "file": "act_r_hip_pitch_ecc_brgs.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "metal",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 46.0,
+   "bom": "b6805"
+  },
+  {
+   "name": "act_r_hip_pitch_front_brg",
+   "file": "act_r_hip_pitch_front_brg.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "metal",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 6.0,
+   "bom": "b6800"
+  },
+  {
+   "name": "act_r_hip_pitch_pins",
+   "file": "act_r_hip_pitch_pins.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "metal",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 49.816234707973344,
+   "bom": "dowel_c80"
+  },
+  {
+   "name": "act_r_hip_pitch_screws",
+   "file": "act_r_hip_pitch_screws.stl",
+   "link": "r_hip_pitch",
+   "group": "leg",
+   "kind": "metal",
+   "color": "steel",
+   "material": "bought",
+   "mass_g": 24.0,
+   "bom": ""
+  },
+  {
+   "name": "act_r_hip_pitch_magnet",
+   "file": "act_r_hip_pitch_magnet.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "electronics",
+   "color": "chrome",
+   "material": "bought",
+   "mass_g": 1.0,
+   "bom": ""
+  },
+  {
+   "name": "act_r_hip_pitch_encoder",
+   "file": "act_r_hip_pitch_encoder.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "electronics",
+   "color": "pcb",
+   "material": "bought",
+   "mass_g": 3.0,
+   "bom": "as5600"
+  },
+  {
+   "name": "act_r_hip_pitch_esc",
+   "file": "act_r_hip_pitch_esc.stl",
+   "link": "pelvis",
+   "group": "leg",
+   "kind": "electronics",
+   "color": "pcb_black",
+   "material": "bought",
+   "mass_g": 15.0,
+   "bom": "esc"
   },
   {
    "name": "act_r_hip_roll_rotor",
    "file": "act_r_hip_roll_rotor.stl",
-   "link": "pelvis",
+   "link": "r_hip_pitch",
    "group": "leg",
    "kind": "actuator",
    "color": "anodised",
@@ -5648,7 +5747,7 @@
   {
    "name": "act_r_hip_roll_stator",
    "file": "act_r_hip_roll_stator.stl",
-   "link": "pelvis",
+   "link": "r_hip_pitch",
    "group": "leg",
    "kind": "actuator",
    "color": "copper",
@@ -5659,7 +5758,7 @@
   {
    "name": "act_r_hip_roll_brg",
    "file": "act_r_hip_roll_brg.stl",
-   "link": "pelvis",
+   "link": "r_hip_pitch",
    "group": "leg",
    "kind": "metal",
    "color": "steel",
@@ -5670,7 +5769,7 @@
   {
    "name": "act_r_hip_roll_ecc_brgs",
    "file": "act_r_hip_roll_ecc_brgs.stl",
-   "link": "pelvis",
+   "link": "r_hip_pitch",
    "group": "leg",
    "kind": "metal",
    "color": "steel",
@@ -5681,7 +5780,7 @@
   {
    "name": "act_r_hip_roll_front_brg",
    "file": "act_r_hip_roll_front_brg.stl",
-   "link": "pelvis",
+   "link": "r_hip_pitch",
    "group": "leg",
    "kind": "metal",
    "color": "steel",
@@ -5692,7 +5791,7 @@
   {
    "name": "act_r_hip_roll_pins",
    "file": "act_r_hip_roll_pins.stl",
-   "link": "pelvis",
+   "link": "r_hip_pitch",
    "group": "leg",
    "kind": "metal",
    "color": "steel",
@@ -5714,7 +5813,7 @@
   {
    "name": "act_r_hip_roll_magnet",
    "file": "act_r_hip_roll_magnet.stl",
-   "link": "pelvis",
+   "link": "r_hip_pitch",
    "group": "leg",
    "kind": "electronics",
    "color": "chrome",
@@ -5725,7 +5824,7 @@
   {
    "name": "act_r_hip_roll_encoder",
    "file": "act_r_hip_roll_encoder.stl",
-   "link": "pelvis",
+   "link": "r_hip_pitch",
    "group": "leg",
    "kind": "electronics",
    "color": "pcb",
@@ -5736,7 +5835,7 @@
   {
    "name": "act_r_hip_roll_esc",
    "file": "act_r_hip_roll_esc.stl",
-   "link": "pelvis",
+   "link": "r_hip_pitch",
    "group": "leg",
    "kind": "electronics",
    "color": "pcb_black",
@@ -5752,8 +5851,8 @@
    "kind": "actuator",
    "color": "anodised",
    "material": "bought",
-   "mass_g": 107.25000000000001,
-   "bom": "motor_c65"
+   "mass_g": 52.25000000000001,
+   "bom": "motor_c50"
   },
   {
    "name": "act_r_hip_yaw_stator",
@@ -5763,7 +5862,7 @@
    "kind": "actuator",
    "color": "copper",
    "material": "bought",
-   "mass_g": 87.75,
+   "mass_g": 42.75,
    "bom": ""
   },
   {
@@ -5774,8 +5873,8 @@
    "kind": "metal",
    "color": "steel",
    "material": "bought",
-   "mass_g": 85.0,
-   "bom": "b6811"
+   "mass_g": 32.0,
+   "bom": "b6808"
   },
   {
    "name": "act_r_hip_yaw_ecc_brgs",
@@ -5785,8 +5884,8 @@
    "kind": "metal",
    "color": "steel",
    "material": "bought",
-   "mass_g": 16.0,
-   "bom": "b6803"
+   "mass_g": 12.0,
+   "bom": "b6800"
   },
   {
    "name": "act_r_hip_yaw_front_brg",
@@ -5796,8 +5895,8 @@
    "kind": "metal",
    "color": "steel",
    "material": "bought",
-   "mass_g": 4.0,
-   "bom": "b688"
+   "mass_g": 2.0,
+   "bom": "b685"
   },
   {
    "name": "act_r_hip_yaw_pins",
@@ -5807,18 +5906,18 @@
    "kind": "metal",
    "color": "steel",
    "material": "bought",
-   "mass_g": 23.99070946728538,
-   "bom": "dowel_c65"
+   "mass_g": 13.05086703339579,
+   "bom": "dowel_c50"
   },
   {
    "name": "act_r_hip_yaw_screws",
    "file": "act_r_hip_yaw_screws.stl",
-   "link": "r_hip_yaw",
+   "link": "r_thigh",
    "group": "leg",
    "kind": "metal",
    "color": "steel",
    "material": "bought",
-   "mass_g": 24.0,
+   "mass_g": 18.0,
    "bom": ""
   },
   {
@@ -5847,116 +5946,6 @@
    "name": "act_r_hip_yaw_esc",
    "file": "act_r_hip_yaw_esc.stl",
    "link": "r_hip_roll",
-   "group": "leg",
-   "kind": "electronics",
-   "color": "pcb_black",
-   "material": "bought",
-   "mass_g": 15.0,
-   "bom": "esc"
-  },
-  {
-   "name": "act_r_hip_pitch_rotor",
-   "file": "act_r_hip_pitch_rotor.stl",
-   "link": "r_hip_yaw",
-   "group": "leg",
-   "kind": "actuator",
-   "color": "anodised",
-   "material": "bought",
-   "mass_g": 165.0,
-   "bom": "motor_c80"
-  },
-  {
-   "name": "act_r_hip_pitch_stator",
-   "file": "act_r_hip_pitch_stator.stl",
-   "link": "r_hip_yaw",
-   "group": "leg",
-   "kind": "actuator",
-   "color": "copper",
-   "material": "bought",
-   "mass_g": 135.0,
-   "bom": ""
-  },
-  {
-   "name": "act_r_hip_pitch_brg",
-   "file": "act_r_hip_pitch_brg.stl",
-   "link": "r_hip_yaw",
-   "group": "leg",
-   "kind": "metal",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 160.0,
-   "bom": "b6814"
-  },
-  {
-   "name": "act_r_hip_pitch_ecc_brgs",
-   "file": "act_r_hip_pitch_ecc_brgs.stl",
-   "link": "r_hip_yaw",
-   "group": "leg",
-   "kind": "metal",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 46.0,
-   "bom": "b6805"
-  },
-  {
-   "name": "act_r_hip_pitch_front_brg",
-   "file": "act_r_hip_pitch_front_brg.stl",
-   "link": "r_hip_yaw",
-   "group": "leg",
-   "kind": "metal",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 6.0,
-   "bom": "b6800"
-  },
-  {
-   "name": "act_r_hip_pitch_pins",
-   "file": "act_r_hip_pitch_pins.stl",
-   "link": "r_hip_yaw",
-   "group": "leg",
-   "kind": "metal",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 49.816234707973344,
-   "bom": "dowel_c80"
-  },
-  {
-   "name": "act_r_hip_pitch_screws",
-   "file": "act_r_hip_pitch_screws.stl",
-   "link": "r_thigh",
-   "group": "leg",
-   "kind": "metal",
-   "color": "steel",
-   "material": "bought",
-   "mass_g": 24.0,
-   "bom": ""
-  },
-  {
-   "name": "act_r_hip_pitch_magnet",
-   "file": "act_r_hip_pitch_magnet.stl",
-   "link": "r_hip_yaw",
-   "group": "leg",
-   "kind": "electronics",
-   "color": "chrome",
-   "material": "bought",
-   "mass_g": 1.0,
-   "bom": ""
-  },
-  {
-   "name": "act_r_hip_pitch_encoder",
-   "file": "act_r_hip_pitch_encoder.stl",
-   "link": "r_hip_yaw",
-   "group": "leg",
-   "kind": "electronics",
-   "color": "pcb",
-   "material": "bought",
-   "mass_g": 3.0,
-   "bom": "as5600"
-  },
-  {
-   "name": "act_r_hip_pitch_esc",
-   "file": "act_r_hip_pitch_esc.stl",
-   "link": "r_hip_yaw",
    "group": "leg",
    "kind": "electronics",
    "color": "pcb_black",
@@ -6295,17 +6284,6 @@
    "bom": "esc"
   },
   {
-   "name": "thigh_tube_r",
-   "file": "thigh_tube_r.stl",
-   "link": "r_thigh",
-   "group": "leg",
-   "kind": "metal",
-   "color": "alu",
-   "material": "bought",
-   "mass_g": 56.699999999999996,
-   "bom": "tube"
-  },
-  {
    "name": "shank_tube_r",
    "file": "shank_tube_r.stl",
    "link": "r_shank",
@@ -6313,7 +6291,7 @@
    "kind": "metal",
    "color": "alu",
    "material": "bought",
-   "mass_g": 49.8,
+   "mass_g": 43.8,
    "bom": "tube"
   },
   {
@@ -7365,9 +7343,9 @@
  "dims": {
   "shoulder_z0": 1060.0,
   "hip_z": 672.0,
-  "knee_z": 372.0,
+  "knee_z": 352.0,
   "ankle_z": 72.0,
-  "hip_y": 85.0,
+  "hip_y": 72.0,
   "foot": {
    "x0": -95.0,
    "x1": 160.0,
@@ -7383,11 +7361,11 @@
     "armature": 0.06
    },
    "hip_yaw": {
-    "size": "c65",
-    "tau_peak": 21.0,
-    "tau_rated": 7.5,
-    "vel": 25.0,
-    "armature": 0.03
+    "size": "c50",
+    "tau_peak": 9.0,
+    "tau_rated": 3.5,
+    "vel": 20.0,
+    "armature": 0.012
    },
    "hip_pitch": {
     "size": "c80",

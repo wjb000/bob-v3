@@ -9,104 +9,104 @@
  "fill": 0.55,
  "unique_prints": 108,
  "total_prints": 255,
- "print_mass_g": 9005.0,
- "robot_mass_g": 18944.0,
+ "print_mass_g": 8774.0,
+ "robot_mass_g": 18236.0,
  "parts": [
   {
-   "name": "pelvis_l",
+   "name": "pelvis_block",
    "qty": 1,
    "group": "pelvis",
    "link": "pelvis",
    "material": "PETG",
-   "color": "frame",
-   "support_cm2": 5.9,
+   "color": "dark",
+   "support_cm2": 85.1,
    "walls": 5,
    "infill": 40,
-   "note": "Holds the left hip roll drum and half the waist deck. Bolts to pelvis_r across y = 0.",
+   "note": "Holds both hip pitch drums by their rear caps. The column bolts on top.",
    "rot_deg": [
     90,
     0,
     0
    ],
    "bed_mm": [
-    198.0,
-    118.0,
-    138.0
+    106.0,
+    114.7,
+    90.8
    ],
-   "volume_cm3": 228.1,
-   "grams": 191.9
+   "volume_cm3": 366.9,
+   "grams": 308.7
   },
   {
-   "name": "pelvis_r",
+   "name": "pelvis_column",
    "qty": 1,
    "group": "pelvis",
    "link": "pelvis",
    "material": "PETG",
    "color": "frame",
-   "support_cm2": 6.0,
+   "support_cm2": 35.6,
    "walls": 5,
    "infill": 40,
-   "note": "",
+   "note": "Hollow column up to the waist drum's deck. The IMU sits inside, on the hip centre.",
    "rot_deg": [
-    -90,
+    180,
     0,
     0
    ],
    "bed_mm": [
-    198.0,
-    118.0,
-    138.0
+    89.6,
+    90.0,
+    110.9
    ],
-   "volume_cm3": 228.1,
-   "grams": 191.9
+   "volume_cm3": 135.4,
+   "grams": 113.9
   },
   {
-   "name": "pelvis_cover_l",
+   "name": "shorts_l",
    "qty": 1,
    "group": "pelvis",
    "link": "pelvis",
    "material": "PETG",
    "color": "dark",
-   "support_cm2": 19.0,
+   "support_cm2": 111.9,
    "walls": 3,
    "infill": 15,
-   "note": "Wraps the hip roll drums. One screw into the roll cap's pad.",
+   "note": "Black pelvis shell, left half. Two screws into the column.",
    "rot_deg": [
-    0,
     -90,
+    0,
     0
    ],
    "bed_mm": [
-    129.0,
-    149.0,
-    105.0
+    117.0,
+    192.0,
+    129.0
    ],
-   "volume_cm3": 104.6,
-   "grams": 73.1
+   "volume_cm3": 107.4,
+   "grams": 75.0
   },
   {
-   "name": "pelvis_cover_r",
+   "name": "shorts_r",
    "qty": 1,
    "group": "pelvis",
    "link": "pelvis",
    "material": "PETG",
    "color": "dark",
-   "support_cm2": 19.0,
+   "support_cm2": 111.9,
    "walls": 3,
    "infill": 15,
    "note": "",
    "rot_deg": [
+    90,
     0,
-    -90,
     0
    ],
    "bed_mm": [
-    129.0,
-    149.0,
-    105.0
+    117.0,
+    192.0,
+    129.0
    ],
-   "volume_cm3": 104.6,
-   "grams": 73.1
+   "volume_cm3": 107.4,
+   "grams": 75.0
   },
   {
    "name": "abdomen",
@@ -114,11 +114,11 @@
    "group": "torso",
    "link": "torso",
    "material": "PETG",
-   "color": "dark",
-   "support_cm2": 0.4,
+   "color": "shell",
+   "support_cm2": 0.0,
    "walls": 3,
    "infill": 15,
-   "note": "Dark shell over the waist drum. Three screws up into the torso base plate.",
+   "note": "White abdomen shell over the waist drum, continuing the chest down to the black shorts. Three screws up into the torso base plate.",
    "rot_deg": [
     180,
     0,
@@ -129,8 +129,8 @@
     168.0,
     68.0
    ],
-   "volume_cm3": 92.8,
-   "grams": 64.8
+   "volume_cm3": 98.2,
+   "grams": 68.6
   },
   {
    "name": "torso_base",
@@ -374,7 +374,7 @@
   },
   {
    "name": "c65_housing",
-   "qty": 9,
+   "qty": 7,
    "group": "pelvis",
    "link": "pelvis",
    "material": "PETG",
@@ -398,7 +398,7 @@
   },
   {
    "name": "c65_carrier",
-   "qty": 9,
+   "qty": 7,
    "group": "pelvis",
    "link": "torso",
    "material": "PETG",
@@ -422,7 +422,7 @@
   },
   {
    "name": "c65_spacer",
-   "qty": 9,
+   "qty": 7,
    "group": "pelvis",
    "link": "torso",
    "material": "PETG",
@@ -446,7 +446,7 @@
   },
   {
    "name": "c65_carrier_back",
-   "qty": 9,
+   "qty": 7,
    "group": "pelvis",
    "link": "torso",
    "material": "PETG",
@@ -470,7 +470,7 @@
   },
   {
    "name": "c65_disc",
-   "qty": 18,
+   "qty": 14,
    "group": "pelvis",
    "link": "pelvis",
    "material": "PETG",
@@ -494,7 +494,7 @@
   },
   {
    "name": "c65_ecc_hub",
-   "qty": 9,
+   "qty": 7,
    "group": "pelvis",
    "link": "pelvis",
    "material": "PETG",
@@ -518,7 +518,7 @@
   },
   {
    "name": "c65_rear_cap",
-   "qty": 9,
+   "qty": 7,
    "group": "pelvis",
    "link": "pelvis",
    "material": "PETG",
@@ -541,64 +541,64 @@
    "grams": 36.1
   },
   {
-   "name": "hip_roll_link_l",
+   "name": "roll_bracket_l",
+   "qty": 1,
+   "group": "leg",
+   "link": "l_hip_pitch",
+   "material": "PETG",
+   "color": "frame",
+   "support_cm2": 7.5,
+   "walls": 4,
+   "infill": 20,
+   "note": "Hip pitch output, down the outside and round the back to the roll drum's cap. 5 walls, 40%.",
+   "rot_deg": [
+    -90,
+    0,
+    0
+   ],
+   "bed_mm": [
+    91.0,
+    197.7,
+    120.0
+   ],
+   "volume_cm3": 79.9,
+   "grams": 55.8
+  },
+  {
+   "name": "yaw_bracket_l",
    "qty": 1,
    "group": "leg",
    "link": "l_hip_roll",
    "material": "PETG",
    "color": "frame",
-   "support_cm2": 1.5,
+   "support_cm2": 3.3,
    "walls": 4,
    "infill": 20,
-   "note": "Roll output to the top of the yaw drum. 5 walls, 40%.",
+   "note": "Roll output plate and the shelf over the yaw drum.",
    "rot_deg": [
     0,
-    -90,
-    0
-   ],
-   "bed_mm": [
-    82.0,
-    90.0,
-    97.0
-   ],
-   "volume_cm3": 53.7,
-   "grams": 37.5
-  },
-  {
-   "name": "hip_yaw_link_l",
-   "qty": 1,
-   "group": "leg",
-   "link": "l_hip_yaw",
-   "material": "PETG",
-   "color": "frame",
-   "support_cm2": 4.3,
-   "walls": 4,
-   "infill": 20,
-   "note": "Yaw output down the inboard side to the hip pitch drum.",
-   "rot_deg": [
     90,
-    0,
     0
    ],
    "bed_mm": [
-    106.0,
-    111.2,
-    93.0
+    99.0,
+    76.0,
+    86.5
    ],
-   "volume_cm3": 69.8,
-   "grams": 48.8
+   "volume_cm3": 50.0,
+   "grams": 34.9
   },
   {
-   "name": "thigh_upper_l",
+   "name": "thigh_bracket_l",
    "qty": 1,
    "group": "leg",
    "link": "l_thigh",
    "material": "PETG",
    "color": "frame",
-   "support_cm2": 8.6,
+   "support_cm2": 3.9,
    "walls": 4,
    "infill": 20,
-   "note": "Hip pitch output and the top tube clamp.",
+   "note": "Yaw output to the knee drum's rear cap.",
    "rot_deg": [
     -90,
     0,
@@ -606,35 +606,59 @@
    ],
    "bed_mm": [
     106.0,
-    134.0,
-    37.0
+    125.7,
+    88.0
    ],
-   "volume_cm3": 66.8,
-   "grams": 46.6
+   "volume_cm3": 65.2,
+   "grams": 45.6
   },
   {
-   "name": "thigh_lower_l",
+   "name": "thigh_shell_f_l",
    "qty": 1,
    "group": "leg",
-   "link": "l_thigh",
+   "link": "l_hip_roll",
    "material": "PETG",
-   "color": "frame",
-   "support_cm2": 8.2,
-   "walls": 4,
-   "infill": 20,
-   "note": "Knee rear cap and the bottom tube clamp.",
+   "color": "shell",
+   "support_cm2": 141.5,
+   "walls": 3,
+   "infill": 15,
+   "note": "Front half of the upper-thigh shell. Two screws into the yaw bracket, two seam bolts to the back half.",
    "rot_deg": [
-    -90,
     0,
+    -90,
     0
    ],
    "bed_mm": [
-    106.0,
-    133.7,
-    37.0
+    144.5,
+    120.5,
+    62.1
    ],
-   "volume_cm3": 61.2,
-   "grams": 42.7
+   "volume_cm3": 72.0,
+   "grams": 50.3
+  },
+  {
+   "name": "thigh_shell_b_l",
+   "qty": 1,
+   "group": "leg",
+   "link": "l_hip_roll",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 141.0,
+   "walls": 3,
+   "infill": 15,
+   "note": "Back half of the upper-thigh shell.",
+   "rot_deg": [
+    0,
+    90,
+    0
+   ],
+   "bed_mm": [
+    144.5,
+    120.5,
+    58.2
+   ],
+   "volume_cm3": 69.3,
+   "grams": 48.4
   },
   {
    "name": "shank_upper_l",
@@ -655,10 +679,10 @@
    "bed_mm": [
     106.0,
     134.0,
-    35.0
+    34.0
    ],
-   "volume_cm3": 64.8,
-   "grams": 45.3
+   "volume_cm3": 63.9,
+   "grams": 44.6
   },
   {
    "name": "shank_lower_l",
@@ -679,10 +703,10 @@
    "bed_mm": [
     90.0,
     148.6,
-    35.0
+    34.0
    ],
-   "volume_cm3": 54.3,
-   "grams": 37.9
+   "volume_cm3": 53.4,
+   "grams": 37.3
   },
   {
    "name": "ankle_link_l",
@@ -703,10 +727,10 @@
    "bed_mm": [
     179.0,
     90.0,
-    79.0
+    80.0
    ],
-   "volume_cm3": 70.9,
-   "grams": 49.5
+   "volume_cm3": 71.5,
+   "grams": 50.0
   },
   {
    "name": "foot_frame_l",
@@ -829,6 +853,54 @@
    "grams": 27.6
   },
   {
+   "name": "shoe_heel_l",
+   "qty": 1,
+   "group": "leg",
+   "link": "l_foot",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 6.3,
+   "walls": 3,
+   "infill": 20,
+   "note": "White shoe upper, glued round the heel.",
+   "rot_deg": [
+    180,
+    0,
+    0
+   ],
+   "bed_mm": [
+    172.7,
+    100.0,
+    18.0
+   ],
+   "volume_cm3": 22.9,
+   "grams": 16.0
+  },
+  {
+   "name": "shoe_toe_l",
+   "qty": 1,
+   "group": "leg",
+   "link": "l_foot",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 0.0,
+   "walls": 3,
+   "infill": 20,
+   "note": "White shoe upper, glued round the toe.",
+   "rot_deg": [
+    180,
+    0,
+    0
+   ],
+   "bed_mm": [
+    81.7,
+    100.0,
+    18.0
+   ],
+   "volume_cm3": 16.7,
+   "grams": 11.7
+  },
+  {
    "name": "knee_cap_l",
    "qty": 1,
    "group": "leg",
@@ -853,100 +925,28 @@
    "grams": 32.1
   },
   {
-   "name": "hip_cap_l",
-   "qty": 1,
-   "group": "leg",
-   "link": "l_hip_roll",
-   "material": "PETG",
-   "color": "shell",
-   "support_cm2": 0.0,
-   "walls": 3,
-   "infill": 15,
-   "note": "White cover round the hip yaw drum. Two screws into the roll link's top plate.",
-   "rot_deg": [
-    180,
-    0,
-    0
-   ],
-   "bed_mm": [
-    86.2,
-    105.0,
-    82.0
-   ],
-   "volume_cm3": 73.2,
-   "grams": 51.1
-  },
-  {
-   "name": "thigh_cover_f_l",
-   "qty": 1,
-   "group": "leg",
-   "link": "l_thigh",
-   "material": "PETG",
-   "color": "shell",
-   "support_cm2": 132.1,
-   "walls": 3,
-   "infill": 15,
-   "note": "Cover. Two screws into the tube clamps.",
-   "rot_deg": [
-    0,
-    -90,
-    0
-   ],
-   "bed_mm": [
-    178.0,
-    92.0,
-    48.0
-   ],
-   "volume_cm3": 65.4,
-   "grams": 45.7
-  },
-  {
-   "name": "thigh_cover_b_l",
-   "qty": 1,
-   "group": "leg",
-   "link": "l_thigh",
-   "material": "PETG",
-   "color": "shell",
-   "support_cm2": 131.1,
-   "walls": 3,
-   "infill": 15,
-   "note": "Cover. Two screws into the tube clamps.",
-   "rot_deg": [
-    0,
-    90,
-    0
-   ],
-   "bed_mm": [
-    178.0,
-    92.0,
-    48.7
-   ],
-   "volume_cm3": 65.5,
-   "grams": 45.8
-  },
-  {
    "name": "shank_cover_f_l",
    "qty": 1,
    "group": "leg",
    "link": "l_shank",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 117.9,
+   "support_cm2": 104.9,
    "walls": 3,
    "infill": 15,
-   "note": "Cover. Two screws into the tube clamps.",
+   "note": "Calf shell. Two screws into the tube clamps.",
    "rot_deg": [
     0,
     -90,
     0
    ],
    "bed_mm": [
-    160.0,
-    88.0,
-    37.0
+    140.0,
+    92.0,
+    36.5
    ],
-   "volume_cm3": 49.9,
-   "grams": 34.8
+   "volume_cm3": 45.1,
+   "grams": 31.5
   },
   {
    "name": "shank_cover_b_l",
@@ -955,22 +955,22 @@
    "link": "l_shank",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 118.1,
+   "support_cm2": 107.9,
    "walls": 3,
    "infill": 15,
-   "note": "Cover. Two screws into the tube clamps.",
+   "note": "Calf shell. Two screws into the tube clamps.",
    "rot_deg": [
     0,
     90,
     0
    ],
    "bed_mm": [
-    160.0,
-    88.0,
-    52.8
+    140.0,
+    92.0,
+    54.5
    ],
-   "volume_cm3": 60.3,
-   "grams": 42.1
+   "volume_cm3": 54.0,
+   "grams": 37.7
   },
   {
    "name": "c80_housing",
@@ -1000,7 +1000,7 @@
    "name": "c80_carrier",
    "qty": 6,
    "group": "leg",
-   "link": "l_hip_roll",
+   "link": "l_hip_pitch",
    "material": "PETG",
    "color": "dark",
    "support_cm2": 4.6,
@@ -1024,7 +1024,7 @@
    "name": "c80_spacer",
    "qty": 6,
    "group": "leg",
-   "link": "l_hip_roll",
+   "link": "l_hip_pitch",
    "material": "PETG",
    "color": "dark",
    "support_cm2": 0.0,
@@ -1048,7 +1048,7 @@
    "name": "c80_carrier_back",
    "qty": 6,
    "group": "leg",
-   "link": "l_hip_roll",
+   "link": "l_hip_pitch",
    "material": "PETG",
    "color": "dark",
    "support_cm2": 2.7,
@@ -1142,9 +1142,9 @@
   },
   {
    "name": "c50_housing",
-   "qty": 6,
+   "qty": 8,
    "group": "leg",
-   "link": "l_ankle",
+   "link": "l_hip_roll",
    "material": "PETG",
    "color": "frame",
    "support_cm2": 9.8,
@@ -1166,9 +1166,9 @@
   },
   {
    "name": "c50_carrier",
-   "qty": 6,
+   "qty": 8,
    "group": "leg",
-   "link": "l_foot",
+   "link": "l_thigh",
    "material": "PETG",
    "color": "dark",
    "support_cm2": 1.7,
@@ -1190,9 +1190,9 @@
   },
   {
    "name": "c50_spacer",
-   "qty": 6,
+   "qty": 8,
    "group": "leg",
-   "link": "l_foot",
+   "link": "l_thigh",
    "material": "PETG",
    "color": "dark",
    "support_cm2": 0.0,
@@ -1214,9 +1214,9 @@
   },
   {
    "name": "c50_carrier_back",
-   "qty": 6,
+   "qty": 8,
    "group": "leg",
-   "link": "l_foot",
+   "link": "l_thigh",
    "material": "PETG",
    "color": "dark",
    "support_cm2": 1.3,
@@ -1238,9 +1238,9 @@
   },
   {
    "name": "c50_disc",
-   "qty": 12,
+   "qty": 16,
    "group": "leg",
-   "link": "l_ankle",
+   "link": "l_hip_roll",
    "material": "PETG",
    "color": "accent",
    "support_cm2": 0.0,
@@ -1262,9 +1262,9 @@
   },
   {
    "name": "c50_ecc_hub",
-   "qty": 6,
+   "qty": 8,
    "group": "leg",
-   "link": "l_ankle",
+   "link": "l_hip_roll",
    "material": "PETG",
    "color": "accent",
    "support_cm2": 0.7,
@@ -1286,9 +1286,9 @@
   },
   {
    "name": "c50_rear_cap",
-   "qty": 6,
+   "qty": 8,
    "group": "leg",
-   "link": "l_ankle",
+   "link": "l_hip_roll",
    "material": "PETG",
    "color": "frame",
    "support_cm2": 0.0,
@@ -1309,64 +1309,64 @@
    "grams": 26.7
   },
   {
-   "name": "hip_roll_link_r",
+   "name": "roll_bracket_r",
+   "qty": 1,
+   "group": "leg",
+   "link": "r_hip_pitch",
+   "material": "PETG",
+   "color": "frame",
+   "support_cm2": 7.5,
+   "walls": 4,
+   "infill": 20,
+   "note": "Hip pitch output, down the outside and round the back to the roll drum's cap. 5 walls, 40%.",
+   "rot_deg": [
+    90,
+    0,
+    0
+   ],
+   "bed_mm": [
+    91.0,
+    197.7,
+    120.0
+   ],
+   "volume_cm3": 79.9,
+   "grams": 55.8
+  },
+  {
+   "name": "yaw_bracket_r",
    "qty": 1,
    "group": "leg",
    "link": "r_hip_roll",
    "material": "PETG",
    "color": "frame",
-   "support_cm2": 1.5,
+   "support_cm2": 3.3,
    "walls": 4,
    "infill": 20,
-   "note": "Roll output to the top of the yaw drum. 5 walls, 40%.",
+   "note": "Roll output plate and the shelf over the yaw drum.",
    "rot_deg": [
     0,
-    -90,
+    90,
     0
    ],
    "bed_mm": [
-    82.0,
-    90.0,
-    97.0
+    99.0,
+    76.0,
+    86.5
    ],
-   "volume_cm3": 53.7,
-   "grams": 37.5
+   "volume_cm3": 50.0,
+   "grams": 34.9
   },
   {
-   "name": "hip_yaw_link_r",
-   "qty": 1,
-   "group": "leg",
-   "link": "r_hip_yaw",
-   "material": "PETG",
-   "color": "frame",
-   "support_cm2": 4.3,
-   "walls": 4,
-   "infill": 20,
-   "note": "Yaw output down the inboard side to the hip pitch drum.",
-   "rot_deg": [
-    -90,
-    0,
-    0
-   ],
-   "bed_mm": [
-    106.0,
-    111.2,
-    93.0
-   ],
-   "volume_cm3": 69.8,
-   "grams": 48.8
-  },
-  {
-   "name": "thigh_upper_r",
+   "name": "thigh_bracket_r",
    "qty": 1,
    "group": "leg",
    "link": "r_thigh",
    "material": "PETG",
    "color": "frame",
-   "support_cm2": 8.6,
+   "support_cm2": 3.9,
    "walls": 4,
    "infill": 20,
-   "note": "Hip pitch output and the top tube clamp.",
+   "note": "Yaw output to the knee drum's rear cap.",
    "rot_deg": [
     90,
     0,
@@ -1374,35 +1374,59 @@
    ],
    "bed_mm": [
     106.0,
-    134.0,
-    37.0
+    125.7,
+    88.0
    ],
-   "volume_cm3": 66.8,
-   "grams": 46.6
+   "volume_cm3": 65.2,
+   "grams": 45.6
   },
   {
-   "name": "thigh_lower_r",
+   "name": "thigh_shell_f_r",
    "qty": 1,
    "group": "leg",
-   "link": "r_thigh",
+   "link": "r_hip_roll",
    "material": "PETG",
-   "color": "frame",
-   "support_cm2": 8.2,
-   "walls": 4,
-   "infill": 20,
-   "note": "Knee rear cap and the bottom tube clamp.",
+   "color": "shell",
+   "support_cm2": 141.6,
+   "walls": 3,
+   "infill": 15,
+   "note": "Front half of the upper-thigh shell. Two screws into the yaw bracket, two seam bolts to the back half.",
    "rot_deg": [
-    90,
     0,
+    -90,
     0
    ],
    "bed_mm": [
-    106.0,
-    133.7,
-    37.0
+    144.5,
+    120.5,
+    62.1
    ],
-   "volume_cm3": 61.2,
-   "grams": 42.7
+   "volume_cm3": 72.0,
+   "grams": 50.3
+  },
+  {
+   "name": "thigh_shell_b_r",
+   "qty": 1,
+   "group": "leg",
+   "link": "r_hip_roll",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 141.4,
+   "walls": 3,
+   "infill": 15,
+   "note": "Back half of the upper-thigh shell.",
+   "rot_deg": [
+    0,
+    90,
+    0
+   ],
+   "bed_mm": [
+    144.5,
+    120.5,
+    58.2
+   ],
+   "volume_cm3": 69.3,
+   "grams": 48.4
   },
   {
    "name": "shank_upper_r",
@@ -1423,10 +1447,10 @@
    "bed_mm": [
     106.0,
     134.0,
-    35.0
+    34.0
    ],
-   "volume_cm3": 64.8,
-   "grams": 45.3
+   "volume_cm3": 63.9,
+   "grams": 44.6
   },
   {
    "name": "shank_lower_r",
@@ -1447,10 +1471,10 @@
    "bed_mm": [
     90.0,
     148.6,
-    35.0
+    34.0
    ],
-   "volume_cm3": 54.3,
-   "grams": 37.9
+   "volume_cm3": 53.4,
+   "grams": 37.3
   },
   {
    "name": "ankle_link_r",
@@ -1471,10 +1495,10 @@
    "bed_mm": [
     179.0,
     90.0,
-    79.0
+    80.0
    ],
-   "volume_cm3": 70.9,
-   "grams": 49.5
+   "volume_cm3": 71.5,
+   "grams": 50.0
   },
   {
    "name": "foot_frame_r",
@@ -1597,6 +1621,54 @@
    "grams": 27.6
   },
   {
+   "name": "shoe_heel_r",
+   "qty": 1,
+   "group": "leg",
+   "link": "r_foot",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 6.3,
+   "walls": 3,
+   "infill": 20,
+   "note": "White shoe upper, glued round the heel.",
+   "rot_deg": [
+    180,
+    0,
+    0
+   ],
+   "bed_mm": [
+    172.7,
+    100.0,
+    18.0
+   ],
+   "volume_cm3": 22.9,
+   "grams": 16.0
+  },
+  {
+   "name": "shoe_toe_r",
+   "qty": 1,
+   "group": "leg",
+   "link": "r_foot",
+   "material": "PETG",
+   "color": "shell",
+   "support_cm2": 0.0,
+   "walls": 3,
+   "infill": 20,
+   "note": "White shoe upper, glued round the toe.",
+   "rot_deg": [
+    180,
+    0,
+    0
+   ],
+   "bed_mm": [
+    81.7,
+    100.0,
+    18.0
+   ],
+   "volume_cm3": 16.7,
+   "grams": 11.7
+  },
+  {
    "name": "knee_cap_r",
    "qty": 1,
    "group": "leg",
@@ -1621,100 +1693,28 @@
    "grams": 32.1
   },
   {
-   "name": "hip_cap_r",
-   "qty": 1,
-   "group": "leg",
-   "link": "r_hip_roll",
-   "material": "PETG",
-   "color": "shell",
-   "support_cm2": 0.0,
-   "walls": 3,
-   "infill": 15,
-   "note": "White cover round the hip yaw drum. Two screws into the roll link's top plate.",
-   "rot_deg": [
-    180,
-    0,
-    0
-   ],
-   "bed_mm": [
-    86.2,
-    105.0,
-    82.0
-   ],
-   "volume_cm3": 73.2,
-   "grams": 51.1
-  },
-  {
-   "name": "thigh_cover_f_r",
-   "qty": 1,
-   "group": "leg",
-   "link": "r_thigh",
-   "material": "PETG",
-   "color": "shell",
-   "support_cm2": 132.5,
-   "walls": 3,
-   "infill": 15,
-   "note": "Cover. Two screws into the tube clamps.",
-   "rot_deg": [
-    0,
-    -90,
-    0
-   ],
-   "bed_mm": [
-    178.0,
-    92.0,
-    48.0
-   ],
-   "volume_cm3": 65.4,
-   "grams": 45.7
-  },
-  {
-   "name": "thigh_cover_b_r",
-   "qty": 1,
-   "group": "leg",
-   "link": "r_thigh",
-   "material": "PETG",
-   "color": "shell",
-   "support_cm2": 131.5,
-   "walls": 3,
-   "infill": 15,
-   "note": "Cover. Two screws into the tube clamps.",
-   "rot_deg": [
-    0,
-    90,
-    0
-   ],
-   "bed_mm": [
-    178.0,
-    92.0,
-    48.7
-   ],
-   "volume_cm3": 65.5,
-   "grams": 45.8
-  },
-  {
    "name": "shank_cover_f_r",
    "qty": 1,
    "group": "leg",
    "link": "r_shank",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 117.9,
+   "support_cm2": 104.9,
    "walls": 3,
    "infill": 15,
-   "note": "Cover. Two screws into the tube clamps.",
+   "note": "Calf shell. Two screws into the tube clamps.",
    "rot_deg": [
     0,
     -90,
     0
    ],
    "bed_mm": [
-    160.0,
-    88.0,
-    37.0
+    140.0,
+    92.0,
+    36.5
    ],
-   "volume_cm3": 49.9,
-   "grams": 34.8
+   "volume_cm3": 45.1,
+   "grams": 31.5
   },
   {
    "name": "shank_cover_b_r",
@@ -1723,22 +1723,22 @@
    "link": "r_shank",
    "material": "PETG",
    "color": "shell",
-   "support_cm2": 118.1,
+   "support_cm2": 107.9,
    "walls": 3,
    "infill": 15,
-   "note": "Cover. Two screws into the tube clamps.",
+   "note": "Calf shell. Two screws into the tube clamps.",
    "rot_deg": [
     0,
     90,
     0
    ],
    "bed_mm": [
-    160.0,
-    88.0,
-    52.8
+    140.0,
+    92.0,
+    54.5
    ],
-   "volume_cm3": 60.3,
-   "grams": 42.1
+   "volume_cm3": 54.0,
+   "grams": 37.7
   },
   {
    "name": "ear_l",
@@ -2610,167 +2610,168 @@
   "M2.5x8 screw (finger pad)": 8,
   "M2x6 thread-forming (wrist camera)": 4,
   "M2x8 screw (horn)": 32,
-  "M3 heat-set insert": 668,
-  "M3 socket head + nut (output pin, c50)": 72,
+  "M3 heat-set insert": 654,
+  "M3 socket head + nut (output pin, c50)": 96,
   "M3x10 socket head": 4,
   "M3x10 socket head (battery cage)": 2,
   "M3x10 socket head (battery cage, electronics plate)": 4,
   "M3x10 socket head (chest lugs)": 7,
+  "M3x10 socket head (pelvis column)": 4,
   "M3x10 socket head (visor to camera post)": 4,
-  "M3x10 thread-forming (hip cap)": 4,
   "M3x10 thread-forming (knee cap)": 4,
   "M3x10 thread-forming (shoulder cap)": 4,
-  "M3x12 button head (limb cover)": 16,
-  "M3x12 button head (pelvis cover)": 2,
+  "M3x12 button head (limb cover)": 8,
   "M3x12 shoulder screw (idler)": 2,
   "M3x12 socket head (foot flange)": 8,
   "M3x12 socket head (neck plate)": 4,
   "M3x12 socket head (torso frame feet)": 4,
   "M3x12 thread-forming (eye plate)": 2,
+  "M3x12 thread-forming (shorts to column)": 4,
+  "M3x12 thread-forming (thigh shell)": 4,
   "M3x16 socket head + nut (clamshell)": 8,
   "M3x16 socket head + nut (elbow flange)": 8,
-  "M3x16 socket head + nut (shell seam)": 12,
-  "M3x28 socket head (rear mount, c50)": 48,
-  "M3x28 socket head (rear mount, c65)": 90,
+  "M3x16 socket head + nut (shell seam)": 16,
+  "M3x28 socket head (rear mount, c50)": 72,
+  "M3x28 socket head (rear mount, c65)": 66,
   "M3x28 socket head (rear mount, c80)": 80,
-  "M3x30 socket head + nut (tube cross pin)": 8,
+  "M3x30 socket head + nut (tube cross pin)": 4,
   "M3x6 screw (D435 rear)": 2,
   "M3x8 button head (stator, rotor)": 336,
   "M3x8 thread-forming (abdomen)": 3,
-  "M3x9 socket head (output flange, c50)": 36,
-  "M3x9 socket head (output flange, c65)": 72,
+  "M3x9 socket head (output flange, c50)": 48,
+  "M3x9 socket head (output flange, c65)": 56,
   "M3x9 socket head (output flange, c80)": 60,
-  "M4 socket head + nut (output pin, c65)": 144,
+  "M4 socket head + nut (output pin, c65)": 112,
   "M5 socket head + nut (output pin, c80)": 96,
-  "\u00d83 x 15 mm steel dowel (ring pin, c50)": 192,
-  "\u00d84 x 15 mm steel dowel (ring pin, c65)": 288,
+  "\u00d83 x 15 mm steel dowel (ring pin, c50)": 256,
+  "\u00d84 x 15 mm steel dowel (ring pin, c65)": 224,
   "\u00d85 x 20 mm steel dowel (ring pin, c80)": 192
  },
  "stability": {
   "zero": {
    "com_mm": [
-    -8.9,
+    4.1,
     -0.2,
-    688.4
+    644.4
    ],
    "feet": [
     "l",
     "r"
    ],
-   "com_height_mm": 688.4,
-   "margin_mm": 78.1,
-   "margin_front_mm": 160.9,
-   "margin_rear_mm": 78.1,
-   "margin_side_mm": 126.8,
-   "tip_deg_front": 13.2,
-   "tip_deg_rear": 6.5
+   "com_height_mm": 644.4,
+   "margin_mm": 91.1,
+   "margin_front_mm": 147.9,
+   "margin_rear_mm": 91.1,
+   "margin_side_mm": 113.8,
+   "tip_deg_front": 12.9,
+   "tip_deg_rear": 8.0
   },
   "home": {
    "com_mm": [
-    11.5,
+    32.2,
     -0.2,
-    694.7
+    651.9
    ],
    "feet": [
     "l",
     "r"
    ],
-   "com_height_mm": 676.0,
-   "margin_mm": 98.5,
-   "margin_front_mm": 140.5,
-   "margin_rear_mm": 98.5,
-   "margin_side_mm": 126.8,
-   "tip_deg_front": 11.7,
-   "tip_deg_rear": 8.3
+   "com_height_mm": 633.2,
+   "margin_mm": 109.3,
+   "margin_front_mm": 129.7,
+   "margin_rear_mm": 109.3,
+   "margin_side_mm": 113.8,
+   "tip_deg_front": 11.6,
+   "tip_deg_rear": 9.8
   },
   "counter": {
    "com_mm": [
-    34.9,
+    56.5,
     -0.2,
-    719.6
+    677.8
    ],
    "feet": [
     "l",
     "r"
    ],
-   "com_height_mm": 701.0,
-   "margin_mm": 117.1,
-   "margin_front_mm": 117.1,
-   "margin_rear_mm": 121.9,
-   "margin_side_mm": 126.8,
-   "tip_deg_front": 9.5,
-   "tip_deg_rear": 9.9
+   "com_height_mm": 659.1,
+   "margin_mm": 105.4,
+   "margin_front_mm": 105.4,
+   "margin_rear_mm": 133.6,
+   "margin_side_mm": 113.8,
+   "tip_deg_front": 9.1,
+   "tip_deg_rear": 11.5
   },
   "floor": {
    "com_mm": [
-    69.3,
+    110.7,
     -0.2,
-    769.1
+    746.0
    ],
    "feet": [
     "l",
     "r"
    ],
-   "com_height_mm": 483.2,
-   "margin_mm": 76.1,
-   "margin_front_mm": 162.9,
-   "margin_rear_mm": 76.1,
-   "margin_side_mm": 126.8,
-   "tip_deg_front": 18.6,
-   "tip_deg_rear": 8.9
+   "com_height_mm": 451.8,
+   "margin_mm": 84.9,
+   "margin_front_mm": 154.1,
+   "margin_rear_mm": 84.9,
+   "margin_side_mm": 113.8,
+   "tip_deg_front": 18.8,
+   "tip_deg_rear": 10.6
   },
   "shelf": {
    "com_mm": [
-    9.3,
+    24.5,
     -0.2,
-    758.0
+    716.8
    ],
    "feet": [
     "l",
     "r"
    ],
-   "com_height_mm": 757.3,
-   "margin_mm": 96.3,
-   "margin_front_mm": 142.7,
-   "margin_rear_mm": 96.3,
-   "margin_side_mm": 126.8,
-   "tip_deg_front": 10.7,
-   "tip_deg_rear": 7.2
+   "com_height_mm": 716.1,
+   "margin_mm": 109.5,
+   "margin_front_mm": 129.5,
+   "margin_rear_mm": 109.5,
+   "margin_side_mm": 113.8,
+   "tip_deg_front": 10.3,
+   "tip_deg_rear": 8.7
   },
   "wave": {
    "com_mm": [
-    11.8,
-    12.5,
-    712.1
+    32.5,
+    13.0,
+    670.0
    ],
    "feet": [
     "l",
     "r"
    ],
-   "com_height_mm": 693.4,
-   "margin_mm": 98.8,
-   "margin_front_mm": 140.2,
-   "margin_rear_mm": 98.8,
-   "margin_side_mm": 114.5,
-   "tip_deg_front": 11.4,
-   "tip_deg_rear": 8.1
+   "com_height_mm": 651.3,
+   "margin_mm": 101.0,
+   "margin_front_mm": 129.4,
+   "margin_rear_mm": 109.6,
+   "margin_side_mm": 101.0,
+   "tip_deg_front": 11.2,
+   "tip_deg_rear": 9.6
   },
   "step": {
    "com_mm": [
-    19.2,
-    17.5,
-    708.3
+    45.7,
+    12.5,
+    668.8
    ],
    "feet": [
     "r"
    ],
-   "com_height_mm": 684.7,
-   "margin_mm": 22.3,
-   "margin_front_mm": 132.8,
-   "margin_rear_mm": 106.2,
-   "margin_side_mm": 22.3,
-   "tip_deg_front": 11.0,
-   "tip_deg_rear": 8.8
+   "com_height_mm": 645.8,
+   "margin_mm": 25.5,
+   "margin_front_mm": 114.7,
+   "margin_rear_mm": 124.5,
+   "margin_side_mm": 25.5,
+   "tip_deg_front": 10.1,
+   "tip_deg_rear": 10.9
   }
  },
  "overlaps": {
@@ -2802,5 +2803,5 @@
  },
  "errors": [],
  "warnings": [],
- "seconds": 1048.0
+ "seconds": 1459.0
 }

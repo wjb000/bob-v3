@@ -42,10 +42,10 @@
     <texture name="sky" type="skybox" builtin="gradient" rgb1="0.93 0.94 0.96" rgb2="0.62 0.66 0.72" width="512" height="512"/>
     <texture name="grid" type="2d" builtin="checker" rgb1="0.82 0.80 0.76" rgb2="0.76 0.74 0.70" width="512" height="512"/>
     <material name="floor" texture="grid" texrepeat="8 8" reflectance="0.05"/>
-    <mesh name="pelvis_l" file="pelvis_l.stl"/>
-    <mesh name="pelvis_r" file="pelvis_r.stl"/>
-    <mesh name="pelvis_cover_l" file="pelvis_cover_l.stl"/>
-    <mesh name="pelvis_cover_r" file="pelvis_cover_r.stl"/>
+    <mesh name="pelvis_block" file="pelvis_block.stl"/>
+    <mesh name="pelvis_column" file="pelvis_column.stl"/>
+    <mesh name="shorts_l" file="shorts_l.stl"/>
+    <mesh name="shorts_r" file="shorts_r.stl"/>
     <mesh name="abdomen" file="abdomen.stl"/>
     <mesh name="torso_base" file="torso_base.stl"/>
     <mesh name="side_frame_l" file="side_frame_l.stl"/>
@@ -81,10 +81,11 @@
     <mesh name="act_r_shoulder_pitch_disc2" file="act_r_shoulder_pitch_disc2.stl"/>
     <mesh name="act_r_shoulder_pitch_ecc_hub" file="act_r_shoulder_pitch_ecc_hub.stl"/>
     <mesh name="act_r_shoulder_pitch_rear_cap" file="act_r_shoulder_pitch_rear_cap.stl"/>
-    <mesh name="hip_roll_link_l" file="hip_roll_link_l.stl"/>
-    <mesh name="hip_yaw_link_l" file="hip_yaw_link_l.stl"/>
-    <mesh name="thigh_upper_l" file="thigh_upper_l.stl"/>
-    <mesh name="thigh_lower_l" file="thigh_lower_l.stl"/>
+    <mesh name="roll_bracket_l" file="roll_bracket_l.stl"/>
+    <mesh name="yaw_bracket_l" file="yaw_bracket_l.stl"/>
+    <mesh name="thigh_bracket_l" file="thigh_bracket_l.stl"/>
+    <mesh name="thigh_shell_f_l" file="thigh_shell_f_l.stl"/>
+    <mesh name="thigh_shell_b_l" file="thigh_shell_b_l.stl"/>
     <mesh name="shank_upper_l" file="shank_upper_l.stl"/>
     <mesh name="shank_lower_l" file="shank_lower_l.stl"/>
     <mesh name="ankle_link_l" file="ankle_link_l.stl"/>
@@ -93,12 +94,19 @@
     <mesh name="sole_toe_l" file="sole_toe_l.stl"/>
     <mesh name="tread_heel_l" file="tread_heel_l.stl"/>
     <mesh name="tread_toe_l" file="tread_toe_l.stl"/>
+    <mesh name="shoe_heel_l" file="shoe_heel_l.stl"/>
+    <mesh name="shoe_toe_l" file="shoe_toe_l.stl"/>
     <mesh name="knee_cap_l" file="knee_cap_l.stl"/>
-    <mesh name="hip_cap_l" file="hip_cap_l.stl"/>
-    <mesh name="thigh_cover_f_l" file="thigh_cover_f_l.stl"/>
-    <mesh name="thigh_cover_b_l" file="thigh_cover_b_l.stl"/>
     <mesh name="shank_cover_f_l" file="shank_cover_f_l.stl"/>
     <mesh name="shank_cover_b_l" file="shank_cover_b_l.stl"/>
+    <mesh name="act_l_hip_pitch_housing" file="act_l_hip_pitch_housing.stl"/>
+    <mesh name="act_l_hip_pitch_carrier" file="act_l_hip_pitch_carrier.stl"/>
+    <mesh name="act_l_hip_pitch_spacer" file="act_l_hip_pitch_spacer.stl"/>
+    <mesh name="act_l_hip_pitch_carrier_back" file="act_l_hip_pitch_carrier_back.stl"/>
+    <mesh name="act_l_hip_pitch_disc1" file="act_l_hip_pitch_disc1.stl"/>
+    <mesh name="act_l_hip_pitch_disc2" file="act_l_hip_pitch_disc2.stl"/>
+    <mesh name="act_l_hip_pitch_ecc_hub" file="act_l_hip_pitch_ecc_hub.stl"/>
+    <mesh name="act_l_hip_pitch_rear_cap" file="act_l_hip_pitch_rear_cap.stl"/>
     <mesh name="act_l_hip_roll_housing" file="act_l_hip_roll_housing.stl"/>
     <mesh name="act_l_hip_roll_carrier" file="act_l_hip_roll_carrier.stl"/>
     <mesh name="act_l_hip_roll_spacer" file="act_l_hip_roll_spacer.stl"/>
@@ -115,14 +123,6 @@
     <mesh name="act_l_hip_yaw_disc2" file="act_l_hip_yaw_disc2.stl"/>
     <mesh name="act_l_hip_yaw_ecc_hub" file="act_l_hip_yaw_ecc_hub.stl"/>
     <mesh name="act_l_hip_yaw_rear_cap" file="act_l_hip_yaw_rear_cap.stl"/>
-    <mesh name="act_l_hip_pitch_housing" file="act_l_hip_pitch_housing.stl"/>
-    <mesh name="act_l_hip_pitch_carrier" file="act_l_hip_pitch_carrier.stl"/>
-    <mesh name="act_l_hip_pitch_spacer" file="act_l_hip_pitch_spacer.stl"/>
-    <mesh name="act_l_hip_pitch_carrier_back" file="act_l_hip_pitch_carrier_back.stl"/>
-    <mesh name="act_l_hip_pitch_disc1" file="act_l_hip_pitch_disc1.stl"/>
-    <mesh name="act_l_hip_pitch_disc2" file="act_l_hip_pitch_disc2.stl"/>
-    <mesh name="act_l_hip_pitch_ecc_hub" file="act_l_hip_pitch_ecc_hub.stl"/>
-    <mesh name="act_l_hip_pitch_rear_cap" file="act_l_hip_pitch_rear_cap.stl"/>
     <mesh name="act_l_knee_housing" file="act_l_knee_housing.stl"/>
     <mesh name="act_l_knee_carrier" file="act_l_knee_carrier.stl"/>
     <mesh name="act_l_knee_spacer" file="act_l_knee_spacer.stl"/>
@@ -147,10 +147,11 @@
     <mesh name="act_l_ankle_roll_disc2" file="act_l_ankle_roll_disc2.stl"/>
     <mesh name="act_l_ankle_roll_ecc_hub" file="act_l_ankle_roll_ecc_hub.stl"/>
     <mesh name="act_l_ankle_roll_rear_cap" file="act_l_ankle_roll_rear_cap.stl"/>
-    <mesh name="hip_roll_link_r" file="hip_roll_link_r.stl"/>
-    <mesh name="hip_yaw_link_r" file="hip_yaw_link_r.stl"/>
-    <mesh name="thigh_upper_r" file="thigh_upper_r.stl"/>
-    <mesh name="thigh_lower_r" file="thigh_lower_r.stl"/>
+    <mesh name="roll_bracket_r" file="roll_bracket_r.stl"/>
+    <mesh name="yaw_bracket_r" file="yaw_bracket_r.stl"/>
+    <mesh name="thigh_bracket_r" file="thigh_bracket_r.stl"/>
+    <mesh name="thigh_shell_f_r" file="thigh_shell_f_r.stl"/>
+    <mesh name="thigh_shell_b_r" file="thigh_shell_b_r.stl"/>
     <mesh name="shank_upper_r" file="shank_upper_r.stl"/>
     <mesh name="shank_lower_r" file="shank_lower_r.stl"/>
     <mesh name="ankle_link_r" file="ankle_link_r.stl"/>
@@ -159,12 +160,19 @@
     <mesh name="sole_toe_r" file="sole_toe_r.stl"/>
     <mesh name="tread_heel_r" file="tread_heel_r.stl"/>
     <mesh name="tread_toe_r" file="tread_toe_r.stl"/>
+    <mesh name="shoe_heel_r" file="shoe_heel_r.stl"/>
+    <mesh name="shoe_toe_r" file="shoe_toe_r.stl"/>
     <mesh name="knee_cap_r" file="knee_cap_r.stl"/>
-    <mesh name="hip_cap_r" file="hip_cap_r.stl"/>
-    <mesh name="thigh_cover_f_r" file="thigh_cover_f_r.stl"/>
-    <mesh name="thigh_cover_b_r" file="thigh_cover_b_r.stl"/>
     <mesh name="shank_cover_f_r" file="shank_cover_f_r.stl"/>
     <mesh name="shank_cover_b_r" file="shank_cover_b_r.stl"/>
+    <mesh name="act_r_hip_pitch_housing" file="act_r_hip_pitch_housing.stl"/>
+    <mesh name="act_r_hip_pitch_carrier" file="act_r_hip_pitch_carrier.stl"/>
+    <mesh name="act_r_hip_pitch_spacer" file="act_r_hip_pitch_spacer.stl"/>
+    <mesh name="act_r_hip_pitch_carrier_back" file="act_r_hip_pitch_carrier_back.stl"/>
+    <mesh name="act_r_hip_pitch_disc1" file="act_r_hip_pitch_disc1.stl"/>
+    <mesh name="act_r_hip_pitch_disc2" file="act_r_hip_pitch_disc2.stl"/>
+    <mesh name="act_r_hip_pitch_ecc_hub" file="act_r_hip_pitch_ecc_hub.stl"/>
+    <mesh name="act_r_hip_pitch_rear_cap" file="act_r_hip_pitch_rear_cap.stl"/>
     <mesh name="act_r_hip_roll_housing" file="act_r_hip_roll_housing.stl"/>
     <mesh name="act_r_hip_roll_carrier" file="act_r_hip_roll_carrier.stl"/>
     <mesh name="act_r_hip_roll_spacer" file="act_r_hip_roll_spacer.stl"/>
@@ -181,14 +189,6 @@
     <mesh name="act_r_hip_yaw_disc2" file="act_r_hip_yaw_disc2.stl"/>
     <mesh name="act_r_hip_yaw_ecc_hub" file="act_r_hip_yaw_ecc_hub.stl"/>
     <mesh name="act_r_hip_yaw_rear_cap" file="act_r_hip_yaw_rear_cap.stl"/>
-    <mesh name="act_r_hip_pitch_housing" file="act_r_hip_pitch_housing.stl"/>
-    <mesh name="act_r_hip_pitch_carrier" file="act_r_hip_pitch_carrier.stl"/>
-    <mesh name="act_r_hip_pitch_spacer" file="act_r_hip_pitch_spacer.stl"/>
-    <mesh name="act_r_hip_pitch_carrier_back" file="act_r_hip_pitch_carrier_back.stl"/>
-    <mesh name="act_r_hip_pitch_disc1" file="act_r_hip_pitch_disc1.stl"/>
-    <mesh name="act_r_hip_pitch_disc2" file="act_r_hip_pitch_disc2.stl"/>
-    <mesh name="act_r_hip_pitch_ecc_hub" file="act_r_hip_pitch_ecc_hub.stl"/>
-    <mesh name="act_r_hip_pitch_rear_cap" file="act_r_hip_pitch_rear_cap.stl"/>
     <mesh name="act_r_knee_housing" file="act_r_knee_housing.stl"/>
     <mesh name="act_r_knee_carrier" file="act_r_knee_carrier.stl"/>
     <mesh name="act_r_knee_spacer" file="act_r_knee_spacer.stl"/>
@@ -369,6 +369,16 @@
     <mesh name="imu_pins" file="imu_pins.stl"/>
     <mesh name="speaker" file="speaker.stl"/>
     <mesh name="speaker_cone" file="speaker_cone.stl"/>
+    <mesh name="act_l_hip_pitch_rotor" file="act_l_hip_pitch_rotor.stl"/>
+    <mesh name="act_l_hip_pitch_stator" file="act_l_hip_pitch_stator.stl"/>
+    <mesh name="act_l_hip_pitch_brg" file="act_l_hip_pitch_brg.stl"/>
+    <mesh name="act_l_hip_pitch_ecc_brgs" file="act_l_hip_pitch_ecc_brgs.stl"/>
+    <mesh name="act_l_hip_pitch_front_brg" file="act_l_hip_pitch_front_brg.stl"/>
+    <mesh name="act_l_hip_pitch_pins" file="act_l_hip_pitch_pins.stl"/>
+    <mesh name="act_l_hip_pitch_screws" file="act_l_hip_pitch_screws.stl"/>
+    <mesh name="act_l_hip_pitch_magnet" file="act_l_hip_pitch_magnet.stl"/>
+    <mesh name="act_l_hip_pitch_encoder" file="act_l_hip_pitch_encoder.stl"/>
+    <mesh name="act_l_hip_pitch_esc" file="act_l_hip_pitch_esc.stl"/>
     <mesh name="act_l_hip_roll_rotor" file="act_l_hip_roll_rotor.stl"/>
     <mesh name="act_l_hip_roll_stator" file="act_l_hip_roll_stator.stl"/>
     <mesh name="act_l_hip_roll_brg" file="act_l_hip_roll_brg.stl"/>
@@ -389,16 +399,6 @@
     <mesh name="act_l_hip_yaw_magnet" file="act_l_hip_yaw_magnet.stl"/>
     <mesh name="act_l_hip_yaw_encoder" file="act_l_hip_yaw_encoder.stl"/>
     <mesh name="act_l_hip_yaw_esc" file="act_l_hip_yaw_esc.stl"/>
-    <mesh name="act_l_hip_pitch_rotor" file="act_l_hip_pitch_rotor.stl"/>
-    <mesh name="act_l_hip_pitch_stator" file="act_l_hip_pitch_stator.stl"/>
-    <mesh name="act_l_hip_pitch_brg" file="act_l_hip_pitch_brg.stl"/>
-    <mesh name="act_l_hip_pitch_ecc_brgs" file="act_l_hip_pitch_ecc_brgs.stl"/>
-    <mesh name="act_l_hip_pitch_front_brg" file="act_l_hip_pitch_front_brg.stl"/>
-    <mesh name="act_l_hip_pitch_pins" file="act_l_hip_pitch_pins.stl"/>
-    <mesh name="act_l_hip_pitch_screws" file="act_l_hip_pitch_screws.stl"/>
-    <mesh name="act_l_hip_pitch_magnet" file="act_l_hip_pitch_magnet.stl"/>
-    <mesh name="act_l_hip_pitch_encoder" file="act_l_hip_pitch_encoder.stl"/>
-    <mesh name="act_l_hip_pitch_esc" file="act_l_hip_pitch_esc.stl"/>
     <mesh name="act_l_knee_rotor" file="act_l_knee_rotor.stl"/>
     <mesh name="act_l_knee_stator" file="act_l_knee_stator.stl"/>
     <mesh name="act_l_knee_brg" file="act_l_knee_brg.stl"/>
@@ -429,8 +429,17 @@
     <mesh name="act_l_ankle_roll_magnet" file="act_l_ankle_roll_magnet.stl"/>
     <mesh name="act_l_ankle_roll_encoder" file="act_l_ankle_roll_encoder.stl"/>
     <mesh name="act_l_ankle_roll_esc" file="act_l_ankle_roll_esc.stl"/>
-    <mesh name="thigh_tube_l" file="thigh_tube_l.stl"/>
     <mesh name="shank_tube_l" file="shank_tube_l.stl"/>
+    <mesh name="act_r_hip_pitch_rotor" file="act_r_hip_pitch_rotor.stl"/>
+    <mesh name="act_r_hip_pitch_stator" file="act_r_hip_pitch_stator.stl"/>
+    <mesh name="act_r_hip_pitch_brg" file="act_r_hip_pitch_brg.stl"/>
+    <mesh name="act_r_hip_pitch_ecc_brgs" file="act_r_hip_pitch_ecc_brgs.stl"/>
+    <mesh name="act_r_hip_pitch_front_brg" file="act_r_hip_pitch_front_brg.stl"/>
+    <mesh name="act_r_hip_pitch_pins" file="act_r_hip_pitch_pins.stl"/>
+    <mesh name="act_r_hip_pitch_screws" file="act_r_hip_pitch_screws.stl"/>
+    <mesh name="act_r_hip_pitch_magnet" file="act_r_hip_pitch_magnet.stl"/>
+    <mesh name="act_r_hip_pitch_encoder" file="act_r_hip_pitch_encoder.stl"/>
+    <mesh name="act_r_hip_pitch_esc" file="act_r_hip_pitch_esc.stl"/>
     <mesh name="act_r_hip_roll_rotor" file="act_r_hip_roll_rotor.stl"/>
     <mesh name="act_r_hip_roll_stator" file="act_r_hip_roll_stator.stl"/>
     <mesh name="act_r_hip_roll_brg" file="act_r_hip_roll_brg.stl"/>
@@ -451,16 +460,6 @@
     <mesh name="act_r_hip_yaw_magnet" file="act_r_hip_yaw_magnet.stl"/>
     <mesh name="act_r_hip_yaw_encoder" file="act_r_hip_yaw_encoder.stl"/>
     <mesh name="act_r_hip_yaw_esc" file="act_r_hip_yaw_esc.stl"/>
-    <mesh name="act_r_hip_pitch_rotor" file="act_r_hip_pitch_rotor.stl"/>
-    <mesh name="act_r_hip_pitch_stator" file="act_r_hip_pitch_stator.stl"/>
-    <mesh name="act_r_hip_pitch_brg" file="act_r_hip_pitch_brg.stl"/>
-    <mesh name="act_r_hip_pitch_ecc_brgs" file="act_r_hip_pitch_ecc_brgs.stl"/>
-    <mesh name="act_r_hip_pitch_front_brg" file="act_r_hip_pitch_front_brg.stl"/>
-    <mesh name="act_r_hip_pitch_pins" file="act_r_hip_pitch_pins.stl"/>
-    <mesh name="act_r_hip_pitch_screws" file="act_r_hip_pitch_screws.stl"/>
-    <mesh name="act_r_hip_pitch_magnet" file="act_r_hip_pitch_magnet.stl"/>
-    <mesh name="act_r_hip_pitch_encoder" file="act_r_hip_pitch_encoder.stl"/>
-    <mesh name="act_r_hip_pitch_esc" file="act_r_hip_pitch_esc.stl"/>
     <mesh name="act_r_knee_rotor" file="act_r_knee_rotor.stl"/>
     <mesh name="act_r_knee_stator" file="act_r_knee_stator.stl"/>
     <mesh name="act_r_knee_brg" file="act_r_knee_brg.stl"/>
@@ -491,7 +490,6 @@
     <mesh name="act_r_ankle_roll_magnet" file="act_r_ankle_roll_magnet.stl"/>
     <mesh name="act_r_ankle_roll_encoder" file="act_r_ankle_roll_encoder.stl"/>
     <mesh name="act_r_ankle_roll_esc" file="act_r_ankle_roll_esc.stl"/>
-    <mesh name="thigh_tube_r" file="thigh_tube_r.stl"/>
     <mesh name="shank_tube_r" file="shank_tube_r.stl"/>
     <mesh name="tilt_servo" file="tilt_servo.stl"/>
     <mesh name="tilt_servo_horn" file="tilt_servo_horn.stl"/>
@@ -594,29 +592,29 @@
     <geom name="floor" type="plane" size="0 0 0.05" material="floor" contype="1" conaffinity="55" group="0" friction="1 0.01 0.001"/>
     <body name="pelvis" pos="0 0 0.002">
       <freejoint name="root"/>
-      <site name="imu" pos="-0.1060 0.0000 0.8443" size="0.01"/>
-      <inertial pos="-0.07524 -0.00000 0.80924" mass="3.2275" fullinertia="0.0246544 0.0142149 0.0241061 -1.24258e-06 -0.00442198 -2.42426e-07"/>
-      <geom name="pelvis_l" type="mesh" mesh="pelvis_l" material="m_frame" group="1" mass="0"/>
-      <geom name="pelvis_r" type="mesh" mesh="pelvis_r" material="m_frame" group="1" mass="0"/>
-      <geom name="pelvis_cover_l" type="mesh" mesh="pelvis_cover_l" material="m_dark" group="1" mass="0"/>
-      <geom name="c_pelvis_cover_l" class="col" type="mesh" mesh="pelvis_cover_l" contype="2" conaffinity="13" friction="0.8 0.01 0.001" mass="0"/>
-      <geom name="pelvis_cover_r" type="mesh" mesh="pelvis_cover_r" material="m_dark" group="1" mass="0"/>
-      <geom name="c_pelvis_cover_r" class="col" type="mesh" mesh="pelvis_cover_r" contype="2" conaffinity="13" friction="0.8 0.01 0.001" mass="0"/>
+      <site name="imu" pos="-0.0060 0.0000 0.7408" size="0.01"/>
+      <inertial pos="-0.00054 0.00000 0.73019" mass="3.2701" fullinertia="0.0428305 0.0265943 0.0204516 5.34827e-07 -2.97589e-05 -2.10131e-07"/>
+      <geom name="pelvis_block" type="mesh" mesh="pelvis_block" material="m_dark" group="1" mass="0"/>
+      <geom name="pelvis_column" type="mesh" mesh="pelvis_column" material="m_frame" group="1" mass="0"/>
+      <geom name="shorts_l" type="mesh" mesh="shorts_l" material="m_dark" group="1" mass="0"/>
+      <geom name="c_shorts_l" class="col" type="mesh" mesh="shorts_l" contype="2" conaffinity="13" friction="0.8 0.01 0.001" mass="0"/>
+      <geom name="shorts_r" type="mesh" mesh="shorts_r" material="m_dark" group="1" mass="0"/>
+      <geom name="c_shorts_r" class="col" type="mesh" mesh="shorts_r" contype="2" conaffinity="13" friction="0.8 0.01 0.001" mass="0"/>
       <geom name="act_waist_housing" type="mesh" mesh="act_waist_housing" material="m_frame" group="1" mass="0"/>
       <geom name="act_waist_disc1" type="mesh" mesh="act_waist_disc1" material="m_accent" group="1" mass="0"/>
       <geom name="act_waist_disc2" type="mesh" mesh="act_waist_disc2" material="m_accent" group="1" mass="0"/>
       <geom name="act_waist_ecc_hub" type="mesh" mesh="act_waist_ecc_hub" material="m_accent" group="1" mass="0"/>
       <geom name="act_waist_rear_cap" type="mesh" mesh="act_waist_rear_cap" material="m_frame" group="1" mass="0"/>
-      <geom name="act_l_hip_roll_housing" type="mesh" mesh="act_l_hip_roll_housing" material="m_frame" group="1" mass="0"/>
-      <geom name="act_l_hip_roll_disc1" type="mesh" mesh="act_l_hip_roll_disc1" material="m_accent" group="1" mass="0"/>
-      <geom name="act_l_hip_roll_disc2" type="mesh" mesh="act_l_hip_roll_disc2" material="m_accent" group="1" mass="0"/>
-      <geom name="act_l_hip_roll_ecc_hub" type="mesh" mesh="act_l_hip_roll_ecc_hub" material="m_accent" group="1" mass="0"/>
-      <geom name="act_l_hip_roll_rear_cap" type="mesh" mesh="act_l_hip_roll_rear_cap" material="m_frame" group="1" mass="0"/>
-      <geom name="act_r_hip_roll_housing" type="mesh" mesh="act_r_hip_roll_housing" material="m_frame" group="1" mass="0"/>
-      <geom name="act_r_hip_roll_disc1" type="mesh" mesh="act_r_hip_roll_disc1" material="m_accent" group="1" mass="0"/>
-      <geom name="act_r_hip_roll_disc2" type="mesh" mesh="act_r_hip_roll_disc2" material="m_accent" group="1" mass="0"/>
-      <geom name="act_r_hip_roll_ecc_hub" type="mesh" mesh="act_r_hip_roll_ecc_hub" material="m_accent" group="1" mass="0"/>
-      <geom name="act_r_hip_roll_rear_cap" type="mesh" mesh="act_r_hip_roll_rear_cap" material="m_frame" group="1" mass="0"/>
+      <geom name="act_l_hip_pitch_housing" type="mesh" mesh="act_l_hip_pitch_housing" material="m_frame" group="1" mass="0"/>
+      <geom name="act_l_hip_pitch_disc1" type="mesh" mesh="act_l_hip_pitch_disc1" material="m_accent" group="1" mass="0"/>
+      <geom name="act_l_hip_pitch_disc2" type="mesh" mesh="act_l_hip_pitch_disc2" material="m_accent" group="1" mass="0"/>
+      <geom name="act_l_hip_pitch_ecc_hub" type="mesh" mesh="act_l_hip_pitch_ecc_hub" material="m_accent" group="1" mass="0"/>
+      <geom name="act_l_hip_pitch_rear_cap" type="mesh" mesh="act_l_hip_pitch_rear_cap" material="m_frame" group="1" mass="0"/>
+      <geom name="act_r_hip_pitch_housing" type="mesh" mesh="act_r_hip_pitch_housing" material="m_frame" group="1" mass="0"/>
+      <geom name="act_r_hip_pitch_disc1" type="mesh" mesh="act_r_hip_pitch_disc1" material="m_accent" group="1" mass="0"/>
+      <geom name="act_r_hip_pitch_disc2" type="mesh" mesh="act_r_hip_pitch_disc2" material="m_accent" group="1" mass="0"/>
+      <geom name="act_r_hip_pitch_ecc_hub" type="mesh" mesh="act_r_hip_pitch_ecc_hub" material="m_accent" group="1" mass="0"/>
+      <geom name="act_r_hip_pitch_rear_cap" type="mesh" mesh="act_r_hip_pitch_rear_cap" material="m_frame" group="1" mass="0"/>
       <geom name="act_waist_rotor" type="mesh" mesh="act_waist_rotor" material="m_anodised" group="2" mass="0"/>
       <geom name="act_waist_stator" type="mesh" mesh="act_waist_stator" material="m_copper" group="2" mass="0"/>
       <geom name="act_waist_brg" type="mesh" mesh="act_waist_brg" material="m_steel" group="2" mass="0"/>
@@ -629,87 +627,85 @@
       <geom name="imu" type="mesh" mesh="imu" material="m_pcb_blue" group="2" mass="0"/>
       <geom name="imu_chip" type="mesh" mesh="imu_chip" material="m_black" group="2" mass="0"/>
       <geom name="imu_pins" type="mesh" mesh="imu_pins" material="m_black" group="2" mass="0"/>
-      <geom name="act_l_hip_roll_rotor" type="mesh" mesh="act_l_hip_roll_rotor" material="m_anodised" group="2" mass="0"/>
-      <geom name="act_l_hip_roll_stator" type="mesh" mesh="act_l_hip_roll_stator" material="m_copper" group="2" mass="0"/>
-      <geom name="act_l_hip_roll_brg" type="mesh" mesh="act_l_hip_roll_brg" material="m_steel" group="2" mass="0"/>
-      <geom name="act_l_hip_roll_ecc_brgs" type="mesh" mesh="act_l_hip_roll_ecc_brgs" material="m_steel" group="2" mass="0"/>
-      <geom name="act_l_hip_roll_front_brg" type="mesh" mesh="act_l_hip_roll_front_brg" material="m_steel" group="2" mass="0"/>
-      <geom name="act_l_hip_roll_pins" type="mesh" mesh="act_l_hip_roll_pins" material="m_steel" group="2" mass="0"/>
-      <geom name="act_l_hip_roll_magnet" type="mesh" mesh="act_l_hip_roll_magnet" material="m_chrome" group="2" mass="0"/>
-      <geom name="act_l_hip_roll_encoder" type="mesh" mesh="act_l_hip_roll_encoder" material="m_pcb" group="2" mass="0"/>
-      <geom name="act_l_hip_roll_esc" type="mesh" mesh="act_l_hip_roll_esc" material="m_pcb_black" group="2" mass="0"/>
-      <geom name="act_r_hip_roll_rotor" type="mesh" mesh="act_r_hip_roll_rotor" material="m_anodised" group="2" mass="0"/>
-      <geom name="act_r_hip_roll_stator" type="mesh" mesh="act_r_hip_roll_stator" material="m_copper" group="2" mass="0"/>
-      <geom name="act_r_hip_roll_brg" type="mesh" mesh="act_r_hip_roll_brg" material="m_steel" group="2" mass="0"/>
-      <geom name="act_r_hip_roll_ecc_brgs" type="mesh" mesh="act_r_hip_roll_ecc_brgs" material="m_steel" group="2" mass="0"/>
-      <geom name="act_r_hip_roll_front_brg" type="mesh" mesh="act_r_hip_roll_front_brg" material="m_steel" group="2" mass="0"/>
-      <geom name="act_r_hip_roll_pins" type="mesh" mesh="act_r_hip_roll_pins" material="m_steel" group="2" mass="0"/>
-      <geom name="act_r_hip_roll_magnet" type="mesh" mesh="act_r_hip_roll_magnet" material="m_chrome" group="2" mass="0"/>
-      <geom name="act_r_hip_roll_encoder" type="mesh" mesh="act_r_hip_roll_encoder" material="m_pcb" group="2" mass="0"/>
-      <geom name="act_r_hip_roll_esc" type="mesh" mesh="act_r_hip_roll_esc" material="m_pcb_black" group="2" mass="0"/>
-      <body name="l_hip_roll" pos="-0.05700 0.08500 0.78050">
-        <joint name="l_hip_roll" type="hinge" axis="1 0 0" range="-0.3 0.55" damping="0.3" armature="0.06" frictionloss="0.25"/>
-        <inertial pos="0.04831 0.00011 -0.00863" mass="0.7184" fullinertia="0.000731962 0.0010846 0.0011375 1.66617e-06 5.23331e-05 -6.28424e-07"/>
-        <geom name="hip_roll_link_l" type="mesh" mesh="hip_roll_link_l" material="m_frame" group="1" mass="0"/>
-        <geom name="hip_cap_l" type="mesh" mesh="hip_cap_l" material="m_shell" group="1" mass="0"/>
-        <geom name="act_l_hip_roll_carrier" type="mesh" mesh="act_l_hip_roll_carrier" material="m_dark" group="1" mass="0"/>
-        <geom name="act_l_hip_roll_spacer" type="mesh" mesh="act_l_hip_roll_spacer" material="m_dark" group="1" mass="0"/>
-        <geom name="act_l_hip_roll_carrier_back" type="mesh" mesh="act_l_hip_roll_carrier_back" material="m_dark" group="1" mass="0"/>
-        <geom name="act_l_hip_yaw_housing" type="mesh" mesh="act_l_hip_yaw_housing" material="m_frame" group="1" mass="0"/>
-        <geom name="act_l_hip_yaw_disc1" type="mesh" mesh="act_l_hip_yaw_disc1" material="m_accent" group="1" mass="0"/>
-        <geom name="act_l_hip_yaw_disc2" type="mesh" mesh="act_l_hip_yaw_disc2" material="m_accent" group="1" mass="0"/>
-        <geom name="act_l_hip_yaw_ecc_hub" type="mesh" mesh="act_l_hip_yaw_ecc_hub" material="m_accent" group="1" mass="0"/>
-        <geom name="act_l_hip_yaw_rear_cap" type="mesh" mesh="act_l_hip_yaw_rear_cap" material="m_frame" group="1" mass="0"/>
-        <geom name="act_l_hip_roll_screws" type="mesh" mesh="act_l_hip_roll_screws" material="m_steel" group="2" mass="0"/>
-        <geom name="act_l_hip_yaw_rotor" type="mesh" mesh="act_l_hip_yaw_rotor" material="m_anodised" group="2" mass="0"/>
-        <geom name="act_l_hip_yaw_stator" type="mesh" mesh="act_l_hip_yaw_stator" material="m_copper" group="2" mass="0"/>
-        <geom name="act_l_hip_yaw_brg" type="mesh" mesh="act_l_hip_yaw_brg" material="m_steel" group="2" mass="0"/>
-        <geom name="act_l_hip_yaw_ecc_brgs" type="mesh" mesh="act_l_hip_yaw_ecc_brgs" material="m_steel" group="2" mass="0"/>
-        <geom name="act_l_hip_yaw_front_brg" type="mesh" mesh="act_l_hip_yaw_front_brg" material="m_steel" group="2" mass="0"/>
-        <geom name="act_l_hip_yaw_pins" type="mesh" mesh="act_l_hip_yaw_pins" material="m_steel" group="2" mass="0"/>
-        <geom name="act_l_hip_yaw_magnet" type="mesh" mesh="act_l_hip_yaw_magnet" material="m_chrome" group="2" mass="0"/>
-        <geom name="act_l_hip_yaw_encoder" type="mesh" mesh="act_l_hip_yaw_encoder" material="m_pcb" group="2" mass="0"/>
-        <geom name="act_l_hip_yaw_esc" type="mesh" mesh="act_l_hip_yaw_esc" material="m_pcb_black" group="2" mass="0"/>
-        <body name="l_hip_yaw" pos="0.05700 0.00000 -0.04600">
-          <joint name="l_hip_yaw" type="hinge" axis="0 0 1" range="-0.6 0.6" damping="0.3" armature="0.03" frictionloss="0.25"/>
-          <inertial pos="0.00000 0.00344 -0.05647" mass="0.9662" fullinertia="0.00145783 0.00162716 0.00113085 5.01943e-07 3.81071e-08 2.65755e-05"/>
-          <geom name="hip_yaw_link_l" type="mesh" mesh="hip_yaw_link_l" material="m_frame" group="1" mass="0"/>
-          <geom name="act_l_hip_yaw_carrier" type="mesh" mesh="act_l_hip_yaw_carrier" material="m_dark" group="1" mass="0"/>
-          <geom name="act_l_hip_yaw_spacer" type="mesh" mesh="act_l_hip_yaw_spacer" material="m_dark" group="1" mass="0"/>
-          <geom name="act_l_hip_yaw_carrier_back" type="mesh" mesh="act_l_hip_yaw_carrier_back" material="m_dark" group="1" mass="0"/>
-          <geom name="act_l_hip_pitch_housing" type="mesh" mesh="act_l_hip_pitch_housing" material="m_frame" group="1" mass="0"/>
-          <geom name="act_l_hip_pitch_disc1" type="mesh" mesh="act_l_hip_pitch_disc1" material="m_accent" group="1" mass="0"/>
-          <geom name="act_l_hip_pitch_disc2" type="mesh" mesh="act_l_hip_pitch_disc2" material="m_accent" group="1" mass="0"/>
-          <geom name="act_l_hip_pitch_ecc_hub" type="mesh" mesh="act_l_hip_pitch_ecc_hub" material="m_accent" group="1" mass="0"/>
-          <geom name="act_l_hip_pitch_rear_cap" type="mesh" mesh="act_l_hip_pitch_rear_cap" material="m_frame" group="1" mass="0"/>
-          <geom name="act_l_hip_yaw_screws" type="mesh" mesh="act_l_hip_yaw_screws" material="m_steel" group="2" mass="0"/>
-          <geom name="act_l_hip_pitch_rotor" type="mesh" mesh="act_l_hip_pitch_rotor" material="m_anodised" group="2" mass="0"/>
-          <geom name="act_l_hip_pitch_stator" type="mesh" mesh="act_l_hip_pitch_stator" material="m_copper" group="2" mass="0"/>
-          <geom name="act_l_hip_pitch_brg" type="mesh" mesh="act_l_hip_pitch_brg" material="m_steel" group="2" mass="0"/>
-          <geom name="act_l_hip_pitch_ecc_brgs" type="mesh" mesh="act_l_hip_pitch_ecc_brgs" material="m_steel" group="2" mass="0"/>
-          <geom name="act_l_hip_pitch_front_brg" type="mesh" mesh="act_l_hip_pitch_front_brg" material="m_steel" group="2" mass="0"/>
-          <geom name="act_l_hip_pitch_pins" type="mesh" mesh="act_l_hip_pitch_pins" material="m_steel" group="2" mass="0"/>
-          <geom name="act_l_hip_pitch_magnet" type="mesh" mesh="act_l_hip_pitch_magnet" material="m_chrome" group="2" mass="0"/>
-          <geom name="act_l_hip_pitch_encoder" type="mesh" mesh="act_l_hip_pitch_encoder" material="m_pcb" group="2" mass="0"/>
-          <geom name="act_l_hip_pitch_esc" type="mesh" mesh="act_l_hip_pitch_esc" material="m_pcb_black" group="2" mass="0"/>
-          <body name="l_thigh" pos="0.00000 0.00000 -0.06250">
-            <joint name="l_hip_pitch" type="hinge" axis="0 1 0" range="-1.75 0.7" damping="0.3" armature="0.06" frictionloss="0.25"/>
-            <inertial pos="-0.00002 0.00597 -0.23598" mass="1.3077" fullinertia="0.0156831 0.0156827 0.00165594 6.81305e-07 4.85695e-06 -0.00158231"/>
-            <geom name="thigh_upper_l" type="mesh" mesh="thigh_upper_l" material="m_frame" group="1" mass="0"/>
-            <geom name="thigh_lower_l" type="mesh" mesh="thigh_lower_l" material="m_frame" group="1" mass="0"/>
-            <geom name="thigh_cover_f_l" type="mesh" mesh="thigh_cover_f_l" material="m_shell" group="1" mass="0"/>
-            <geom name="c_thigh_cover_f_l" class="col" type="mesh" mesh="thigh_cover_f_l" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
-            <geom name="thigh_cover_b_l" type="mesh" mesh="thigh_cover_b_l" material="m_shell" group="1" mass="0"/>
-            <geom name="c_thigh_cover_b_l" class="col" type="mesh" mesh="thigh_cover_b_l" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
-            <geom name="act_l_hip_pitch_carrier" type="mesh" mesh="act_l_hip_pitch_carrier" material="m_dark" group="1" mass="0"/>
-            <geom name="act_l_hip_pitch_spacer" type="mesh" mesh="act_l_hip_pitch_spacer" material="m_dark" group="1" mass="0"/>
-            <geom name="act_l_hip_pitch_carrier_back" type="mesh" mesh="act_l_hip_pitch_carrier_back" material="m_dark" group="1" mass="0"/>
+      <geom name="act_l_hip_pitch_rotor" type="mesh" mesh="act_l_hip_pitch_rotor" material="m_anodised" group="2" mass="0"/>
+      <geom name="act_l_hip_pitch_stator" type="mesh" mesh="act_l_hip_pitch_stator" material="m_copper" group="2" mass="0"/>
+      <geom name="act_l_hip_pitch_brg" type="mesh" mesh="act_l_hip_pitch_brg" material="m_steel" group="2" mass="0"/>
+      <geom name="act_l_hip_pitch_ecc_brgs" type="mesh" mesh="act_l_hip_pitch_ecc_brgs" material="m_steel" group="2" mass="0"/>
+      <geom name="act_l_hip_pitch_front_brg" type="mesh" mesh="act_l_hip_pitch_front_brg" material="m_steel" group="2" mass="0"/>
+      <geom name="act_l_hip_pitch_pins" type="mesh" mesh="act_l_hip_pitch_pins" material="m_steel" group="2" mass="0"/>
+      <geom name="act_l_hip_pitch_magnet" type="mesh" mesh="act_l_hip_pitch_magnet" material="m_chrome" group="2" mass="0"/>
+      <geom name="act_l_hip_pitch_encoder" type="mesh" mesh="act_l_hip_pitch_encoder" material="m_pcb" group="2" mass="0"/>
+      <geom name="act_l_hip_pitch_esc" type="mesh" mesh="act_l_hip_pitch_esc" material="m_pcb_black" group="2" mass="0"/>
+      <geom name="act_r_hip_pitch_rotor" type="mesh" mesh="act_r_hip_pitch_rotor" material="m_anodised" group="2" mass="0"/>
+      <geom name="act_r_hip_pitch_stator" type="mesh" mesh="act_r_hip_pitch_stator" material="m_copper" group="2" mass="0"/>
+      <geom name="act_r_hip_pitch_brg" type="mesh" mesh="act_r_hip_pitch_brg" material="m_steel" group="2" mass="0"/>
+      <geom name="act_r_hip_pitch_ecc_brgs" type="mesh" mesh="act_r_hip_pitch_ecc_brgs" material="m_steel" group="2" mass="0"/>
+      <geom name="act_r_hip_pitch_front_brg" type="mesh" mesh="act_r_hip_pitch_front_brg" material="m_steel" group="2" mass="0"/>
+      <geom name="act_r_hip_pitch_pins" type="mesh" mesh="act_r_hip_pitch_pins" material="m_steel" group="2" mass="0"/>
+      <geom name="act_r_hip_pitch_magnet" type="mesh" mesh="act_r_hip_pitch_magnet" material="m_chrome" group="2" mass="0"/>
+      <geom name="act_r_hip_pitch_encoder" type="mesh" mesh="act_r_hip_pitch_encoder" material="m_pcb" group="2" mass="0"/>
+      <geom name="act_r_hip_pitch_esc" type="mesh" mesh="act_r_hip_pitch_esc" material="m_pcb_black" group="2" mass="0"/>
+      <body name="l_hip_pitch" pos="0.00000 0.07200 0.67200">
+        <joint name="l_hip_pitch" type="hinge" axis="0 1 0" range="-1.75 0.7" damping="0.3" armature="0.06" frictionloss="0.25"/>
+        <inertial pos="0.00283 0.00609 -0.09709" mass="1.0060" fullinertia="0.00277396 0.00238088 0.00143802 3.1472e-05 6.74488e-05 -0.000556629"/>
+        <geom name="roll_bracket_l" type="mesh" mesh="roll_bracket_l" material="m_frame" group="1" mass="0"/>
+        <geom name="act_l_hip_pitch_carrier" type="mesh" mesh="act_l_hip_pitch_carrier" material="m_dark" group="1" mass="0"/>
+        <geom name="act_l_hip_pitch_spacer" type="mesh" mesh="act_l_hip_pitch_spacer" material="m_dark" group="1" mass="0"/>
+        <geom name="act_l_hip_pitch_carrier_back" type="mesh" mesh="act_l_hip_pitch_carrier_back" material="m_dark" group="1" mass="0"/>
+        <geom name="act_l_hip_roll_housing" type="mesh" mesh="act_l_hip_roll_housing" material="m_frame" group="1" mass="0"/>
+        <geom name="act_l_hip_roll_disc1" type="mesh" mesh="act_l_hip_roll_disc1" material="m_accent" group="1" mass="0"/>
+        <geom name="act_l_hip_roll_disc2" type="mesh" mesh="act_l_hip_roll_disc2" material="m_accent" group="1" mass="0"/>
+        <geom name="act_l_hip_roll_ecc_hub" type="mesh" mesh="act_l_hip_roll_ecc_hub" material="m_accent" group="1" mass="0"/>
+        <geom name="act_l_hip_roll_rear_cap" type="mesh" mesh="act_l_hip_roll_rear_cap" material="m_frame" group="1" mass="0"/>
+        <geom name="act_l_hip_pitch_screws" type="mesh" mesh="act_l_hip_pitch_screws" material="m_steel" group="2" mass="0"/>
+        <geom name="act_l_hip_roll_rotor" type="mesh" mesh="act_l_hip_roll_rotor" material="m_anodised" group="2" mass="0"/>
+        <geom name="act_l_hip_roll_stator" type="mesh" mesh="act_l_hip_roll_stator" material="m_copper" group="2" mass="0"/>
+        <geom name="act_l_hip_roll_brg" type="mesh" mesh="act_l_hip_roll_brg" material="m_steel" group="2" mass="0"/>
+        <geom name="act_l_hip_roll_ecc_brgs" type="mesh" mesh="act_l_hip_roll_ecc_brgs" material="m_steel" group="2" mass="0"/>
+        <geom name="act_l_hip_roll_front_brg" type="mesh" mesh="act_l_hip_roll_front_brg" material="m_steel" group="2" mass="0"/>
+        <geom name="act_l_hip_roll_pins" type="mesh" mesh="act_l_hip_roll_pins" material="m_steel" group="2" mass="0"/>
+        <geom name="act_l_hip_roll_magnet" type="mesh" mesh="act_l_hip_roll_magnet" material="m_chrome" group="2" mass="0"/>
+        <geom name="act_l_hip_roll_encoder" type="mesh" mesh="act_l_hip_roll_encoder" material="m_pcb" group="2" mass="0"/>
+        <geom name="act_l_hip_roll_esc" type="mesh" mesh="act_l_hip_roll_esc" material="m_pcb_black" group="2" mass="0"/>
+        <body name="l_hip_roll" pos="0.04000 0.00000 -0.11000">
+          <joint name="l_hip_roll" type="hinge" axis="1 0 0" range="-0.3 0.55" damping="0.3" armature="0.06" frictionloss="0.25"/>
+          <inertial pos="-0.03212 0.00001 -0.07003" mass="0.5398" fullinertia="0.00152523 0.0016026 0.000742517 1.18866e-07 -0.000269843 -4.08249e-08"/>
+          <geom name="yaw_bracket_l" type="mesh" mesh="yaw_bracket_l" material="m_frame" group="1" mass="0"/>
+          <geom name="thigh_shell_f_l" type="mesh" mesh="thigh_shell_f_l" material="m_shell" group="1" mass="0"/>
+          <geom name="c_thigh_shell_f_l" class="col" type="mesh" mesh="thigh_shell_f_l" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
+          <geom name="thigh_shell_b_l" type="mesh" mesh="thigh_shell_b_l" material="m_shell" group="1" mass="0"/>
+          <geom name="c_thigh_shell_b_l" class="col" type="mesh" mesh="thigh_shell_b_l" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
+          <geom name="act_l_hip_roll_carrier" type="mesh" mesh="act_l_hip_roll_carrier" material="m_dark" group="1" mass="0"/>
+          <geom name="act_l_hip_roll_spacer" type="mesh" mesh="act_l_hip_roll_spacer" material="m_dark" group="1" mass="0"/>
+          <geom name="act_l_hip_roll_carrier_back" type="mesh" mesh="act_l_hip_roll_carrier_back" material="m_dark" group="1" mass="0"/>
+          <geom name="act_l_hip_yaw_housing" type="mesh" mesh="act_l_hip_yaw_housing" material="m_frame" group="1" mass="0"/>
+          <geom name="act_l_hip_yaw_disc1" type="mesh" mesh="act_l_hip_yaw_disc1" material="m_accent" group="1" mass="0"/>
+          <geom name="act_l_hip_yaw_disc2" type="mesh" mesh="act_l_hip_yaw_disc2" material="m_accent" group="1" mass="0"/>
+          <geom name="act_l_hip_yaw_ecc_hub" type="mesh" mesh="act_l_hip_yaw_ecc_hub" material="m_accent" group="1" mass="0"/>
+          <geom name="act_l_hip_yaw_rear_cap" type="mesh" mesh="act_l_hip_yaw_rear_cap" material="m_frame" group="1" mass="0"/>
+          <geom name="act_l_hip_roll_screws" type="mesh" mesh="act_l_hip_roll_screws" material="m_steel" group="2" mass="0"/>
+          <geom name="act_l_hip_yaw_rotor" type="mesh" mesh="act_l_hip_yaw_rotor" material="m_anodised" group="2" mass="0"/>
+          <geom name="act_l_hip_yaw_stator" type="mesh" mesh="act_l_hip_yaw_stator" material="m_copper" group="2" mass="0"/>
+          <geom name="act_l_hip_yaw_brg" type="mesh" mesh="act_l_hip_yaw_brg" material="m_steel" group="2" mass="0"/>
+          <geom name="act_l_hip_yaw_ecc_brgs" type="mesh" mesh="act_l_hip_yaw_ecc_brgs" material="m_steel" group="2" mass="0"/>
+          <geom name="act_l_hip_yaw_front_brg" type="mesh" mesh="act_l_hip_yaw_front_brg" material="m_steel" group="2" mass="0"/>
+          <geom name="act_l_hip_yaw_pins" type="mesh" mesh="act_l_hip_yaw_pins" material="m_steel" group="2" mass="0"/>
+          <geom name="act_l_hip_yaw_magnet" type="mesh" mesh="act_l_hip_yaw_magnet" material="m_chrome" group="2" mass="0"/>
+          <geom name="act_l_hip_yaw_encoder" type="mesh" mesh="act_l_hip_yaw_encoder" material="m_pcb" group="2" mass="0"/>
+          <geom name="act_l_hip_yaw_esc" type="mesh" mesh="act_l_hip_yaw_esc" material="m_pcb_black" group="2" mass="0"/>
+          <body name="l_thigh" pos="-0.04000 0.00000 -0.13350">
+            <joint name="l_hip_yaw" type="hinge" axis="0 0 1" range="-0.6 0.6" damping="0.3" armature="0.012" frictionloss="0.15"/>
+            <inertial pos="-0.00000 0.00035 -0.06946" mass="1.0562" fullinertia="0.00158666 0.00175521 0.00118328 5.00471e-07 -4.13095e-08 -3.83111e-05"/>
+            <geom name="thigh_bracket_l" type="mesh" mesh="thigh_bracket_l" material="m_frame" group="1" mass="0"/>
+            <geom name="act_l_hip_yaw_carrier" type="mesh" mesh="act_l_hip_yaw_carrier" material="m_dark" group="1" mass="0"/>
+            <geom name="act_l_hip_yaw_spacer" type="mesh" mesh="act_l_hip_yaw_spacer" material="m_dark" group="1" mass="0"/>
+            <geom name="act_l_hip_yaw_carrier_back" type="mesh" mesh="act_l_hip_yaw_carrier_back" material="m_dark" group="1" mass="0"/>
             <geom name="act_l_knee_housing" type="mesh" mesh="act_l_knee_housing" material="m_frame" group="1" mass="0"/>
             <geom name="act_l_knee_disc1" type="mesh" mesh="act_l_knee_disc1" material="m_accent" group="1" mass="0"/>
             <geom name="act_l_knee_disc2" type="mesh" mesh="act_l_knee_disc2" material="m_accent" group="1" mass="0"/>
             <geom name="act_l_knee_ecc_hub" type="mesh" mesh="act_l_knee_ecc_hub" material="m_accent" group="1" mass="0"/>
             <geom name="act_l_knee_rear_cap" type="mesh" mesh="act_l_knee_rear_cap" material="m_frame" group="1" mass="0"/>
-            <geom name="act_l_hip_pitch_screws" type="mesh" mesh="act_l_hip_pitch_screws" material="m_steel" group="2" mass="0"/>
+            <geom name="act_l_hip_yaw_screws" type="mesh" mesh="act_l_hip_yaw_screws" material="m_steel" group="2" mass="0"/>
             <geom name="act_l_knee_rotor" type="mesh" mesh="act_l_knee_rotor" material="m_anodised" group="2" mass="0"/>
             <geom name="act_l_knee_stator" type="mesh" mesh="act_l_knee_stator" material="m_copper" group="2" mass="0"/>
             <geom name="act_l_knee_brg" type="mesh" mesh="act_l_knee_brg" material="m_steel" group="2" mass="0"/>
@@ -719,13 +715,13 @@
             <geom name="act_l_knee_magnet" type="mesh" mesh="act_l_knee_magnet" material="m_chrome" group="2" mass="0"/>
             <geom name="act_l_knee_encoder" type="mesh" mesh="act_l_knee_encoder" material="m_pcb" group="2" mass="0"/>
             <geom name="act_l_knee_esc" type="mesh" mesh="act_l_knee_esc" material="m_pcb_black" group="2" mass="0"/>
-            <geom name="thigh_tube_l" type="mesh" mesh="thigh_tube_l" material="m_alu" group="2" mass="0"/>
-            <body name="l_shank" pos="0.00000 0.00000 -0.30000">
-              <joint name="l_knee" type="hinge" axis="0 1 0" range="0.0 2.1" damping="0.3" armature="0.06" frictionloss="0.25"/>
-              <inertial pos="0.00131 -0.00987 -0.20996" mass="0.9518" fullinertia="0.014342 0.0143159 0.0010591 1.49243e-06 -0.000304795 0.00115437"/>
+            <body name="l_shank" pos="0.00000 0.00000 -0.07650">
+              <joint name="l_knee" type="hinge" axis="0 1 0" range="0.0 2.0" damping="0.3" armature="0.06" frictionloss="0.25"/>
+              <inertial pos="0.00133 -0.00909 -0.19687" mass="0.9368" fullinertia="0.0124918 0.0124636 0.00105374 8.76362e-07 -0.000284899 0.00109257"/>
               <geom name="shank_upper_l" type="mesh" mesh="shank_upper_l" material="m_frame" group="1" mass="0"/>
               <geom name="shank_lower_l" type="mesh" mesh="shank_lower_l" material="m_frame" group="1" mass="0"/>
               <geom name="knee_cap_l" type="mesh" mesh="knee_cap_l" material="m_shell" group="1" mass="0"/>
+              <geom name="c_knee_cap_l" class="col" type="mesh" mesh="knee_cap_l" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
               <geom name="shank_cover_f_l" type="mesh" mesh="shank_cover_f_l" material="m_shell" group="1" mass="0"/>
               <geom name="c_shank_cover_f_l" class="col" type="mesh" mesh="shank_cover_f_l" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
               <geom name="shank_cover_b_l" type="mesh" mesh="shank_cover_b_l" material="m_shell" group="1" mass="0"/>
@@ -749,9 +745,9 @@
               <geom name="act_l_ankle_pitch_encoder" type="mesh" mesh="act_l_ankle_pitch_encoder" material="m_pcb" group="2" mass="0"/>
               <geom name="act_l_ankle_pitch_esc" type="mesh" mesh="act_l_ankle_pitch_esc" material="m_pcb_black" group="2" mass="0"/>
               <geom name="shank_tube_l" type="mesh" mesh="shank_tube_l" material="m_alu" group="2" mass="0"/>
-              <body name="l_ankle" pos="0.00000 0.00000 -0.30000">
+              <body name="l_ankle" pos="0.00000 0.00000 -0.28000">
                 <joint name="l_ankle_pitch" type="hinge" axis="0 1 0" range="-0.8 0.7" damping="0.3" armature="0.03" frictionloss="0.25"/>
-                <inertial pos="0.07238 0.00719 0.00027" mass="0.4229" fullinertia="0.00031612 0.00086035 0.000914968 0.000165086 -4.60602e-06 -5.47834e-07"/>
+                <inertial pos="0.07241 0.00746 0.00027" mass="0.4234" fullinertia="0.000321336 0.000861533 0.000921234 0.000170606 -4.62437e-06 -5.60939e-07"/>
                 <geom name="ankle_link_l" type="mesh" mesh="ankle_link_l" material="m_frame" group="1" mass="0"/>
                 <geom name="c_ankle_link_l" class="col" type="mesh" mesh="ankle_link_l" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
                 <geom name="act_l_ankle_pitch_carrier" type="mesh" mesh="act_l_ankle_pitch_carrier" material="m_dark" group="1" mass="0"/>
@@ -774,90 +770,90 @@
                 <geom name="act_l_ankle_roll_esc" type="mesh" mesh="act_l_ankle_roll_esc" material="m_pcb_black" group="2" mass="0"/>
                 <body name="l_foot" pos="0.05650 0.00000 0.00000">
                   <joint name="l_ankle_roll" type="hinge" axis="1 0 0" range="-0.3 0.3" damping="0.3" armature="0.012" frictionloss="0.15"/>
-                  <inertial pos="-0.01402 -0.00000 -0.05169" mass="0.2479" fullinertia="0.000335548 0.0010933 0.00109297 -2.05764e-12 -7.18677e-05 -8.62564e-13"/>
+                  <inertial pos="-0.01443 0.00000 -0.05065" mass="0.2756" fullinertia="0.000382206 0.00131906 0.0013583 -1.22862e-12 -7.12001e-05 -3.28242e-12"/>
                   <geom name="foot_frame_l" type="mesh" mesh="foot_frame_l" material="m_dark" group="1" mass="0"/>
                   <geom name="c_foot_frame_l" class="col" type="mesh" mesh="foot_frame_l" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
                   <geom name="sole_heel_l" type="mesh" mesh="sole_heel_l" material="m_dark" group="1" mass="0"/>
                   <geom name="sole_toe_l" type="mesh" mesh="sole_toe_l" material="m_dark" group="1" mass="0"/>
                   <geom name="tread_heel_l" type="mesh" mesh="tread_heel_l" material="m_rubber" group="1" mass="0"/>
                   <geom name="tread_toe_l" type="mesh" mesh="tread_toe_l" material="m_rubber" group="1" mass="0"/>
+                  <geom name="shoe_heel_l" type="mesh" mesh="shoe_heel_l" material="m_shell" group="1" mass="0"/>
+                  <geom name="shoe_toe_l" type="mesh" mesh="shoe_toe_l" material="m_shell" group="1" mass="0"/>
                   <geom name="act_l_ankle_roll_carrier" type="mesh" mesh="act_l_ankle_roll_carrier" material="m_dark" group="1" mass="0"/>
                   <geom name="act_l_ankle_roll_spacer" type="mesh" mesh="act_l_ankle_roll_spacer" material="m_dark" group="1" mass="0"/>
                   <geom name="act_l_ankle_roll_carrier_back" type="mesh" mesh="act_l_ankle_roll_carrier_back" material="m_dark" group="1" mass="0"/>
                   <geom name="act_l_ankle_roll_screws" type="mesh" mesh="act_l_ankle_roll_screws" material="m_steel" group="2" mass="0"/>
-                  <geom name="foot_heel_l" class="col" type="box" pos="-0.0648 -0.0000 -0.0690" size="0.0857 0.0490 0.0030" contype="32" conaffinity="9" friction="1.0 0.01 0.001" condim="3" mass="0"/>
-                  <site name="sole_heel_l" type="box" pos="-0.0648 -0.0000 -0.0700" size="0.0857 0.0490 0.004" rgba="0 0 0 0"/>
-                  <geom name="foot_toe_l" class="col" type="box" pos="0.0622 -0.0000 -0.0690" size="0.0403 0.0490 0.0030" contype="32" conaffinity="9" friction="1.0 0.01 0.001" condim="3" mass="0"/>
-                  <site name="sole_toe_l" type="box" pos="0.0622 -0.0000 -0.0700" size="0.0403 0.0490 0.004" rgba="0 0 0 0"/>
+                  <geom name="foot_heel_l" class="col" type="box" pos="-0.0648 0.0000 -0.0690" size="0.0857 0.0490 0.0030" contype="32" conaffinity="9" friction="1.0 0.01 0.001" condim="3" mass="0"/>
+                  <site name="sole_heel_l" type="box" pos="-0.0648 0.0000 -0.0700" size="0.0857 0.0490 0.004" rgba="0 0 0 0"/>
+                  <geom name="foot_toe_l" class="col" type="box" pos="0.0622 0.0000 -0.0690" size="0.0403 0.0490 0.0030" contype="32" conaffinity="9" friction="1.0 0.01 0.001" condim="3" mass="0"/>
+                  <site name="sole_toe_l" type="box" pos="0.0622 0.0000 -0.0700" size="0.0403 0.0490 0.004" rgba="0 0 0 0"/>
                 </body>
               </body>
             </body>
           </body>
         </body>
       </body>
-      <body name="r_hip_roll" pos="-0.05700 -0.08500 0.78050">
-        <joint name="r_hip_roll" type="hinge" axis="-1 0 0" range="-0.3 0.55" damping="0.3" armature="0.06" frictionloss="0.25"/>
-        <inertial pos="0.04831 -0.00012 -0.00863" mass="0.7184" fullinertia="0.000731962 0.0010846 0.0011375 -1.66021e-06 5.2333e-05 8.46815e-07"/>
-        <geom name="hip_roll_link_r" type="mesh" mesh="hip_roll_link_r" material="m_frame" group="1" mass="0"/>
-        <geom name="hip_cap_r" type="mesh" mesh="hip_cap_r" material="m_shell" group="1" mass="0"/>
-        <geom name="act_r_hip_roll_carrier" type="mesh" mesh="act_r_hip_roll_carrier" material="m_dark" group="1" mass="0"/>
-        <geom name="act_r_hip_roll_spacer" type="mesh" mesh="act_r_hip_roll_spacer" material="m_dark" group="1" mass="0"/>
-        <geom name="act_r_hip_roll_carrier_back" type="mesh" mesh="act_r_hip_roll_carrier_back" material="m_dark" group="1" mass="0"/>
-        <geom name="act_r_hip_yaw_housing" type="mesh" mesh="act_r_hip_yaw_housing" material="m_frame" group="1" mass="0"/>
-        <geom name="act_r_hip_yaw_disc1" type="mesh" mesh="act_r_hip_yaw_disc1" material="m_accent" group="1" mass="0"/>
-        <geom name="act_r_hip_yaw_disc2" type="mesh" mesh="act_r_hip_yaw_disc2" material="m_accent" group="1" mass="0"/>
-        <geom name="act_r_hip_yaw_ecc_hub" type="mesh" mesh="act_r_hip_yaw_ecc_hub" material="m_accent" group="1" mass="0"/>
-        <geom name="act_r_hip_yaw_rear_cap" type="mesh" mesh="act_r_hip_yaw_rear_cap" material="m_frame" group="1" mass="0"/>
-        <geom name="act_r_hip_roll_screws" type="mesh" mesh="act_r_hip_roll_screws" material="m_steel" group="2" mass="0"/>
-        <geom name="act_r_hip_yaw_rotor" type="mesh" mesh="act_r_hip_yaw_rotor" material="m_anodised" group="2" mass="0"/>
-        <geom name="act_r_hip_yaw_stator" type="mesh" mesh="act_r_hip_yaw_stator" material="m_copper" group="2" mass="0"/>
-        <geom name="act_r_hip_yaw_brg" type="mesh" mesh="act_r_hip_yaw_brg" material="m_steel" group="2" mass="0"/>
-        <geom name="act_r_hip_yaw_ecc_brgs" type="mesh" mesh="act_r_hip_yaw_ecc_brgs" material="m_steel" group="2" mass="0"/>
-        <geom name="act_r_hip_yaw_front_brg" type="mesh" mesh="act_r_hip_yaw_front_brg" material="m_steel" group="2" mass="0"/>
-        <geom name="act_r_hip_yaw_pins" type="mesh" mesh="act_r_hip_yaw_pins" material="m_steel" group="2" mass="0"/>
-        <geom name="act_r_hip_yaw_magnet" type="mesh" mesh="act_r_hip_yaw_magnet" material="m_chrome" group="2" mass="0"/>
-        <geom name="act_r_hip_yaw_encoder" type="mesh" mesh="act_r_hip_yaw_encoder" material="m_pcb" group="2" mass="0"/>
-        <geom name="act_r_hip_yaw_esc" type="mesh" mesh="act_r_hip_yaw_esc" material="m_pcb_black" group="2" mass="0"/>
-        <body name="r_hip_yaw" pos="0.05700 0.00000 -0.04600">
-          <joint name="r_hip_yaw" type="hinge" axis="0 0 -1" range="-0.6 0.6" damping="0.3" armature="0.03" frictionloss="0.25"/>
-          <inertial pos="-0.00000 -0.00344 -0.05647" mass="0.9662" fullinertia="0.00145783 0.00162716 0.00113085 5.01943e-07 -3.81071e-08 -2.65755e-05"/>
-          <geom name="hip_yaw_link_r" type="mesh" mesh="hip_yaw_link_r" material="m_frame" group="1" mass="0"/>
-          <geom name="act_r_hip_yaw_carrier" type="mesh" mesh="act_r_hip_yaw_carrier" material="m_dark" group="1" mass="0"/>
-          <geom name="act_r_hip_yaw_spacer" type="mesh" mesh="act_r_hip_yaw_spacer" material="m_dark" group="1" mass="0"/>
-          <geom name="act_r_hip_yaw_carrier_back" type="mesh" mesh="act_r_hip_yaw_carrier_back" material="m_dark" group="1" mass="0"/>
-          <geom name="act_r_hip_pitch_housing" type="mesh" mesh="act_r_hip_pitch_housing" material="m_frame" group="1" mass="0"/>
-          <geom name="act_r_hip_pitch_disc1" type="mesh" mesh="act_r_hip_pitch_disc1" material="m_accent" group="1" mass="0"/>
-          <geom name="act_r_hip_pitch_disc2" type="mesh" mesh="act_r_hip_pitch_disc2" material="m_accent" group="1" mass="0"/>
-          <geom name="act_r_hip_pitch_ecc_hub" type="mesh" mesh="act_r_hip_pitch_ecc_hub" material="m_accent" group="1" mass="0"/>
-          <geom name="act_r_hip_pitch_rear_cap" type="mesh" mesh="act_r_hip_pitch_rear_cap" material="m_frame" group="1" mass="0"/>
-          <geom name="act_r_hip_yaw_screws" type="mesh" mesh="act_r_hip_yaw_screws" material="m_steel" group="2" mass="0"/>
-          <geom name="act_r_hip_pitch_rotor" type="mesh" mesh="act_r_hip_pitch_rotor" material="m_anodised" group="2" mass="0"/>
-          <geom name="act_r_hip_pitch_stator" type="mesh" mesh="act_r_hip_pitch_stator" material="m_copper" group="2" mass="0"/>
-          <geom name="act_r_hip_pitch_brg" type="mesh" mesh="act_r_hip_pitch_brg" material="m_steel" group="2" mass="0"/>
-          <geom name="act_r_hip_pitch_ecc_brgs" type="mesh" mesh="act_r_hip_pitch_ecc_brgs" material="m_steel" group="2" mass="0"/>
-          <geom name="act_r_hip_pitch_front_brg" type="mesh" mesh="act_r_hip_pitch_front_brg" material="m_steel" group="2" mass="0"/>
-          <geom name="act_r_hip_pitch_pins" type="mesh" mesh="act_r_hip_pitch_pins" material="m_steel" group="2" mass="0"/>
-          <geom name="act_r_hip_pitch_magnet" type="mesh" mesh="act_r_hip_pitch_magnet" material="m_chrome" group="2" mass="0"/>
-          <geom name="act_r_hip_pitch_encoder" type="mesh" mesh="act_r_hip_pitch_encoder" material="m_pcb" group="2" mass="0"/>
-          <geom name="act_r_hip_pitch_esc" type="mesh" mesh="act_r_hip_pitch_esc" material="m_pcb_black" group="2" mass="0"/>
-          <body name="r_thigh" pos="0.00000 0.00000 -0.06250">
-            <joint name="r_hip_pitch" type="hinge" axis="0 1 0" range="-1.75 0.7" damping="0.3" armature="0.06" frictionloss="0.25"/>
-            <inertial pos="-0.00002 -0.00597 -0.23598" mass="1.3077" fullinertia="0.0156831 0.0156827 0.00165594 2.83921e-07 5.24143e-06 0.00158231"/>
-            <geom name="thigh_upper_r" type="mesh" mesh="thigh_upper_r" material="m_frame" group="1" mass="0"/>
-            <geom name="thigh_lower_r" type="mesh" mesh="thigh_lower_r" material="m_frame" group="1" mass="0"/>
-            <geom name="thigh_cover_f_r" type="mesh" mesh="thigh_cover_f_r" material="m_shell" group="1" mass="0"/>
-            <geom name="c_thigh_cover_f_r" class="col" type="mesh" mesh="thigh_cover_f_r" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
-            <geom name="thigh_cover_b_r" type="mesh" mesh="thigh_cover_b_r" material="m_shell" group="1" mass="0"/>
-            <geom name="c_thigh_cover_b_r" class="col" type="mesh" mesh="thigh_cover_b_r" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
-            <geom name="act_r_hip_pitch_carrier" type="mesh" mesh="act_r_hip_pitch_carrier" material="m_dark" group="1" mass="0"/>
-            <geom name="act_r_hip_pitch_spacer" type="mesh" mesh="act_r_hip_pitch_spacer" material="m_dark" group="1" mass="0"/>
-            <geom name="act_r_hip_pitch_carrier_back" type="mesh" mesh="act_r_hip_pitch_carrier_back" material="m_dark" group="1" mass="0"/>
+      <body name="r_hip_pitch" pos="0.00000 -0.07200 0.67200">
+        <joint name="r_hip_pitch" type="hinge" axis="0 1 0" range="-1.75 0.7" damping="0.3" armature="0.06" frictionloss="0.25"/>
+        <inertial pos="0.00283 -0.00609 -0.09709" mass="1.0060" fullinertia="0.00277389 0.00238088 0.00143795 -3.24727e-05 6.74487e-05 0.000556517"/>
+        <geom name="roll_bracket_r" type="mesh" mesh="roll_bracket_r" material="m_frame" group="1" mass="0"/>
+        <geom name="act_r_hip_pitch_carrier" type="mesh" mesh="act_r_hip_pitch_carrier" material="m_dark" group="1" mass="0"/>
+        <geom name="act_r_hip_pitch_spacer" type="mesh" mesh="act_r_hip_pitch_spacer" material="m_dark" group="1" mass="0"/>
+        <geom name="act_r_hip_pitch_carrier_back" type="mesh" mesh="act_r_hip_pitch_carrier_back" material="m_dark" group="1" mass="0"/>
+        <geom name="act_r_hip_roll_housing" type="mesh" mesh="act_r_hip_roll_housing" material="m_frame" group="1" mass="0"/>
+        <geom name="act_r_hip_roll_disc1" type="mesh" mesh="act_r_hip_roll_disc1" material="m_accent" group="1" mass="0"/>
+        <geom name="act_r_hip_roll_disc2" type="mesh" mesh="act_r_hip_roll_disc2" material="m_accent" group="1" mass="0"/>
+        <geom name="act_r_hip_roll_ecc_hub" type="mesh" mesh="act_r_hip_roll_ecc_hub" material="m_accent" group="1" mass="0"/>
+        <geom name="act_r_hip_roll_rear_cap" type="mesh" mesh="act_r_hip_roll_rear_cap" material="m_frame" group="1" mass="0"/>
+        <geom name="act_r_hip_pitch_screws" type="mesh" mesh="act_r_hip_pitch_screws" material="m_steel" group="2" mass="0"/>
+        <geom name="act_r_hip_roll_rotor" type="mesh" mesh="act_r_hip_roll_rotor" material="m_anodised" group="2" mass="0"/>
+        <geom name="act_r_hip_roll_stator" type="mesh" mesh="act_r_hip_roll_stator" material="m_copper" group="2" mass="0"/>
+        <geom name="act_r_hip_roll_brg" type="mesh" mesh="act_r_hip_roll_brg" material="m_steel" group="2" mass="0"/>
+        <geom name="act_r_hip_roll_ecc_brgs" type="mesh" mesh="act_r_hip_roll_ecc_brgs" material="m_steel" group="2" mass="0"/>
+        <geom name="act_r_hip_roll_front_brg" type="mesh" mesh="act_r_hip_roll_front_brg" material="m_steel" group="2" mass="0"/>
+        <geom name="act_r_hip_roll_pins" type="mesh" mesh="act_r_hip_roll_pins" material="m_steel" group="2" mass="0"/>
+        <geom name="act_r_hip_roll_magnet" type="mesh" mesh="act_r_hip_roll_magnet" material="m_chrome" group="2" mass="0"/>
+        <geom name="act_r_hip_roll_encoder" type="mesh" mesh="act_r_hip_roll_encoder" material="m_pcb" group="2" mass="0"/>
+        <geom name="act_r_hip_roll_esc" type="mesh" mesh="act_r_hip_roll_esc" material="m_pcb_black" group="2" mass="0"/>
+        <body name="r_hip_roll" pos="0.04000 0.00000 -0.11000">
+          <joint name="r_hip_roll" type="hinge" axis="-1 0 0" range="-0.3 0.55" damping="0.3" armature="0.06" frictionloss="0.25"/>
+          <inertial pos="-0.03212 -0.00001 -0.07003" mass="0.5398" fullinertia="0.00152523 0.0016026 0.000742517 -1.33764e-07 -0.000269842 9.57332e-08"/>
+          <geom name="yaw_bracket_r" type="mesh" mesh="yaw_bracket_r" material="m_frame" group="1" mass="0"/>
+          <geom name="thigh_shell_f_r" type="mesh" mesh="thigh_shell_f_r" material="m_shell" group="1" mass="0"/>
+          <geom name="c_thigh_shell_f_r" class="col" type="mesh" mesh="thigh_shell_f_r" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
+          <geom name="thigh_shell_b_r" type="mesh" mesh="thigh_shell_b_r" material="m_shell" group="1" mass="0"/>
+          <geom name="c_thigh_shell_b_r" class="col" type="mesh" mesh="thigh_shell_b_r" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
+          <geom name="act_r_hip_roll_carrier" type="mesh" mesh="act_r_hip_roll_carrier" material="m_dark" group="1" mass="0"/>
+          <geom name="act_r_hip_roll_spacer" type="mesh" mesh="act_r_hip_roll_spacer" material="m_dark" group="1" mass="0"/>
+          <geom name="act_r_hip_roll_carrier_back" type="mesh" mesh="act_r_hip_roll_carrier_back" material="m_dark" group="1" mass="0"/>
+          <geom name="act_r_hip_yaw_housing" type="mesh" mesh="act_r_hip_yaw_housing" material="m_frame" group="1" mass="0"/>
+          <geom name="act_r_hip_yaw_disc1" type="mesh" mesh="act_r_hip_yaw_disc1" material="m_accent" group="1" mass="0"/>
+          <geom name="act_r_hip_yaw_disc2" type="mesh" mesh="act_r_hip_yaw_disc2" material="m_accent" group="1" mass="0"/>
+          <geom name="act_r_hip_yaw_ecc_hub" type="mesh" mesh="act_r_hip_yaw_ecc_hub" material="m_accent" group="1" mass="0"/>
+          <geom name="act_r_hip_yaw_rear_cap" type="mesh" mesh="act_r_hip_yaw_rear_cap" material="m_frame" group="1" mass="0"/>
+          <geom name="act_r_hip_roll_screws" type="mesh" mesh="act_r_hip_roll_screws" material="m_steel" group="2" mass="0"/>
+          <geom name="act_r_hip_yaw_rotor" type="mesh" mesh="act_r_hip_yaw_rotor" material="m_anodised" group="2" mass="0"/>
+          <geom name="act_r_hip_yaw_stator" type="mesh" mesh="act_r_hip_yaw_stator" material="m_copper" group="2" mass="0"/>
+          <geom name="act_r_hip_yaw_brg" type="mesh" mesh="act_r_hip_yaw_brg" material="m_steel" group="2" mass="0"/>
+          <geom name="act_r_hip_yaw_ecc_brgs" type="mesh" mesh="act_r_hip_yaw_ecc_brgs" material="m_steel" group="2" mass="0"/>
+          <geom name="act_r_hip_yaw_front_brg" type="mesh" mesh="act_r_hip_yaw_front_brg" material="m_steel" group="2" mass="0"/>
+          <geom name="act_r_hip_yaw_pins" type="mesh" mesh="act_r_hip_yaw_pins" material="m_steel" group="2" mass="0"/>
+          <geom name="act_r_hip_yaw_magnet" type="mesh" mesh="act_r_hip_yaw_magnet" material="m_chrome" group="2" mass="0"/>
+          <geom name="act_r_hip_yaw_encoder" type="mesh" mesh="act_r_hip_yaw_encoder" material="m_pcb" group="2" mass="0"/>
+          <geom name="act_r_hip_yaw_esc" type="mesh" mesh="act_r_hip_yaw_esc" material="m_pcb_black" group="2" mass="0"/>
+          <body name="r_thigh" pos="-0.04000 0.00000 -0.13350">
+            <joint name="r_hip_yaw" type="hinge" axis="0 0 -1" range="-0.6 0.6" damping="0.3" armature="0.012" frictionloss="0.15"/>
+            <inertial pos="0.00000 -0.00035 -0.06946" mass="1.0562" fullinertia="0.00158666 0.00175521 0.00118328 5.00471e-07 4.13095e-08 3.83111e-05"/>
+            <geom name="thigh_bracket_r" type="mesh" mesh="thigh_bracket_r" material="m_frame" group="1" mass="0"/>
+            <geom name="act_r_hip_yaw_carrier" type="mesh" mesh="act_r_hip_yaw_carrier" material="m_dark" group="1" mass="0"/>
+            <geom name="act_r_hip_yaw_spacer" type="mesh" mesh="act_r_hip_yaw_spacer" material="m_dark" group="1" mass="0"/>
+            <geom name="act_r_hip_yaw_carrier_back" type="mesh" mesh="act_r_hip_yaw_carrier_back" material="m_dark" group="1" mass="0"/>
             <geom name="act_r_knee_housing" type="mesh" mesh="act_r_knee_housing" material="m_frame" group="1" mass="0"/>
             <geom name="act_r_knee_disc1" type="mesh" mesh="act_r_knee_disc1" material="m_accent" group="1" mass="0"/>
             <geom name="act_r_knee_disc2" type="mesh" mesh="act_r_knee_disc2" material="m_accent" group="1" mass="0"/>
             <geom name="act_r_knee_ecc_hub" type="mesh" mesh="act_r_knee_ecc_hub" material="m_accent" group="1" mass="0"/>
             <geom name="act_r_knee_rear_cap" type="mesh" mesh="act_r_knee_rear_cap" material="m_frame" group="1" mass="0"/>
-            <geom name="act_r_hip_pitch_screws" type="mesh" mesh="act_r_hip_pitch_screws" material="m_steel" group="2" mass="0"/>
+            <geom name="act_r_hip_yaw_screws" type="mesh" mesh="act_r_hip_yaw_screws" material="m_steel" group="2" mass="0"/>
             <geom name="act_r_knee_rotor" type="mesh" mesh="act_r_knee_rotor" material="m_anodised" group="2" mass="0"/>
             <geom name="act_r_knee_stator" type="mesh" mesh="act_r_knee_stator" material="m_copper" group="2" mass="0"/>
             <geom name="act_r_knee_brg" type="mesh" mesh="act_r_knee_brg" material="m_steel" group="2" mass="0"/>
@@ -867,13 +863,13 @@
             <geom name="act_r_knee_magnet" type="mesh" mesh="act_r_knee_magnet" material="m_chrome" group="2" mass="0"/>
             <geom name="act_r_knee_encoder" type="mesh" mesh="act_r_knee_encoder" material="m_pcb" group="2" mass="0"/>
             <geom name="act_r_knee_esc" type="mesh" mesh="act_r_knee_esc" material="m_pcb_black" group="2" mass="0"/>
-            <geom name="thigh_tube_r" type="mesh" mesh="thigh_tube_r" material="m_alu" group="2" mass="0"/>
-            <body name="r_shank" pos="0.00000 0.00000 -0.30000">
-              <joint name="r_knee" type="hinge" axis="0 1 0" range="0.0 2.1" damping="0.3" armature="0.06" frictionloss="0.25"/>
-              <inertial pos="0.00130 0.00987 -0.20996" mass="0.9518" fullinertia="0.014342 0.0143159 0.00105911 -1.29665e-06 -0.000305178 -0.00115437"/>
+            <body name="r_shank" pos="0.00000 0.00000 -0.07650">
+              <joint name="r_knee" type="hinge" axis="0 1 0" range="0.0 2.0" damping="0.3" armature="0.06" frictionloss="0.25"/>
+              <inertial pos="0.00133 0.00909 -0.19687" mass="0.9368" fullinertia="0.0124918 0.0124636 0.00105375 -6.81488e-07 -0.000285255 -0.00109257"/>
               <geom name="shank_upper_r" type="mesh" mesh="shank_upper_r" material="m_frame" group="1" mass="0"/>
               <geom name="shank_lower_r" type="mesh" mesh="shank_lower_r" material="m_frame" group="1" mass="0"/>
               <geom name="knee_cap_r" type="mesh" mesh="knee_cap_r" material="m_shell" group="1" mass="0"/>
+              <geom name="c_knee_cap_r" class="col" type="mesh" mesh="knee_cap_r" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
               <geom name="shank_cover_f_r" type="mesh" mesh="shank_cover_f_r" material="m_shell" group="1" mass="0"/>
               <geom name="c_shank_cover_f_r" class="col" type="mesh" mesh="shank_cover_f_r" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
               <geom name="shank_cover_b_r" type="mesh" mesh="shank_cover_b_r" material="m_shell" group="1" mass="0"/>
@@ -897,9 +893,9 @@
               <geom name="act_r_ankle_pitch_encoder" type="mesh" mesh="act_r_ankle_pitch_encoder" material="m_pcb" group="2" mass="0"/>
               <geom name="act_r_ankle_pitch_esc" type="mesh" mesh="act_r_ankle_pitch_esc" material="m_pcb_black" group="2" mass="0"/>
               <geom name="shank_tube_r" type="mesh" mesh="shank_tube_r" material="m_alu" group="2" mass="0"/>
-              <body name="r_ankle" pos="0.00000 0.00000 -0.30000">
+              <body name="r_ankle" pos="0.00000 0.00000 -0.28000">
                 <joint name="r_ankle_pitch" type="hinge" axis="0 1 0" range="-0.8 0.7" damping="0.3" armature="0.03" frictionloss="0.25"/>
-                <inertial pos="0.07238 -0.00718 0.00027" mass="0.4229" fullinertia="0.000316143 0.00086035 0.00091499 -0.000165214 -4.60602e-06 5.50431e-07"/>
+                <inertial pos="0.07241 -0.00745 0.00027" mass="0.4234" fullinertia="0.000321359 0.000861533 0.000921258 -0.000170734 -4.62437e-06 5.63537e-07"/>
                 <geom name="ankle_link_r" type="mesh" mesh="ankle_link_r" material="m_frame" group="1" mass="0"/>
                 <geom name="c_ankle_link_r" class="col" type="mesh" mesh="ankle_link_r" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
                 <geom name="act_r_ankle_pitch_carrier" type="mesh" mesh="act_r_ankle_pitch_carrier" material="m_dark" group="1" mass="0"/>
@@ -922,21 +918,23 @@
                 <geom name="act_r_ankle_roll_esc" type="mesh" mesh="act_r_ankle_roll_esc" material="m_pcb_black" group="2" mass="0"/>
                 <body name="r_foot" pos="0.05650 0.00000 0.00000">
                   <joint name="r_ankle_roll" type="hinge" axis="-1 0 0" range="-0.3 0.3" damping="0.3" armature="0.012" frictionloss="0.15"/>
-                  <inertial pos="-0.01402 0.00000 -0.05169" mass="0.2479" fullinertia="0.000335548 0.0010933 0.00109297 2.06141e-12 -7.18677e-05 7.90444e-13"/>
+                  <inertial pos="-0.01443 -0.00000 -0.05065" mass="0.2756" fullinertia="0.000382206 0.00131906 0.0013583 1.17094e-12 -7.12001e-05 3.05577e-12"/>
                   <geom name="foot_frame_r" type="mesh" mesh="foot_frame_r" material="m_dark" group="1" mass="0"/>
                   <geom name="c_foot_frame_r" class="col" type="mesh" mesh="foot_frame_r" contype="16" conaffinity="29" friction="0.8 0.01 0.001" mass="0"/>
                   <geom name="sole_heel_r" type="mesh" mesh="sole_heel_r" material="m_dark" group="1" mass="0"/>
                   <geom name="sole_toe_r" type="mesh" mesh="sole_toe_r" material="m_dark" group="1" mass="0"/>
                   <geom name="tread_heel_r" type="mesh" mesh="tread_heel_r" material="m_rubber" group="1" mass="0"/>
                   <geom name="tread_toe_r" type="mesh" mesh="tread_toe_r" material="m_rubber" group="1" mass="0"/>
+                  <geom name="shoe_heel_r" type="mesh" mesh="shoe_heel_r" material="m_shell" group="1" mass="0"/>
+                  <geom name="shoe_toe_r" type="mesh" mesh="shoe_toe_r" material="m_shell" group="1" mass="0"/>
                   <geom name="act_r_ankle_roll_carrier" type="mesh" mesh="act_r_ankle_roll_carrier" material="m_dark" group="1" mass="0"/>
                   <geom name="act_r_ankle_roll_spacer" type="mesh" mesh="act_r_ankle_roll_spacer" material="m_dark" group="1" mass="0"/>
                   <geom name="act_r_ankle_roll_carrier_back" type="mesh" mesh="act_r_ankle_roll_carrier_back" material="m_dark" group="1" mass="0"/>
                   <geom name="act_r_ankle_roll_screws" type="mesh" mesh="act_r_ankle_roll_screws" material="m_steel" group="2" mass="0"/>
-                  <geom name="foot_heel_r" class="col" type="box" pos="-0.0648 0.0000 -0.0690" size="0.0857 0.0490 0.0030" contype="32" conaffinity="9" friction="1.0 0.01 0.001" condim="3" mass="0"/>
-                  <site name="sole_heel_r" type="box" pos="-0.0648 0.0000 -0.0700" size="0.0857 0.0490 0.004" rgba="0 0 0 0"/>
-                  <geom name="foot_toe_r" class="col" type="box" pos="0.0622 0.0000 -0.0690" size="0.0403 0.0490 0.0030" contype="32" conaffinity="9" friction="1.0 0.01 0.001" condim="3" mass="0"/>
-                  <site name="sole_toe_r" type="box" pos="0.0622 0.0000 -0.0700" size="0.0403 0.0490 0.004" rgba="0 0 0 0"/>
+                  <geom name="foot_heel_r" class="col" type="box" pos="-0.0648 -0.0000 -0.0690" size="0.0857 0.0490 0.0030" contype="32" conaffinity="9" friction="1.0 0.01 0.001" condim="3" mass="0"/>
+                  <site name="sole_heel_r" type="box" pos="-0.0648 -0.0000 -0.0700" size="0.0857 0.0490 0.004" rgba="0 0 0 0"/>
+                  <geom name="foot_toe_r" class="col" type="box" pos="0.0622 -0.0000 -0.0690" size="0.0403 0.0490 0.0030" contype="32" conaffinity="9" friction="1.0 0.01 0.001" condim="3" mass="0"/>
+                  <site name="sole_toe_r" type="box" pos="0.0622 -0.0000 -0.0700" size="0.0403 0.0490 0.004" rgba="0 0 0 0"/>
                 </body>
               </body>
             </body>
@@ -945,8 +943,8 @@
       </body>
       <body name="torso" pos="0.00000 0.00000 0.92150">
         <joint name="waist_yaw" type="hinge" axis="0 0 1" range="-1.2 1.2" damping="0.3" armature="0.03" frictionloss="0.25"/>
-        <inertial pos="-0.01051 -0.00086 0.09258" mass="3.8592" fullinertia="0.029796 0.0182194 0.0233771 -0.000185783 -0.000144973 0.000155959"/>
-        <geom name="abdomen" type="mesh" mesh="abdomen" material="m_dark" group="1" mass="0"/>
+        <inertial pos="-0.01050 -0.00086 0.09244" mass="3.8630" fullinertia="0.0298962 0.0183145 0.0234212 -0.00018731 -0.000141393 0.000159261"/>
+        <geom name="abdomen" type="mesh" mesh="abdomen" material="m_shell" group="1" mass="0"/>
         <geom name="torso_base" type="mesh" mesh="torso_base" material="m_frame" group="1" mass="0"/>
         <geom name="side_frame_l" type="mesh" mesh="side_frame_l" material="m_frame" group="1" mass="0"/>
         <geom name="side_frame_r" type="mesh" mesh="side_frame_r" material="m_frame" group="1" mass="0"/>
@@ -1388,14 +1386,14 @@
     </body>
   </worldbody>
   <contact>
-    <exclude body1="pelvis" body2="l_hip_yaw"/>
-    <exclude body1="l_hip_roll" body2="l_thigh"/>
-    <exclude body1="l_hip_yaw" body2="l_shank"/>
+    <exclude body1="pelvis" body2="l_hip_roll"/>
+    <exclude body1="l_hip_pitch" body2="l_thigh"/>
+    <exclude body1="l_hip_roll" body2="l_shank"/>
     <exclude body1="l_thigh" body2="l_ankle"/>
     <exclude body1="l_shank" body2="l_foot"/>
-    <exclude body1="pelvis" body2="r_hip_yaw"/>
-    <exclude body1="r_hip_roll" body2="r_thigh"/>
-    <exclude body1="r_hip_yaw" body2="r_shank"/>
+    <exclude body1="pelvis" body2="r_hip_roll"/>
+    <exclude body1="r_hip_pitch" body2="r_thigh"/>
+    <exclude body1="r_hip_roll" body2="r_shank"/>
     <exclude body1="r_thigh" body2="r_ankle"/>
     <exclude body1="r_shank" body2="r_foot"/>
     <exclude body1="pelvis" body2="head_pan"/>
@@ -1432,16 +1430,16 @@
     <joint joint1="r_gripper_b" joint2="r_gripper" polycoef="0 1 0 0 0" solref="0.005 1"/>
   </equality>
   <actuator>
-    <position name="l_hip_roll" joint="l_hip_roll" kp="600.0" kv="10.0" ctrlrange="-0.3 0.55" forcerange="-38.0 38.0"/>
-    <position name="l_hip_yaw" joint="l_hip_yaw" kp="400.0" kv="6.0" ctrlrange="-0.6 0.6" forcerange="-21.0 21.0"/>
     <position name="l_hip_pitch" joint="l_hip_pitch" kp="600.0" kv="10.0" ctrlrange="-1.75 0.7" forcerange="-38.0 38.0"/>
-    <position name="l_knee" joint="l_knee" kp="600.0" kv="10.0" ctrlrange="0.0 2.1" forcerange="-38.0 38.0"/>
+    <position name="l_hip_roll" joint="l_hip_roll" kp="600.0" kv="10.0" ctrlrange="-0.3 0.55" forcerange="-38.0 38.0"/>
+    <position name="l_hip_yaw" joint="l_hip_yaw" kp="150.0" kv="2.5" ctrlrange="-0.6 0.6" forcerange="-9.0 9.0"/>
+    <position name="l_knee" joint="l_knee" kp="600.0" kv="10.0" ctrlrange="0.0 2.0" forcerange="-38.0 38.0"/>
     <position name="l_ankle_pitch" joint="l_ankle_pitch" kp="400.0" kv="6.0" ctrlrange="-0.8 0.7" forcerange="-21.0 21.0"/>
     <position name="l_ankle_roll" joint="l_ankle_roll" kp="150.0" kv="2.5" ctrlrange="-0.3 0.3" forcerange="-9.0 9.0"/>
-    <position name="r_hip_roll" joint="r_hip_roll" kp="600.0" kv="10.0" ctrlrange="-0.3 0.55" forcerange="-38.0 38.0"/>
-    <position name="r_hip_yaw" joint="r_hip_yaw" kp="400.0" kv="6.0" ctrlrange="-0.6 0.6" forcerange="-21.0 21.0"/>
     <position name="r_hip_pitch" joint="r_hip_pitch" kp="600.0" kv="10.0" ctrlrange="-1.75 0.7" forcerange="-38.0 38.0"/>
-    <position name="r_knee" joint="r_knee" kp="600.0" kv="10.0" ctrlrange="0.0 2.1" forcerange="-38.0 38.0"/>
+    <position name="r_hip_roll" joint="r_hip_roll" kp="600.0" kv="10.0" ctrlrange="-0.3 0.55" forcerange="-38.0 38.0"/>
+    <position name="r_hip_yaw" joint="r_hip_yaw" kp="150.0" kv="2.5" ctrlrange="-0.6 0.6" forcerange="-9.0 9.0"/>
+    <position name="r_knee" joint="r_knee" kp="600.0" kv="10.0" ctrlrange="0.0 2.0" forcerange="-38.0 38.0"/>
     <position name="r_ankle_pitch" joint="r_ankle_pitch" kp="400.0" kv="6.0" ctrlrange="-0.8 0.7" forcerange="-21.0 21.0"/>
     <position name="r_ankle_roll" joint="r_ankle_roll" kp="150.0" kv="2.5" ctrlrange="-0.3 0.3" forcerange="-9.0 9.0"/>
     <position name="waist_yaw" joint="waist_yaw" kp="400.0" kv="6.0" ctrlrange="-1.2 1.2" forcerange="-21.0 21.0"/>
@@ -1463,17 +1461,17 @@
     <position name="r_gripper" joint="r_gripper" kp="2500.0" kv="60.0" ctrlrange="0.0 0.04" forcerange="-40.0 40.0"/>
   </actuator>
   <sensor>
+    <jointpos name="q_l_hip_pitch" joint="l_hip_pitch"/>
     <jointpos name="q_l_hip_roll" joint="l_hip_roll"/>
     <jointpos name="q_l_hip_yaw" joint="l_hip_yaw"/>
-    <jointpos name="q_l_hip_pitch" joint="l_hip_pitch"/>
     <jointpos name="q_l_knee" joint="l_knee"/>
     <jointpos name="q_l_ankle_pitch" joint="l_ankle_pitch"/>
     <jointpos name="q_l_ankle_roll" joint="l_ankle_roll"/>
     <touch name="touch_heel_l" site="sole_heel_l"/>
     <touch name="touch_toe_l" site="sole_toe_l"/>
+    <jointpos name="q_r_hip_pitch" joint="r_hip_pitch"/>
     <jointpos name="q_r_hip_roll" joint="r_hip_roll"/>
     <jointpos name="q_r_hip_yaw" joint="r_hip_yaw"/>
-    <jointpos name="q_r_hip_pitch" joint="r_hip_pitch"/>
     <jointpos name="q_r_knee" joint="r_knee"/>
     <jointpos name="q_r_ankle_pitch" joint="r_ankle_pitch"/>
     <jointpos name="q_r_ankle_roll" joint="r_ankle_roll"/>
@@ -1509,11 +1507,11 @@
   </sensor>
   <keyframe>
     <key name="zero" qpos="0 0 0.0005 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" ctrl="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0"/>
-    <key name="home" qpos="0 0 -0.0181525 1 0 0 0 0 0 -0.25 0.5 -0.25 -0 0 0 -0.25 0.5 -0.25 -0 0 0 0.2 -0.15 0.08 0 -0.55 0.25 0 0.012 0.012 -0.15 0.08 0 -0.55 0.25 0 0.012 0.012" ctrl="0 0 -0.25 0.5 -0.25 -0 0 0 -0.25 0.5 -0.25 -0 0 0 0.2 -0.15 0.08 0 -0.55 0.25 0 0.012 -0.15 0.08 0 -0.55 0.25 0 0.012"/>
-    <key name="counter" qpos="0 0 -0.0181525 1 0 0 0 0 0 -0.25 0.5 -0.25 -0 0 0 -0.25 0.5 -0.25 -0 0 0 0.5 -1.1 0 0 -0.9 0.9 0 0.03 0.03 -1.1 0 0 -0.9 0.9 0 0.03 0.03" ctrl="0 0 -0.25 0.5 -0.25 -0 0 0 -0.25 0.5 -0.25 -0 0 0 0.5 -1.1 0 0 -0.9 0.9 0 0.03 -1.1 0 0 -0.9 0.9 0 0.03"/>
-    <key name="floor" qpos="0 0 -0.285397 1 0 0 0 0 0 -1.25 2 -0.75 -0 0 0 -1.25 2 -0.75 -0 0 0 0.55 -0.9 0.05 0 -0.3 0.6 0 0.03 0.03 -0.9 0.05 0 -0.3 0.6 0 0.03 0.03" ctrl="0 0 -1.25 2 -0.75 -0 0 0 -1.25 2 -0.75 -0 0 0 0.55 -0.9 0.05 0 -0.3 0.6 0 0.03 -0.9 0.05 0 -0.3 0.6 0 0.03"/>
-    <key name="shelf" qpos="0 0 -0.000249844 1 0 0 0 0 0 -0.05 0.1 -0.05 -0 0 0 -0.05 0.1 -0.05 -0 0 0 -0.35 -2.6 0.05 0 -0.5 1.3 0 0.03 0.03 -2.6 0.05 0 -0.5 1.3 0 0.03 0.03" ctrl="0 0 -0.05 0.1 -0.05 -0 0 0 -0.05 0.1 -0.05 -0 0 0 -0.35 -2.6 0.05 0 -0.5 1.3 0 0.03 -2.6 0.05 0 -0.5 1.3 0 0.03"/>
-    <key name="wave" qpos="0 0 -0.0181525 1 0 0 0 0 0 -0.25 0.5 -0.25 -0 0 0 -0.25 0.5 -0.25 -0 0 0.35 0.1 -0.25 1.45 0 -1.4 0 0 0.012 0.012 -0.15 0.08 0 -0.55 0.25 0 0.012 0.012" ctrl="0 0 -0.25 0.5 -0.25 -0 0 0 -0.25 0.5 -0.25 -0 0 0.35 0.1 -0.25 1.45 0 -1.4 0 0 0.012 -0.15 0.08 0 -0.55 0.25 0 0.012"/>
-    <key name="step" qpos="0 0 -0.0231351 1 0 0 0 0.120261 0 -0.75 1.3 -0.55 -0.120261 -0.120261 0 -0.25 0.5 -0.25 0.120261 0 0 0.2 0.25 0.08 0 -0.55 0.25 0 0.012 0.012 -0.35 0.08 0 -0.55 0.25 0 0.012 0.012" ctrl="0.120261 0 -0.75 1.3 -0.55 -0.120261 -0.120261 0 -0.25 0.5 -0.25 0.120261 0 0 0.2 0.25 0.08 0 -0.55 0.25 0 0.012 -0.35 0.08 0 -0.55 0.25 0 0.012"/>
+    <key name="home" qpos="0 0 -0.0181525 1 0 0 0 -0.25 0 0 0.5 -0.25 -0 -0.25 0 0 0.5 -0.25 -0 0 0 0.2 -0.15 0.08 0 -0.55 0.25 0 0.012 0.012 -0.15 0.08 0 -0.55 0.25 0 0.012 0.012" ctrl="-0.25 0 0 0.5 -0.25 -0 -0.25 0 0 0.5 -0.25 -0 0 0 0.2 -0.15 0.08 0 -0.55 0.25 0 0.012 -0.15 0.08 0 -0.55 0.25 0 0.012"/>
+    <key name="counter" qpos="0 0 -0.0181525 1 0 0 0 -0.25 0 0 0.5 -0.25 -0 -0.25 0 0 0.5 -0.25 -0 0 0 0.5 -1.1 0 0 -0.9 0.9 0 0.03 0.03 -1.1 0 0 -0.9 0.9 0 0.03 0.03" ctrl="-0.25 0 0 0.5 -0.25 -0 -0.25 0 0 0.5 -0.25 -0 0 0 0.5 -1.1 0 0 -0.9 0.9 0 0.03 -1.1 0 0 -0.9 0.9 0 0.03"/>
+    <key name="floor" qpos="0 0 -0.293724 1 0 0 0 -1.25 0 0 2 -0.75 -0 -1.25 0 0 2 -0.75 -0 0 0 0.55 -0.9 0.05 0 -0.3 0.6 0 0.03 0.03 -0.9 0.05 0 -0.3 0.6 0 0.03 0.03" ctrl="-1.25 0 0 2 -0.75 -0 -1.25 0 0 2 -0.75 -0 0 0 0.55 -0.9 0.05 0 -0.3 0.6 0 0.03 -0.9 0.05 0 -0.3 0.6 0 0.03"/>
+    <key name="shelf" qpos="0 0 -0.000249844 1 0 0 0 -0.05 0 0 0.1 -0.05 -0 -0.05 0 0 0.1 -0.05 -0 0 0 -0.35 -2.6 0.05 0 -0.5 1.3 0 0.03 0.03 -2.6 0.05 0 -0.5 1.3 0 0.03 0.03" ctrl="-0.05 0 0 0.1 -0.05 -0 -0.05 0 0 0.1 -0.05 -0 0 0 -0.35 -2.6 0.05 0 -0.5 1.3 0 0.03 -2.6 0.05 0 -0.5 1.3 0 0.03"/>
+    <key name="wave" qpos="0 0 -0.0181525 1 0 0 0 -0.25 0 0 0.5 -0.25 -0 -0.25 0 0 0.5 -0.25 -0 0 0.35 0.1 -0.25 1.45 0 -1.4 0 0 0.012 0.012 -0.15 0.08 0 -0.55 0.25 0 0.012 0.012" ctrl="-0.25 0 0 0.5 -0.25 -0 -0.25 0 0 0.5 -0.25 -0 0 0.35 0.1 -0.25 1.45 0 -1.4 0 0 0.012 -0.15 0.08 0 -0.55 0.25 0 0.012"/>
+    <key name="step" qpos="0 0 -0.0224756 1 0 0 0 -0.75 0.147473 0 1.3 -0.55 -0.147473 -0.25 -0.147473 0 0.5 -0.25 0.147473 0 0 0.2 0.25 0.08 0 -0.55 0.25 0 0.012 0.012 -0.35 0.08 0 -0.55 0.25 0 0.012 0.012" ctrl="-0.75 0.147473 0 1.3 -0.55 -0.147473 -0.25 -0.147473 0 0.5 -0.25 0.147473 0 0 0.2 0.25 0.08 0 -0.55 0.25 0 0.012 -0.35 0.08 0 -0.55 0.25 0 0.012"/>
   </keyframe>
 </mujoco>

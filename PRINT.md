@@ -1,6 +1,6 @@
 # Print list
 
-108 unique files, 255 prints, about 9.0 kg of filament at the settings below.
+108 unique files, 255 prints, about 8.8 kg of filament at the settings below.
 Every part fits a 200 x 200 x 200 mm volume (Prusa MK4, Ender-3, Bambu A1/P1/X1, Core One).
 The STLs in `cad/stl/` are already oriented: flat face down, no rotating. Grams are at 4 walls and 20% gyroid.
 
@@ -16,44 +16,44 @@ The STLs in `cad/stl/` are already oriented: flat face down, no rotating. Grams 
 - Supports: the Support column is measured from each oriented STL (faces steeper than 45° not on the bed).
   'none' means under 5 cm². Use tree supports, touching the build plate only where you can.
 
-## Pelvis and waist (2.60 kg)
+## Pelvis and waist (2.18 kg)
 
 | File | Qty | Colour | Bed mm | g each | Support | Note |
 | --- | ---: | --- | --- | ---: | --- | --- |
-| `pelvis_l.stl` | 1 | grey PETG | 198 x 118 x 138 | 192 | 6 cm² | Holds the left hip roll drum and half the waist deck. Bolts to pelvis_r across y = 0. |
-| `pelvis_r.stl` | 1 | grey PETG | 198 x 118 x 138 | 192 | 6 cm² |  |
-| `pelvis_cover_l.stl` | 1 | black PETG | 129 x 149 x 105 | 73 | 19 cm² | Wraps the hip roll drums. One screw into the roll cap's pad. |
-| `pelvis_cover_r.stl` | 1 | black PETG | 129 x 149 x 105 | 73 | 19 cm² |  |
-| `c65_housing.stl` | 9 | grey PETG | 90 x 90 x 58 | 127 | 19 cm² | Ring pins press in from the front, then the output bearing from behind. PETG-CF or PLA; BHL prints PLA. |
-| `c65_carrier.stl` | 9 | black PETG | 66 x 66 x 16 | 30 | none | Output flange. Inserts take the child link. Screw heads sit below the face. |
-| `c65_spacer.stl` | 9 | black PETG | 59 x 59 x 2 | 3 | none | Clamps the bearing's inner race. Output screws pass through. |
-| `c65_carrier_back.stl` | 9 | black PETG | 54 x 54 x 4 | 5 | none | Nuts for the output screws, behind disc 2. |
-| `c65_disc.stl` | 18 | TPU 95A | 58 x 58 x 5 | 11 | none | Cycloid disc, 15 lobes. Print 2 per actuator, 100% infill, 0.12 mm layers. |
-| `c65_ecc_hub.stl` | 9 | TPU 95A | 28 x 28 x 26 | 6 | none | Eccentric input. Screws to the rotor bell. 100% infill. |
-| `c65_rear_cap.stl` | 9 | grey PETG | 90 x 90 x 17 | 36 | none | Stator screws, magnet window, AS5600 and ESC bay. The parent link bolts through it. |
+| `pelvis_block.stl` | 1 | black PETG | 106 x 115 x 91 | 309 | 85 cm² | Holds both hip pitch drums by their rear caps. The column bolts on top. |
+| `pelvis_column.stl` | 1 | grey PETG | 90 x 90 x 111 | 114 | 36 cm² | Hollow column up to the waist drum's deck. The IMU sits inside, on the hip centre. |
+| `shorts_l.stl` | 1 | black PETG | 117 x 192 x 129 | 75 | 112 cm² | Black pelvis shell, left half. Two screws into the column. |
+| `shorts_r.stl` | 1 | black PETG | 117 x 192 x 129 | 75 | 112 cm² |  |
+| `c65_housing.stl` | 7 | grey PETG | 90 x 90 x 58 | 127 | 19 cm² | Ring pins press in from the front, then the output bearing from behind. PETG-CF or PLA; BHL prints PLA. |
+| `c65_carrier.stl` | 7 | black PETG | 66 x 66 x 16 | 30 | none | Output flange. Inserts take the child link. Screw heads sit below the face. |
+| `c65_spacer.stl` | 7 | black PETG | 59 x 59 x 2 | 3 | none | Clamps the bearing's inner race. Output screws pass through. |
+| `c65_carrier_back.stl` | 7 | black PETG | 54 x 54 x 4 | 5 | none | Nuts for the output screws, behind disc 2. |
+| `c65_disc.stl` | 14 | TPU 95A | 58 x 58 x 5 | 11 | none | Cycloid disc, 15 lobes. Print 2 per actuator, 100% infill, 0.12 mm layers. |
+| `c65_ecc_hub.stl` | 7 | TPU 95A | 28 x 28 x 26 | 6 | none | Eccentric input. Screws to the rotor bell. 100% infill. |
+| `c65_rear_cap.stl` | 7 | grey PETG | 90 x 90 x 17 | 36 | none | Stator screws, magnet window, AS5600 and ESC bay. The parent link bolts through it. |
 
-## Legs (4.55 kg)
+## Legs (4.73 kg)
 
 | File | Qty | Colour | Bed mm | g each | Support | Note |
 | --- | ---: | --- | --- | ---: | --- | --- |
-| `hip_roll_link_l.stl` | 1 | grey PETG | 82 x 90 x 97 | 38 | none | Roll output to the top of the yaw drum. 5 walls, 40%. |
-| `hip_yaw_link_l.stl` | 1 | grey PETG | 106 x 111 x 93 | 49 | none | Yaw output down the inboard side to the hip pitch drum. |
-| `thigh_upper_l.stl` | 1 | grey PETG | 106 x 134 x 37 | 47 | 9 cm² | Hip pitch output and the top tube clamp. |
-| `thigh_lower_l.stl` | 1 | grey PETG | 106 x 134 x 37 | 43 | 8 cm² | Knee rear cap and the bottom tube clamp. |
-| `shank_upper_l.stl` | 1 | grey PETG | 106 x 134 x 35 | 45 | 9 cm² | Knee output and the top tube clamp. |
-| `shank_lower_l.stl` | 1 | grey PETG | 90 x 149 x 35 | 38 | 8 cm² | Ankle pitch rear cap and the bottom tube clamp. |
-| `ankle_link_l.stl` | 1 | grey PETG | 179 x 90 x 79 | 50 | none | Ankle pitch output forward to the roll drum on the instep. |
+| `roll_bracket_l.stl` | 1 | grey PETG | 91 x 198 x 120 | 56 | 8 cm² | Hip pitch output, down the outside and round the back to the roll drum's cap. 5 walls, 40%. |
+| `yaw_bracket_l.stl` | 1 | grey PETG | 99 x 76 x 86 | 35 | none | Roll output plate and the shelf over the yaw drum. |
+| `thigh_bracket_l.stl` | 1 | grey PETG | 106 x 126 x 88 | 46 | none | Yaw output to the knee drum's rear cap. |
+| `thigh_shell_f_l.stl` | 1 | white PETG | 144 x 120 x 62 | 50 | 142 cm² | Front half of the upper-thigh shell. Two screws into the yaw bracket, two seam bolts to the back half. |
+| `thigh_shell_b_l.stl` | 1 | white PETG | 144 x 120 x 58 | 48 | 141 cm² | Back half of the upper-thigh shell. |
+| `shank_upper_l.stl` | 1 | grey PETG | 106 x 134 x 34 | 45 | 9 cm² | Knee output and the top tube clamp. |
+| `shank_lower_l.stl` | 1 | grey PETG | 90 x 149 x 34 | 37 | 8 cm² | Ankle pitch rear cap and the bottom tube clamp. |
+| `ankle_link_l.stl` | 1 | grey PETG | 179 x 90 x 80 | 50 | none | Ankle pitch output forward to the roll drum on the instep. |
 | `foot_frame_l.stl` | 1 | black PETG | 66 x 80 x 82 | 35 | none | Roll output plate; the flange bolts the two sole pieces together. |
 | `sole_heel_l.stl` | 1 | black PETG | 173 x 100 x 14 | 58 | none | 5 walls, 30%. |
 | `sole_toe_l.stl` | 1 | black PETG | 82 x 100 x 14 | 27 | none | 5 walls, 30%. |
 | `tread_heel_l.stl` | 1 | rubber | 172 x 98 x 6 | 64 | none | TPU 95A, glued under the sole. |
 | `tread_toe_l.stl` | 1 | rubber | 80 x 98 x 6 | 28 | none | TPU 95A. |
+| `shoe_heel_l.stl` | 1 | white PETG | 173 x 100 x 18 | 16 | 6 cm² | White shoe upper, glued round the heel. |
+| `shoe_toe_l.stl` | 1 | white PETG | 82 x 100 x 18 | 12 | none | White shoe upper, glued round the toe. |
 | `knee_cap_l.stl` | 1 | white PETG | 42 x 97 x 96 | 32 | none | White cover in front of the knee drum. Two screws into the shank's output disc. |
-| `hip_cap_l.stl` | 1 | white PETG | 86 x 105 x 82 | 51 | none | White cover round the hip yaw drum. Two screws into the roll link's top plate. |
-| `thigh_cover_f_l.stl` | 1 | white PETG | 178 x 92 x 48 | 46 | 132 cm² | Cover. Two screws into the tube clamps. |
-| `thigh_cover_b_l.stl` | 1 | white PETG | 178 x 92 x 49 | 46 | 131 cm² | Cover. Two screws into the tube clamps. |
-| `shank_cover_f_l.stl` | 1 | white PETG | 160 x 88 x 37 | 35 | 118 cm² | Cover. Two screws into the tube clamps. |
-| `shank_cover_b_l.stl` | 1 | white PETG | 160 x 88 x 53 | 42 | 118 cm² | Cover. Two screws into the tube clamps. |
+| `shank_cover_f_l.stl` | 1 | white PETG | 140 x 92 x 36 | 32 | 105 cm² | Calf shell. Two screws into the tube clamps. |
+| `shank_cover_b_l.stl` | 1 | white PETG | 140 x 92 x 54 | 38 | 108 cm² | Calf shell. Two screws into the tube clamps. |
 | `c80_housing.stl` | 6 | grey PETG | 106 x 106 x 66 | 168 | 28 cm² | Ring pins press in from the front, then the output bearing from behind. PETG-CF or PLA; BHL prints PLA. |
 | `c80_carrier.stl` | 6 | black PETG | 82 x 82 x 18 | 56 | none | Output flange. Inserts take the child link. Screw heads sit below the face. |
 | `c80_spacer.stl` | 6 | black PETG | 74 x 74 x 2 | 5 | none | Clamps the bearing's inner race. Output screws pass through. |
@@ -61,37 +61,37 @@ The STLs in `cad/stl/` are already oriented: flat face down, no rotating. Grams 
 | `c80_disc.stl` | 12 | TPU 95A | 73 x 74 x 7 | 23 | none | Cycloid disc, 15 lobes. Print 2 per actuator, 100% infill, 0.12 mm layers. |
 | `c80_ecc_hub.stl` | 6 | TPU 95A | 33 x 33 x 32 | 14 | none | Eccentric input. Screws to the rotor bell. 100% infill. |
 | `c80_rear_cap.stl` | 6 | grey PETG | 106 x 106 x 17 | 46 | none | Stator screws, magnet window, AS5600 and ESC bay. The parent link bolts through it. |
-| `c50_housing.stl` | 6 | grey PETG | 74 x 74 x 55 | 96 | 10 cm² | Ring pins press in from the front, then the output bearing from behind. PETG-CF or PLA; BHL prints PLA. |
-| `c50_carrier.stl` | 6 | black PETG | 48 x 48 x 13 | 14 | none | Output flange. Inserts take the child link. Screw heads sit below the face. |
-| `c50_spacer.stl` | 6 | black PETG | 44 x 44 x 2 | 2 | none | Clamps the bearing's inner race. Output screws pass through. |
-| `c50_carrier_back.stl` | 6 | black PETG | 39 x 39 x 4 | 3 | none | Nuts for the output screws, behind disc 2. |
-| `c50_disc.stl` | 12 | TPU 95A | 42 x 42 x 5 | 6 | none | Cycloid disc, 15 lobes. Print 2 per actuator, 100% infill, 0.12 mm layers. |
-| `c50_ecc_hub.stl` | 6 | TPU 95A | 24 x 24 x 26 | 3 | none | Eccentric input. Screws to the rotor bell. 100% infill. |
-| `c50_rear_cap.stl` | 6 | grey PETG | 74 x 74 x 17 | 27 | none | Stator screws, magnet window, AS5600 and ESC bay. The parent link bolts through it. |
-| `hip_roll_link_r.stl` | 1 | grey PETG | 82 x 90 x 97 | 38 | none | Roll output to the top of the yaw drum. 5 walls, 40%. |
-| `hip_yaw_link_r.stl` | 1 | grey PETG | 106 x 111 x 93 | 49 | none | Yaw output down the inboard side to the hip pitch drum. |
-| `thigh_upper_r.stl` | 1 | grey PETG | 106 x 134 x 37 | 47 | 9 cm² | Hip pitch output and the top tube clamp. |
-| `thigh_lower_r.stl` | 1 | grey PETG | 106 x 134 x 37 | 43 | 8 cm² | Knee rear cap and the bottom tube clamp. |
-| `shank_upper_r.stl` | 1 | grey PETG | 106 x 134 x 35 | 45 | 9 cm² | Knee output and the top tube clamp. |
-| `shank_lower_r.stl` | 1 | grey PETG | 90 x 149 x 35 | 38 | 8 cm² | Ankle pitch rear cap and the bottom tube clamp. |
-| `ankle_link_r.stl` | 1 | grey PETG | 179 x 90 x 79 | 50 | none | Ankle pitch output forward to the roll drum on the instep. |
+| `c50_housing.stl` | 8 | grey PETG | 74 x 74 x 55 | 96 | 10 cm² | Ring pins press in from the front, then the output bearing from behind. PETG-CF or PLA; BHL prints PLA. |
+| `c50_carrier.stl` | 8 | black PETG | 48 x 48 x 13 | 14 | none | Output flange. Inserts take the child link. Screw heads sit below the face. |
+| `c50_spacer.stl` | 8 | black PETG | 44 x 44 x 2 | 2 | none | Clamps the bearing's inner race. Output screws pass through. |
+| `c50_carrier_back.stl` | 8 | black PETG | 39 x 39 x 4 | 3 | none | Nuts for the output screws, behind disc 2. |
+| `c50_disc.stl` | 16 | TPU 95A | 42 x 42 x 5 | 6 | none | Cycloid disc, 15 lobes. Print 2 per actuator, 100% infill, 0.12 mm layers. |
+| `c50_ecc_hub.stl` | 8 | TPU 95A | 24 x 24 x 26 | 3 | none | Eccentric input. Screws to the rotor bell. 100% infill. |
+| `c50_rear_cap.stl` | 8 | grey PETG | 74 x 74 x 17 | 27 | none | Stator screws, magnet window, AS5600 and ESC bay. The parent link bolts through it. |
+| `roll_bracket_r.stl` | 1 | grey PETG | 91 x 198 x 120 | 56 | 8 cm² | Hip pitch output, down the outside and round the back to the roll drum's cap. 5 walls, 40%. |
+| `yaw_bracket_r.stl` | 1 | grey PETG | 99 x 76 x 86 | 35 | none | Roll output plate and the shelf over the yaw drum. |
+| `thigh_bracket_r.stl` | 1 | grey PETG | 106 x 126 x 88 | 46 | none | Yaw output to the knee drum's rear cap. |
+| `thigh_shell_f_r.stl` | 1 | white PETG | 144 x 120 x 62 | 50 | 142 cm² | Front half of the upper-thigh shell. Two screws into the yaw bracket, two seam bolts to the back half. |
+| `thigh_shell_b_r.stl` | 1 | white PETG | 144 x 120 x 58 | 48 | 141 cm² | Back half of the upper-thigh shell. |
+| `shank_upper_r.stl` | 1 | grey PETG | 106 x 134 x 34 | 45 | 9 cm² | Knee output and the top tube clamp. |
+| `shank_lower_r.stl` | 1 | grey PETG | 90 x 149 x 34 | 37 | 8 cm² | Ankle pitch rear cap and the bottom tube clamp. |
+| `ankle_link_r.stl` | 1 | grey PETG | 179 x 90 x 80 | 50 | none | Ankle pitch output forward to the roll drum on the instep. |
 | `foot_frame_r.stl` | 1 | black PETG | 66 x 80 x 82 | 35 | none | Roll output plate; the flange bolts the two sole pieces together. |
 | `sole_heel_r.stl` | 1 | black PETG | 173 x 100 x 14 | 58 | none | 5 walls, 30%. |
 | `sole_toe_r.stl` | 1 | black PETG | 82 x 100 x 14 | 27 | none | 5 walls, 30%. |
 | `tread_heel_r.stl` | 1 | rubber | 172 x 98 x 6 | 64 | none | TPU 95A, glued under the sole. |
 | `tread_toe_r.stl` | 1 | rubber | 80 x 98 x 6 | 28 | none | TPU 95A. |
+| `shoe_heel_r.stl` | 1 | white PETG | 173 x 100 x 18 | 16 | 6 cm² | White shoe upper, glued round the heel. |
+| `shoe_toe_r.stl` | 1 | white PETG | 82 x 100 x 18 | 12 | none | White shoe upper, glued round the toe. |
 | `knee_cap_r.stl` | 1 | white PETG | 42 x 97 x 96 | 32 | none | White cover in front of the knee drum. Two screws into the shank's output disc. |
-| `hip_cap_r.stl` | 1 | white PETG | 86 x 105 x 82 | 51 | none | White cover round the hip yaw drum. Two screws into the roll link's top plate. |
-| `thigh_cover_f_r.stl` | 1 | white PETG | 178 x 92 x 48 | 46 | 132 cm² | Cover. Two screws into the tube clamps. |
-| `thigh_cover_b_r.stl` | 1 | white PETG | 178 x 92 x 49 | 46 | 132 cm² | Cover. Two screws into the tube clamps. |
-| `shank_cover_f_r.stl` | 1 | white PETG | 160 x 88 x 37 | 35 | 118 cm² | Cover. Two screws into the tube clamps. |
-| `shank_cover_b_r.stl` | 1 | white PETG | 160 x 88 x 53 | 42 | 118 cm² | Cover. Two screws into the tube clamps. |
+| `shank_cover_f_r.stl` | 1 | white PETG | 140 x 92 x 36 | 32 | 105 cm² | Calf shell. Two screws into the tube clamps. |
+| `shank_cover_b_r.stl` | 1 | white PETG | 140 x 92 x 54 | 38 | 108 cm² | Calf shell. Two screws into the tube clamps. |
 
 ## Torso (0.71 kg)
 
 | File | Qty | Colour | Bed mm | g each | Support | Note |
 | --- | ---: | --- | --- | ---: | --- | --- |
-| `abdomen.stl` | 1 | black PETG | 136 x 168 x 68 | 65 | none | Dark shell over the waist drum. Three screws up into the torso base plate. |
+| `abdomen.stl` | 1 | white PETG | 136 x 168 x 68 | 69 | none | White abdomen shell over the waist drum, continuing the chest down to the black shorts. Three screws up into the torso base plate. |
 | `torso_base.stl` | 1 | grey PETG | 136 x 174 x 5 | 93 | none | Waist output plate and the chest floor. |
 | `side_frame_l.stl` | 1 | grey PETG | 96 x 174 x 19 | 62 | 60 cm² | Left shoulder pitch drum's cap. |
 | `side_frame_r.stl` | 1 | grey PETG | 96 x 174 x 19 | 62 | 60 cm² |  |

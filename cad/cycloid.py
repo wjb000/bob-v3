@@ -9,8 +9,8 @@ architecture. It is not BHL's CAD (that lives in Onshape): it is a parametric mo
 and BHL does not publish pin counts, eccentricity or torque, so those numbers are ours. Bob is 1.3 m and
 about 1.2x BHL's mass, so hip roll, hip pitch and knee use a third, larger size on an 8108 motor.
 
-    c50  5010 outrunner          6808 output bearing   15:1   arm yaw, elbow, ankle roll
-    c65  MAD M6C12 150KV (6512)  6811 output bearing   15:1   hip yaw, ankle pitch, waist, shoulders
+    c50  5010 outrunner          6808 output bearing   15:1   hip yaw, arm yaw, elbow, ankle roll
+    c65  MAD M6C12 150KV (6512)  6811 output bearing   15:1   ankle pitch, waist, shoulders
     c80  8108 outrunner          6814 output bearing   15:1   hip roll, hip pitch, knee
 
 Local frame: +z is the output. The output face is z = 0 and the output flange (it turns) is z 0..FL.

@@ -90,17 +90,17 @@ def collides(item):
     if kind != "print":
         return None
     if link == ROOT:
-        return "body" if n.startswith("pelvis_cover") else None
+        return "body" if n.startswith("shorts") else None
     if link == "torso":
         return "body" if n.startswith("chest_") else None
     if link.startswith("head"):
         return "body" if n.startswith(("head_shell", "visor")) else None
     if link.startswith(("l_", "r_")):
-        leg = link[2:] in ("hip_roll", "hip_yaw", "thigh", "shank", "ankle", "foot")
+        leg = link[2:] in ("hip_pitch", "hip_roll", "thigh", "shank", "ankle", "foot")
         if leg:
             if n.startswith(("sole_", "tread_")):
                 return None  # the soles are boxes, added per foot
-            return "leg" if n.startswith(("thigh_cover", "shank_cover", "foot_frame", "ankle_link")) else None
+            return "leg" if n.startswith(("thigh_shell", "shank_cover", "foot_frame", "ankle_link", "knee_cap")) else None
         return "arm"
     return None
 

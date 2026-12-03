@@ -25,20 +25,22 @@ Earlier versions of Bob v3 were a wheeled base with a 650 mm lift. That design i
 
 | | |
 | --- | --- |
-| **Size** | 1.31 m tall, 0.46 m across the shoulders. Hips 170 mm apart, thigh and shank 300 mm each. Feet 240 × 100 mm. |
+| **Size** | 1.31 m tall, 0.46 m across the shoulders. Legs 144 mm apart, thigh 320 mm, shank 280 mm. Feet 240 × 100 mm. |
 | **Joints** | 29 driven: 12 in the legs, waist yaw, 7 per arm (six joints plus the gripper), head pan and tilt. |
 | **Actuators** | 21 printed 15:1 cycloidal drives (legs, waist, arm J1–J4) and 8 Feetech bus servos (wrists, grippers, neck). |
 | **Reach** | Hand to 1.66 m up and 0.83 m to the side; a 0.91 m counter and a 1.45 m shelf standing. Not the floor: the lowest balanced hand position is 0.13 m, so a floor pick needs kneeling. |
 | **Payload** | 0.5 kg per hand held with both arms straight out (sim). |
-| **Mass** | 18.9 kg in the CAD. The sim adds 1.8 kg for wiring and screws. |
-| **Prints** | 255 prints from 108 files, about 9.0 kg of filament, all inside 200 × 200 × 200 mm. |
+| **Mass** | 18.2 kg in the CAD. The sim adds 1.8 kg for wiring and screws. |
+| **Prints** | 255 prints from 108 files, about 8.8 kg of filament, all inside 200 × 200 × 200 mm. |
 | **Cost** | About $4,750 for every part. The cycloid-drive lines are estimates from BHL's published per-actuator costs. See [BOM.md](BOM.md). |
 | **Compute** | Raspberry Pi 5, four USB-CAN buses (BHL's layout), a wide RGB camera in the head and a USB camera on each wrist, BNO085 IMU in the pelvis. |
 | **Power** | 6S 22.2 V 5000 mAh LiPo in the chest (BHL runs a 6S 4000 for about 30 minutes), e-stop on the back. |
 
 ## Where the design comes from
 
-**Berkeley Humanoid Lite** (Chi, Liao, Long, Huang, Shao, Nikolic, Li, Sreenath, RSS 2025, [arXiv 2504.17249](https://arxiv.org/abs/2504.17249); code MIT, hardware CC BY-SA 4.0). From BHL Bob takes the leg layout and joint order (hip roll, hip yaw, hip pitch, knee, ankle pitch, ankle roll, every joint driven directly), the actuator architecture (drone outrunner, 3D-printed cycloid at 15:1, AS5600 magnetic encoder, ST B-G431B-ESC1 with the Recoil firmware on CAN at 1 Mbps), the four CAN buses, the 6S pack, and the 200 mm print cube. The CAD here is a new parametric model at that layout, not BHL's Onshape files: BHL does not publish pin counts, eccentricity or torque ratings, so those are Bob's numbers.
+**Berkeley Humanoid Lite** (Chi, Liao, Long, Huang, Shao, Nikolic, Li, Sreenath, RSS 2025, [arXiv 2504.17249](https://arxiv.org/abs/2504.17249); code MIT, hardware CC BY-SA 4.0). From BHL Bob takes the 6-DoF direct-drive leg (every joint driven by its own printed actuator), the actuator architecture (drone outrunner, 3D-printed cycloid at 15:1, AS5600 magnetic encoder, ST B-G431B-ESC1 with the Recoil firmware on CAN at 1 Mbps), the four CAN buses, the 6S pack, and the 200 mm print cube. The CAD here is a new parametric model at that layout, not BHL's Onshape files: BHL does not publish pin counts, eccentricity or torque ratings, so those are Bob's numbers.
+
+**Unitree G1 / H1 and Booster T1** for the hip order: hip pitch, then roll, then yaw (BHL goes roll, yaw, pitch). With pitch first its drum sits in the side of the pelvis, the roll drum lies under the hip and the yaw drum stands inside the thigh, so nothing sticks out behind the hips and the pelvis stays compact. The joint set and the sizes are the same as BHL's; only the order changes.
 
 **Optimus, Figure, Unitree R1** for the look: a rounded white helmet with a dark wrap-around visor (the round eye screens show through two narrow slits, so the face reads as dark glass with two light strips), white caps over the shoulder, hip and knee drives, smooth lofted covers over the thighs, calves, chest and upper arms, a chest that flares from a dark tapered abdomen to the shoulders, and dark exposed joint drums. Bob reproduces none of those robots' parts or proportions.
 
@@ -48,8 +50,8 @@ Earlier versions of Bob v3 were a wheeled base with a 650 mm lift. That design i
 
 | Size | Motor | Output bearing | Ø × length | Mass | Rated / peak (estimate) | Joints |
 | --- | --- | --- | --- | --- | --- | --- |
-| c50 | 5010 outrunner (BHL) | 6808 | 74 × 76 mm | 0.38 kg | 3.5 / 9 N·m | upper-arm yaw, elbow, ankle roll |
-| c65 | MAD M6C12 150KV (BHL "6512") | 6811 | 90 × 80 mm | 0.65 kg | 7.5 / 21 N·m | hip yaw, ankle pitch, waist, shoulder pitch and roll |
+| c50 | 5010 outrunner (BHL) | 6808 | 74 × 76 mm | 0.38 kg | 3.5 / 9 N·m | hip yaw, upper-arm yaw, elbow, ankle roll |
+| c65 | MAD M6C12 150KV (BHL "6512") | 6811 | 90 × 80 mm | 0.65 kg | 7.5 / 21 N·m | ankle pitch, waist, shoulder pitch and roll |
 | c80 | 8108 outrunner (Bob's) | 6814 | 106 × 88 mm | 1.02 kg | 15 / 38 N·m | hip roll, hip pitch, knee |
 
 The torques come from each motor's KV, the driver's current and BHL's measured ~90% efficiency. None is measured: [VERIFY.md](VERIFY.md) has the bench test. The c80 exists because the sim showed a c65 hip roll at 90% of its peak holding the robot on one leg.
@@ -60,15 +62,15 @@ From `sim/check.py torque`: the largest torque each joint holds across standing,
 
 | Joint | Drive | Worst | Pose | Of rated | Of peak |
 | --- | --- | ---: | --- | ---: | ---: |
-| Knee | c80 | 22.0 N·m | deep squat | 147% | 58% |
-| Hip roll (stance) | c80 | 19.0 N·m | one leg | 126% | 50% |
+| Hip roll (stance) | c80 | 13.0 N·m | one leg | 87% | 34% |
+| Knee | c80 | 12.7 N·m | deep squat | 84% | 33% |
 | Shoulder pitch | c65 | 6.6 N·m | arms out, 0.5 kg | 88% | 31% |
-| Ankle pitch | c65 | 6.2 N·m | arms out, 0.5 kg | 82% | 29% |
-| Hip pitch | c80 | 5.2 N·m | arms out, 0.5 kg | 35% | 14% |
+| Hip pitch | c80 | 6.5 N·m | arms out, 0.5 kg | 43% | 17% |
+| Hip yaw (stance) | c50 | 3.2 N·m | one leg | 92% | 36% |
 | Elbow | c50 | 2.1 N·m | arms out, 0.5 kg | 59% | 23% |
 | Wrist pitch | STS3250 | 1.1 N·m | arms out, 0.5 kg | 71% | 23% |
 
-The knee in a deep squat and the stance hip roll are over their estimated continuous rating: those are transient poses, and the bar is 80% of peak. They are the first two drives to put through the thermal test.
+Every joint is under its estimated continuous rating in every held pose; the stance hip yaw (92%) and hip roll (87%) are the closest, so they go through the thermal test first.
 
 ## Interlocks
 
@@ -122,14 +124,14 @@ python3.12 -m venv .venv
 | Check | Result |
 | --- | --- |
 | Stands at home | 0.05 mm drift, 0.08° tilt |
-| Squat to the floor pose and back, 3 s each way | pelvis 270 mm lower, 1.3° worst tilt, 1.2 mm foot slip |
-| Stands on one leg, other foot lifted | foot 69 mm up, all weight on the stance foot, 4.1° worst tilt |
+| Squat to the floor pose and back, 3 s each way | pelvis 277 mm lower, 1.3° worst tilt, 1.3 mm foot slip |
+| Stands on one leg, other foot lifted | foot 70 mm up, all weight on the stance foot, 3.1° worst tilt |
 | Holds both arms straight out with 0.5 kg each | 0.05° worst sag, no actuator saturated |
-| Holding torque, all poses | worst 58% of peak (knee, deep squat) |
-| Steady shove at the chest, CoM stabilizer on | 19.3 N backward, 28.1 N forward, 19.3 N sideways (bar 15 N) |
-| Steepest ramp, home pose | 8.1° nose down, 6.9° sideways |
+| Holding torque, all poses | worst 36% of peak (stance hip yaw) |
+| Steady shove at the chest, CoM stabilizer on | 20.5 N backward, 24.6 N forward, 17.0 N sideways (bar 15 N) |
+| Steepest ramp, home pose | 7.7° nose down, 7.1° sideways |
 | Workspace and IK tasks, balanced | 0.91 m counter and 1.45 m shelf reached (legs straight). Reported, not reached: the wheeled robot's 1.55 m shelf (4 cm short) and a floor object (hand bottoms out at 0.13 m even with a hip hinge) |
-| Scripted pick off a 0.75 m table | 38/40 random placements |
+| Scripted pick off a 0.75 m table | 35/40 random placements |
 
 To train your own policy, see [sim/README.md](sim/README.md).
 
